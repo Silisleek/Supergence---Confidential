@@ -9,7 +9,9 @@ try {
   });
   const baseURL = process.env.SIS_BASE_URL || 'http://127.0.0.1:3009/';
   await page.route('**/*', (route) =>
-    new URL(route.request().url()).origin === new URL(baseURL).origin ? route.continue() : route.abort(),
+    new URL(route.request().url()).origin === new URL(baseURL).origin
+      ? route.continue()
+      : route.abort(),
   );
   await page.routeWebSocket('**/*', (socket) => socket.close());
   await page.route('**/api/ui/state', (route) => route.fulfill({ json: { theme: 'warm' } }));
@@ -68,12 +70,16 @@ try {
   await page.goto(baseURL, { waitUntil: 'commit' });
   await page.locator('#sgDualWorkspaceWrapper').waitFor({ timeout: 60_000 });
   const backgroundStyle = (property) =>
-    page.locator('.supergence-workspace').evaluate((element, key) => getComputedStyle(element)[key], property);
+    page
+      .locator('.supergence-workspace')
+      .evaluate((element, key) => getComputedStyle(element)[key], property);
   const panelStyles = (property) =>
-    page.locator('#sgActiveConversationCard, #sgSpacePane').evaluateAll(
-      (elements, key) => elements.map((element) => getComputedStyle(element)[key]),
-      property,
-    );
+    page
+      .locator('#sgActiveConversationCard, #sgSpacePane')
+      .evaluateAll(
+        (elements, key) => elements.map((element) => getComputedStyle(element)[key]),
+        property,
+      );
   assert.equal(await backgroundStyle('backgroundImage'), 'none');
   assert.equal(await backgroundStyle('backgroundColor'), 'rgb(16, 16, 18)');
   assert.deepEqual(await panelStyles('backgroundColor'), ['rgb(9, 9, 11)', 'rgb(21, 21, 23)']);
@@ -101,13 +107,19 @@ try {
   const activityCard = page.locator('.sg-activity-timeline-card');
   await editComponent(activityCard, { x: 9, y: 12 });
   await componentTint.fill('#544234');
-  assert.equal(await activityCard.evaluate((element) => getComputedStyle(element).backgroundColor), 'rgb(84, 66, 52)');
+  assert.equal(
+    await activityCard.evaluate((element) => getComputedStyle(element).backgroundColor),
+    'rgb(84, 66, 52)',
+  );
   await componentDone.click();
 
   const addAgentIcon = page.locator('#sgDockAddBtn svg');
   await editComponent(addAgentIcon);
   await componentEditor.getByLabel('Icon and text color').fill('#d89f65');
-  assert.equal(await addAgentIcon.evaluate((element) => getComputedStyle(element).color), 'rgb(216, 159, 101)');
+  assert.equal(
+    await addAgentIcon.evaluate((element) => getComputedStyle(element).color),
+    'rgb(216, 159, 101)',
+  );
   await componentDone.click();
 
   const dockAgent = page.locator('#sgFloatingAgentDock [data-agent]').first();
@@ -127,7 +139,10 @@ try {
   await componentFinish.selectOption('solid');
   await componentTint.fill('#322840');
   await componentDone.click();
-  assert.equal(await composerActions.evaluate((element) => getComputedStyle(element).backgroundColor), 'rgb(50, 40, 64)');
+  assert.equal(
+    await composerActions.evaluate((element) => getComputedStyle(element).backgroundColor),
+    'rgb(50, 40, 64)',
+  );
 
   const trigger = page.getByRole('button', { name: 'Settings', exact: true });
   const divider = page.getByRole('separator', { name: 'Resize conversation and workspace' });
@@ -142,16 +157,27 @@ try {
   await editComponent(settingsClose);
   await componentFinish.selectOption('solid');
   await componentTint.fill('#694937');
-  assert.equal(await page.locator('#swCloseBtn').evaluate((element) => getComputedStyle(element).backgroundColor), 'rgb(105, 73, 55)');
+  assert.equal(
+    await page
+      .locator('#swCloseBtn')
+      .evaluate((element) => getComputedStyle(element).backgroundColor),
+    'rgb(105, 73, 55)',
+  );
   await componentTarget.selectOption({ label: 'Settings' });
   await componentFinish.selectOption('glass');
   await componentTint.fill('#2c3848');
-  assert.equal(await settingsSurface.evaluate((element) => getComputedStyle(element).backdropFilter), 'blur(18px) saturate(1.25)');
+  assert.equal(
+    await settingsSurface.evaluate((element) => getComputedStyle(element).backdropFilter),
+    'blur(18px) saturate(1.25)',
+  );
   await editComponent(componentEditor.getByRole('heading', { name: 'Appearance', exact: true }));
   await componentTarget.selectOption('body #sgAppearanceEditor');
   await componentFinish.selectOption('solid');
   await componentTint.fill('#263445');
-  assert.equal(await componentEditor.evaluate((element) => getComputedStyle(element).backgroundColor), 'rgb(38, 52, 69)');
+  assert.equal(
+    await componentEditor.evaluate((element) => getComputedStyle(element).backgroundColor),
+    'rgb(38, 52, 69)',
+  );
   await page.keyboard.press('Escape');
   await componentEditor.waitFor({ state: 'hidden' });
   assert.equal(await tab('General').getAttribute('aria-selected'), 'true');
@@ -177,7 +203,9 @@ try {
     ['nebula', 'quantum-nebula.jpg'],
   ];
   for (const [choice, filename] of appearances) {
-    const request = page.waitForResponse((response) => response.url().endsWith(filename) && response.ok());
+    const request = page.waitForResponse(
+      (response) => response.url().endsWith(filename) && response.ok(),
+    );
     await background.selectOption(choice);
     assert.ok((await backgroundStyle('backgroundImage')).includes(filename));
     await request;
@@ -189,30 +217,45 @@ try {
   await finish.selectOption('solid');
   await settings.getByLabel('Panel color', { exact: true }).fill('#e8dcc8');
   assert.equal((await panelStyles('backgroundColor'))[1], 'rgb(232, 220, 200)');
-  assert.equal(await page.locator('#sgSpacePane .sg-space-nav-tab:not(.active)').first()
-    .evaluate((element) => getComputedStyle(element).color), 'rgb(33, 23, 19)');
+  assert.equal(
+    await page
+      .locator('#sgSpacePane .sg-space-nav-tab:not(.active)')
+      .first()
+      .evaluate((element) => getComputedStyle(element).color),
+    'rgb(33, 23, 19)',
+  );
   await settings.getByLabel('Panel color', { exact: true }).fill('#48372b');
   assert.equal((await panelStyles('backgroundColor'))[1], 'rgb(72, 55, 43)');
   assert.equal((await panelStyles('backdropFilter'))[1], 'none');
   assert.equal(await backgroundStyle('backgroundColor'), 'rgb(38, 53, 74)');
   await finish.selectOption('glass');
   await settings.getByLabel('Glass opacity').press('Home');
-  assert.equal((await panelStyles('backgroundColor'))[1], 'color(srgb 0.282353 0.215686 0.168627 / 0.25)');
+  assert.equal(
+    (await panelStyles('backgroundColor'))[1],
+    'color(srgb 0.282353 0.215686 0.168627 / 0.25)',
+  );
   assert.equal((await panelStyles('backdropFilter'))[1], 'blur(24px) saturate(1.25)');
   await background.selectOption('custom');
   const wallpaper = settings.getByLabel('Wallpaper image', { exact: true });
-  await wallpaper.setInputFiles({ name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('broken') });
+  await wallpaper.setInputFiles({
+    name: 'broken.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from('broken'),
+  });
   await settings.getByText('This image could not be opened.').waitFor();
   await wallpaper.setInputFiles('client/wallpapers/cosmic-hyperspace-warp.jpg');
   await settings.getByText('Wallpaper saved.', { exact: true }).waitFor();
-  const verifyCustomWallpaper = () => page.waitForFunction(async () => {
-    const background = getComputedStyle(document.querySelector('.supergence-workspace')).backgroundImage;
-    if (!background.startsWith('url("blob:')) return false;
-    const image = new Image();
-    image.src = background.slice(5, -2);
-    await image.decode();
-    return image.naturalWidth > 0;
-  });
+  const verifyCustomWallpaper = () =>
+    page.waitForFunction(async () => {
+      const background = getComputedStyle(
+        document.querySelector('.supergence-workspace'),
+      ).backgroundImage;
+      if (!background.startsWith('url("blob:')) return false;
+      const image = new Image();
+      image.src = background.slice(5, -2);
+      await image.decode();
+      return image.naturalWidth > 0;
+    });
   await verifyCustomWallpaper();
   await tab('Models & providers').click();
   await settings.getByRole('region', { name: 'Models & providers' }).waitFor();
@@ -249,28 +292,46 @@ try {
   assert.equal(await page.locator(':focus').getAttribute('id'), 'sgSettingsButton');
   await page.locator('#sgComposerModelPill').click();
   const modelOverlay = page.getByRole('dialog', { name: 'Models & providers', exact: true });
-  await editComponent(modelOverlay.getByRole('heading', { name: 'Models & providers', exact: true }));
+  await editComponent(
+    modelOverlay.getByRole('heading', { name: 'Models & providers', exact: true }),
+  );
   await componentTarget.selectOption('body #sisModelSwitcherModalOverlay > div.sis-model-modal');
   await componentFinish.selectOption('glass');
   await page.keyboard.press('Escape');
   await componentEditor.waitFor({ state: 'hidden' });
-  assert.equal(await modelOverlay.locator('.sis-model-modal').evaluate((element) => getComputedStyle(element).backdropFilter), 'blur(18px) saturate(1.25)');
+  assert.equal(
+    await modelOverlay
+      .locator('.sis-model-modal')
+      .evaluate((element) => getComputedStyle(element).backdropFilter),
+    'blur(18px) saturate(1.25)',
+  );
   await modelOverlay.getByRole('button', { name: 'Close modal' }).click();
   await modelOverlay.waitFor({ state: 'hidden' });
 
   await page.reload({ waitUntil: 'domcontentloaded' });
   await verifyCustomWallpaper();
-  await page.waitForFunction(() => document.getElementById('sgActiveConversationCard')?.dataset.sgItemFinish === 'glass');
+  await page.waitForFunction(
+    () => document.getElementById('sgActiveConversationCard')?.dataset.sgItemFinish === 'glass',
+  );
   assert.equal((await panelStyles('backdropFilter'))[0], 'blur(18px) saturate(1.25)');
-  assert.equal(await addAgentIcon.evaluate((element) => getComputedStyle(element).color), 'rgb(216, 159, 101)');
-  assert.equal(await dockAgent.evaluate((element) => getComputedStyle(element).backgroundColor), 'rgb(69, 99, 84)');
+  assert.equal(
+    await addAgentIcon.evaluate((element) => getComputedStyle(element).color),
+    'rgb(216, 159, 101)',
+  );
+  assert.equal(
+    await dockAgent.evaluate((element) => getComputedStyle(element).backgroundColor),
+    'rgb(69, 99, 84)',
+  );
   await editComponent(conversation, { x: 10, y: 120 });
   await componentTarget.selectOption({ label: 'Conversation panel' });
   await componentEditor.getByRole('button', { name: 'Reset', exact: true }).click();
   assert.equal((await panelStyles('backdropFilter'))[0], 'blur(24px) saturate(1.25)');
   await componentDone.click();
   await trigger.click();
-  assert.equal(await settingsSurface.evaluate((element) => getComputedStyle(element).backdropFilter), 'blur(18px) saturate(1.25)');
+  assert.equal(
+    await settingsSurface.evaluate((element) => getComputedStyle(element).backdropFilter),
+    'blur(18px) saturate(1.25)',
+  );
   await tab('Appearance').click();
   assert.equal(await background.inputValue(), 'custom');
   assert.equal(await settings.getByLabel('Panel color', { exact: true }).inputValue(), '#48372b');
@@ -289,14 +350,12 @@ try {
     const box = await settings.boundingBox();
     assert.ok(box && box.x >= 0 && box.x + box.width <= width);
     assert.ok(box.y >= 0 && box.y + box.height <= 700);
-    const tabBoxes = await settings
-      .getByRole('tab')
-      .evaluateAll((items) =>
-        items.map((item) => ({
-          left: item.getBoundingClientRect().left,
-          right: item.getBoundingClientRect().right,
-        })),
-      );
+    const tabBoxes = await settings.getByRole('tab').evaluateAll((items) =>
+      items.map((item) => ({
+        left: item.getBoundingClientRect().left,
+        right: item.getBoundingClientRect().right,
+      })),
+    );
     assert.ok(tabBoxes.every(({ left, right }) => left >= 0 && right <= width));
     await tab('Appearance').click();
     const selectBox = await background.boundingBox();

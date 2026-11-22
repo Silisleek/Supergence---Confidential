@@ -1,0 +1,34 @@
+/* Canonical Supergence tokens.
+   The live app mirrors these on body.sis-workspace-ui.hud-liquid-glass-pure.
+   Change this file first. */
+
+:root {
+  --sg-void: #050608;
+  --sg-page: #050608;
+  --sg-material-pane: #07080b;
+  --sg-surface-1: #07080b;
+  --sg-surface-2: #0c0e12;
+  --sg-surface-3: #12151a;
+  --sg-brown: #5c3a24;
+  --sg-brown-hover: #4a2e1c;
+  --sg-brown-pill: #6a4b3c;
+  --sg-text: #f4f4f5;
+  --sg-text-dim: #94a3b8;
+  --sg-text-muted: #8b939e;
+  --sg-line: rgba(255, 255, 255, 0.08);
+  --sg-line-strong: rgba(255, 255, 255, 0.14);
+  --sg-clay: #d97757;
+  --sg-clay-press: #c6613f;
+  --sg-setup-paper: #ffffff;
+  --sg-setup-ink: #1c1612;
+  --sg-setup-soft: #f3f1ef;
+  --sg-font-ui: "Instrument Sans", "DM Sans", "Segoe UI", sans-serif;
+  --sg-font-display: "Instrument Serif", Georgia, serif;
+  --sg-font-mono: "JetBrains Mono", Consolas, monospace;
+  --sg-radius-rich: 6px;
+  --sg-radius-control: 8px;
+  --sg-radius-pane: 14px;
+  --sg-radius-pill: 22px;
+  --sg-spring-control: 400ms linear(0, 0.2531, 0.5773, 0.7868, 0.8991, 0.9541, 0.9797, 0.9912, 0.9963, 0.9984, 0.9993, 1, 1);
+  --sg-spring-panel: 450ms linear(0, 0.1787, 0.4522, 0.668, 0.8096, 0.8947, 0.9432, 0.97, 0.9843, 0.9919, 0.9959, 0.9979, 0.999, 0.9995, 1);
+}

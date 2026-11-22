@@ -148,7 +148,11 @@
       summary.append(list);
       if (checks.length > 8)
         summary.append(
-          node('p', 'workspace-result-note', `Showing the last 8 of ${checks.length} recorded checks.`),
+          node(
+            'p',
+            'workspace-result-note',
+            `Showing the last 8 of ${checks.length} recorded checks.`,
+          ),
         );
     }
     const remaining = data.completionAudit?.remaining;
@@ -159,11 +163,12 @@
       summary.append(list);
     }
     if (!summary.childElementCount && !needsAttention) return;
-    const label = {
-      blocked: 'Needs attention',
-      error: 'Stopped with an error',
-      cancelled: 'Stopped',
-    }[state] || 'Task details';
+    const label =
+      {
+        blocked: 'Needs attention',
+        error: 'Stopped with an error',
+        cancelled: 'Stopped',
+      }[state] || 'Task details';
     summary.prepend(node('summary', needsAttention ? 'workspace-result-state' : '', label));
     summary.open = needsAttention || (Array.isArray(remaining) && remaining.length > 0);
     slot.append(summary);

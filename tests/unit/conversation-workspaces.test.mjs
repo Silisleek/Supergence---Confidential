@@ -218,18 +218,31 @@ test('a delegated agent shares the initiating project workspace without changing
   const { service, baseRoot } = fixture(t);
   let projectDirectory;
   let projectRoot;
-  await service.run({ baseRoot, conversationId: 'shared-project', requestId: 'main-turn' }, async () => {
-    selectWorkspaceProject('Build a notebook app');
-    workspace.createFile('index.html', 'original');
-    projectRoot = workspace.root;
-    projectDirectory = path.relative(service.ensure(baseRoot, 'shared-project').root, projectRoot).replaceAll('\\', '/');
-    await service.run({ baseRoot, conversationId: 'shared-project', requestId: 'delegated-turn', lockedProjectDirectory: projectDirectory }, async () => {
-      selectWorkspaceProject('Create another project for testing');
-      assert.equal(workspace.root, projectRoot);
-      workspace.createFile('review.txt', 'agent work');
-    });
-    assert.equal(workspace.readFile('review.txt').content, 'agent work');
-  });
+  await service.run(
+    { baseRoot, conversationId: 'shared-project', requestId: 'main-turn' },
+    async () => {
+      selectWorkspaceProject('Build a notebook app');
+      workspace.createFile('index.html', 'original');
+      projectRoot = workspace.root;
+      projectDirectory = path
+        .relative(service.ensure(baseRoot, 'shared-project').root, projectRoot)
+        .replaceAll('\\', '/');
+      await service.run(
+        {
+          baseRoot,
+          conversationId: 'shared-project',
+          requestId: 'delegated-turn',
+          lockedProjectDirectory: projectDirectory,
+        },
+        async () => {
+          selectWorkspaceProject('Create another project for testing');
+          assert.equal(workspace.root, projectRoot);
+          workspace.createFile('review.txt', 'agent work');
+        },
+      );
+      assert.equal(workspace.readFile('review.txt').content, 'agent work');
+    },
+  );
   assert.equal(fs.readFileSync(path.join(projectRoot, 'index.html'), 'utf8'), 'original');
   assert.equal(service.ensure(baseRoot, 'shared-project').activeProject, projectDirectory);
 });

@@ -4,10 +4,18 @@ const SCOPES =
 const CONTROL = 'button, a, summary, select, input, [role="button"], [role="tab"]';
 const COMPONENT = `${CONTROL}, dialog, [role="dialog"], [popover], svg, img,
   article, section, aside, nav, header, footer, label, h1, h2, h3, h4, h5, h6, textarea`;
-const SURFACE = /(?:^|-)(?:card|pane|toolbar|badge|icon|tile|capsule|item|header|nav|footer|bar|chip)(?:-|$)/;
+const SURFACE =
+  /(?:^|-)(?:card|pane|toolbar|badge|icon|tile|capsule|item|header|nav|footer|bar|chip)(?:-|$)/;
 const OVERLAY = /(?:^|-)(?:overlay|modal|popover|drawer|backdrop)(?:-|$)/;
 const TEXT_LABEL = `${CONTROL}, label, h1, h2, h3, h4, h5, h6, p`;
-const IDENTITY_ATTRIBUTES = ['data-agent', 'data-tab', 'data-action', 'data-turn-id', 'data-conversation-id', 'data-date'];
+const IDENTITY_ATTRIBUTES = [
+  'data-agent',
+  'data-tab',
+  'data-action',
+  'data-turn-id',
+  'data-conversation-id',
+  'data-date',
+];
 const HEX = /^#[\da-f]{6}$/i;
 
 function componentChoices(element, scope) {
@@ -15,8 +23,11 @@ function componentChoices(element, scope) {
   const graphic = element.closest('svg, img');
   const control = graphic?.closest(CONTROL);
   for (let node = control || graphic || element; node !== scope; node = node.parentElement) {
-    if (node.id || node.matches(COMPONENT) ||
-      Array.from(node.classList).some((name) => SURFACE.test(name) || OVERLAY.test(name))) {
+    if (
+      node.id ||
+      node.matches(COMPONENT) ||
+      Array.from(node.classList).some((name) => SURFACE.test(name) || OVERLAY.test(name))
+    ) {
       choices.push(node);
     }
   }
@@ -29,18 +40,25 @@ function componentChoices(element, scope) {
 }
 
 function componentLabel(element) {
-  const label = element.getAttribute('aria-label') || element.getAttribute('title') ||
+  const label =
+    element.getAttribute('aria-label') ||
+    element.getAttribute('title') ||
     element.ariaLabelledByElements?.map((part) => part.textContent.trim()).join(' ') ||
-    ({ sgActiveConversationCard: 'Conversation panel', sgTopDynamicIsland: 'Toolbar' })[element.id] ||
+    { sgActiveConversationCard: 'Conversation panel', sgTopDynamicIsland: 'Toolbar' }[element.id] ||
     element.labels?.[0]?.textContent.trim().slice(0, 60) ||
     (element.matches(TEXT_LABEL) ? element.textContent.trim().slice(0, 60) : '');
   if (label) return label;
   if (element.matches('svg')) return 'Icon';
   if (element.matches('img')) return element.alt || 'Image';
-  const name = Array.from(element.classList).find((value) => SURFACE.test(value) || OVERLAY.test(value)) || element.id;
+  const name =
+    Array.from(element.classList).find((value) => SURFACE.test(value) || OVERLAY.test(value)) ||
+    element.id;
   if (!name) return 'Selected component';
-  const words = name.replace(/^sg-?|^workspace-/, '').replace(/([a-z])([A-Z])/g, '$1 $2')
-    .replaceAll('-', ' ').trim();
+  const words = name
+    .replace(/^sg-?|^workspace-/, '')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replaceAll('-', ' ')
+    .trim();
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
@@ -54,13 +72,19 @@ function componentSelector(element, scope) {
     }
     const tag = node.localName;
     const identity = IDENTITY_ATTRIBUTES.find((attr) => node.hasAttribute(attr));
-    const className = [...node.classList].find((name) =>
-      SURFACE.test(name) || (scope === document.body && OVERLAY.test(name)),
+    const className = [...node.classList].find(
+      (name) => SURFACE.test(name) || (scope === document.body && OVERLAY.test(name)),
     );
-    const part = tag + (identity ? `[${identity}=${CSS.escape(node.getAttribute(identity)) || '""'}]`
-      : className ? `.${CSS.escape(className)}` : '');
+    const part =
+      tag +
+      (identity
+        ? `[${identity}=${CSS.escape(node.getAttribute(identity)) || '""'}]`
+        : className
+          ? `.${CSS.escape(className)}`
+          : '');
     const siblings = [...node.parentElement.children].filter((child) => child.matches(part));
-    const ordinal = [...node.parentElement.children].filter((child) => child.localName === tag).indexOf(node) + 1;
+    const ordinal =
+      [...node.parentElement.children].filter((child) => child.localName === tag).indexOf(node) + 1;
     path.unshift(siblings.length === 1 ? part : `${part}:nth-of-type(${ordinal})`);
   }
   return [anchor, ...path].join(' > ');
@@ -68,11 +92,19 @@ function componentSelector(element, scope) {
 
 function loadOverrides() {
   try {
-    return new Map(Object.entries(JSON.parse(localStorage.getItem(KEY)) || {}).filter(([selector, value]) =>
-      CSS.supports(`selector(${selector})`) && value && HEX.test(value.tint) &&
-      (value.ink === null || HEX.test(value.ink)) && ['solid', 'glass'].includes(value.finish) &&
-      Number.isInteger(value.opacity) && value.opacity >= 25 && value.opacity <= 95,
-    ));
+    return new Map(
+      Object.entries(JSON.parse(localStorage.getItem(KEY)) || {}).filter(
+        ([selector, value]) =>
+          CSS.supports(`selector(${selector})`) &&
+          value &&
+          HEX.test(value.tint) &&
+          (value.ink === null || HEX.test(value.ink)) &&
+          ['solid', 'glass'].includes(value.finish) &&
+          Number.isInteger(value.opacity) &&
+          value.opacity >= 25 &&
+          value.opacity <= 95,
+      ),
+    );
   } catch {
     return new Map();
   }
@@ -146,7 +178,8 @@ export function mountComponentAppearance(openBackgroundSettings) {
     element.toggleAttribute('data-sg-item-ink', Boolean(preference?.ink));
     if (!preference) {
       element.removeAttribute('data-sg-item-finish');
-      for (const key of ['tint', 'ink', 'opacity']) element.style.removeProperty(`--sg-item-${key}`);
+      for (const key of ['tint', 'ink', 'opacity'])
+        element.style.removeProperty(`--sg-item-${key}`);
       return;
     }
     element.setAttribute('data-sg-item-finish', preference.finish);
@@ -188,13 +221,20 @@ export function mountComponentAppearance(openBackgroundSettings) {
     const toHex = (color) => {
       const rgb = color.match(/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/);
       return rgb && rgb[4] !== '0'
-        ? '#' + rgb.slice(1, 4).map((channel) => Number(channel).toString(16).padStart(2, '0')).join('')
+        ? '#' +
+            rgb
+              .slice(1, 4)
+              .map((channel) => Number(channel).toString(16).padStart(2, '0'))
+              .join('')
         : '';
     };
     const style = getComputedStyle(element);
     finish.value = preference?.finish || (style.backdropFilter === 'none' ? 'solid' : 'glass');
-    tint.value = preference?.tint || toHex(style.backgroundColor) ||
-      style.getPropertyValue('--sg-material-pane').trim() || '#151517';
+    tint.value =
+      preference?.tint ||
+      toHex(style.backgroundColor) ||
+      style.getPropertyValue('--sg-material-pane').trim() ||
+      '#151517';
     customInk = preference?.ink || null;
     ink.value = customInk || toHex(style.color) || '#f9efe5';
     opacity.value = preference?.opacity ?? 60;
@@ -209,8 +249,13 @@ export function mountComponentAppearance(openBackgroundSettings) {
 
   function showMenu(event) {
     const node = event.target;
-    if (event.defaultPrevented || !(node instanceof Element) || !document.body.contains(node) ||
-      node.closest('iframe, .agent-browser-stage')) return;
+    if (
+      event.defaultPrevented ||
+      !(node instanceof Element) ||
+      !document.body.contains(node) ||
+      node.closest('iframe, .agent-browser-stage')
+    )
+      return;
     const scope = node.closest(SCOPES) || document.body;
     choices = componentChoices(node, scope).map((element) => ({
       label: componentLabel(element),
@@ -218,7 +263,9 @@ export function mountComponentAppearance(openBackgroundSettings) {
     }));
     if (!editor.open) returnFocus = node.closest(CONTROL) || document.activeElement;
     event.preventDefault();
-    const host = (menu.contains(node) ? menu.parentElement : node.closest(':popover-open, :modal')) || document.body;
+    const host =
+      (menu.contains(node) ? menu.parentElement : node.closest(':popover-open, :modal')) ||
+      document.body;
     if (menu.parentElement !== host) {
       if (menu.matches(':popover-open')) menu.hidePopover();
       host.append(menu);
@@ -233,13 +280,17 @@ export function mountComponentAppearance(openBackgroundSettings) {
   document.addEventListener('contextmenu', (event) => {
     if (!event.shiftKey) showMenu(event);
   });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && (editor.open || menu.matches(':popover-open'))) {
-      event.stopImmediatePropagation();
-      return;
-    }
-    if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) showMenu(event);
-  }, true);
+  document.addEventListener(
+    'keydown',
+    (event) => {
+      if (event.key === 'Escape' && (editor.open || menu.matches(':popover-open'))) {
+        event.stopImmediatePropagation();
+        return;
+      }
+      if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) showMenu(event);
+    },
+    true,
+  );
 
   openAppearance.addEventListener('click', () => {
     menu.hidePopover();
@@ -265,7 +316,12 @@ export function mountComponentAppearance(openBackgroundSettings) {
     }
     if (event.target === ink) customInk = ink.value;
     showOpacity();
-    save({ finish: finish.value, tint: tint.value, ink: customInk, opacity: Number(opacity.value) });
+    save({
+      finish: finish.value,
+      tint: tint.value,
+      ink: customInk,
+      opacity: Number(opacity.value),
+    });
   });
   reset.addEventListener('click', () => {
     save(null);

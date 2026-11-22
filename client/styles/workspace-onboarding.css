@@ -216,59 +216,59 @@
 }
 
 [data-palette-preview='obsidian'] .sis-ob-swatch:nth-child(1) {
-  background: #13101d;
+  background: #050507;
 }
 [data-palette-preview='obsidian'] .sis-ob-swatch:nth-child(2) {
-  background: #2f2347;
+  background: #18181c;
 }
 [data-palette-preview='obsidian'] .sis-ob-swatch:nth-child(3) {
-  background: #a855f7;
-  box-shadow: 0 0 8px rgba(168, 85, 247, 0.4);
+  background: #2a2a30;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
 }
 [data-palette-preview='obsidian'] .sis-ob-swatch:nth-child(4) {
-  background: #e9d5ff;
+  background: #ffffff;
 }
 
 [data-palette-preview='warm'] .sis-ob-swatch:nth-child(1) {
-  background: #1c1410;
+  background: #0a0a0c;
 }
 [data-palette-preview='warm'] .sis-ob-swatch:nth-child(2) {
-  background: #3d2317;
+  background: #1e1e24;
 }
 [data-palette-preview='warm'] .sis-ob-swatch:nth-child(3) {
-  background: #ea580c;
-  box-shadow: 0 0 8px rgba(234, 88, 12, 0.4);
+  background: #33333d;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.16);
 }
 [data-palette-preview='warm'] .sis-ob-swatch:nth-child(4) {
-  background: #fed7aa;
+  background: #f8fafc;
 }
 
 [data-palette-preview='midnight'] .sis-ob-swatch:nth-child(1) {
-  background: #0b0e1a;
+  background: #06070a;
 }
 [data-palette-preview='midnight'] .sis-ob-swatch:nth-child(2) {
-  background: #172147;
+  background: #151620;
 }
 [data-palette-preview='midnight'] .sis-ob-swatch:nth-child(3) {
-  background: #6366f1;
-  box-shadow: 0 0 8px rgba(99, 102, 241, 0.4);
+  background: #252838;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.16);
 }
 [data-palette-preview='midnight'] .sis-ob-swatch:nth-child(4) {
-  background: #c7d2fe;
+  background: #e2e8f0;
 }
 
 [data-palette-preview='cyber'] .sis-ob-swatch:nth-child(1) {
-  background: #061512;
+  background: #07080a;
 }
 [data-palette-preview='cyber'] .sis-ob-swatch:nth-child(2) {
-  background: #0d3228;
+  background: #17181c;
 }
 [data-palette-preview='cyber'] .sis-ob-swatch:nth-child(3) {
-  background: #10b981;
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+  background: #282a32;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.16);
 }
 [data-palette-preview='cyber'] .sis-ob-swatch:nth-child(4) {
-  background: #a7f3d0;
+  background: #f1f5f9;
 }
 
 .sis-ob-card-desc {
@@ -434,6 +434,237 @@
 }
 .sis-ob-stepper {
   flex-wrap: wrap;
+}
+
+/* White paper and brown. Vertical step rail, compact pills. */
+.sis-onboarding-overlay {
+  background: rgba(28, 22, 18, 0.28);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.sis-onboarding-card {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  column-gap: 28px;
+  align-items: start;
+  max-width: 760px;
+  background: #ffffff;
+  color: #1c1612;
+  border: 1px solid rgba(60, 40, 28, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(28, 22, 18, 0.12);
+  padding: 20px 24px 16px;
+}
+
+.sis-ob-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.sis-ob-title {
+  font-family: 'Instrument Sans', 'DM Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #1c1612;
+  margin: 0;
+}
+
+.sis-ob-title em {
+  font-style: normal;
+  color: #5c3a24;
+}
+
+#obClose {
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #1c1612;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.sis-ob-stepper {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  margin: 8px 0 0;
+  padding: 4px 0 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.sis-ob-step {
+  position: relative;
+  flex: none;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 0 0 22px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #8a7b72;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.sis-ob-step::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 22px;
+  bottom: 0;
+  width: 1px;
+  background: #e4ddd6;
+}
+
+.sis-ob-step:last-child {
+  padding-bottom: 0;
+}
+
+.sis-ob-step:last-child::before {
+  display: none;
+}
+
+.sis-ob-step.is-active,
+.sis-ob-step.is-done {
+  background: transparent;
+  border: 0;
+  color: #1c1612;
+  font-weight: 600;
+}
+
+.sis-ob-num {
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  background: #f1eeeb;
+  color: #6f6258;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sis-ob-step.is-active .sis-ob-num,
+.sis-ob-step.is-done .sis-ob-num {
+  background: #5c3a24;
+  color: #ffffff;
+}
+
+.sis-ob-step.is-done .sis-ob-num {
+  color: transparent;
+  font-size: 0;
+}
+
+.sis-ob-step.is-done .sis-ob-num::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.sis-ob-panel.is-active {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.sis-ob-card,
+.sis-ob-sleek-box,
+.sis-ob-font-sample,
+.sis-ob-provider input {
+  background: #ffffff;
+  color: #1c1612;
+  border: 1px solid rgba(60, 40, 28, 0.14);
+  box-shadow: none;
+}
+
+.sis-ob-card-name,
+.sis-ob-sleek-title,
+.sis-ob-provider label {
+  color: #1c1612;
+}
+
+.sis-ob-card-desc,
+.sis-ob-sleek-desc,
+.sis-ob-provider p,
+#obProviderStatus {
+  color: #6f6258;
+}
+
+.sis-ob-card.is-selected {
+  border-color: #5c3a24;
+  background: #faf7f4;
+  box-shadow: none;
+}
+
+.sis-ob-card:hover {
+  border-color: #5c3a24;
+  transform: none;
+}
+
+.sis-ob-provider input:focus-visible {
+  outline: 2px solid #5c3a24;
+  outline-offset: 1px;
+}
+
+.sis-ob-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.sis-ob-btn-primary {
+  background: #5c3a24;
+  color: #ffffff;
+  border: 0;
+}
+
+.sis-ob-btn-primary:hover {
+  background: #4a2e1c;
+}
+
+.sis-ob-btn-secondary {
+  background: #f3f1ef;
+  color: #1c1612;
+  border: 0;
+}
+
+.sis-ob-btn-secondary:hover {
+  background: #e7e2dc;
+}
+
+.sis-ob-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 680px) {
+  .sis-onboarding-card {
+    grid-template-columns: 1fr;
+  }
+
+  .sis-ob-stepper,
+  .sis-ob-panel.is-active {
+    grid-column: 1;
+    grid-row: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

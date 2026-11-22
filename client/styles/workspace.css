@@ -106,8 +106,9 @@ body {
   background: transparent;
   color: var(--sg-text-dim);
   cursor: pointer;
-  transition: background var(--sg-duration-fast) var(--sg-ease),
-              color var(--sg-duration-fast) var(--sg-ease);
+  transition:
+    background var(--sg-duration-fast) var(--sg-ease),
+    color var(--sg-duration-fast) var(--sg-ease);
 }
 .sg-icon-btn:hover {
   background: var(--sg-hover);
@@ -122,7 +123,7 @@ body {
   stroke-width: 1.6;
   flex-shrink: 0;
 }
-.sg-icon-btn[aria-pressed="true"] {
+.sg-icon-btn[aria-pressed='true'] {
   background: var(--sg-accent-soft);
   color: var(--sg-accent);
 }
@@ -140,9 +141,10 @@ body {
   font: var(--sg-body-sm);
   font-weight: var(--sg-wt-medium);
   cursor: pointer;
-  transition: background var(--sg-duration-fast) var(--sg-ease),
-              border-color var(--sg-duration-fast) var(--sg-ease),
-              color var(--sg-duration-fast) var(--sg-ease);
+  transition:
+    background var(--sg-duration-fast) var(--sg-ease),
+    border-color var(--sg-duration-fast) var(--sg-ease),
+    color var(--sg-duration-fast) var(--sg-ease);
 }
 .sg-pill-btn:hover {
   background: var(--sg-surface-2);
@@ -185,8 +187,9 @@ body {
   color: var(--sg-text);
   font: var(--sg-body);
   font-family: var(--sg-font-ui);
-  transition: border-color var(--sg-duration-fast) var(--sg-ease),
-              box-shadow var(--sg-duration-fast) var(--sg-ease);
+  transition:
+    border-color var(--sg-duration-fast) var(--sg-ease),
+    box-shadow var(--sg-duration-fast) var(--sg-ease);
 }
 .sg-input::placeholder {
   color: var(--sg-text-muted);
@@ -219,9 +222,10 @@ body {
   line-height: 1.6;
   resize: none;
   overflow-y: auto;
-  transition: border-color var(--sg-duration-fast) var(--sg-ease),
-              box-shadow var(--sg-duration-fast) var(--sg-ease),
-              height var(--sg-duration-normal) var(--sg-ease);
+  transition:
+    border-color var(--sg-duration-fast) var(--sg-ease),
+    box-shadow var(--sg-duration-fast) var(--sg-ease),
+    height var(--sg-duration-normal) var(--sg-ease);
 }
 .sg-textarea::placeholder {
   color: var(--sg-text-muted);
@@ -313,8 +317,15 @@ body {
 }
 
 @keyframes sg-pulse {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.2); }
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
 }
 
 /* ── Divider ── */

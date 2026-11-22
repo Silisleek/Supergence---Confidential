@@ -8,11 +8,13 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { authenticateFixture, startIdentityFixture } from './identity-fixture.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const data = await fs.mkdtemp(path.join(os.tmpdir(), 'arem-sleep-browser-'));
 const output = path.join(root, 'test-results', 'arem-sleep');
 const secret = randomBytes(32).toString('hex');
+const identityFixture = await startIdentityFixture();
 const quote = 'Use UTC timestamps for the telemetry export.';
 const chat = 'arem-browser-fixture';
 let calls = 0;
@@ -78,6 +80,7 @@ const env = {
   SIS_DATA_DIR: data,
   SIS_WORKSPACE_DIR: path.join(data, 'workspace'),
   SIS_SESSION_SECRET: secret,
+  SILISLEEK_ORIGIN: identityFixture.origin,
   BASE_URL: `http://127.0.0.1:${gateway.address().port}/chat/v1`,
   DEFAULT_MODEL: 'arem-chat-fixture',
   API_KEY: 'local-fixture',
@@ -135,6 +138,7 @@ try {
 
   browser = await chromium.launch({ channel: 'chrome', headless: true });
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  await authenticateFixture(context, origin, secret);
   await context.addInitScript(() => {
     localStorage.setItem('sis_setup_completed', 'true');
     localStorage.setItem('sis_model_setup_seen', 'true');
@@ -207,6 +211,7 @@ try {
     }
   }
   await new Promise((resolve) => gateway.close(resolve));
+  await identityFixture.close();
   assert.equal(path.dirname(data), os.tmpdir());
   assert.ok(path.basename(data).startsWith('arem-sleep-browser-'));
   await fs.rm(data, { recursive: true, force: true, maxRetries: 3 });

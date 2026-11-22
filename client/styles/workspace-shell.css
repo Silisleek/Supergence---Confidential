@@ -1230,7 +1230,11 @@ body.sis-workspace-ui {
 }
 
 .sis-workspace-ui
-  :is(.create-agent-modal-overlay, .workspace-tree-modal-overlay, .agent-browsers-modal-overlay).active {
+  :is(
+    .create-agent-modal-overlay,
+    .workspace-tree-modal-overlay,
+    .agent-browsers-modal-overlay
+  ).active {
   display: grid;
 }
 

@@ -130,7 +130,7 @@
 /* ── Theme Variants ── */
 
 /* Charcoal */
-[data-theme="warm"] {
+[data-theme='warm'] {
   --sg-void: #09090b;
   --sg-page: #101012;
   --sg-surface-1: #151517;
@@ -150,7 +150,7 @@
 }
 
 /* Midnight — Deep blue undertones */
-[data-theme="midnight"] {
+[data-theme='midnight'] {
   --sg-void: #06060c;
   --sg-page: #0b0b14;
   --sg-surface-1: #11111d;
@@ -170,7 +170,7 @@
 }
 
 /* Cyber — Teal/Green undertones */
-[data-theme="cyber"] {
+[data-theme='cyber'] {
   --sg-void: #050a08;
   --sg-page: #08120e;
   --sg-surface-1: #0c1a15;
@@ -190,23 +190,23 @@
 }
 
 /* ── Font Preference Overrides ── */
-[data-font="editorial"] {
+[data-font='editorial'] {
   --sg-font-ui: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --sg-font-display: 'Instrument Serif', Georgia, serif;
 }
-[data-font="sans"] {
+[data-font='sans'] {
   --sg-font-ui: 'Manrope', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --sg-font-display: 'Manrope', Inter, -apple-system, sans-serif;
 }
-[data-font="mono"] {
+[data-font='mono'] {
   --sg-font-ui: 'JetBrains Mono', 'Fira Code', monospace;
   --sg-font-display: 'JetBrains Mono', monospace;
 }
-[data-font="grotesk"] {
+[data-font='grotesk'] {
   --sg-font-ui: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --sg-font-display: 'Space Grotesk', -apple-system, sans-serif;
 }
-[data-font="inter"] {
+[data-font='inter'] {
   --sg-font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --sg-font-display: 'Inter', -apple-system, sans-serif;
 }
@@ -218,7 +218,9 @@
     --sg-duration-normal: 0ms;
     --sg-duration-slow: 0ms;
   }
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

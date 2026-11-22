@@ -1,14 +1,29 @@
 {
-  "name": "sis-1.0",
+  "name": "supergence",
   "version": "1.0.0",
-  "description": "Superintelligence System — Brain-like AI orchestration",
+  "description": "Superintelligence System (SIS 1.0) — Autonomous Intelligence Orchestration & AREM Memory Operating Environment",
   "type": "module",
   "main": "electron/main.cjs",
   "bin": {
-    "supergence": "./bin/supergence.mjs"
+    "supergence": "./bin/supergence.mjs",
+    "Supergence": "./bin/supergence.mjs"
   },
+  "files": [
+    "bin",
+    "server",
+    "client",
+    "dist",
+    "resources",
+    ".env.example",
+    "README.md",
+    "DESIGN.md"
+  ],
   "scripts": {
     "start": "node bin/supergence.mjs",
+    "update": "node bin/supergence.mjs --update",
+    "status": "node bin/supergence.mjs --status",
+    "doctor": "node bin/supergence.mjs --doctor",
+    "check-update": "node bin/supergence.mjs --check-update",
     "autostart:status": "node bin/supergence.mjs --status-autostart",
     "autostart:enable": "node bin/supergence.mjs --install-autostart",
     "autostart:disable": "node bin/supergence.mjs --uninstall-autostart",
@@ -27,7 +42,10 @@
     "desktop:dist:mac": "electron-builder --mac --x64 --arm64",
     "desktop:dist:linux": "electron-builder --linux AppImage deb tar.gz --x64",
     "desktop:dist:all": "electron-builder -mwl",
-    "lint": "eslint client server electron scripts/maintenance scripts/build.mjs scripts/dev.mjs tests/unit tests/browser vite.config.js eslint.config.js --max-warnings 0",
+    "protect": "node scripts/protect-codebase.mjs --encrypt",
+    "unprotect": "node scripts/protect-codebase.mjs --restore",
+    "verify:vault": "node scripts/protect-codebase.mjs --verify",
+    "lint": "node scripts/lint.mjs",
     "format": "prettier --write client server electron scripts tests docs wiki demos *.md *.json *.js --ignore-unknown",
     "format:check": "prettier --check client server electron scripts tests docs wiki demos *.md *.json *.js --ignore-unknown",
     "test:unit": "node scripts/test-unit.mjs",
@@ -64,6 +82,7 @@
     "esbuild": "0.25.12",
     "express": "^4.21.0",
     "fflate": "0.8.3",
+    "motion": "^12.43.0",
     "node-fetch": "^3.3.2",
     "openai": "^4.67.0",
     "pdfjs-dist": "6.4.299",
@@ -102,14 +121,15 @@
       "electron/**/*",
       "scripts/anti-slop.js",
       "resources/**/*",
-      "package.json",
-      "demos/**/*"
+      "package.json"
     ],
     "extraResources": [
       "resources/**/*"
     ],
-    "asar": false,
+    "asar": true,
     "asarUnpack": [
+      "server/**/*",
+      "scripts/anti-slop.js",
       "**/node_modules/sharp/**/*",
       "**/node_modules/@img/**/*",
       "**/node_modules/esbuild/**/*",
@@ -134,7 +154,7 @@
     },
     "mac": {
       "category": "public.app-category.developer-tools",
-      "icon": "resources/icon.ico",
+      "icon": "resources/icon.png",
       "target": [
         {
           "target": "dmg",

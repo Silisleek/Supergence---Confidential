@@ -1,7 +1,52 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { createSleekIdentity } from '../../server/security/sleek-identity.js';
+
+test('restored local bypass sessions cannot impersonate an activated account', (t) => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'sis-identity-test-'));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  const sessionFile = path.join(directory, 'sessions.json');
+  fs.writeFileSync(
+    sessionFile,
+    JSON.stringify({
+      bypass: {
+        user: { id: 'local-operator', isLocal: true, supergenceActivated: true },
+        expires: Date.now() + 60000,
+      },
+    }),
+  );
+  const identity = createSleekIdentity({ persist: true, sessionFile });
+  assert.equal(identity.getSession({ headers: { cookie: 'sis_sleek_identity=bypass' } }), null);
+});
+
+test('persisted identity sessions use the configured data directory', async (t) => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'sis-identity-data-'));
+  const previous = process.env.SIS_DATA_DIR;
+  process.env.SIS_DATA_DIR = directory;
+  t.after(() => {
+    if (previous === undefined) delete process.env.SIS_DATA_DIR;
+    else process.env.SIS_DATA_DIR = previous;
+    fs.rmSync(directory, { recursive: true, force: true });
+  });
+  const identity = createSleekIdentity({
+    persist: true,
+    fetchImpl: async () => ({
+      ok: true,
+      json: async () => ({
+        user: { id: 'fixture', sleekId: 'fixture', supergenceActivated: true },
+      }),
+    }),
+  });
+  const start = identity.begin(3009);
+  await identity.complete(start.state, 'x'.repeat(43));
+  const claim = identity.claim(start.state);
+  assert.equal(claim.status, 'complete');
+  assert.equal(fs.existsSync(path.join(directory, 'sleek-sessions.json')), true);
+});
 
 test('browser authorization binds code exchange to state and proof and permits one claim', async () => {
   let now = 1000;

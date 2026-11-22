@@ -64,9 +64,8 @@
   gap: 8px;
   padding: 0 0 3px;
 }
-.chat-workspace[data-view='files'] .cw-heading:not(:has(
-  .cw-status:is([data-state='unavailable'], [data-state='reconnecting'])
-)) {
+.chat-workspace[data-view='files']
+  .cw-heading:not(:has(.cw-status:is([data-state='unavailable'], [data-state='reconnecting']))) {
   display: none;
 }
 .chat-workspace[data-view='files'] .cw-location {

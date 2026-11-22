@@ -66,8 +66,9 @@ await runTest('TrajectoryLogger: Records steps and exports DPO preference pairs'
   const step1 = logger.logStep({
     state: { prompt: 'Fix binary search index', targetFile: 'search.js' },
     action: { type: 'apply_patch', patch: 'mid = Math.floor((low + high) / 2)' },
-    observation: { exitCode: 0, stdout: 'Pass' },
+    observation: { grade: 'OBSERVED', exitCode: 0, stdout: 'Pass' },
     reward: 1.0,
+    runId: 'integration-run',
     metadata: { durationMs: 42 },
   });
 
@@ -78,8 +79,9 @@ await runTest('TrajectoryLogger: Records steps and exports DPO preference pairs'
   const step2 = logger.logStep({
     state: { prompt: 'Fix binary search index' },
     action: { type: 'apply_patch', patch: 'mid = low + high' },
-    observation: { exitCode: 1, stderr: 'IndexOutOfBounds' },
+    observation: { grade: 'OBSERVED', exitCode: 1, stderr: 'IndexOutOfBounds' },
     reward: 0.0,
+    runId: 'integration-run',
   });
 
   const trajectory = logger.getTrajectory();
@@ -370,7 +372,7 @@ await runTest(
 // 10. EmpiricalGym & SandboxRunner Integration
 // ----------------------------------------------------
 await runTest(
-  'EmpiricalGym: Runs tournament and records trajectories via TrajectoryLogger',
+  'EmpiricalGym: Reports unavailable sandbox execution without invented results',
   async () => {
     assert.ok(empiricalGym.logger instanceof TrajectoryLogger);
     assert.ok(typeof sandbox.exec === 'function');
@@ -388,13 +390,11 @@ await runTest(
         sol2,
         sol1,
       );
-      assert.equal(tournament.executed, true);
-      assert.equal(tournament.sandboxExitCode, 0);
-      assert.ok(tournament.parsed.c1.latencyNs > 0);
-      assert.ok(tournament.parsed.c2.latencyNs > 0);
-      assert.equal(tournament.verification.grade, 'INFERRED');
+      assert.equal(tournament.executed, false);
+      assert.equal(tournament.sandboxExitCode, null);
+      assert.equal(tournament.parsed, null);
       assert.equal(tournament.verification.reward, null);
-      assert.ok(tournament.speedupMultiplier > 0);
+      assert.equal(tournament.speedupMultiplier, null);
       assert.equal(tournament.isEmpiricallySuperior, false);
     } finally {
       empiricalGym.synthesizeBenchmarkSuite = originalSynthesis;

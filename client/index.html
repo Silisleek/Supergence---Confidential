@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="/styles/supergence-tokens.css" />
     <link rel="stylesheet" href="/styles/supergence-motion.css" />
     <link rel="stylesheet" href="/styles/workspace-shell.css" />
+    <link rel="stylesheet" href="/styles/spatial-room.css?v=studio-3" />
     <link rel="stylesheet" href="/styles/chat-artifacts.css" />
     <link rel="stylesheet" href="/styles/workspace-theme.css" />
     <link rel="stylesheet" href="/styles/workspace-learning.css" />
@@ -42,9 +43,10 @@
     <link rel="stylesheet" href="/styles/workspace-agent-profiles.css" />
     <link rel="stylesheet" href="/styles/workspace-sidechat.css" />
     <link rel="stylesheet" href="/styles/storage-dashboard.css?v=2" />
-    <link rel="stylesheet" href="/styles/workspace-onboarding.css" />
+    <link rel="stylesheet" href="/styles/workspace-onboarding.css?v=20261121c" />
     <link rel="stylesheet" href="/styles/workspace-mascot.css" />
-    <link rel="stylesheet" href="/styles/workspace-liquid-glass.css?v=component-appearance" />
+    <link rel="stylesheet" href="/styles/workspace-liquid-glass.css?v=word-stagger-2" />
+    <link rel="stylesheet" href="/styles/supergence-modern.css?v=20261121f" />
     <link rel="icon" type="image/png" href="/images/supergence-logo.png" />
   </head>
 
@@ -109,6 +111,30 @@
               <rect x="5" y="6" width="14" height="14" rx="4" />
               <path d="M12 3v3M2 12h3m14 0h3M9 11v3m6-3v3m-6 3h6" /></svg
             ><span class="shell-tooltip">Agent browsers</span>
+          </button>
+          <button
+            id="railStudioRoom"
+            type="button"
+            class="shell-rail-button"
+            data-shell-action="room"
+            aria-label="Studio"
+            title="Studio"
+            aria-pressed="false"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 10.5 12 4l8 6.5" />
+              <path d="M6 9.5V20h12V9.5" />
+              <path d="M10 20v-6h4v6" />
+            </svg>
+            <span class="shell-tooltip">Studio</span>
           </button>
           <button
             id="railMemory"
@@ -291,6 +317,27 @@
             <span class="shell-tooltip">Theme, Font &amp; Sleek ID</span>
           </button>
           <button
+            id="railStylesWindow"
+            type="button"
+            class="shell-rail-button"
+            data-shell-action="styles"
+            aria-label="Styles and Settings"
+            title="Styles and Settings"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 2v20M2 12h20M7 7l10 10M17 7 7 17" />
+            </svg>
+            <span class="shell-tooltip">Styles &amp; Settings</span>
+          </button>
+          <button
             id="railPreferences"
             type="button"
             class="shell-rail-button"
@@ -445,38 +492,95 @@
           aria-label="Conversation history"
         >
           <nav class="sg-history-actions" aria-label="Conversation actions">
-            <button type="button" id="shellNewConversation" data-shell-action="new-chat" title="New conversation (Ctrl+Shift+O)">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New</span>
+            <button
+              type="button"
+              id="shellNewConversation"
+              data-shell-action="new-chat"
+              title="New conversation (Ctrl+Shift+O)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg
+              ><span>New</span>
             </button>
-            <button type="button" id="sgHistorySearch" aria-label="Search conversations" aria-expanded="false" aria-controls="sgHistorySearchBox" title="Search conversations (Ctrl+K)">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>Search</span><kbd>Ctrl K</kbd>
+            <button
+              type="button"
+              id="sgHistorySearch"
+              aria-label="Search conversations"
+              aria-expanded="false"
+              aria-controls="sgHistorySearchBox"
+              title="Search conversations (Ctrl+K)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="m16 16 4 4" /></svg
+              ><span>Search</span><kbd>Ctrl K</kbd>
             </button>
             <button type="button" data-shell-action="preferences">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h9m4 0h3M4 17h3m4 0h9" />
+                <circle cx="15" cy="7" r="2" />
+                <circle cx="9" cy="17" r="2" /></svg
+              ><span>Settings</span>
             </button>
             <button type="button" id="sidebarSetupTour">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4m0 3h.01"/></svg><span>Setup and tour</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4m0 3h.01" /></svg
+              ><span>Setup and tour</span>
             </button>
             <button type="button" data-shell-action="suggestions">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.7 8.3 18.5 10l-4.8 1.7L12 16.5l-1.7-4.8L5.5 10l4.8-1.7L12 3.5ZM19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14Z"/></svg><span>Suggestions</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 3.5 13.7 8.3 18.5 10l-4.8 1.7L12 16.5l-1.7-4.8L5.5 10l4.8-1.7L12 3.5ZM19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14Z"
+                /></svg
+              ><span>Suggestions</span>
             </button>
             <button type="button" data-shell-action="styles">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/></svg><span>Customize</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3.5" y="7.5" width="17" height="12" rx="2.5" />
+                <path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5" /></svg
+              ><span>Customize</span>
             </button>
           </nav>
           <div class="sidebar-search-box" id="sgHistorySearchBox" hidden>
-            <input type="search" id="sidebarConvSearch" placeholder="Find a conversation" aria-label="Find a conversation" autocomplete="off">
+            <input
+              type="search"
+              id="sidebarConvSearch"
+              placeholder="Find a conversation"
+              aria-label="Find a conversation"
+              autocomplete="off"
+            />
           </div>
           <div class="sidebar-conv-list" id="sidebarConvList" aria-label="Saved conversations">
             <p class="shell-history-empty">Loading conversations&hellip;</p>
           </div>
           <div class="shell-sidebar-footer">
-            <span class="shell-connection" id="shellConnection" role="status"><span></span><span id="shellConnectionLabel">Connecting</span></span>
-            <button type="button" class="sg-history-footer-action" data-shell-action="help" aria-label="Show keyboard shortcuts" title="Keyboard shortcuts">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M10 10h.01M14 10h.01M17 10h.01M8 14h8"/></svg>
+            <span class="shell-connection" id="shellConnection" role="status"
+              ><span></span><span id="shellConnectionLabel">Connecting</span></span
+            >
+            <button
+              type="button"
+              class="sg-history-footer-action"
+              data-shell-action="help"
+              aria-label="Show keyboard shortcuts"
+              title="Keyboard shortcuts"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="6" width="18" height="12" rx="2.5" />
+                <path d="M7 10h.01M10 10h.01M14 10h.01M17 10h.01M8 14h8" />
+              </svg>
             </button>
-            <button type="button" class="sg-history-footer-action" data-shell-action="preferences" aria-label="Open settings" title="Settings">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+            <button
+              type="button"
+              class="sg-history-footer-action"
+              data-shell-action="preferences"
+              aria-label="Open settings"
+              title="Settings"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h9m4 0h3M4 17h3m4 0h9" />
+                <circle cx="15" cy="7" r="2" />
+                <circle cx="9" cy="17" r="2" />
+              </svg>
             </button>
           </div>
         </aside>
@@ -2533,11 +2637,12 @@
     </div>
 
     <script src="/scripts/modern-loader.js?v=20261114e"></script>
-    <script src="/scripts/workspace-task-status.js?v=20261114e"></script>
+    <script src="/scripts/workspace-task-status.js?v=status-stagger"></script>
     <script src="/vendor/dompurify/purify.min.js"></script>
-    <script src="/scripts/workspace-liquid-glass.js?v=voice-recovery-2"></script>
+    <script src="/scripts/workspace-liquid-glass.js?v=voice-morph-1"></script>
     <script src="/scripts/workspace-conversation-sidebar.js"></script>
-    <script src="/scripts/workspace-controller.js?v=workspace-split"></script>
+    <script src="/scripts/appearing-text.js?v=20261121b"></script>
+    <script src="/scripts/workspace-controller.js?v=past-chats-1"></script>
 
     <script src="/scripts/feature-catalog.js"></script>
     <script src="/scripts/feature-actions.js"></script>
@@ -2697,8 +2802,52 @@
     <script src="/scripts/workspace-superbox.js?v=1"></script>
     <link rel="stylesheet" href="/styles/model-switcher.css" />
     <link rel="stylesheet" href="/styles/supergence-glass.css?v=component-appearance" />
-    <link rel="stylesheet" href="/styles/workspace-controls.css" />
+    <link rel="stylesheet" href="/styles/workspace-controls.css?v=20261121k" />
+    <link rel="stylesheet" href="/styles/supergence-setup.css?v=20261121i" />
+    <script>
+      (function () {
+        const host = location.hostname;
+        if (host !== '127.0.0.1' && host !== 'localhost') return;
+        const seen = new Map();
+        const local = (url) => {
+          try { return new URL(url, location.href).origin === location.origin; }
+          catch { return false; }
+        };
+        async function stamp(url) {
+          const response = await fetch(url, { cache: 'no-store' });
+          if (!response.ok) return '';
+          const bytes = new Uint8Array(await response.arrayBuffer());
+          let hash = bytes.length;
+          for (let i = 0; i < bytes.length; i += 97) hash = (hash * 33 + bytes[i]) >>> 0;
+          return String(hash);
+        }
+        async function tick() {
+          let reload = false;
+          for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
+            if (!local(link.href)) continue;
+            const key = link.href.split('?')[0];
+            const hash = await stamp(key);
+            if (seen.has(key) && seen.get(key) !== hash) link.href = key + '?t=' + Date.now();
+            seen.set(key, hash);
+          }
+          for (const script of document.querySelectorAll('script[src]')) {
+            if (!local(script.src) || !script.src.includes('/scripts/')) continue;
+            const key = script.src.split('?')[0];
+            const hash = await stamp(key);
+            if (seen.has(key) && seen.get(key) !== hash) reload = true;
+            seen.set(key, hash);
+          }
+          const page = await stamp(location.href.split('#')[0]);
+          if (seen.has('page') && seen.get('page') !== page) reload = true;
+          seen.set('page', page);
+          const field = document.querySelector('textarea');
+          if (reload && !(field && document.activeElement === field && field.value)) location.reload();
+        }
+        setInterval(() => { tick().catch(() => {}); }, 1200);
+      })();
+    </script>
     <script src="/scripts/workspace-notifications.js?v=3"></script>
     <script src="/scripts/model-switcher.js?v=coffee-settings"></script>
+    <script type="module" src="/scripts/spatial-room.js?v=studio-3"></script>
   </body>
 </html>

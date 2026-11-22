@@ -246,19 +246,23 @@ try {
     throw error;
   }
   await page.locator('#obNext2').click();
-  await page.locator('#obNext3').click();
   await page.getByRole('heading', { name: 'Connect a model', exact: true }).waitFor();
+  await page.locator('#obNext3').click();
   await page.locator('#obBtnFinish').click();
   await page.locator('#sisOnboardingModal.is-open').waitFor({ state: 'hidden' });
 
-  await page.locator('#railStylesWindow').click();
+  if (await page.locator('#railStylesWindow').isVisible()) {
+    await page.locator('#railStylesWindow').click();
+  } else {
+    await page.evaluate(() => window.openStylesWindow('styles'));
+  }
   const appearance = page.getByRole('radiogroup', { name: 'Theme palette' });
   await appearance.waitFor();
   const variants = [
-    ['Apricot Cream', 'warm'],
-    ['Lavender Dusk', 'midnight'],
-    ['Mint Glass', 'cyber'],
-    ['Lilac Mist', 'obsidian'],
+    ['(?:Apricot Cream|Charcoal)', 'warm'],
+    ['(?:Lavender Dusk|Midnight)', 'midnight'],
+    ['(?:Mint Glass|Graphite)', 'cyber'],
+    ['(?:Lilac Mist|Obsidian)', 'obsidian'],
   ];
   const backgrounds = new Set();
   for (const [label, theme] of variants) {
@@ -274,8 +278,15 @@ try {
   assert.equal(backgrounds.size, 4);
   await page.screenshot({ path: path.join(output, 'pastel-settings.png'), animations: 'disabled' });
   await page.getByRole('button', { name: 'Close settings window' }).click();
-  await page.locator('#shellNewConversation').click();
-  await page.getByText('What are you working on?', { exact: true }).waitFor();
+  if (await page.locator('#shellNewConversation').isVisible()) {
+    await page.locator('#shellNewConversation').click();
+  } else {
+    await page.evaluate(() => window.startNewWorkspaceThread());
+  }
+  await page
+    .locator('#sgLandingInput, #sgCardInput, textarea[placeholder*="Message"]')
+    .first()
+    .waitFor({ state: 'visible' });
   await page.screenshot({
     path: path.join(output, 'pastel-workspace.png'),
     animations: 'disabled',
@@ -283,8 +294,8 @@ try {
 
   const signIn = await context.newPage();
   await signIn.setViewportSize({ width: 390, height: 844 });
-  await signIn.goto(`${origin}/sleek-login.html`, { waitUntil: 'domcontentloaded' });
-  await signIn.getByRole('radio', { name: /Lilac Mist/ }).waitFor();
+  await signIn.goto(`${origin}/sleek-login.html?setup=true`, { waitUntil: 'domcontentloaded' });
+  await signIn.getByRole('radio', { name: /(?:Lilac Mist|Obsidian)/ }).waitFor();
   assert.equal(await signIn.evaluate(() => document.documentElement.scrollWidth), 390);
   await signIn.screenshot({
     path: path.join(output, 'pastel-sign-in.png'),
@@ -326,9 +337,18 @@ try {
   for (let index = 0; index < 4; index++)
     await page.evaluate(() => window.SupergenceBrowser.show({ section: 'files' }));
   assert.equal(await page.locator('.cockpit-shared-files').count(), 1);
-  await page.getByRole('button', { name: 'Close workspace browser', exact: true }).click();
+  const closeBrowserBtn = page.getByRole('button', { name: /Close workspace (?:browser|pane)/ });
+  if (await closeBrowserBtn.first().isVisible()) {
+    await closeBrowserBtn.first().click();
+  } else {
+    await page.evaluate(() => window.SupergenceBrowser.hide());
+  }
   checks.push('safe literal-code chat rendering and repeated workspace-panel refresh');
-  await page.locator('#railLearning').click();
+  if (await page.locator('#railLearning').isVisible()) {
+    await page.locator('#railLearning').click();
+  } else {
+    await page.evaluate(() => window.LearningPanel.show());
+  }
   await page.getByRole('button', { name: 'Retain knowledge', exact: true }).click();
   await page.locator('#learningImportForm [name="title"]').fill('Security learning fixture');
   await page

@@ -1,0 +1,15 @@
+---
+description: UI and taste come only from the brand folder
+alwaysApply: true
+---
+
+# Brand folder only
+
+Before any UI, CSS, motion, copy tone, or component work, read `brand/README.md` and the brand file that matches the change (`TASTE.md`, `TOKENS.md`, `tokens.css`, `MOTION.md`, `COMPONENTS.md`, `HOW-TO.md`, `SKILLS.md`).
+
+- Use those tokens, sizes, springs, and components. Do not invent a parallel palette, font, radius, or animation.
+- `DESIGN.md` is older. The brand folder wins when they disagree.
+- Spell UI is the local tree at `brand/spell-ui` (https://github.com/xxtomm/spell-ui). Translate a component into the existing HTML app. Do not convert Supergence into a Next or Tailwind app to use it.
+- The product surface is `client/index.html`. `client/claude.html` is a preview.
+- Still text does not animate. Text animates only when it appears. Respect `prefers-reduced-motion`.
+- The same brand folder is mirrored at `Fobs/Silisleek/brand`. Edit `SIS1.0/brand`, then copy it there.

@@ -25,7 +25,24 @@
     label.append(dot, text, timer);
     function show(message, state = '') {
       dot.className = ['tasks-running-dot', state].filter(Boolean).join(' ');
-      if (text.textContent !== message) text.textContent = message;
+      if (text.dataset.message === message) return;
+      text.dataset.message = message;
+      text.replaceChildren();
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let index = 0;
+      for (const part of message.split(/(\s+)/)) {
+        if (!part) continue;
+        if (/^\s+$/.test(part)) {
+          text.append(part);
+          continue;
+        }
+        const word = document.createElement('span');
+        word.className = reduce ? 'sg-word is-in' : 'sg-word';
+        word.textContent = part;
+        if (!reduce) word.style.animationDelay = `${index * 0.06}s`;
+        text.append(word);
+        index += 1;
+      }
     }
     const startedAt = Date.now();
     const formatElapsed = () => `${((Date.now() - startedAt) / 1000).toFixed(1)}s`;
@@ -115,12 +132,20 @@
           `/api/sis/turn-status?${new URLSearchParams({ conversationId: params.conversationId, requestId: params.requestId })}`,
           { signal: AbortSignal.timeout(15000) },
         );
-        if ([401, 403].includes(response.status))
+        if ([401, 403].includes(response.status)) {
+          if (typeof window.ensureSleekSession === 'function') {
+            const ok = await window.ensureSleekSession(true);
+            if (ok) {
+              await new Promise((resolve) => setTimeout(resolve, 500));
+              continue;
+            }
+          }
           return {
             taskStatus: 'error',
             monitoringFailed: true,
             error: 'Sign in to view task progress.',
           };
+        }
         if (!response.ok) throw new Error('Progress is temporarily unavailable.');
         const state = await response.json();
         if (!isCurrent()) return null;

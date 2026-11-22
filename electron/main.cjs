@@ -12,6 +12,7 @@ const {
 } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const { pathToFileURL } = require('url');
 const { spawn, fork } = require('child_process');
 const { randomBytes } = require('crypto');
 const { isTrustedApplicationUrl } = require('./navigation-policy.cjs');
@@ -67,8 +68,14 @@ let { userDataDir, appDataDataDir, appDataWorkspaceDir, loadedConfig } = loadSto
 let mainWindow = null;
 let startupWindow = null;
 let tray = null;
+let trayAutostartItem = null;
 let backendProcess = null;
 const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
+const desktopAutostartExecutable =
+  app.isPackaged && process.platform === 'win32'
+    ? process.env.PORTABLE_EXECUTABLE_FILE || process.execPath
+    : '';
+let desktopAutostartEnabled = false;
 const PORT = 3008;
 let activeBackendPort = PORT;
 const sessionSecret = randomBytes(32).toString('hex');
@@ -158,6 +165,7 @@ async function ensureBackendRunning() {
   console.log('[Desktop] Starting internal SIS Express server...');
   initializeAppDataStorage();
   let serverScript = path.join(__dirname, '../server/index.js');
+  let loaderScript = path.join(__dirname, '../server/security/loader-hook.js');
   if (app.isPackaged) {
     const unpackedScript = path.join(
       process.resourcesPath,
@@ -165,11 +173,21 @@ async function ensureBackendRunning() {
       'server',
       'index.js',
     );
+    const unpackedLoader = path.join(
+      process.resourcesPath,
+      'app.asar.unpacked',
+      'server',
+      'security',
+      'loader-hook.js',
+    );
     const appScript = path.join(process.resourcesPath, 'app', 'server', 'index.js');
+    const appLoader = path.join(process.resourcesPath, 'app', 'server', 'security', 'loader-hook.js');
     if (fs.existsSync(unpackedScript)) {
       serverScript = unpackedScript;
+      loaderScript = unpackedLoader;
     } else if (fs.existsSync(appScript)) {
       serverScript = appScript;
+      loaderScript = appLoader;
     }
   }
 
@@ -182,12 +200,17 @@ async function ensureBackendRunning() {
     SUPERGENCE_APPDATA: userDataDir,
     SIS_SESSION_SECRET: sessionSecret,
     SIS_DESKTOP_SESSION: '1',
+    SIS_AUTOSTART_EXECUTABLE: desktopAutostartExecutable,
     ELECTRON_RUN_AS_NODE: '1',
   };
 
   try {
+    const execArgv = fs.existsSync(loaderScript)
+      ? ['--import', pathToFileURL(loaderScript).href]
+      : [];
     backendProcess = fork(serverScript, [], {
       env,
+      execArgv,
       stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
     });
 
@@ -450,17 +473,24 @@ function createTray() {
         },
       },
       {
+        id: 'autostart',
         label: 'Start on System Boot',
         type: 'checkbox',
-        checked: app.getLoginItemSettings ? app.getLoginItemSettings().openAtLogin : false,
+        checked: desktopAutostartExecutable
+          ? desktopAutostartEnabled
+          : app.getLoginItemSettings
+            ? app.getLoginItemSettings().openAtLogin
+            : false,
         click: async (item) => {
-          if (app.setLoginItemSettings) {
+          if (app.setLoginItemSettings && !desktopAutostartExecutable) {
             app.setLoginItemSettings({ openAtLogin: item.checked, args: ['--boot'] });
           }
           const mgr = await getAutostartManager();
           if (mgr) {
             if (item.checked) mgr.enable();
             else mgr.disable();
+            desktopAutostartEnabled = mgr.getStatus().enabled;
+            item.checked = desktopAutostartEnabled;
           }
         },
       },
@@ -474,6 +504,7 @@ function createTray() {
       },
     ]);
 
+    trayAutostartItem = contextMenu.getMenuItemById('autostart');
     tray.setContextMenu(contextMenu);
     tray.on('double-click', () => {
       if (mainWindow) {
@@ -626,6 +657,7 @@ trustedIpcHandle('capture-screenshot', async () => {
     const workspaceDir = appDataWorkspaceDir || path.join(userDataDir, 'workspace');
     const filepath = path.join(workspaceDir, filename);
     const fs = require('fs');
+const { pathToFileURL } = require('url');
     if (!fs.existsSync(workspaceDir)) fs.mkdirSync(workspaceDir, { recursive: true });
     fs.writeFileSync(filepath, img.toPNG());
     return { success: true, path: filepath, filename, workspaceDir };
@@ -638,8 +670,24 @@ trustedIpcHandle('capture-screenshot', async () => {
 // Autostart helper for Electron desktop
 async function getAutostartManager() {
   try {
-    const mod = await import('../server/services/autostartManager.js');
-    return mod.default || mod.AutostartManager;
+    let autostartUrl = pathToFileURL(path.join(__dirname, '../server/services/autostartManager.js')).href;
+    if (app.isPackaged) {
+      const unpacked = path.join(
+        process.resourcesPath,
+        'app.asar.unpacked',
+        'server',
+        'services',
+        'autostartManager.js',
+      );
+      if (fs.existsSync(unpacked)) {
+        autostartUrl = pathToFileURL(unpacked).href;
+      }
+    }
+    const mod = await import(autostartUrl);
+    return new mod.AutostartManager({
+      dataDir: appDataDataDir,
+      desktopExecutable: desktopAutostartExecutable,
+    });
   } catch (err) {
     console.warn('[Desktop] Could not load autostart manager:', err.message);
     return null;
@@ -670,7 +718,7 @@ trustedIpcHandle('get-autostart-status', async () => {
 
 trustedIpcHandle('set-autostart-status', async (_event, enabled) => {
   try {
-    if (app.setLoginItemSettings) {
+    if (app.setLoginItemSettings && !desktopAutostartExecutable) {
       app.setLoginItemSettings({
         openAtLogin: Boolean(enabled),
         args: ['--boot'],
@@ -678,7 +726,10 @@ trustedIpcHandle('set-autostart-status', async (_event, enabled) => {
     }
     const mgr = await getAutostartManager();
     if (mgr) {
-      return enabled ? mgr.enable() : mgr.disable();
+      const result = enabled ? mgr.enable() : mgr.disable();
+      desktopAutostartEnabled = mgr.getStatus().enabled;
+      if (trayAutostartItem) trayAutostartItem.checked = desktopAutostartEnabled;
+      return result;
     }
     return { success: true };
   } catch (err) {
@@ -715,13 +766,12 @@ if (!gotTheLock) {
     if (app.isQuitting) return;
     createMainWindow();
     if (startupWindow && !startupWindow.isDestroyed()) startupWindow.close();
+    const autostartManager = await getAutostartManager();
+    if (autostartManager) {
+      autostartManager.autoEnrollIfEligible();
+      desktopAutostartEnabled = autostartManager.getStatus().enabled;
+    }
     createTray();
-
-    getAutostartManager()
-      .then((mgr) => {
-        if (mgr) mgr.autoEnrollIfEligible();
-      })
-      .catch(() => {});
 
     app.on('activate', () => {
       if (BrowserWindow.getAllWindows().length === 0) {

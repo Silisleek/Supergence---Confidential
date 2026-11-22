@@ -327,7 +327,12 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
       dialog.querySelector('#swBackground').focus();
     });
     const general = dialog.querySelector('#swGeneralControls');
-    for (const id of ['shellSoundsPreference', 'shellCompactPreference', 'shellMotionPreference', 'shellAutostartPreference']) {
+    for (const id of [
+      'shellSoundsPreference',
+      'shellCompactPreference',
+      'shellMotionPreference',
+      'shellAutostartPreference',
+    ]) {
       const row = document.getElementById(id)?.closest('label');
       if (row) general.append(row);
     }
@@ -360,7 +365,8 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
     const tabs = [...dialog.querySelectorAll('.sw-nav-tab')];
     const vertical = window.matchMedia('(min-width: 720px)');
     const nav = dialog.querySelector('.sw-nav');
-    const setOrientation = () => nav.setAttribute('aria-orientation', vertical.matches ? 'vertical' : 'horizontal');
+    const setOrientation = () =>
+      nav.setAttribute('aria-orientation', vertical.matches ? 'vertical' : 'horizontal');
     setOrientation();
     vertical.addEventListener('change', setOrientation);
     tabs.forEach((tabBtn, index) => {
@@ -475,8 +481,10 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
       pane.hidden = pane.id !== `swPane${tabId.charAt(0).toUpperCase() + tabId.slice(1)}`;
     });
     dialog.querySelector('#swSaveBtn').hidden = !['provider', 'paths', 'runtime'].includes(tabId);
-    if (tabId === 'provider') window.SisModelSwitcher?.mountInSettings(dialog.querySelector('#swModelProfiles'));
-    if (tabId === 'runtime') window.SupergenceAccess?.mount(dialog.querySelector('#swAccessControls'));
+    if (tabId === 'provider')
+      window.SisModelSwitcher?.mountInSettings(dialog.querySelector('#swModelProfiles'));
+    if (tabId === 'runtime')
+      window.SupergenceAccess?.mount(dialog.querySelector('#swAccessControls'));
   }
 
   function selectTheme(themeVal) {
@@ -570,7 +578,6 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
             const s = sec % 60;
             uptimeEl.textContent = `${h}h ${m}m ${s}s`;
           }
-
         }
       }
     } catch (_) {}
@@ -680,8 +687,10 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
     if (loading) return;
     const saveBtn = dialog.querySelector('#swSaveBtn');
     const feedback = dialog.querySelector('#swFeedback');
-    if ((activeTab === 'provider' && !cachedSettings?.provider) ||
-      (['paths', 'runtime'].includes(activeTab) && !savedProactive)) {
+    if (
+      (activeTab === 'provider' && !cachedSettings?.provider) ||
+      (['paths', 'runtime'].includes(activeTab) && !savedProactive)
+    ) {
       feedback.textContent = 'These settings are unavailable. Reopen Settings to retry.';
       return;
     }
@@ -705,32 +714,41 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
     );
     const proactiveActivity = dialog.querySelector('#swProactiveActivity')?.checked ?? true;
     const provider = cachedSettings?.provider;
-    const providerChanged = provider && (Boolean(apiKey) ||
-      baseUrl !== (provider.baseURL || '') ||
-      defaultModel !== (provider.defaultModel || '') ||
-      fallbackModel !== (provider.fallbackModel || ''));
+    const providerChanged =
+      provider &&
+      (Boolean(apiKey) ||
+        baseUrl !== (provider.baseURL || '') ||
+        defaultModel !== (provider.defaultModel || '') ||
+        fallbackModel !== (provider.fallbackModel || ''));
     const proactive = {
       enabled: proactiveEnabled,
       intervalMinutes: proactiveInterval,
       activity: proactiveActivity,
       folders: selectedFolders,
     };
-    const proactiveChanged = savedProactive && (
-      proactive.enabled !== Boolean(savedProactive.enabled) ||
-      proactive.activity !== Boolean(savedProactive.activity) ||
-      proactive.intervalMinutes !== Number(savedProactive.intervalMinutes) ||
-      [...proactive.folders].sort().join(',') !== [...(savedProactive.folders || [])].sort().join(',')
-    );
+    const proactiveChanged =
+      savedProactive &&
+      (proactive.enabled !== Boolean(savedProactive.enabled) ||
+        proactive.activity !== Boolean(savedProactive.activity) ||
+        proactive.intervalMinutes !== Number(savedProactive.intervalMinutes) ||
+        [...proactive.folders].sort().join(',') !==
+          [...(savedProactive.folders || [])].sort().join(','));
 
     try {
       if (providerChanged) {
         const response = await fetch('/api/settings', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ baseURL: baseUrl, apiKey: apiKey || undefined, defaultModel, fallbackModel }),
+          body: JSON.stringify({
+            baseURL: baseUrl,
+            apiKey: apiKey || undefined,
+            defaultModel,
+            fallbackModel,
+          }),
         });
         const result = await response.json();
-        if (!response.ok || !result.success) throw new Error(result.error || 'Provider settings could not be saved.');
+        if (!response.ok || !result.success)
+          throw new Error(result.error || 'Provider settings could not be saved.');
         cachedSettings.provider = result.provider;
         dialog.querySelector('#swApiKey').value = '';
         void window.SisModelSwitcher?.refresh();
@@ -742,12 +760,13 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
           body: JSON.stringify(proactive),
         });
         const result = await response.json();
-        if (!response.ok || result.success === false) throw new Error(result.error || 'Proactive settings could not be saved.');
+        if (!response.ok || result.success === false)
+          throw new Error(result.error || 'Proactive settings could not be saved.');
         savedProactive = result.settings || proactive;
       }
-      if (feedback) feedback.textContent = providerChanged || proactiveChanged
-        ? 'Changes saved.'
-        : 'No changes to save.';
+      if (feedback)
+        feedback.textContent =
+          providerChanged || proactiveChanged ? 'Changes saved.' : 'No changes to save.';
     } catch (err) {
       if (feedback) feedback.textContent = `Error saving settings: ${err.message}`;
     } finally {

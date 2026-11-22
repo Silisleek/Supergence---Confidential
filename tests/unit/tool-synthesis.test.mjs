@@ -39,7 +39,9 @@ test('Tool Genesis: agent can synthesize, sandbox-verify, register, and execute 
   assert.ok(installedTool, 'Tool must be registered in adaToolForger installedTools');
   assert.equal(installedTool.name, toolName);
 
-  const discovered = toolSynthesisTools.list_dynamic_tools.execute().installedTools.find((t) => t.name === toolName);
+  const discovered = toolSynthesisTools.list_dynamic_tools
+    .execute()
+    .installedTools.find((t) => t.name === toolName);
   assert.equal(discovered.description, 'Calculates the first N Fibonacci numbers');
   assert.deepEqual(discovered.required, ['n']);
 

@@ -13,7 +13,7 @@ const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'sis-desktop-persisten
 const fixture = await startIdentityFixture();
 const marker = randomUUID();
 let app;
-async function open(profile) {
+async function open(profile, expectFresh = false) {
   const env = {
     ...process.env,
     APPDATA: profile,
@@ -43,38 +43,55 @@ async function open(profile) {
     ? app.windows().find((window) => window !== first) ||
       (await app.waitForEvent('window', { timeout: 150000 }))
     : first;
-  await page.waitForURL('**/sleek-login', { timeout: 120000 });
-  const auth = await page.evaluate(async () =>
-    (
-      await fetch('/api/silisleek/auth', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ origin: location.origin }),
-      })
-    ).json(),
-  );
-  const redirect = await fetch(auth.url, { redirect: 'manual' });
-  assert.equal((await fetch(redirect.headers.get('location'))).ok, true);
-  assert.equal(
-    await page.evaluate(
-      async (state) =>
-        (
-          await (
-            await fetch('/api/silisleek/auth', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ state }),
-            })
-          ).json()
-        ).status,
-      auth.state,
-    ),
-    'complete',
-  );
-  await page.goto(new URL('/', page.url()).href);
+  try {
+    await page.waitForURL((url) => url.pathname === '/' || url.pathname === '/sleek-login', {
+      timeout: 120000,
+    });
+  } catch (error) {
+    console.error(
+      'Packaged windows:',
+      app.windows().map((window) => window.url()),
+    );
+    console.error('Current window title:', await page.title().catch(() => 'unavailable'));
+    throw error;
+  }
+  if (expectFresh) assert.equal(new URL(page.url()).pathname, '/sleek-login');
+  if (new URL(page.url()).pathname === '/sleek-login') {
+    const auth = await page.evaluate(async () =>
+      (
+        await fetch('/api/silisleek/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ origin: location.origin }),
+        })
+      ).json(),
+    );
+    const redirect = await fetch(auth.url, { redirect: 'manual' });
+    assert.equal((await fetch(redirect.headers.get('location'))).ok, true);
+    assert.equal(
+      await page.evaluate(
+        async (state) =>
+          (
+            await (
+              await fetch('/api/silisleek/auth', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ state }),
+              })
+            ).json()
+          ).status,
+        auth.state,
+      ),
+      'complete',
+    );
+    await page.goto(new URL('/', page.url()).href);
+  }
   await page.waitForFunction(() => window.__sisWorkspaceReady && window.electronAPI, {
     timeout: 120000,
   });
+  const session = await page.evaluate(async () => (await fetch('/api/silisleek/session')).json());
+  assert.equal(session.authenticated, true);
+  assert.equal(session.user.sleekId, 'desktop-fixture');
   const paths = await page.evaluate(() => window.electronAPI.getStoragePaths());
   assert.equal(path.resolve(paths.dataDir), path.resolve(env.SIS_DATA_DIR));
   return page;
@@ -100,7 +117,7 @@ async function request(page, url, body) {
 }
 try {
   const original = path.join(directory, 'original');
-  let page = await open(original);
+  let page = await open(original, true);
   const retained = await request(page, '/api/learning/sources', {
     title: 'Packaged persistence check',
     content: `This is an isolated acceptance fixture. Backup marker: ${marker}`,
@@ -133,7 +150,7 @@ try {
     await app.close();
     app = null;
     console.log(
-      `Packaged ${label}: retained source, conversation, workspace file, isolated paths and fresh sign-in verified.`,
+      `Packaged ${label}: retained source, conversation, workspace file, isolated paths and verified identity.`,
     );
   }
   await fs.writeFile(

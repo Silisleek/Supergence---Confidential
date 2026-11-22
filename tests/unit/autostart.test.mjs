@@ -35,14 +35,16 @@ test('AutostartManager - Windows configuration and silent VBScript generation', 
     }
   }
 
-  const legacyCommand = 'wscript.exe "C:\\Temp\\sis-autostart-pref-old\\Startup\\Supergence-Autostart.vbs"';
+  const legacyCommand =
+    'wscript.exe "C:\\Temp\\sis-autostart-pref-old\\Startup\\Supergence-Autostart.vbs"';
   let registeredCommand = legacyCommand;
   const manager = new MockWindowsManager({
     platform: 'win32',
     rootDir: 'C:\\Users\\Mock User\\Supergence Project',
     execPath: 'C:\\Program Files\\nodejs\\node.exe',
     runCommand(command) {
-      if (command.startsWith('reg query')) return `    Supergence    REG_SZ    ${registeredCommand}`;
+      if (command.startsWith('reg query'))
+        return `    Supergence    REG_SZ    ${registeredCommand}`;
       assert.match(command, /^reg delete /);
       registeredCommand = '';
     },
@@ -82,6 +84,40 @@ test('AutostartManager - Windows configuration and silent VBScript generation', 
   assert.equal(status.enabled, false);
 
   fs.rmSync(tmpDir, { recursive: true, force: true });
+});
+
+test('Windows packaged autostart uses the persistent executable and honors disable on upgrade', (t) => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sis-desktop-autostart-'));
+  t.after(() => fs.rmSync(tmpDir, { recursive: true, force: true }));
+  const startup = path.join(tmpDir, 'Startup');
+  const executable = 'C:\\Programs\\Supergence\\Supergence.exe';
+  let registeredCommand = `"${executable}" --boot`;
+  class DesktopManager extends AutostartManager {
+    getWindowsStartupFolder() {
+      return startup;
+    }
+  }
+  const manager = new DesktopManager({
+    platform: 'win32',
+    desktopExecutable: executable,
+    dataDir: path.join(tmpDir, 'data'),
+    runCommand(command) {
+      if (command.startsWith('reg query'))
+        return `    Supergence    REG_SZ    ${registeredCommand}`;
+      assert.match(command, /^reg delete /);
+      registeredCommand = '';
+    },
+  });
+  assert.equal(manager.enable().success, true);
+  const launcher = fs.readFileSync(manager.getWindowsVbsPath(), 'utf8');
+  assert.ok(launcher.includes(executable));
+  assert.ok(!launcher.includes('supergence.mjs'));
+  assert.equal(registeredCommand, '');
+  manager.saveConfig({ enabled: false });
+  registeredCommand = `"${executable}" --boot`;
+  assert.equal(manager.autoEnrollIfEligible().reason, 'explicitly-disabled');
+  assert.equal(registeredCommand, '');
+  assert.equal(fs.existsSync(manager.getWindowsVbsPath()), false);
 });
 
 test('AutostartManager - macOS LaunchAgent plist generation', () => {

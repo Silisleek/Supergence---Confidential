@@ -117,7 +117,12 @@ test('new memory uses generated IDs and refuses unknown or other-chat edits', ()
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'arem-create-'));
   const memory = new AremAgentMemory(path.join(directory, 'nodes.sqlite'));
   try {
-    const base = { title: 'Preference', note: 'Use metric units', evidence: 'user turn', chat: 'a' };
+    const base = {
+      title: 'Preference',
+      note: 'Use metric units',
+      evidence: 'user turn',
+      chat: 'a',
+    };
     const created = memory.save(base);
     assert.ok(created.id);
     assert.notEqual(created.id, 'new');

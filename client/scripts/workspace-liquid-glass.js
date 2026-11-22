@@ -198,7 +198,10 @@
   try {
     const saved = JSON.parse(localStorage.getItem(pinKey));
     if (Array.isArray(saved))
-      pinnedAgentIds = [...new Set(saved.filter((id) => typeof id === 'string'))].slice(0, pinLimit);
+      pinnedAgentIds = [...new Set(saved.filter((id) => typeof id === 'string'))].slice(
+        0,
+        pinLimit,
+      );
   } catch {}
   const agentActivity = new Map();
   const agentTools = new Map();
@@ -210,14 +213,25 @@
     const record = chatRoster?.get(serverId);
     const status = String(record?.status || '').toUpperCase();
     if (!chatRoster) return { active: false, label: rosterLoading ? 'Loading' : 'Unavailable' };
-    if (!record || record.active === false || record.enabled === false ||
-      ['INACTIVE', 'OFFLINE', 'DISABLED'].includes(status)) return { active: false, label: 'Inactive' };
+    if (
+      !record ||
+      record.active === false ||
+      record.enabled === false ||
+      ['INACTIVE', 'OFFLINE', 'DISABLED'].includes(status)
+    )
+      return { active: false, label: 'Inactive' };
     if (speaking?.id === serverId) return { active: true, label: 'Speaking' };
     if (agentActivity.get(serverId) === 'Working' || status === 'RUNNING' || status === 'BUSY')
       return { active: true, label: 'Working' };
-    if (agentActivity.get(serverId) === 'Error' || record.lastError || status === 'ERROR' || status === 'FAILED')
+    if (
+      agentActivity.get(serverId) === 'Error' ||
+      record.lastError ||
+      status === 'ERROR' ||
+      status === 'FAILED'
+    )
       return { active: true, label: 'Error' };
-    if (['AVAILABLE', 'ACTIVE', 'READY', 'IDLE'].includes(status)) return { active: true, label: 'Ready' };
+    if (['AVAILABLE', 'ACTIVE', 'READY', 'IDLE'].includes(status))
+      return { active: true, label: 'Ready' };
     return { active: false, label: 'Unavailable' };
   }
 
@@ -228,21 +242,25 @@
     if (!picker) return;
     const quick = picker.querySelector('.sg-agent-quick-list');
     const notice = document.getElementById('sgAgentPickerNotice');
-    const focused = quick.contains(document.activeElement) ? document.activeElement.dataset.agent : null;
+    const focused = quick.contains(document.activeElement)
+      ? document.activeElement.dataset.agent
+      : null;
     const choices = [AGENTS[0], ...activePinnedAgents()];
     if (quick.contains(tooltipAnchor)) hideAgentTooltip();
-    quick.replaceChildren(...choices.map((agent) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'sg-mascot-pill-item';
-      button.dataset.agent = agent.id;
-      button.setAttribute('aria-label', agent.name);
-      button.setAttribute('aria-pressed', String(selectedAgentId === agent.id));
-      button.insertAdjacentHTML('beforeend', fluidMascot(agent, 'sg-mascot-header-avatar'));
-      bindAgentPresence(button, agent);
-      button.addEventListener('click', () => chooseRosterAgent(agent, { focusComposer: false }));
-      return button;
-    }));
+    quick.replaceChildren(
+      ...choices.map((agent) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'sg-mascot-pill-item';
+        button.dataset.agent = agent.id;
+        button.setAttribute('aria-label', agent.name);
+        button.setAttribute('aria-pressed', String(selectedAgentId === agent.id));
+        button.insertAdjacentHTML('beforeend', fluidMascot(agent, 'sg-mascot-header-avatar'));
+        bindAgentPresence(button, agent);
+        button.addEventListener('click', () => chooseRosterAgent(agent, { focusComposer: false }));
+        return button;
+      }),
+    );
     if (focused) {
       const next = [...quick.children].find((button) => button.dataset.agent === focused);
       (next || picker.querySelector('#sgManageAgentPins')).focus();
@@ -322,7 +340,9 @@
       if (!agentTooltip.matches(':popover-open')) agentTooltip.showPopover();
       positionAgentTooltip(button);
     };
-    const hide = () => { if (tooltipAnchor === button) hideAgentTooltip(); };
+    const hide = () => {
+      if (tooltipAnchor === button) hideAgentTooltip();
+    };
     button.addEventListener('pointerenter', show);
     button.addEventListener('pointerleave', () => {
       if (document.activeElement !== button) hide();
@@ -357,35 +377,42 @@
   function renderPinOptions(picker) {
     const list = picker.querySelector('.sg-agent-pin-list');
     const focused = list.contains(document.activeElement) ? document.activeElement.value : null;
-    const records = new Map(AGENTS.filter(({ serverId }) => serverId).map((agent) => [agent.serverId, agent]));
+    const records = new Map(
+      AGENTS.filter(({ serverId }) => serverId).map((agent) => [agent.serverId, agent]),
+    );
     for (const [id, record] of chatRoster || []) {
       if (!records.has(id) && id !== 'agent-supergence') records.set(id, record);
     }
     const count = picker.querySelector('.sg-agent-pin-count');
     count.textContent = `${pinnedAgentIds.length} of ${pinLimit} pinned`;
-    list.replaceChildren(...[...records].map(([serverId, agent]) => {
-      const row = document.createElement('label');
-      row.className = 'sg-agent-pin-row';
-      row.title = agent.role || '';
-      const input = document.createElement('input');
-      input.type = 'checkbox';
-      input.value = serverId;
-      input.checked = pinnedAgentIds.includes(serverId);
-      input.disabled = !input.checked && pinnedAgentIds.length >= pinLimit;
-      const label = document.createElement('span');
-      label.textContent = agent.name;
-      row.append(input, label, agentBadge(pickerState(serverId).label));
-      input.addEventListener('change', () => {
-        pinnedAgentIds = input.checked
-          ? [...pinnedAgentIds, serverId].slice(0, pinLimit)
-          : pinnedAgentIds.filter((id) => id !== serverId);
-        try { localStorage.setItem(pinKey, JSON.stringify(pinnedAgentIds)); } catch {}
-        renderChatAgentPicker();
-        renderDockOrbs();
-      });
-      return row;
-    }));
-    if (focused) [...list.querySelectorAll('input')].find(({ value }) => value === focused)?.focus();
+    list.replaceChildren(
+      ...[...records].map(([serverId, agent]) => {
+        const row = document.createElement('label');
+        row.className = 'sg-agent-pin-row';
+        row.title = agent.role || '';
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.value = serverId;
+        input.checked = pinnedAgentIds.includes(serverId);
+        input.disabled = !input.checked && pinnedAgentIds.length >= pinLimit;
+        const label = document.createElement('span');
+        label.textContent = agent.name;
+        row.append(input, label, agentBadge(pickerState(serverId).label));
+        input.addEventListener('change', () => {
+          pinnedAgentIds = input.checked
+            ? [...pinnedAgentIds, serverId].slice(0, pinLimit)
+            : pinnedAgentIds.filter((id) => id !== serverId);
+          try {
+            localStorage.setItem(pinKey, JSON.stringify(pinnedAgentIds));
+          } catch {}
+          renderChatAgentPicker();
+          renderDockOrbs();
+        });
+        return row;
+      }),
+    );
+    if (focused)
+      [...list.querySelectorAll('input')].find(({ value }) => value === focused)?.focus();
   }
 
   function speakReply(text, id, rate = 1.04, onFinish) {
@@ -443,6 +470,7 @@
                 aria-label="New chat" title="New chat">
           <svg aria-hidden="true" class="sg-notification-icon" viewBox="0 0 24 24"><path d="M12 5H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5M11 13l1-4 5-5a2 2 0 0 1 3 3l-5 5z"/></svg>
         </button>
+        <span class="sg-wordmark">SUPERGENCE</span>
         <span class="sg-session-title-slot"></span>
       </div>
       <div class="sg-island-mode-switch" role="group" aria-label="Conversation mode">
@@ -546,7 +574,9 @@
       setWorkspacePane(event.currentTarget.checked, { bringIntoView: true });
     });
     const workspaceMenu = island.querySelector('.sg-workspace-menu');
-    island.querySelector('#sgSettingsButton').addEventListener('click', () => window.openStylesWindow?.('general'));
+    island
+      .querySelector('#sgSettingsButton')
+      .addEventListener('click', () => window.openStylesWindow?.('general'));
     workspaceMenu.addEventListener('click', (event) => {
       if (event.target.closest('button')) workspaceMenu.open = false;
     });
@@ -558,7 +588,8 @@
         event.key !== 'Escape' ||
         event.defaultPrevented ||
         document.querySelector('dialog:modal, .sg-history-menu:popover-open')
-      ) return;
+      )
+        return;
       if (workspaceMenu.open) {
         workspaceMenu.open = false;
         workspaceMenu.querySelector('summary').focus();
@@ -624,13 +655,17 @@
   function switchMode(mode) {
     if (!['chat', 'voice'].includes(mode) || mode === currentMode) return;
     currentMode = mode;
-    for (const [id, selected] of [['sgModeChatBtn', mode === 'chat'], ['sgModeVoiceBtn', mode === 'voice']]) {
+    for (const [id, selected] of [
+      ['sgModeChatBtn', mode === 'chat'],
+      ['sgModeVoiceBtn', mode === 'voice'],
+    ]) {
       const control = document.getElementById(id);
       control?.classList.toggle('active', selected);
       control?.setAttribute('aria-pressed', String(selected));
     }
 
-    const stream = document.getElementById('chatTurnsStream') || window.getOrCreateChatTurnsStream?.();
+    const stream =
+      document.getElementById('chatTurnsStream') || window.getOrCreateChatTurnsStream?.();
     if (!stream) return;
     if (!stream.querySelector('#sgActiveConversationCard')) mountActiveConversation(stream);
     updateConversationMode();
@@ -793,7 +828,9 @@
     ]) {
       const container = document.querySelector(selector);
       if (!container) continue;
-      const focused = container.contains(document.activeElement) ? document.activeElement.dataset.agent : null;
+      const focused = container.contains(document.activeElement)
+        ? document.activeElement.dataset.agent
+        : null;
       if (container.contains(tooltipAnchor)) hideAgentTooltip();
       container.replaceChildren();
       const list = selector === '.sg-dock-orbs-container' ? activePinnedAgents() : AGENTS;
@@ -812,7 +849,8 @@
         button.addEventListener('click', () => chooseRosterAgent(agent));
         container.append(button);
       }
-      if (focused) [...container.children].find(({ dataset }) => dataset.agent === focused)?.focus();
+      if (focused)
+        [...container.children].find(({ dataset }) => dataset.agent === focused)?.focus();
     }
   }
 
@@ -1398,25 +1436,30 @@
     bindComposerAddActions(container, input, visibleSubmit);
     const mic = container.querySelector('#sgComposerDictate');
     const voiceStatus = container.querySelector('#sgComposerVoiceStatus');
-    void import('./voice-input.js').then(({ VoiceInput }) => {
-      if (!mic.isConnected) return;
-      composerVoice = new VoiceInput(null, {
-        button: mic,
-        inputId: input.id,
-        autoSubmit: false,
-        onStateChange(state) {
-          voiceStatus.textContent =
-            state === 'listening' ? 'Listening…'
-            : state === 'idle' ? ''
-            : state === 'microphone-unavailable' ? 'Microphone unavailable'
-            : 'Dictation unavailable';
-        },
+    void import('./voice-input.js')
+      .then(({ VoiceInput }) => {
+        if (!mic.isConnected) return;
+        composerVoice = new VoiceInput(null, {
+          button: mic,
+          inputId: input.id,
+          autoSubmit: false,
+          onStateChange(state) {
+            voiceStatus.textContent =
+              state === 'listening'
+                ? 'Listening…'
+                : state === 'idle'
+                  ? ''
+                  : state === 'microphone-unavailable'
+                    ? 'Microphone unavailable'
+                    : 'Dictation unavailable';
+          },
+        });
+        mic.disabled = false;
+        composerVoice.init();
+      })
+      .catch(() => {
+        if (mic.isConnected) mic.title = 'Dictation could not be loaded';
       });
-      mic.disabled = false;
-      composerVoice.init();
-    }).catch(() => {
-      if (mic.isConnected) mic.title = 'Dictation could not be loaded';
-    });
     container
       .querySelector('#sgCardSuperboxBtn')
       ?.addEventListener('click', () => window.Superbox?.toggle());
@@ -1497,7 +1540,7 @@
     const sizeValue = document.getElementById('sgChatSizeValue');
     const sliderEvents = new AbortController();
     const stacked = matchMedia('(max-width: 960px)');
-    const key = () => stacked.matches ? panelSplitKeys.height : panelSplitKeys.width;
+    const key = () => (stacked.matches ? panelSplitKeys.height : panelSplitKeys.width);
     const min = 25;
     const max = 75;
     let share = 50;
@@ -1511,19 +1554,25 @@
       if (sizeValue) sizeValue.value = `${share}%`;
     };
     const save = () => {
-      try { localStorage.setItem(key(), String(share)); } catch {}
+      try {
+        localStorage.setItem(key(), String(share));
+      } catch {}
     };
     const restore = () => {
       divider.setAttribute('aria-orientation', stacked.matches ? 'horizontal' : 'vertical');
       if (slider) slider.labels[0].textContent = stacked.matches ? 'Chat height' : 'Chat width';
       let previous;
-      try { previous = Number(localStorage.getItem(key())); } catch {}
+      try {
+        previous = Number(localStorage.getItem(key()));
+      } catch {}
       resize(previous || 50);
     };
     divider.setAttribute('aria-valuemin', min);
     divider.setAttribute('aria-valuemax', max);
     restore();
-    slider?.addEventListener('input', () => resize(Number(slider.value)), { signal: sliderEvents.signal });
+    slider?.addEventListener('input', () => resize(Number(slider.value)), {
+      signal: sliderEvents.signal,
+    });
     slider?.addEventListener('change', save, { signal: sliderEvents.signal });
     divider.addEventListener('workspace-reset-split', () => resize(50));
     const resizeObserver = new ResizeObserver(() => {
@@ -1548,15 +1597,21 @@
     divider.addEventListener('pointermove', (event) => {
       if (!divider.hasPointerCapture(event.pointerId)) return;
       const box = layout.getBoundingClientRect();
-      resize(100 * (stacked.matches
-        ? (event.clientY - box.top) / box.height
-        : (event.clientX - box.left) / box.width));
+      resize(
+        100 *
+          (stacked.matches
+            ? (event.clientY - box.top) / box.height
+            : (event.clientX - box.left) / box.width),
+      );
     });
     divider.addEventListener('lostpointercapture', () => {
       layout.classList.remove('is-resizing');
       save();
     });
-    divider.addEventListener('dblclick', () => { resize(50); save(); });
+    divider.addEventListener('dblclick', () => {
+      resize(50);
+      save();
+    });
     divider.addEventListener('keydown', (event) => {
       if (event.key === (stacked.matches ? 'ArrowUp' : 'ArrowLeft')) resize(share - 5);
       else if (event.key === (stacked.matches ? 'ArrowDown' : 'ArrowRight')) resize(share + 5);
@@ -1592,9 +1647,12 @@
       expand.setAttribute('aria-pressed', String(expanded));
       expand.title = expanded ? 'Restore workspace pane' : 'Expand workspace pane';
       expand.setAttribute('aria-label', expand.title);
-      expand.querySelector('path').setAttribute('d', expanded
-        ? 'M20 10h-6V4m0 6 6-6M4 14h6v6m0-6-6 6'
-        : 'M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6');
+      expand
+        .querySelector('path')
+        .setAttribute(
+          'd',
+          expanded ? 'M20 10h-6V4m0 6 6-6M4 14h6v6m0-6-6 6' : 'M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6',
+        );
     });
 
     const tabs = Array.from(spacePane.querySelectorAll('.sg-space-nav-tab'));
@@ -1606,6 +1664,25 @@
     const browserDock = spacePane.querySelector('#sgBrowserDock');
     const spaceTabKey = 'sis-workspace-space-tab';
     const savedTabs = ['activity', 'files', 'memory', 'team'];
+
+    const placeSpaceThumb = (immediate = false) => {
+      const bar = spacePane.querySelector('.sg-space-nav-bar');
+      const active = bar?.querySelector('.sg-space-nav-tab.active');
+      if (!bar || !active) return;
+      let thumb = bar.querySelector('.sg-space-thumb');
+      if (!thumb) {
+        thumb = document.createElement('span');
+        thumb.className = 'sg-space-thumb';
+        thumb.setAttribute('aria-hidden', 'true');
+        bar.prepend(thumb);
+      }
+      const barBox = bar.getBoundingClientRect();
+      const tabBox = active.getBoundingClientRect();
+      if (immediate) thumb.style.transition = 'none';
+      thumb.style.width = `${tabBox.width}px`;
+      thumb.style.transform = `translateX(${tabBox.left - barBox.left + bar.scrollLeft}px)`;
+      if (immediate) requestAnimationFrame(() => { thumb.style.transition = ''; });
+    };
 
     const switchSpaceTab = (tabName) => {
       tabs.forEach((tab) => {
@@ -1619,6 +1696,7 @@
           panel.id === `sgPanel${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`;
         panel.classList.toggle('active', isActive);
       });
+      placeSpaceThumb();
       if (savedTabs.includes(tabName)) {
         try {
           localStorage.setItem(spaceTabKey, tabName);
@@ -1696,7 +1774,10 @@
     const activityList = spacePane.querySelector('#sgActivityTimelineList');
     const activityStatus = spacePane.querySelector('#sgActivityStatus');
     const activityRetry = spacePane.querySelector('#sgActivityRetry');
-    const activityDate = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+    const activityDate = new Intl.DateTimeFormat(undefined, {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    });
     const calendar = spacePane.querySelector('.sg-activity-calendar-layout');
     const calendarGrid = calendar.querySelector('.sg-activity-calendar-grid');
     const calendarScroll = calendar.querySelector('.sg-activity-calendar-scroll');
@@ -1735,7 +1816,9 @@
       if (calendar.hidden) dayStatus.textContent = 'Loading message activity…';
       try {
         const query = new URLSearchParams({ timeZone: zone || 'UTC' });
-        calendarRequest = fetch(`/api/activity/messages?${query}`, { signal: AbortSignal.timeout(20000) });
+        calendarRequest = fetch(`/api/activity/messages?${query}`, {
+          signal: AbortSignal.timeout(20000),
+        });
         const response = await calendarRequest;
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const { dailyCounts } = await response.json();
@@ -1773,7 +1856,9 @@
           button.type = 'button';
           button.className = 'sg-activity-day';
           button.dataset.date = key;
-          button.dataset.level = String(count >= 25 ? 4 : count >= 10 ? 3 : count >= 4 ? 2 : count ? 1 : 0);
+          button.dataset.level = String(
+            count >= 25 ? 4 : count >= 10 ? 3 : count >= 4 ? 2 : count ? 1 : 0,
+          );
           button.title = `${calendarDay.format(date)} · ${count.toLocaleString()} ${count === 1 ? 'message' : 'messages'}`;
           button.setAttribute('aria-pressed', 'false');
           button.tabIndex = -1;
@@ -1787,7 +1872,8 @@
       const scrollLeft = calendar.hidden ? null : calendarScroll.scrollLeft;
       calendarGrid.replaceChildren(weeks);
       calendar.hidden = false;
-      const selection = dayButtons.find((button) => button.dataset.date === selectedDay) || dayButtons.at(-1);
+      const selection =
+        dayButtons.find((button) => button.dataset.date === selectedDay) || dayButtons.at(-1);
       selectDay(selection);
       calendarScroll.scrollLeft = scrollLeft ?? calendarScroll.scrollWidth;
       if (active === selection.dataset.date) selection.focus({ preventScroll: true });
@@ -1820,8 +1906,13 @@
           open.className = 'sg-timeline-item';
           open.addEventListener('click', async () => {
             await window.loadWorkspaceConversation(id);
-            if (window.__activeWorkspaceConvId === id && window.matchMedia('(max-width: 960px)').matches) {
-              document.getElementById('sgActiveConversationCard')?.scrollIntoView({ block: 'start' });
+            if (
+              window.__activeWorkspaceConvId === id &&
+              window.matchMedia('(max-width: 960px)').matches
+            ) {
+              document
+                .getElementById('sgActiveConversationCard')
+                ?.scrollIntoView({ block: 'start' });
             }
           });
 
@@ -1859,14 +1950,18 @@
     async function loadTeamChat() {
       const root = spacePane.querySelector('#sgTeamChat');
       if (!root) return;
-      if (teamInitialized) { root?.dispatchEvent(new Event('team-refresh')); return; }
+      if (teamInitialized) {
+        root?.dispatchEvent(new Event('team-refresh'));
+        return;
+      }
       teamInitialized = true;
       try {
         const { mountTeamChat } = await import('./workspace-team-chat.js?v=team-recovery-1');
         mountTeamChat(root);
       } catch (error) {
         teamInitialized = false;
-        root.querySelector('.sg-team-status').textContent = 'Team chat could not load. Reopen this tab to retry.';
+        root.querySelector('.sg-team-status').textContent =
+          'Team chat could not load. Reopen this tab to retry.';
         console.warn('[SpacePane] Could not load team chat:', error);
       }
     }
@@ -1895,6 +1990,8 @@
       // Fall back to the Files tab.
     }
     switchSpaceTab(savedTabs.includes(savedTab) ? savedTab : 'files');
+    placeSpaceThumb(true);
+    window.addEventListener('resize', () => placeSpaceThumb(true));
   }
 
   function updateActiveSpeakerUI() {
@@ -1964,7 +2061,6 @@
   function setVoiceMascotAction(action) {
     currentMascotAction = action;
     document.getElementById('sgVoiceMascotFigure')?.setAttribute('data-mascot-state', action);
-
   }
 
   // ── 8. Voice Recognition ──
@@ -1990,9 +2086,11 @@
     setVoiceMascotAction(state === 'thinking' ? 'thinking' : 'idle');
   }
 
-  function showVoiceStatus(text) {
+  function showVoiceStatus(text, visible = false) {
     const transcript = document.getElementById('sgVoiceTranscript');
-    if (transcript) transcript.textContent = text;
+    if (!transcript) return;
+    transcript.textContent = visible ? text : '';
+    transcript.hidden = !visible || !text;
   }
 
   function startVoiceEngine() {
@@ -2019,7 +2117,13 @@
         showVoiceStatus('Speak naturally.');
       };
       recognition.onresult = (event) => {
-        if (voiceRecognition !== recognition || currentMode !== 'voice' || voiceRequest || voiceReply) return;
+        if (
+          voiceRecognition !== recognition ||
+          currentMode !== 'voice' ||
+          voiceRequest ||
+          voiceReply
+        )
+          return;
         let interim = '';
         const final = [];
         for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -2029,7 +2133,7 @@
         }
         const text = final.filter(Boolean).join(' ');
         if (text) void handleVoiceSubmission(text);
-        else if (interim) showVoiceStatus(interim);
+        else if (interim) showVoiceStatus(interim, true);
       };
       recognition.onerror = (event) => {
         if (voiceRecognition !== recognition) return;
@@ -2037,9 +2141,10 @@
           showVoiceStatus('No speech detected. Listening again…');
           return;
         }
-        const message = event.error === 'not-allowed'
-          ? 'Allow microphone access to use Voice.'
-          : 'Speech recognition stopped. Select the microphone to retry.';
+        const message =
+          event.error === 'not-allowed'
+            ? 'Allow microphone access to use Voice.'
+            : 'Speech recognition stopped. Select the microphone to retry.';
         voiceEnabled = false;
         stopVoiceEngine();
         setVoiceState('error', 'Microphone unavailable');
@@ -2050,7 +2155,8 @@
         voiceRecognition = null;
         isListening = false;
         updateVoiceMic();
-        if (voiceEnabled && currentMode === 'voice' && !voiceRequest && !voiceReply) startVoiceEngine();
+        if (voiceEnabled && currentMode === 'voice' && !voiceRequest && !voiceReply)
+          startVoiceEngine();
       };
       setVoiceState('starting', 'Connecting microphone');
       showVoiceStatus('Allow microphone access if prompted.');
@@ -2095,7 +2201,7 @@
     voiceRequest = request;
     stopVoiceEngine();
     setVoiceState('thinking', 'Thinking');
-    showVoiceStatus(text);
+    showVoiceStatus(text, true);
     const requestedAgentId = AGENTS.find((agent) => agent.id === selectedAgentId)?.serverId;
 
     try {
@@ -2103,7 +2209,11 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: request.controller.signal,
-        body: JSON.stringify({ query: text, agentId: requestedAgentId || undefined, conversationId: activeConvId }),
+        body: JSON.stringify({
+          query: text,
+          agentId: requestedAgentId || undefined,
+          conversationId: activeConvId,
+        }),
       });
       const data = await res.json();
       if (!res.ok || data.success === false || data.error)
@@ -2116,19 +2226,24 @@
         await window.loadWorkspaceConversation?.(activeConvId);
         return;
       }
-      showVoiceStatus(reply);
+      showVoiceStatus('');
       setVoiceState('speaking', 'Speaking');
-      const utterance = speakReply(reply, data.primaryAgent?.id || requestedAgentId || 'agent-supergence', 1.05, (error) => {
-        if (voiceReply !== utterance) return;
-        voiceReply = null;
-        if (error) {
-          voiceEnabled = false;
-          updateVoiceMic();
-          setVoiceState('error', 'Spoken audio unavailable');
-          showVoiceStatus(`${reply} (Spoken audio unavailable. Select the microphone to continue.)`);
-        } else if (voiceEnabled && currentMode === 'voice') startVoiceEngine();
-        else setVoiceState('paused', 'Microphone paused');
-      });
+      const utterance = speakReply(
+        reply,
+        data.primaryAgent?.id || requestedAgentId || 'agent-supergence',
+        1.05,
+        (error) => {
+          if (voiceReply !== utterance) return;
+          voiceReply = null;
+          if (error) {
+            voiceEnabled = false;
+            updateVoiceMic();
+            setVoiceState('error', 'Spoken audio unavailable');
+            showVoiceStatus('');
+          } else if (voiceEnabled && currentMode === 'voice') startVoiceEngine();
+          else setVoiceState('paused', 'Microphone paused');
+        },
+      );
       voiceRequest = null;
       voiceReply = utterance || null;
       if (!utterance) {
@@ -2276,7 +2391,10 @@
       if (agentActivity.get(detail?.agentId) !== 'Working') return;
       const tool = detail.displayName || detail.tool;
       if (!tool) return;
-      agentTools.set(detail.agentId, detail.phase === 'call' ? `Running ${tool}` : `Reviewing ${tool} results`);
+      agentTools.set(
+        detail.agentId,
+        detail.phase === 'call' ? `Running ${tool}` : `Reviewing ${tool} results`,
+      );
       syncAgentPresence();
     });
     document.addEventListener('keydown', (event) => {
@@ -2284,7 +2402,8 @@
     });
     toggleConversationsDrawer(false);
 
-    const stream = document.getElementById('chatTurnsStream') || window.getOrCreateChatTurnsStream?.();
+    const stream =
+      document.getElementById('chatTurnsStream') || window.getOrCreateChatTurnsStream?.();
     if (!stream) return;
 
     try {
@@ -2335,7 +2454,9 @@
       try {
         for (const key of Object.values(panelSplitKeys)) localStorage.removeItem(key);
       } catch {}
-      document.querySelector('.sg-panel-divider')?.dispatchEvent(new Event('workspace-reset-split'));
+      document
+        .querySelector('.sg-panel-divider')
+        ?.dispatchEvent(new Event('workspace-reset-split'));
     },
     openAddAgentModal,
     closeAddAgentModal,

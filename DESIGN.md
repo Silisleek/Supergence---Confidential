@@ -24,62 +24,62 @@
 ```css
 :root {
   /* Canvas — deepest layer */
-  --sg-void:        #050608;   /* Deep obsidian void, neutral pitch black */
-  --sg-page:        #0a0c10;   /* App background */
+  --sg-void: #050608; /* Deep obsidian void, neutral pitch black */
+  --sg-page: #0a0c10; /* App background */
 
   /* Surfaces — elevated layers */
-  --sg-surface-1:   #0f1117;   /* Primary cards, panels */
-  --sg-surface-2:   #14171e;   /* Elevated cards, modals */
-  --sg-surface-3:   #1a1e27;   /* Highest elevation (tooltips, dropdowns) */
+  --sg-surface-1: #0f1117; /* Primary cards, panels */
+  --sg-surface-2: #14171e; /* Elevated cards, modals */
+  --sg-surface-3: #1a1e27; /* Highest elevation (tooltips, dropdowns) */
 
   /* Borders & Dividers */
-  --sg-border:      rgba(255, 255, 255, 0.08);   /* Standard hairline */
+  --sg-border: rgba(255, 255, 255, 0.08); /* Standard hairline */
   --sg-border-strong: rgba(255, 255, 255, 0.14); /* Active/focused borders */
-  --sg-divider:     rgba(255, 255, 255, 0.06);   /* Subtle separators */
+  --sg-divider: rgba(255, 255, 255, 0.06); /* Subtle separators */
 
   /* Text */
-  --sg-text:        #f4f4f5;   /* Primary — WCAG AA > 12:1 on void */
-  --sg-text-dim:    #94a3b8;   /* Secondary — > 5:1 contrast */
-  --sg-text-muted:  #64748b;   /* Tertiary — labels, placeholders */
-  --sg-text-inverse:#050608;   /* On accent surfaces */
+  --sg-text: #f4f4f5; /* Primary — WCAG AA > 12:1 on void */
+  --sg-text-dim: #94a3b8; /* Secondary — > 5:1 contrast */
+  --sg-text-muted: #64748b; /* Tertiary — labels, placeholders */
+  --sg-text-inverse: #050608; /* On accent surfaces */
 
   /* Accent — ONE purposeful color: Cyan/Teal */
-  --sg-accent:      #06b6d4;   /* Primary accent — cyan-500 */
-  --sg-accent-hover:#0891b2;   /* Hover state */
+  --sg-accent: #06b6d4; /* Primary accent — cyan-500 */
+  --sg-accent-hover: #0891b2; /* Hover state */
   --sg-accent-soft: rgba(6, 182, 212, 0.12); /* Backgrounds, badges */
   --sg-accent-glow: rgba(6, 182, 212, 0.18); /* Focus rings, subtle glows */
 
   /* Semantic — derived from accent, not new hues */
-  --sg-success:     #10b981;   /* Emerald — only for success states */
-  --sg-warning:     #f59e0b;   /* Amber — only for warnings */
-  --sg-error:       #ef4444;   /* Crimson — only for errors */
+  --sg-success: #10b981; /* Emerald — only for success states */
+  --sg-warning: #f59e0b; /* Amber — only for warnings */
+  --sg-error: #ef4444; /* Crimson — only for errors */
 
   /* Typography */
-  --sg-font-ui:     'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --sg-font-display:'Instrument Serif', Georgia, serif;
-  --sg-font-mono:   'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  --sg-font-ui: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sg-font-display: 'Instrument Serif', Georgia, serif;
+  --sg-font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
 
   /* Motion */
-  --sg-ease:        cubic-bezier(0.16, 1, 0.3, 1);
-  --sg-ease-out:    cubic-bezier(0.33, 1, 0.68, 1);
+  --sg-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sg-ease-out: cubic-bezier(0.33, 1, 0.68, 1);
   --sg-duration-fast: 120ms;
   --sg-duration-normal: 180ms;
   --sg-duration-slow: 240ms;
 
   /* Layout */
-  --sg-rail-width:  64px;
+  --sg-rail-width: 64px;
   --sg-sidebar-width: 280px;
   --sg-composer-max-h: 140px;
-  --sg-radius-sm:   6px;
-  --sg-radius-md:   10px;
-  --sg-radius-lg:   14px;
+  --sg-radius-sm: 6px;
+  --sg-radius-md: 10px;
+  --sg-radius-lg: 14px;
   --sg-radius-full: 999px;
 
   /* Shadows — elevation only, never decorative */
-  --sg-shadow-sm:   0 1px 3px rgba(0, 0, 0, 0.4);
-  --sg-shadow-md:   0 4px 12px rgba(0, 0, 0, 0.45);
-  --sg-shadow-lg:   0 12px 32px rgba(0, 0, 0, 0.5);
-  --sg-shadow-xl:   0 20px 48px rgba(0, 0, 0, 0.55);
+  --sg-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --sg-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --sg-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --sg-shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.55);
 }
 ```
 
@@ -87,37 +87,37 @@
 
 ```css
 /* Warm variant — coffee tones, same structure */
-[data-theme="warm"] {
-  --sg-void:        #0d0a08;
-  --sg-page:        #13100d;
-  --sg-surface-1:   #1a1511;
-  --sg-surface-2:   #221c16;
-  --sg-surface-3:   #2a231b;
-  --sg-border:      rgba(251, 146, 60, 0.14);
+[data-theme='warm'] {
+  --sg-void: #0d0a08;
+  --sg-page: #13100d;
+  --sg-surface-1: #1a1511;
+  --sg-surface-2: #221c16;
+  --sg-surface-3: #2a231b;
+  --sg-border: rgba(251, 146, 60, 0.14);
   --sg-border-strong: rgba(251, 146, 60, 0.22);
-  --sg-text:        #fef7f2;
-  --sg-text-dim:    #c9b8a8;
-  --sg-text-muted:  #9a8a7a;
-  --sg-accent:      #fb923c;
-  --sg-accent-hover:#f97316;
+  --sg-text: #fef7f2;
+  --sg-text-dim: #c9b8a8;
+  --sg-text-muted: #9a8a7a;
+  --sg-accent: #fb923c;
+  --sg-accent-hover: #f97316;
   --sg-accent-soft: rgba(251, 146, 60, 0.12);
   --sg-accent-glow: rgba(251, 146, 60, 0.18);
 }
 
 /* Midnight variant — deeper blue undertones */
-[data-theme="midnight"] {
-  --sg-void:        #06060c;
-  --sg-page:        #0b0b14;
-  --sg-surface-1:   #11111d;
-  --sg-surface-2:   #181828;
-  --sg-surface-3:   #1f1f32;
-  --sg-border:      rgba(139, 92, 246, 0.14);
+[data-theme='midnight'] {
+  --sg-void: #06060c;
+  --sg-page: #0b0b14;
+  --sg-surface-1: #11111d;
+  --sg-surface-2: #181828;
+  --sg-surface-3: #1f1f32;
+  --sg-border: rgba(139, 92, 246, 0.14);
   --sg-border-strong: rgba(139, 92, 246, 0.22);
-  --sg-text:        #f8f6fc;
-  --sg-text-dim:    #c8c2d9;
-  --sg-text-muted:  #8b82a3;
-  --sg-accent:      #a78bfa;
-  --sg-accent-hover:#8b5cf6;
+  --sg-text: #f8f6fc;
+  --sg-text-dim: #c8c2d9;
+  --sg-text-muted: #8b82a3;
+  --sg-accent: #a78bfa;
+  --sg-accent-hover: #8b5cf6;
   --sg-accent-soft: rgba(167, 139, 250, 0.12);
   --sg-accent-glow: rgba(167, 139, 250, 0.18);
 }
@@ -130,32 +130,32 @@
 ```css
 :root {
   /* Display — Instrument Serif, editorial moments only */
-  --sg-display-xl:  clamp(2.5rem, 4vw + 1rem, 4rem) / 1.1 var(--sg-font-display);
-  --sg-display-lg:  clamp(1.75rem, 2.5vw + 1rem, 2.5rem) / 1.15 var(--sg-font-display);
-  --sg-display-md:  clamp(1.375rem, 1.5vw + 1rem, 1.75rem) / 1.2 var(--sg-font-display);
+  --sg-display-xl: clamp(2.5rem, 4vw + 1rem, 4rem) / 1.1 var(--sg-font-display);
+  --sg-display-lg: clamp(1.75rem, 2.5vw + 1rem, 2.5rem) / 1.15 var(--sg-font-display);
+  --sg-display-md: clamp(1.375rem, 1.5vw + 1rem, 1.75rem) / 1.2 var(--sg-font-display);
 
   /* UI — Manrope, all interface text */
-  --sg-heading-lg:  1.25rem / 1.3 var(--sg-font-ui);
-  --sg-heading-md:  1.125rem / 1.35 var(--sg-font-ui);
-  --sg-heading-sm:  1rem / 1.4 var(--sg-font-ui);
-  --sg-body-lg:     1rem / 1.6 var(--sg-font-ui);
-  --sg-body:        0.9375rem / 1.6 var(--sg-font-ui);
-  --sg-body-sm:     0.875rem / 1.55 var(--sg-font-ui);
-  --sg-caption:     0.8125rem / 1.5 var(--sg-font-ui);
-  --sg-micro:       0.75rem / 1.4 var(--sg-font-ui);
+  --sg-heading-lg: 1.25rem / 1.3 var(--sg-font-ui);
+  --sg-heading-md: 1.125rem / 1.35 var(--sg-font-ui);
+  --sg-heading-sm: 1rem / 1.4 var(--sg-font-ui);
+  --sg-body-lg: 1rem / 1.6 var(--sg-font-ui);
+  --sg-body: 0.9375rem / 1.6 var(--sg-font-ui);
+  --sg-body-sm: 0.875rem / 1.55 var(--sg-font-ui);
+  --sg-caption: 0.8125rem / 1.5 var(--sg-font-ui);
+  --sg-micro: 0.75rem / 1.4 var(--sg-font-ui);
 
   /* Mono — JetBrains Mono, code & telemetry */
-  --sg-mono-lg:     0.9375rem / 1.6 var(--sg-font-mono);
-  --sg-mono:        0.875rem / 1.6 var(--sg-font-mono);
-  --sg-mono-sm:     0.8125rem / 1.55 var(--sg-font-mono);
-  --sg-mono-xs:     0.75rem / 1.5 var(--sg-font-mono);
+  --sg-mono-lg: 0.9375rem / 1.6 var(--sg-font-mono);
+  --sg-mono: 0.875rem / 1.6 var(--sg-font-mono);
+  --sg-mono-sm: 0.8125rem / 1.55 var(--sg-font-mono);
+  --sg-mono-xs: 0.75rem / 1.5 var(--sg-font-mono);
 
   /* Weights */
-  --sg-wt-light:    300;
-  --sg-wt-regular:  400;
-  --sg-wt-medium:   500;
+  --sg-wt-light: 300;
+  --sg-wt-regular: 400;
+  --sg-wt-medium: 500;
   --sg-wt-semibold: 600;
-  --sg-wt-bold:     700;
+  --sg-wt-bold: 700;
 }
 ```
 
@@ -210,15 +210,15 @@
 
 ## 5. Interaction Patterns
 
-| Interaction | Pattern | Motion |
-|-------------|---------|--------|
-| Rail hover | Width 64px → 200px, labels fade in | 160ms spring |
-| Sidebar collapse | Width 280px → 48px, content slides out | 180ms spring |
-| Composer focus | Height auto-grow, border accent | 140ms ease-out |
-| Tool call expand | Height auto, chevron rotate | 160ms spring |
-| Modal open | Scale 0.96→1 + fade | 180ms spring |
-| Tab switch | Cross-fade, indicator slide | 140ms ease-out |
-| Tooltip | Fade in/out, no motion | 100ms/80ms |
+| Interaction      | Pattern                                | Motion         |
+| ---------------- | -------------------------------------- | -------------- |
+| Rail hover       | Width 64px → 200px, labels fade in     | 160ms spring   |
+| Sidebar collapse | Width 280px → 48px, content slides out | 180ms spring   |
+| Composer focus   | Height auto-grow, border accent        | 140ms ease-out |
+| Tool call expand | Height auto, chevron rotate            | 160ms spring   |
+| Modal open       | Scale 0.96→1 + fade                    | 180ms spring   |
+| Tab switch       | Cross-fade, indicator slide            | 140ms ease-out |
+| Tooltip          | Fade in/out, no motion                 | 100ms/80ms     |
 
 ---
 

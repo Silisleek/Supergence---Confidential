@@ -1,0 +1,315 @@
+/* SUPERGENCE workspace chrome.
+   Direction: DESIGN.md (obsidian, one cyan accent, hairlines, no glass on chrome).
+   Reference: Linear's March 2026 refresh. Chrome recedes, content stays primary,
+   structure comes from surface steps and hairlines.
+   Springs from Motion 12 spring(visualDuration, bounce), bounce 0 because this is a workbench:
+   control spring(0.18, 0) -> 400ms linear(...)
+   panel  spring(0.22, 0) -> 450ms linear(...)
+   The sampled duration includes the settle. The motion is meant to read as 180ms and 220ms. */
+
+html:has(body.sis-workspace-ui.hud-liquid-glass-pure),
+body.sis-workspace-ui.hud-liquid-glass-pure {
+  --sg-void: #050608;
+  --sg-page: #050608;
+  --sg-workspace-fill: #050608;
+  --sg-material-page: #050608;
+  --sg-material-pane: #07080b;
+  --sg-surface-1: #07080b;
+  --sg-surface-2: #0c0e12;
+  --sg-surface-3: #12151a;
+  --sg-brown: #5c3a24;
+  --sg-brown-hover: #4a2e1c;
+  --sg-spring-control: 400ms linear(0, 0.2531, 0.5773, 0.7868, 0.8991, 0.9541, 0.9797, 0.9912, 0.9963, 0.9984, 0.9993, 1, 1);
+  --sg-spring-panel: 450ms linear(0, 0.1787, 0.4522, 0.668, 0.8096, 0.8947, 0.9432, 0.97, 0.9843, 0.9919, 0.9959, 0.9979, 0.999, 0.9995, 1);
+  background: #050608 !important;
+  color: #f4f4f5 !important;
+  font-family: 'Instrument Sans', 'DM Sans', 'Segoe UI', sans-serif !important;
+  caret-color: #5c3a24;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .supergence-workspace,
+body.sis-workspace-ui.hud-liquid-glass-pure .workspace-columns-viewport,
+body.sis-workspace-ui.hud-liquid-glass-pure .workspace-main-column,
+body.sis-workspace-ui.hud-liquid-glass-pure .chat-scroll-container,
+body.sis-workspace-ui.hud-liquid-glass-pure .chat-turns-stream,
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-card-messages,
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-voice-stage {
+  background: #050608 !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure ::selection {
+  background: rgba(92, 58, 36, 0.18);
+  color: #f4f4f5;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure :is(button, a, summary, label, [role='button'], [role='tab']) {
+  cursor: pointer;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure :is(button, a, summary):focus-visible {
+  outline: 2px solid #5c3a24 !important;
+  outline-offset: 2px !important;
+}
+
+/* Toolbar. Solid, short, no island glow. */
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-top-dynamic-island {
+  height: 48px;
+  padding: 0 12px;
+  background: #050608;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-wordmark {
+  margin-inline-start: 8px;
+  color: #f4f4f5;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure #sgTopDynamicIsland :is(.sg-island-btn, .sg-workspace-menu summary) {
+  color: #f4f4f5 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  transition:
+    background var(--sg-spring-control),
+    color var(--sg-spring-control),
+    transform var(--sg-spring-control) !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure
+  #sgTopDynamicIsland
+  :is(.sg-island-btn:hover, .sg-workspace-menu:is([open], :hover) summary) {
+  background: #12151a !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure #sgTopDynamicIsland :is(.sg-island-btn:active) {
+  transform: scale(0.97);
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure #sgTopDynamicIsland .sg-island-mode-switch {
+  background: #0c0e12 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-island-mode-switch::before {
+  background: #5c3a24;
+  transition: transform var(--sg-spring-control);
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure
+  #sgTopDynamicIsland
+  .sg-island-mode-switch
+  :is(.mode-chat-btn, .mode-voice-btn).active {
+  color: #ffffff !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-workspace-switch-track {
+  background: #12151a;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure #sgWorkspacePaneToggle:checked ~ .sg-workspace-switch-track {
+  background: #5c3a24;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure #sgWorkspacePaneToggle:checked ~ .sg-workspace-switch-track::before {
+  background: #07080b;
+}
+
+/* Agent dock. A tool row, not a glass pill of orbs. */
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-floating-agent-dock {
+  background: #0c0e12 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-dock-orb-item {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition:
+    background var(--sg-spring-control),
+    transform var(--sg-spring-control) !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-dock-orb-item:hover {
+  transform: none !important;
+  background: #12151a !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-dock-orb-item.active {
+  background: rgba(92, 58, 36, 0.12) !important;
+  border-color: rgba(92, 58, 36, 0.45) !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure :is(.sg-floating-agent-dock, .sg-chat-agent-picker, .sg-speaking-avatar) .sg-fluid-mascot :is(.sg-fluid-arm, .sg-fluid-arm1, .sg-fluid-arm2, .sg-fluid-arm3, .sg-fluid-fork) {
+  animation: none !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-neural-ribbon {
+  filter: none !important;
+}
+
+/* Conversation and workspace panes. Solid surfaces, 14px, no frost. */
+body.sis-workspace-ui.hud-liquid-glass-pure :is(.sg-conversation-container, .sg-dual-workspace-wrapper .sg-conversation-container, .sg-space-pane, .sg-dual-workspace-wrapper .sg-space-pane) {
+  background: #07080b !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 14px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  transition:
+    width var(--sg-spring-panel),
+    flex-basis var(--sg-spring-panel) !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-card-composer-capsule {
+  min-height: 48px !important;
+  border-radius: 12px !important;
+  background: #0c0e12 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-top-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition:
+    border-color var(--sg-spring-control),
+    background var(--sg-spring-control) !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-card-composer-capsule:focus-within {
+  border-color: #5c3a24 !important;
+  outline: 2px solid #5c3a24;
+  outline-offset: 2px;
+  box-shadow: none !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-capsule-input {
+  color: #f4f4f5 !important;
+  font-family: 'Instrument Sans', 'DM Sans', sans-serif !important;
+  font-size: 15px !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-capsule-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-composer-model-pill {
+  height: 32px !important;
+  border-radius: 8px !important;
+  background: #12151a !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #f4f4f5 !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-composer-circle-send {
+  border-radius: 8px !important;
+  background: #5c3a24 !important;
+  border-color: #5c3a24 !important;
+  color: #ffffff !important;
+  transition:
+    background var(--sg-spring-control),
+    transform var(--sg-spring-control) !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-composer-circle-send:hover {
+  background: #4a2e1c !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-composer-circle-send:active {
+  transform: scale(0.96);
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-floating-composer-card,
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-starter-chip,
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-composer-hint {
+  background: #0c0e12 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #f4f4f5 !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-cinematic-title {
+  font-family: 'Instrument Sans', sans-serif !important;
+  font-size: clamp(2rem, 4vw, 3.25rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+  text-shadow: none !important;
+}
+
+/* History drawer and side stage. */
+body.sis-workspace-ui.hud-liquid-glass-pure .workspace-conversations-sidebar {
+  background: #07080b !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: transform var(--sg-spring-panel) !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .workspace-side-browser-pane:not(.collapsed),
+body.sis-workspace-ui.hud-liquid-glass-pure .workspace-side-browser-pane.active {
+  background: #07080b !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 32px rgba(28, 22, 18, 0.12) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .workspace-drawer-backdrop {
+  background: rgba(5, 6, 8, 0.6) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure #sgTopDynamicIsland .sg-island-btn,
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-composer-model-pill,
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-composer-circle-send {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-composer-circle-send {
+  width: 28px !important;
+  flex-basis: 28px !important;
+  padding: 0 !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-card-composer-capsule {
+  --sg-composer-control-size: 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.sis-workspace-ui.hud-liquid-glass-pure :is(
+    .sg-island-btn,
+    .sg-island-mode-switch::before,
+    .sg-dock-orb-item,
+    .sg-conversation-container,
+    .sg-space-pane,
+    .sg-card-composer-capsule,
+    .sg-composer-circle-send,
+    .workspace-conversations-sidebar
+  ) {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

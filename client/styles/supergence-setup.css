@@ -1,0 +1,413 @@
+/* Setup dialog. Loaded last so the glass theme cannot paint it dark.
+   White sheet, a numbered rail, compact brown pills. */
+
+#sisOnboardingModal {
+  background: rgba(28, 22, 18, 0.35) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#sisOnboardingModal .sis-onboarding-card {
+  display: grid !important;
+  grid-template-columns: 156px minmax(0, 1fr);
+  column-gap: 36px;
+  align-items: start;
+  width: min(720px, calc(100vw - 32px));
+  max-width: 720px;
+  max-height: calc(100dvh - 48px);
+  padding: 22px 28px 18px !important;
+  background: #ffffff !important;
+  color: #1c1612 !important;
+  color-scheme: light;
+  border: 1px solid #e7e1db !important;
+  border-radius: 12px !important;
+  box-shadow: 0 16px 40px rgba(28, 22, 18, 0.14) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#sisOnboardingModal .sis-ob-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 18px;
+}
+
+#sisOnboardingModal .sis-ob-title {
+  margin: 0;
+  font-family: 'Instrument Sans', 'DM Sans', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0 !important;
+  color: #1c1612 !important;
+}
+
+#sisOnboardingModal .sis-ob-title em {
+  font-style: normal;
+  font-weight: 600;
+  color: #5c3a24;
+}
+
+#sisOnboardingModal #obClose {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #1c1612 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+#sisOnboardingModal .sis-ob-stepper {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  margin: 2px 0 0;
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+#sisOnboardingModal .sis-ob-step,
+#sisOnboardingModal .sis-ob-step.is-active,
+#sisOnboardingModal .sis-ob-step.is-done {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 0 !important;
+  margin: 0;
+  padding: 0 0 22px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #8d8078 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  text-align: left;
+}
+
+#sisOnboardingModal .sis-ob-step.is-active,
+#sisOnboardingModal .sis-ob-step.is-done {
+  color: #1c1612 !important;
+  font-weight: 600 !important;
+}
+
+#sisOnboardingModal .sis-ob-step::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 22px;
+  bottom: 0;
+  width: 1px;
+  background: #e4ddd6;
+}
+
+#sisOnboardingModal .sis-ob-step:last-child {
+  padding-bottom: 0 !important;
+}
+
+#sisOnboardingModal .sis-ob-step:last-child::before {
+  display: none;
+}
+
+#sisOnboardingModal .sis-ob-num {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border-radius: 50%;
+  background: #f1eeeb !important;
+  color: #6f6258 !important;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+#sisOnboardingModal .sis-ob-step.is-active .sis-ob-num,
+#sisOnboardingModal .sis-ob-step.is-done .sis-ob-num {
+  background: #5c3a24 !important;
+  color: #ffffff !important;
+}
+
+#sisOnboardingModal .sis-ob-step.is-done .sis-ob-num {
+  color: transparent !important;
+  font-size: 0;
+}
+
+#sisOnboardingModal .sis-ob-step.is-done .sis-ob-num::after {
+  content: '';
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+#sisOnboardingModal .sis-ob-panel.is-active {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+}
+
+#sisOnboardingModal .sis-ob-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0 0 20px;
+}
+
+#sisOnboardingModal .sis-ob-card,
+#sisOnboardingModal .sis-ob-card.is-selected,
+#sisOnboardingModal .sis-ob-sleek-box,
+#sisOnboardingModal .sis-ob-font-sample {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  align-items: center;
+  margin: 0;
+  padding: 11px 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid #ece7e2 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-align: left;
+  transform: none !important;
+}
+
+#sisOnboardingModal .sis-ob-card-top {
+  grid-column: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+#sisOnboardingModal .sis-ob-card-name {
+  color: #1c1612 !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#sisOnboardingModal .sis-ob-card.is-selected .sis-ob-card-name {
+  color: #5c3a24 !important;
+}
+
+#sisOnboardingModal .sis-ob-card-desc,
+#sisOnboardingModal .sis-ob-sleek-desc,
+#sisOnboardingModal .sis-ob-font-sample,
+#sisOnboardingModal .sis-ob-provider p,
+#sisOnboardingModal #obProviderStatus {
+  grid-column: 1;
+  margin: 0;
+  color: #6f6258 !important;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+#sisOnboardingModal .sis-ob-swatches {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+#sisOnboardingModal .sis-ob-swatch {
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(28, 22, 18, 0.12) !important;
+  box-shadow: none !important;
+}
+
+#sisOnboardingModal .sis-ob-card-tag {
+  color: #6f6258;
+  letter-spacing: 0.04em;
+}
+
+#sisOnboardingModal .sis-ob-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+#sisOnboardingModal .sis-ob-btn {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+#sisOnboardingModal .sis-ob-btn-primary,
+#sisOnboardingModal .sis-ob-btn-primary:hover,
+#sisOnboardingModal .sis-ob-btn-primary:active {
+  border: 1px solid rgb(0 0 0 / 35%) !important;
+  border-radius: 6px !important;
+  background: linear-gradient(to top, #5c3a24, rgb(139 90 58 / 85%)) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 25%),
+    0 4px 8px rgb(28 18 12 / 28%) !important;
+  text-shadow: 0 1px 0 #3a2416;
+  transition: filter 200ms ease !important;
+}
+
+#sisOnboardingModal .sis-ob-btn-primary:hover {
+  filter: brightness(1.1) !important;
+}
+
+#sisOnboardingModal .sis-ob-btn-primary:active {
+  filter: brightness(0.95) !important;
+}
+
+#sisOnboardingModal .sis-ob-btn-secondary,
+#sisOnboardingModal .sis-ob-btn-secondary:hover {
+  background: #f3f1ef !important;
+  color: #1c1612 !important;
+}
+
+#sisOnboardingModal .sis-ob-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#sisOnboardingModal .sis-ob-provider {
+  gap: 10px;
+  margin: 0 0 8px;
+}
+
+#sisOnboardingModal .sis-ob-provider label {
+  color: #1c1612;
+  font-size: 13px;
+}
+
+#sisOnboardingModal .sis-ob-provider input {
+  height: 34px;
+  background: #ffffff !important;
+  color: #1c1612 !important;
+  border: 1px solid #e0d9d3 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+#sisOnboardingModal .sis-ob-provider input:focus-visible {
+  outline: 2px solid #5c3a24;
+  outline-offset: 1px;
+}
+
+#sisOnboardingModal h3,
+#sisOnboardingModal .sis-ob-sleek-title {
+  margin: 0 0 6px;
+  color: #1c1612 !important;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#sisOnboardingModal .sis-ob-sleek-icon {
+  display: none;
+}
+
+#sgActiveConversationCard .sg-card-composer-capsule,
+#sgActiveConversationCard .sg-card-composer-capsule:focus-within {
+  min-height: 52px !important;
+  padding: 7px 9px !important;
+  border-radius: 22px !important;
+  background: linear-gradient(160deg, rgb(52 50 49 / 88%), rgb(28 27 26 / 94%)) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 8%),
+    inset 0 0 0 1px rgb(92 58 36 / 45%),
+    0 8px 18px rgb(0 0 0 / 28%) !important;
+  outline: none !important;
+}
+
+#sgActiveConversationCard .sg-card-composer-capsule::before {
+  inset: 4px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(160deg, rgb(40 38 37 / 90%), rgb(24 23 22 / 94%)) !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 6%),
+    inset 0 0 0 1px rgb(255 255 255 / 4%) !important;
+}
+
+#sgActiveConversationCard textarea.sg-capsule-input {
+  min-height: 24px !important;
+  font-size: 14px !important;
+}
+
+#sgActiveConversationCard textarea.sg-capsule-input::placeholder {
+  color: #9a928c !important;
+}
+
+#sgActiveConversationCard .sg-composer-context-button {
+  flex-basis: 30px !important;
+  width: 30px !important;
+  height: 30px !important;
+}
+
+#sgActiveConversationCard .sg-composer-circle-send {
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  border-radius: 12px !important;
+}
+
+#sgActiveConversationCard .sg-composer-circle-send svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+@media (max-width: 680px) {
+  #sisOnboardingModal .sis-onboarding-card {
+    grid-template-columns: 1fr;
+  }
+
+  #sisOnboardingModal .sis-ob-stepper,
+  #sisOnboardingModal .sis-ob-panel.is-active {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  #sisOnboardingModal .sis-ob-stepper {
+    flex-direction: row;
+    gap: 16px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+  }
+
+  #sisOnboardingModal .sis-ob-step,
+  #sisOnboardingModal .sis-ob-step.is-active,
+  #sisOnboardingModal .sis-ob-step.is-done {
+    width: auto;
+    padding: 0 !important;
+  }
+
+  #sisOnboardingModal .sis-ob-step::before {
+    display: none;
+  }
+}

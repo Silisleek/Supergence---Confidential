@@ -174,7 +174,7 @@
 
         <!-- Panel 3: AI Model & Gateway -->
         <section class="sis-ob-panel" id="obPanel3">
-          <h3>Connect a model provider</h3>
+          <h3>Connect a model</h3>
           <p class="sis-ob-sleek-desc">Configure your AI model endpoint (Ollama local, OpenRouter, OpenAI, or custom). Requests execute directly on your chosen provider.</p>
           <form id="obProviderForm" class="sis-ob-provider">
             <label>API endpoint<input id="obProviderURL" type="url" required placeholder="https://openrouter.ai/api/v1" autocomplete="off"></label>
@@ -384,6 +384,13 @@
               const pollData = await pollRes.json();
               if (pollData.status === 'complete') {
                 clearInterval(pollTimer);
+                if (pollData.token) {
+                  localStorage.setItem('sis_session_token', pollData.sessionToken || pollData.token);
+                  localStorage.setItem('sleek_token', pollData.token);
+                }
+                if (pollData.user?.sleekId) {
+                  localStorage.setItem('sis_sleek_id', pollData.user.sleekId);
+                }
                 if (statusMsg) statusMsg.className = 'sis-ob-status-msg is-success';
                 if (!pollData.user?.sleekId || pollData.user.supergenceActivated !== true)
                   throw new Error(
@@ -429,16 +436,29 @@
       .catch(() => {});
 
     const tour = [
-      ['Start a conversation', 'Write a request in the message box. Use New in the sidebar to start a separate conversation.'],
-      ['Choose a model', 'Use the model selector near the message box to switch configured providers. Return to AI Model in setup to configure and test a connection.'],
-      ['Add context and files', 'Use the plus button beside the message box to add files, notes, workspace content, or specialists to your request.'],
-      ['Find settings and help', 'Open Settings in the conversation sidebar to change your preferences. Choose Setup and tour there to revisit these steps.'],
+      [
+        'Start a conversation',
+        'Write a request in the message box. Use New in the sidebar to start a separate conversation.',
+      ],
+      [
+        'Choose a model',
+        'Use the model selector near the message box to switch configured providers. Return to AI Model in setup to configure and test a connection.',
+      ],
+      [
+        'Add context and files',
+        'Use the plus button beside the message box to add files, notes, workspace content, or specialists to your request.',
+      ],
+      [
+        'Find settings and help',
+        'Open Settings in the conversation sidebar to change your preferences. Choose Setup and tour there to revisit these steps.',
+      ],
     ];
     let tourIndex = 0;
     function renderTour() {
       document.getElementById('obTourTitle').textContent = tour[tourIndex][0];
       document.getElementById('obTourDescription').textContent = tour[tourIndex][1];
-      document.getElementById('obTourProgress').textContent = `Tour ${tourIndex + 1} of ${tour.length}`;
+      document.getElementById('obTourProgress').textContent =
+        `Tour ${tourIndex + 1} of ${tour.length}`;
       document.getElementById('obTourBack').disabled = tourIndex === 0;
       document.getElementById('obTourNext').disabled = tourIndex === tour.length - 1;
     }
@@ -480,11 +500,15 @@
     m.querySelector('#obClose').focus();
   };
 
-  // Keep available on demand, do not auto-intercept user interaction on load
+  // Auto-launch on first run when setup has not been completed
   window.addEventListener('DOMContentLoaded', () => {
     createModal();
     document.getElementById('sidebarSetupTour')?.addEventListener('click', () => {
       window.openSupergenceSetup(4);
     });
+    const hasCompleted = localStorage.getItem('sis_setup_completed');
+    if (hasCompleted !== 'true') {
+      window.openSupergenceSetup();
+    }
   });
 })();

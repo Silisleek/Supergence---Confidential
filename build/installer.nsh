@@ -10,9 +10,6 @@
   WriteRegStr HKCU "Software\Classes\Applications\Supergence.exe" "ApplicationCompany" "Supergence"
   WriteRegStr HKCU "Software\Classes\Applications\Supergence.exe\DefaultIcon" "" "$INSTDIR\Supergence.exe,0"
 
-  ; Register in Windows Run for automatic startup on boot
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "Supergence" '"$INSTDIR\Supergence.exe" --boot'
-
   ; Initialize AppData structure for persistent user cognitive data
   CreateDirectory "$APPDATA\Supergence"
   CreateDirectory "$APPDATA\Supergence\data"

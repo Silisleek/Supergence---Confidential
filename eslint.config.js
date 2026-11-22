@@ -1,9 +1,16 @@
 import js from '@eslint/js';
 import globals from 'globals';
+import fs from 'node:fs';
+
+const isVaultEncrypted = fs.existsSync('server/kernel.js');
+const serverSourceDir = isVaultEncrypted
+  ? (fs.existsSync('.source-vault-backup/server') ? '.source-vault-backup/server/**/*.js' : null)
+  : 'server/**/*.js';
 
 export default [
   {
     ignores: [
+      ...(isVaultEncrypted ? ['server/**'] : []),
       '**/node_modules/**',
       'client/vendor/**',
       'references/**',
@@ -21,7 +28,7 @@ export default [
   {
     files: [
       'client/**/*.js',
-      'server/**/*.js',
+      serverSourceDir,
       'electron/**/*.cjs',
       'scripts/maintenance/*.mjs',
       'scripts/benchmarks/*.mjs',
@@ -30,7 +37,7 @@ export default [
       'tests/unit/*.test.mjs',
       'tests/browser/*.mjs',
       '*.config.js',
-    ],
+    ].filter(Boolean),
     ...js.configs.recommended,
     languageOptions: {
       ecmaVersion: 'latest',

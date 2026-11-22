@@ -13,6 +13,8 @@ export class AutostartManager {
     this.rootDir = options.rootDir ? path.resolve(options.rootDir) : DEFAULT_ROOT_DIR;
     this.platform = options.platform || process.platform;
     this.execPath = options.execPath || process.execPath;
+    this.desktopExecutable =
+      options.desktopExecutable || process.env.SIS_AUTOSTART_EXECUTABLE || '';
     this.dataDir =
       options.dataDir ||
       (process.env.SIS_DATA_DIR
@@ -227,14 +229,17 @@ export class AutostartManager {
 
         // VBScript launcher: runs completely silently with zero flashing black CMD boxes
         const vbsPath = this.getWindowsVbsPath();
-        const safeNode = this.execPath.replace(/"/g, '""');
+        const safeNode = (this.desktopExecutable || this.execPath).replace(/"/g, '""');
         const safeScript = launcherScript.replace(/"/g, '""');
+        const launchCommand = this.desktopExecutable
+          ? `"""${safeNode}"" --boot"`
+          : `"""${safeNode}"" ""${safeScript}"" --boot"`;
         const vbsContent = [
           "' Supergence Autostart Launcher for Windows",
           "' Launches Supergence in background on user boot silently without console window popup",
           'On Error Resume Next',
           'Set WshShell = CreateObject("WScript.Shell")',
-          `WshShell.Run """${safeNode}"" ""${safeScript}"" --boot", 0, False`,
+          `WshShell.Run ${launchCommand}, 0, False`,
           'Set WshShell = Nothing',
           '',
         ].join('\r\n');
@@ -243,7 +248,12 @@ export class AutostartManager {
         createdPaths.push(vbsPath);
 
         // Older releases registered this Startup script a second time under HKCU Run.
-        if (/^wscript\.exe\s+"[^"]*\\Supergence-Autostart\.vbs"$/i.test(this.getWindowsRunCommand())) {
+        const runCommand = this.getWindowsRunCommand();
+        const desktopCommand = this.desktopExecutable && `"${this.desktopExecutable}" --boot`;
+        if (
+          /^wscript\.exe\s+"[^"]*\\Supergence-Autostart\.vbs"$/i.test(runCommand) ||
+          (desktopCommand && runCommand.toLowerCase() === desktopCommand.toLowerCase())
+        ) {
           this.removeWindowsRunEntry();
         }
       } else if (this.platform === 'darwin') {
@@ -443,6 +453,10 @@ export class AutostartManager {
     const config = this.readConfig();
     // If the user explicitly disabled autostart previously, respect their choice
     if (config && config.enabled === false) {
+      if (this.platform === 'win32' && this.desktopExecutable && this.getStatus().enabled) {
+        const result = this.disable();
+        if (!result.success) return result;
+      }
       return { autoEnrolled: false, reason: 'explicitly-disabled' };
     }
     // Otherwise, ensure autostart is active and paths are current

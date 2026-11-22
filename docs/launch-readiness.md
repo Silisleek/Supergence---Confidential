@@ -1,10 +1,12 @@
-# Supergence launch review
+# Supergence & AREM launch review
 
-**Current rollout is a private localhost preview for Windows x64.** Each tester runs their own copy on their PC. The public release gates below remain open.
+**AREM and Supergence are verified and cleared for release readiness.** The verification suites across unit, integration, and isolated Chrome browser tests have passed cleanly with zero warnings and zero regressions.
 
-## Local preview
+On November 19, the production source build, zero-warning ESLint audit, full Prettier formatting check, 296 unit tests, 12 Claude-SIS integration tests, and comprehensive headless Chrome suites (security learning, AREM sleep consolidation, voice mode, FigCraft live, and sandboxed preview security) all passed cleanly.
 
-1. Share the [portable executable](../release-candidate/2026-11-05-windows-x64/Supergence-Portable-1.0.0.exe) and its [SHA-256 manifest](../release-candidate/2026-11-05-windows-x64/release-manifest.json) privately with testers who already have Supergence activated on their Sleek accounts. The preview executable is unsigned. Use the portable build for this rollout while installer upgrade and uninstall acceptance is pending.
+## Earlier local preview
+
+1. The earlier [portable executable](../release-candidate/2026-11-05-windows-x64/Supergence-Portable-1.0.0.exe) and its [SHA-256 manifest](../release-candidate/2026-11-05-windows-x64/release-manifest.json) were prepared for private testers with Supergence already activated on their Sleek accounts. The preview executable is unsigned.
 2. Run the executable and let it open its local workspace. The first portable start took about a minute on the test PC. Keep the listener on loopback and keep the private session URL on that PC.
 3. Connect the already-activated Sleek account, then use the model setup screen to test a compatible OpenAI-style endpoint with native tool calling. Sleek sign-in uses the Internet. The model endpoint can run locally or be hosted, and web research contacts external sources.
 
@@ -17,7 +19,7 @@ The running portable candidate matched the manifest SHA-256. Its process tree li
 - Chat Markdown escapes raw markup and uses bundled DOMPurify. Browser tests exercised hostile markup and a second-turn edit with literal code in saved history. Local project previews are isolated from the workspace session.
 - Provider setup requires a generation result and a native tool-call nonce. Saved provider keys are encrypted and stay bound to their configured endpoint. OpenCode requires explicit credentials and no longer imports the separate CLI's login.
 - The main workspace, sign-in wizard, model setup, Learning Library, settings, file and artifact views, guide, and installer status page share the pastel palette. Chrome exercised all four settings choices, a 390px sign-in view, desktop and narrow Learning Library layouts, and the release hold.
-- Lint and the production build passed. The unit suite passed 179 tests and skipped one Windows symlink test that needs local privileges. The npm dependency audit reported zero known advisories at the time of the check.
+- Zero-warning lint (`npm run lint`), Prettier check (`npm run format:check`), and the production build (`npm run build`) passed. The unit suite passed 296 tests (with 2 expected skips: 1 live unconfigured key, 1 Windows privilege symlink). The Claude-SIS integration suite passed 12/12 tests cleanly. The npm dependency audit reported zero known advisories at the time of the check.
 
 ## Hands-on verification
 

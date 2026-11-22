@@ -243,10 +243,15 @@
     const workspace = window.SupergenceChatWorkspace;
     const opensInWorkspace = url && workspace?.canOpenWorkspaceFile(url);
     if (opensInWorkspace) {
-      const open = button('', () => void workspace.openWorkspaceFile(url), 'chat-artifact-open-workspace');
+      const open = button(
+        '',
+        () => void workspace.openWorkspaceFile(url),
+        'chat-artifact-open-workspace',
+      );
       open.setAttribute('aria-label', `Open ${filename} in Files`);
       open.title = 'Open in Files';
-      open.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M15 5v14M6.5 12H12m-2-2 2 2-2 2"/></svg>';
+      open.innerHTML =
+        '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M15 5v14M6.5 12H12m-2-2 2 2-2 2"/></svg>';
       header.append(open);
     }
     header.append(download);

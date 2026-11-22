@@ -1,0 +1,215 @@
+name: Release Multi-Platform Installers
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release version tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+      draft:
+        description: 'Publish as draft release'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows Installers
+    runs-on: windows-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Web Client Assets
+        run: npm run build
+
+      - name: Build Windows Executables (NSIS & Portable)
+        run: npx electron-builder --win nsis portable --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Upload Windows Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-installers
+          path: |
+            release/*.exe
+            release/*.blockmap
+          if-no-files-found: error
+
+  build-macos:
+    name: Build macOS Installers (Apple Silicon & Intel)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Web Client Assets
+        run: npm run build
+
+      - name: Build macOS Packages (DMG & ZIP for arm64 + x64)
+        run: npx electron-builder --mac dmg zip --x64 --arm64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Upload macOS Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-installers
+          path: |
+            release/*.dmg
+            release/*.zip
+            release/*.blockmap
+          if-no-files-found: error
+
+  build-linux:
+    name: Build Linux Installers (AppImage, DEB, tar.gz)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: 'npm'
+
+      - name: Install System Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libarchive-tools libfuse2
+
+      - name: Install Node Dependencies
+        run: npm ci
+
+      - name: Build Web Client Assets
+        run: npm run build
+
+      - name: Build Linux Binaries (AppImage, DEB, tar.gz)
+        run: npx electron-builder --linux AppImage deb tar.gz --x64 --publish never
+
+      - name: Upload Linux Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-installers
+          path: |
+            release/*.AppImage
+            release/*.deb
+            release/*.tar.gz
+          if-no-files-found: error
+
+  publish-release:
+    name: Publish to GitHub Releases
+    needs: [build-windows, build-macos, build-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Create Release Directory
+        run: mkdir -p dist-release
+
+      - name: Download Windows Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-installers
+          path: dist-release/
+
+      - name: Download macOS Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: macos-installers
+          path: dist-release/
+
+      - name: Download Linux Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-installers
+          path: dist-release/
+
+      - name: Generate Checksums (SHA-256)
+        working-directory: dist-release
+        run: |
+          sha256sum *.* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Determine Tag Name
+        id: vars
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tag=${{ github.event.inputs.tag }}" >> $GITHUB_OUTPUT
+            echo "draft=${{ github.event.inputs.draft }}" >> $GITHUB_OUTPUT
+          else
+            echo "tag=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+            echo "draft=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Create GitHub Release & Upload All Installers
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.vars.outputs.tag }}
+          name: Supergence ${{ steps.vars.outputs.tag }}
+          draft: ${{ steps.vars.outputs.draft == 'true' }}
+          prerelease: false
+          files: |
+            dist-release/*
+          body: |
+            ## Supergence ${{ steps.vars.outputs.tag }} — Beyond Ordinary Minds
+
+            Superintelligence System (SIS 1.0) & AREM Memory Operating Environment.
+
+            ### Download Installers by Operating System
+
+            | Platform | Installer | Architecture | Details |
+            | :--- | :--- | :--- | :--- |
+            | **Windows** | [Supergence-Setup-${{ steps.vars.outputs.tag }}.exe](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-Setup-${{ steps.vars.outputs.tag }}.exe) | x64 | Windows Setup with Start Menu & desktop integration |
+            | **Windows** | [Supergence-Portable-${{ steps.vars.outputs.tag }}.exe](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-Portable-${{ steps.vars.outputs.tag }}.exe) | x64 | Standalone portable executable (zero-install) |
+            | **macOS** | [Supergence-${{ steps.vars.outputs.tag }}-arm64.dmg](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-${{ steps.vars.outputs.tag }}-arm64.dmg) | Apple Silicon (M1/M2/M3/M4) | Native Apple Silicon disk image |
+            | **macOS** | [Supergence-${{ steps.vars.outputs.tag }}-x64.dmg](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-${{ steps.vars.outputs.tag }}-x64.dmg) | Intel | Intel Mac disk image |
+            | **macOS** | [Supergence-${{ steps.vars.outputs.tag }}-mac.zip](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-${{ steps.vars.outputs.tag }}-mac.zip) | Universal | Compressed Application Archive |
+            | **Linux** | [Supergence-${{ steps.vars.outputs.tag }}.AppImage](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-${{ steps.vars.outputs.tag }}.AppImage) | x64 | Universal Linux binary (Ubuntu, Fedora, Arch) |
+            | **Linux** | [supergence_${{ steps.vars.outputs.tag }}_amd64.deb](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/supergence_${{ steps.vars.outputs.tag }}_amd64.deb) | x64 | Debian / Ubuntu native package |
+            | **Linux** | [supergence-${{ steps.vars.outputs.tag }}.tar.gz](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/supergence-${{ steps.vars.outputs.tag }}.tar.gz) | x64 | Compressed tarball |
+
+            ---
+
+            ### Terminal Installation (Universal for Windows, macOS, Linux)
+
+            ```bash
+            npm install -g supergence
+            supergence
+            ```
+
+            Or run one-line bootstrap:
+            - **macOS / Linux**: `curl -fsSL https://raw.githubusercontent.com/${{ github.repository }}/main/scripts/install.sh | bash`
+            - **Windows**: `irm https://raw.githubusercontent.com/${{ github.repository }}/main/scripts/install.ps1 | iex`
+
+            ---
+
+            ### Verification & Checksums
+            All releases include SHA-256 cryptographic verification hashes in `SHA256SUMS.txt`.

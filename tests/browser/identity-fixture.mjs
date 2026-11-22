@@ -58,3 +58,22 @@ export async function startIdentityFixture() {
     close: () => new Promise((resolve) => server.close(resolve)),
   };
 }
+
+export async function authenticateFixture(context, origin, secret) {
+  const pairing = await context.request.get(`${origin}/__session?token=${secret}`, {
+    maxRedirects: 0,
+  });
+  if (pairing.status() !== 303) throw new Error('Could not pair test session.');
+  const start = await context.request.post(`${origin}/api/silisleek/auth`, { data: { origin } });
+  if (!start.ok()) throw new Error('Could not start fixture sign-in.');
+  const auth = await start.json();
+  const redirect = await fetch(auth.url, { redirect: 'manual' });
+  if (redirect.status !== 303) throw new Error('Fixture authorization failed.');
+  const callback = await fetch(redirect.headers.get('location'));
+  if (!callback.ok) throw new Error('Fixture callback failed.');
+  const claim = await context.request.post(`${origin}/api/silisleek/auth`, {
+    data: { state: auth.state },
+  });
+  if (!claim.ok() || (await claim.json()).status !== 'complete')
+    throw new Error('Fixture claim failed.');
+}

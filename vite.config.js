@@ -79,6 +79,7 @@ export default defineConfig(({ mode, command }) => {
           guide: fileURLToPath(new URL('./client/guide.html', import.meta.url)),
           silisleek: fileURLToPath(new URL('./client/silisleek.html', import.meta.url)),
           installer: fileURLToPath(new URL('./client/installer.html', import.meta.url)),
+          launch: fileURLToPath(new URL('./client/launch.html', import.meta.url)),
         },
         external: [
           'three',

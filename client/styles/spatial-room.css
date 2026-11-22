@@ -1,0 +1,354 @@
+.spatial-room {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: var(--sg-void);
+  color: var(--sg-text);
+  font-family: var(--sg-font-ui);
+}
+
+.spatial-room[hidden] {
+  display: none;
+}
+
+.spatial-room-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.spatial-room-canvas:active {
+  cursor: grabbing;
+}
+
+.spatial-room-canvas:focus-visible {
+  outline: 2px solid var(--sg-accent);
+  outline-offset: -4px;
+}
+
+.spatial-room-bar,
+.spatial-room-hint {
+  position: absolute;
+  left: 24px;
+  right: 380px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.spatial-room-bar {
+  top: 18px;
+}
+
+.spatial-room-hint {
+  bottom: 18px;
+  margin: 0;
+  color: var(--sg-text-dim);
+  font-size: 0.8125rem;
+}
+
+.spatial-room-title h2 {
+  margin: 0;
+  font-family: var(--sg-font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.spatial-room-title p {
+  margin: 4px 0 0;
+  color: var(--sg-text-dim);
+  font-size: 0.875rem;
+}
+
+.spatial-room-modes,
+.spatial-room-close,
+.spatial-room-action,
+.spatial-room-person,
+.spatial-room-seen-go,
+.spatial-room-mode {
+  pointer-events: auto;
+}
+
+.spatial-room-modes {
+  display: flex;
+  padding: 3px;
+  background: var(--sg-surface-2);
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius-md);
+  box-shadow: var(--sg-shadow-sm);
+}
+
+.spatial-room-mode,
+.spatial-room-close,
+.spatial-room-action,
+.spatial-room-seen-go {
+  border: 0;
+  background: transparent;
+  color: var(--sg-text);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.spatial-room-mode {
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: var(--sg-text-dim);
+}
+
+.spatial-room-mode.is-on {
+  background: var(--sg-accent);
+  color: var(--sg-text-inverse);
+}
+
+.spatial-room-close {
+  margin-left: auto;
+  padding: 8px 14px;
+  background: var(--sg-surface-2);
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius-md);
+  box-shadow: var(--sg-shadow-sm);
+}
+
+.spatial-room-close:hover,
+.spatial-room-action:hover,
+.spatial-room-person:hover,
+.spatial-room-seen-go:hover,
+.spatial-room-mode:hover {
+  background: var(--sg-surface-3);
+}
+
+.spatial-room-mode.is-on:hover {
+  background: var(--sg-accent-hover);
+}
+
+.spatial-room-dock {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  overflow: auto;
+  background: var(--sg-surface-1);
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius-lg);
+  box-shadow: var(--sg-shadow-lg);
+  scrollbar-color: var(--sg-border-strong) transparent;
+}
+
+.spatial-room-status {
+  margin: 0;
+  color: var(--sg-text-dim);
+  font-size: 0.875rem;
+}
+
+.spatial-room-block h3,
+.spatial-room-desk h4 {
+  margin: 0 0 8px;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.spatial-room-desk h4 {
+  margin-bottom: 2px;
+}
+
+.spatial-room-people,
+.spatial-room-desks,
+.spatial-room-log {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spatial-room-person {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 10px;
+  text-align: left;
+  background: var(--sg-surface-2);
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius-md);
+}
+
+.spatial-room-person.is-selected {
+  border-color: var(--sg-accent);
+  box-shadow: inset 0 0 0 1px var(--sg-accent);
+}
+
+.spatial-room-person-role,
+.spatial-room-person-place,
+.spatial-room-desk-detail,
+.spatial-room-desk-who,
+.spatial-room-empty,
+.spatial-room-place {
+  color: var(--sg-text-dim);
+  font-size: 0.8125rem;
+}
+
+.spatial-room-selected,
+.spatial-room-place,
+.spatial-room-desk-detail,
+.spatial-room-desk-who,
+.spatial-room-empty {
+  margin: 0 0 8px;
+}
+
+.spatial-room-seen {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.spatial-room-seen li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--sg-text-dim);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.spatial-room-seen-go,
+.spatial-room-action {
+  padding: 7px 10px;
+  background: var(--sg-surface-2);
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius-sm);
+}
+
+.spatial-room-action {
+  width: 100%;
+}
+
+.spatial-room-actions,
+.spatial-room-talk {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spatial-room-talk label,
+.spatial-room-desk label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--sg-text-dim);
+  font-size: 0.8125rem;
+}
+
+.spatial-room-check {
+  flex-direction: row;
+  align-items: center;
+  color: var(--sg-text);
+}
+
+.spatial-room-talk select,
+.spatial-room-talk textarea,
+.spatial-room-desk textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  color: var(--sg-text);
+  background: var(--sg-void);
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius-sm);
+  font: inherit;
+  font-size: 0.875rem;
+  caret-color: var(--sg-accent);
+}
+
+.spatial-room-talk textarea,
+.spatial-room-desk textarea {
+  resize: vertical;
+  min-height: 52px;
+}
+
+.spatial-room ::selection {
+  background: var(--sg-accent-soft);
+  color: var(--sg-text);
+}
+
+.spatial-room-action:disabled,
+.spatial-room-seen-go:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.spatial-room-log p {
+  margin: 0;
+  color: var(--sg-text-dim);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.spatial-room-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.spatial-room-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 2px 6px;
+  color: var(--sg-text);
+  background: color-mix(in srgb, var(--sg-surface-1) 88%, transparent);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.spatial-room-label.is-selected {
+  color: var(--sg-text-inverse);
+  background: var(--sg-accent);
+}
+
+.spatial-room button:focus-visible,
+.spatial-room select:focus-visible,
+.spatial-room textarea:focus-visible {
+  outline: 2px solid var(--sg-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 800px) {
+  .spatial-room-bar,
+  .spatial-room-hint {
+    right: 16px;
+    left: 16px;
+  }
+
+  .spatial-room-dock {
+    top: auto;
+    left: 12px;
+    width: auto;
+    max-height: 46vh;
+  }
+
+  .spatial-room-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spatial-room-label {
+    transition: none;
+  }
+}

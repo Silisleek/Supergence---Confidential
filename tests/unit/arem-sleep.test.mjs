@@ -186,7 +186,6 @@ test('older saved chats replay completed exchanges and exclude legacy failure re
   assert.equal((await run()).status, 'success');
 });
 
-
 test('automatic sleep is enabled by default and respects an explicit opt-out', () => {
   assert.equal(automaticSleepEnabled(''), true);
   assert.equal(automaticSleepEnabled('true'), true);
@@ -197,7 +196,14 @@ test('automatic sleep is enabled by default and respects an explicit opt-out', (
 test('sleep organizes reviewed notes, updates corrections, and removes invalidated files', async (t) => {
   const { engine, record, run, chats } = fixture(t, ({ evidence, retained, proposals }) => {
     if (proposals) return JSON.stringify(proposals.map(({ id }) => id));
-    return JSON.stringify(evidence.map(({ id, user }) => ({ sourceId: id, title: 'Time format', quote: user, supersedes: retained[0]?.id })));
+    return JSON.stringify(
+      evidence.map(({ id, user }) => ({
+        sourceId: id,
+        title: 'Time format',
+        quote: user,
+        supersedes: retained[0]?.id,
+      })),
+    );
   });
   record('decision', decision);
   assert.equal((await run()).organized, 'updated');
@@ -217,9 +223,11 @@ test('sleep organizes reviewed notes, updates corrections, and removes invalidat
 });
 
 test('sleep does not overwrite an unrelated file at its organized path', async (t) => {
-  const { engine, record, run } = fixture(t, ({ evidence, proposals }) => proposals
-    ? JSON.stringify(proposals.map(({ id }) => id))
-    : JSON.stringify([{ sourceId: evidence[0].id, title: 'Decision', quote: evidence[0].user }]));
+  const { engine, record, run } = fixture(t, ({ evidence, proposals }) =>
+    proposals
+      ? JSON.stringify(proposals.map(({ id }) => id))
+      : JSON.stringify([{ sourceId: evidence[0].id, title: 'Decision', quote: evidence[0].user }]),
+  );
   record('decision', decision);
   const filename = engine.organizedFile('project');
   fs.mkdirSync(path.dirname(filename), { recursive: true });

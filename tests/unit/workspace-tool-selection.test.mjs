@@ -113,5 +113,6 @@ test('ordinary tasks can use verified reusable tools and evidence-based learning
     'inspect_learning',
     'record_learning_experience',
     'retain_knowledge',
-  ]) assert.ok(names.includes(name), name);
+  ])
+    assert.ok(names.includes(name), name);
 });

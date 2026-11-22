@@ -123,7 +123,9 @@ export class VoiceInput {
       if (finalText) {
         const base = this._committedText ? `${this._committedText} ` : '';
         this._committedText = `${base}${finalText.trim()}`.trim();
-        target.value = this.autoSubmit ? this._committedText : `${this._committedText} ${interim}`.trim();
+        target.value = this.autoSubmit
+          ? this._committedText
+          : `${this._committedText} ${interim}`.trim();
         target.dispatchEvent(new Event('input'));
         if (this.autoSubmit) {
           const text = target.value.trim();

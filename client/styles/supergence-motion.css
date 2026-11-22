@@ -247,6 +247,9 @@ body[data-sg-page-hidden='true'] .guide-hero::before {
   letter-spacing: -0.01em;
   color: #e2e8f0;
 }
+.tasks-running-label .sg-word {
+  animation-duration: 0.55s;
+}
 
 .tasks-running-stop-btn {
   display: inline-flex;

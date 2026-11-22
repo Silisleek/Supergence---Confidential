@@ -39,8 +39,15 @@ test('native AREM create generates a retrievable ID without accepting invented I
   `;
   try {
     const result = spawnSync(process.execPath, ['--input-type=module', '-e', script], {
-      cwd: process.cwd(), timeout: 90000, encoding: 'utf8', windowsHide: true,
-      env: { ...process.env, SIS_DATA_DIR: directory, SIS_WORKSPACE_DIR: path.join(directory, 'workspace') },
+      cwd: process.cwd(),
+      timeout: 90000,
+      encoding: 'utf8',
+      windowsHide: true,
+      env: {
+        ...process.env,
+        SIS_DATA_DIR: directory,
+        SIS_WORKSPACE_DIR: path.join(directory, 'workspace'),
+      },
     });
     assert.equal(result.status, 0, result.stderr || result.error?.message);
   } finally {

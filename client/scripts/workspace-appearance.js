@@ -31,13 +31,20 @@ function loadPreferences() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
     return {
-      background: Object.hasOwn(WALLPAPERS, saved.background) ||
-        ['solid', 'custom'].includes(saved.background) ? saved.background : DEFAULTS.background,
-      backgroundColor: isColor(saved.backgroundColor) ? saved.backgroundColor : DEFAULTS.backgroundColor,
+      background:
+        Object.hasOwn(WALLPAPERS, saved.background) ||
+        ['solid', 'custom'].includes(saved.background)
+          ? saved.background
+          : DEFAULTS.background,
+      backgroundColor: isColor(saved.backgroundColor)
+        ? saved.backgroundColor
+        : DEFAULTS.backgroundColor,
       panelFinish: saved.panelFinish === 'glass' ? 'glass' : DEFAULTS.panelFinish,
       panelColor: isColor(saved.panelColor) ? saved.panelColor : DEFAULTS.panelColor,
-      panelOpacity: Number.isInteger(saved.panelOpacity) &&
-        saved.panelOpacity >= 25 && saved.panelOpacity <= 95 ? saved.panelOpacity : DEFAULTS.panelOpacity,
+      panelOpacity:
+        Number.isInteger(saved.panelOpacity) && saved.panelOpacity >= 25 && saved.panelOpacity <= 95
+          ? saved.panelOpacity
+          : DEFAULTS.panelOpacity,
     };
   } catch {
     return { ...DEFAULTS };
@@ -71,7 +78,9 @@ export function mountWorkspaceAppearance(root) {
       <div class="sw-field-group">
         <label class="sw-field-label" for="swBackground">Workspace background</label>
         <select id="swBackground" class="sw-select">
-          ${Object.entries(WALLPAPERS).map(([key, { label }]) => `<option value="${key}">${label}</option>`).join('')}
+          ${Object.entries(WALLPAPERS)
+            .map(([key, { label }]) => `<option value="${key}">${label}</option>`)
+            .join('')}
           <option value="custom">Custom wallpaper</option>
           <option value="solid">Solid color</option>
         </select>
@@ -126,7 +135,12 @@ export function mountWorkspaceAppearance(root) {
 
   function render() {
     const body = document.body;
-    const { background: source, panelFinish: finish, panelColor: tint, panelOpacity: opacity } = preferences;
+    const {
+      background: source,
+      panelFinish: finish,
+      panelColor: tint,
+      panelOpacity: opacity,
+    } = preferences;
     const solid = source === 'solid';
     const custom = source === 'custom';
     const image = custom ? customUrl || WALLPAPERS.cosmic.path : WALLPAPERS[source]?.path;
@@ -136,14 +150,18 @@ export function mountWorkspaceAppearance(root) {
     const backdrop = preferences.backgroundColor || (isColor(pageColor) ? pageColor : '#101012');
     const fill = tint || (isColor(paletteColor) ? paletteColor : '#151517');
 
-    body.style.setProperty('--sg-workspace-wallpaper', solid ? 'none' : image ? `url("${image}")` : '');
+    body.style.setProperty(
+      '--sg-workspace-wallpaper',
+      solid ? 'none' : image ? `url("${image}")` : '',
+    );
     body.style.setProperty('--sg-workspace-fill', solid ? preferences.backgroundColor || '' : '');
     body.style.setProperty('--sg-panel-tint', tint || '');
     body.style.setProperty('--sg-panel-opacity', `${opacity}%`);
     body.dataset.sgPanelFinish = finish;
-    body.toggleAttribute('data-sg-dark-panel-text', useDarkPanelText(
-      fill, finish === 'solid' ? 1 : opacity / 100, solid ? backdrop : '#15131a',
-    ));
+    body.toggleAttribute(
+      'data-sg-dark-panel-text',
+      useDarkPanelText(fill, finish === 'solid' ? 1 : opacity / 100, solid ? backdrop : '#15131a'),
+    );
 
     background.value = source;
     backgroundColor.value = backdrop;
@@ -170,10 +188,14 @@ export function mountWorkspaceAppearance(root) {
   }
 
   background.addEventListener('change', () => update({ background: background.value }));
-  backgroundColor.addEventListener('input', () => update({ backgroundColor: backgroundColor.value }));
+  backgroundColor.addEventListener('input', () =>
+    update({ backgroundColor: backgroundColor.value }),
+  );
   panelFinish.addEventListener('change', () => update({ panelFinish: panelFinish.value }));
   panelColor.addEventListener('input', () => update({ panelColor: panelColor.value }));
-  panelOpacity.addEventListener('input', () => update({ panelOpacity: Number(panelOpacity.value) }));
+  panelOpacity.addEventListener('input', () =>
+    update({ panelOpacity: Number(panelOpacity.value) }),
+  );
   get('PalettePanelColor').addEventListener('click', () => {
     update({ panelColor: null });
     panelColor.focus();
@@ -181,14 +203,17 @@ export function mountWorkspaceAppearance(root) {
   reset.addEventListener('click', () => update(DEFAULTS, 'Default appearance restored.'));
 
   render();
-  const restore = wallpaperFile().then((file) => {
-    if (!file) return;
-    customUrl = URL.createObjectURL(file);
-    customName = file.name;
-    render();
-  }).catch(() => {
-    if (preferences.background === 'custom') status.textContent = 'The saved wallpaper could not be opened.';
-  });
+  const restore = wallpaperFile()
+    .then((file) => {
+      if (!file) return;
+      customUrl = URL.createObjectURL(file);
+      customName = file.name;
+      render();
+    })
+    .catch(() => {
+      if (preferences.background === 'custom')
+        status.textContent = 'The saved wallpaper could not be opened.';
+    });
 
   fileInput.addEventListener('change', async () => {
     const [file] = fileInput.files;

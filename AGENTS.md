@@ -1,5 +1,7 @@
 # Developer & Team Agreements
 
+UI and taste have one source: `brand/`. Read `brand/README.md` before any visual change. Do not invent colors, type, motion, or components outside that folder. `DESIGN.md` loses when the two disagree. Spell UI is vendored at `brand/spell-ui`.
+
 This document outlines the core principles and engineering practices for anyone working on Supergence.
 
 ---

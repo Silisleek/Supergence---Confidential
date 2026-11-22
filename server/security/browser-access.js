@@ -1,14 +1,1 @@
-import { runtimeAccess } from '../services/runtimeAccess.js';
-
-export function assertBrowserEnabled(access = runtimeAccess) {
-  if (!access.settings.browser) throw new Error('Browser access is disabled in Access settings.');
-}
-
-export function browserAccessMiddleware(req, res, next) {
-  try {
-    assertBrowserEnabled();
-    next();
-  } catch (error) {
-    res.status(403).json({ success: false, error: error.message });
-  }
-}
+{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"18566b1e86011aa4fb6b7b85","tag":"6671099b87437d63b215cc9a1d29f266","data":"bff7689e1645c9ab1057a6e21d3b794d6e239eb558a97ae2d7bcef767b8f2139085f6f1dfe777d3502d39ccc50d7f31020a56b4d20a8bf7dc4254face5f1869832a31361809fb156bf18b15d4c0b9d75e9145adf9738c898684860ede2eac18279abefd4265c28f37a2df482b6419dae0ab08519dcc8278ad428fa9ec332aafe15d256d89aaf975432730b26a5e5fddc399a370a545badebba3d696c40300f727de28453187fc6b09ec7d1f54bf7e7b537012fe07f6684f5ead7b1c4ab108d9af5960ec6a53d6d948f64710c5885418535744df2de96402b2f6e962a8566818a0da7298898291531e69168e4f8c0ddf486b18b9dcaec6fe01242fae49573473b070a156bb7a74d9e9c11472263b9f35be90a9c0f651bd2ce9ff90cae3fed53ca0e0b9222535cc241cd315934239ab0663aced3372b21affb3c699c070d454f16eeae1efd3180c793749ef1b3c7f78075bb880999bd45f1c56730b84a3fd8751de6f16d98595270ff22cd042cae3d83711c00e5196c2dc65041193fd638fbd73040005a018cc03e35f47f5a4b2c7833c460f66570aadd6e72575c64bfb52fa10857fa2ffc27cdc831106d874d","t":1795247048761}

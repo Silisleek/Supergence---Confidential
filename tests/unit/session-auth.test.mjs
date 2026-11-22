@@ -25,6 +25,9 @@ test('HTTP and WebSocket require the same private session', async (t) => {
     await new Promise((resolve) => server.close(resolve));
   });
   const url = `http://127.0.0.1:${server.address().port}`;
+  const unpairedPage = await fetch(url, { headers: { accept: 'text/html' }, redirect: 'manual' });
+  assert.equal(unpairedPage.status, 401);
+  assert.equal(unpairedPage.headers.get('set-cookie'), null);
   assert.equal(
     (
       await fetch(`${url}/workspace/private.txt`, {

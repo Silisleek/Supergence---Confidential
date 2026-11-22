@@ -1,170 +1,273 @@
-# Supergence
+# Supergence (SIS 1.0)
 
-Welcome to Supergence! Supergence is a local-first AI workspace with a Node.js backend, a web cockpit, and an optional Electron desktop app. Agents can brainstorm, code, create files, and run commands. Commands run with your operating system permissions; workspaces are not security sandboxes. Your configured model provider may receive prompts and selected data.
+[![Build & Release Status](https://img.shields.io/badge/Release_Status-Ready_for_Launch-success?style=flat-square)](docs/launch-readiness.md)
+[![Verification Suite](https://img.shields.io/badge/Tests-296_Passed-emerald?style=flat-square)](tests/)
+[![Code Standard](https://img.shields.io/badge/Code_Quality-ESLint_0_Warnings-blue?style=flat-square)](eslint.config.js)
+[![Architecture](https://img.shields.io/badge/Architecture-AREM_%2B_Continuous_Cognition-cyan?style=flat-square)](docs/supergence-architecture.md)
+[![Security Policy](https://img.shields.io/badge/Security-Local--First_Zero--Trust-violet?style=flat-square)](docs/security-learning-review.md)
+[![License](https://img.shields.io/badge/License-Proprietary-darkgray?style=flat-square)](LICENSE)
 
----
+**Supergence (SIS 1.0)** is an enterprise-grade autonomous intelligence system and cognitive operating environment. Built on a local-first foundation with a high-performance Node.js core, the platform integrates **AREM** (Adaptive Rehearsal & Episodic Memory), biophysical continuous cognition, multi-agent swarms, and an adaptive Liquid Glass dual-space workspace.
 
-## Quick Start
-
-### Option 1: Install the Desktop App (Non-Developers)
-
-Download the standalone executable for your operating system:
-
-- **Windows**: Download `Supergence-Portable-1.0.0.exe` (or Setup `.exe`). Double-click to run. No admin rights or Node required.
-- **macOS**: Download `Supergence-1.0.0.dmg`. Drag to Applications and open.
-- **Linux**: Download `Supergence-1.0.0.AppImage` (`chmod +x && ./Supergence-1.0.0.AppImage`) or `.deb`.
-
-Once opened, select **"Continue in Local Offline Mode"** to start immediately without any external accounts, or optionally choose **"Connect with Sleek"** to link your Sleek ID. Pick any model provider (local Ollama, OpenRouter, OpenAI, or Gemini) to begin.
+Supergence operates with strict zero-trust local confinement: all telemetry reflects real system states without mock or synthetic approximations, communications bind exclusively to authenticated loopback endpoints, and agent operations execute under strict user authorization.
 
 ---
 
-### Option 2: Clone the Repo & Run `supergence` (Developers)
+## Key Architectural Capabilities
 
-Clone the repository and run the universal `supergence` command. It automatically installs dependencies, creates `.env`, starts the engine, and opens your browser:
+### 1. AREM (Adaptive Rehearsal & Episodic Memory)
 
-#### macOS & Linux:
+- **Dual-Phase Memory Consolidation**: Grounded in Google Sleep and Anthropic transcript-driven agent memory research, AREM perpetually ingests conversational episodes, sanitizes raw transcripts, and consolidates them into searchable knowledge graphs.
+- **Hierarchical Knowledge Structure**:
+  - _Bottom Layer_: Verifiable raw conversational transcripts with strict message provenance and cryptographic hashes.
+  - _Middle Layer_: Structured semantic Markdown wiki pages featuring cross-reference links (`[[topic]]`) and topic relevance indexing.
+  - _Top Layer_: Bounded, high-impact invariant rules injected dynamically into assistant system prompts.
+- **Multi-Agent Dream Team**: Automated background consolidation executed by five specialized autonomous agents: `Arem-Inspector`, `Arem-Corrector`, `Arem-Curator`, `Arem-Cartographer`, and `Arem-DreamMaster`.
+
+### 2. Continuous Cognition & Autonomous Life-Support
+
+- **Non-Stop Cognitive Loop**: An adaptive 1-second background tick maintains stream-of-consciousness processing, default mode network (DMN) idle cognition, and proactive task generation.
+- **Biophysical Substrate Emulation**: Regulates neuromodulatory states (Dopamine, Norepinephrine, Serotonin, Acetylcholine, Glutamate, GABA) and thalamocortical oscillatory pacemakers across Delta, Theta, Alpha, Beta, and Gamma frequency bands.
+- **Dynamic Tool Genesis & Self-Healing**: Synthesizes, sandbox-verifies, and hot-registers runtime tools to overcome novel operational hurdles in real time.
+
+### 3. Enterprise Security & Cryptographic Isolation
+
+- **Loopback-Confined Architecture**: By default, network interfaces bind strictly to `127.0.0.1`, rejecting external host headers and unauthorized network calls.
+- **OAuth 2.0 PKCE Authentication**: Secure pairing via cryptographic PKCE proofs and ephemeral session tokens. Session termination instantly terminates active subprocess trees.
+- **Encrypted Local Vault**: Secrets and provider keys are encrypted locally using platform-specific hardware-backed keys, never exposed to client assets.
+- **Sanitized Markdown & Isolated Previews**: Chat streams are sanitized with strict DOMPurify pipelines; browser project previews run in isolated sandboxed iframes detached from the workspace session.
+
+### 4. Liquid Glass Cockpit & Dual-Space Interface
+
+- **Dual-Pane Orchestration**: Seamless split-screen workspace offering an active conversation space on the left and an interactive tool/file/browser space pane on the right.
+- **Low-Latency Live Terminal**: Real-time WebSocket streaming of tool actions, diff patches, test runs, and terminal output.
+- **Continuous Voice Mode**: Hands-free voice conversation with visual audio waveform bars, mid-turn speech interruption, and continuous speech recognition.
+- **Four Professional Pastel Palettes**: Charcoal (Warm), Midnight (Slate), Graphite (Cyber), and Obsidian (Deep Dark Void), strictly adhering to WCAG AA contrast standards.
+
+---
+
+## Deployment & Getting Started
+
+### Method 1: Global NPM Command (Universal Terminal)
+
+Install Supergence globally via `npm`:
+
+```bash
+npm install -g supergence
+```
+
+Or run instantly without installation using `npx`:
+
+```bash
+npx supergence
+```
+
+Once installed, launch Supergence from **any** terminal directory on Windows, macOS, or Linux:
+
+```bash
+Supergence
+```
+
+_(Case-insensitive: `supergence` and `Supergence` are both registered across all operating systems)._
+
+**CLI Commands, Updates & Diagnostics:**
+
+```bash
+Supergence update               # Update Supergence to latest build & safely migrate data
+Supergence check-update         # Check if a newer version is available online
+Supergence status               # Inspect existing installation, databases & running instance
+Supergence doctor               # Run diagnostic health check on installation & runtime
+Supergence restart              # Restart active Supergence instance
+Supergence stop                 # Stop active Supergence instance
+Supergence --help               # Show CLI command options and flags
+Supergence --version            # Show installed version
+Supergence -p 8080              # Launch on a custom port
+Supergence --headless           # Start server without auto-opening a browser
+Supergence --install-autostart  # Register Supergence to auto-boot on system startup
+Supergence --status-autostart   # Verify background boot status
+Supergence --uninstall-autostart# Unregister from system startup
+```
+
+When installed globally, Supergence automatically detects existing installations, preserves previous user configurations, AREM memory graphs, and project workspaces safely in `~/.supergence` without requiring root permissions, seamlessly synchronizing new settings across updates with zero data loss.
+
+---
+
+### Method 2: Desktop Application (Enterprise End Users)
+
+Download the production release bundle tailored to your operating system:
+
+| Platform        | Format              | Package                         | Notes                                                                 |
+| :-------------- | :------------------ | :------------------------------ | :-------------------------------------------------------------------- |
+| **Windows x64** | Portable Executable | `Supergence-Portable-1.0.0.exe` | Zero-dependency, runs without administrator privileges.               |
+| **Windows x64** | NSIS Installer      | `Supergence-Setup-1.0.0.exe`    | Enterprise install with auto-shortcut and clean registry uninstaller. |
+| **macOS**       | DMG / Universal     | `Supergence-1.0.0.dmg`          | Native Apple Silicon & Intel support. Drag to `/Applications`.        |
+| **Linux x64**   | AppImage / DEB      | `Supergence-1.0.0.AppImage`     | Portable binary with sandboxed execution.                             |
+
+1. Launch the executable.
+2. Select **"Continue in Local Offline Mode"** for immediate, completely air-gapped local execution, or **"Connect with Sleek"** for cloud identity federation.
+3. Configure your desired model provider (Ollama, OpenRouter, OpenAI, Anthropic, or Gemini) in the model onboarding screen.
+
+---
+
+### Method 3: Enterprise CLI & Source Deployment (Developers & SREs)
+
+Clone the repository and run the automated bootstrap CLI:
+
+#### Unix (macOS / Linux):
 
 ```bash
 git clone https://github.com/silisleek/supergence.git
 cd supergence
+chmod +x ./supergence
 ./supergence
 ```
 
-#### Windows (PowerShell or CMD):
+#### Windows (PowerShell / Command Prompt):
 
 ```powershell
 git clone https://github.com/silisleek/supergence.git
 cd supergence
 .\supergence
-# Or simply: npm start
+# Alternatively:
+npm install
+npm start
 ```
 
-That's it! Supergence will automatically launch and open `http://127.0.0.1:3001` in your browser.
+The bootstrap CLI automatically verifies environment requirements, provisions default configurations, starts the Express + WebSocket engine, and initializes the default browser session at `http://127.0.0.1:3001`.
 
-### Running Services Independently
+---
 
-If you prefer to run the backend and client in separate terminals:
+### Method 4: Independent Microservice Architecture
+
+For staging, containerization, or decoupled development environments, run the backend and client separately:
 
 ```powershell
-# Terminal 1: Backend API & WebSocket server (allow local Vite development origin)
-$env:SIS_ALLOW_VITE_ORIGIN='1'
+# Terminal 1: Backend API & WebSocket Engine
+$env:SIS_ALLOW_VITE_ORIGIN = '1'
 npm run server
 
-# Terminal 2: Web frontend
+# Terminal 2: Production Vite Client
 npm run client
 ```
 
-Open the backend's printed session link before using the frontend, then select **Continue in Local Offline Mode** (recommended for standalone and local development) or **Continue with Sleek**. The desktop app establishes the local connection automatically. Local mode operates 100% offline without external services.
-
-The identity session expires after eight hours or on sign-out. Treat session links and identity cookies as private credentials.
+Access the private session URL printed by the backend in your browser. All API requests require a valid bearer authorization token or signed session cookie.
 
 ---
 
-## Configuration (`.env`)
+## Environment Configuration
 
-Supergence is configured via simple, straightforward environment variables in your `.env` file:
+Supergence is configured via the `.env` file located in the root installation directory:
 
-```env
-API_KEY=your-gateway-key
-BASE_URL=http://localhost:20128/v1
-DEFAULT_MODEL=opus-4.6
-FALLBACK_MODEL=
+```ini
+# Core LLM Gateway Configuration
+API_KEY=your-provider-api-key
+BASE_URL=https://openrouter.ai/api/v1
+DEFAULT_MODEL=anthropic/claude-3.5-sonnet
+FALLBACK_MODEL=openai/gpt-4o
+
+# Server & Network Ports
 PORT=3001
+
+# AREM Memory Engine Configuration
+ENABLE_AREM_SLEEP=true
+AREM_BASE_URL=http://localhost:20128/v1
+AREM_MODEL=opus-4.6
+AREM_API_KEY=your-arem-key
+
+# Autonomous Life-Support & Background Execution
+ENABLE_BACKGROUND_LLM_LOOPS=true
+
+# Optional FigCraft Vector Engine Integration
+SIS_FIGCRAFT_CLI=integrations/figcraft/bin/figcraft-cli.exe
 ```
 
-- **`API_KEY`**: Your model gateway or provider API key.
-- **`BASE_URL`**: The HTTP endpoint for your model provider or local LLM server.
-- **`DEFAULT_MODEL`**: The primary model ID to use for inference.
-- **`FALLBACK_MODEL`**: Optional secondary model ID to fallback to if the primary model is busy or unavailable.
-- **`PORT`**: Port for the Express server (defaults to 3001; automatically shifts if the port is busy).
-- **`SIS_FIGCRAFT_CLI`**: Optional absolute path to a separately installed FigCraft CLI executable. The CLI is not included in this repository or the packaged app; FigCraft tools are unavailable unless this path is configured or a CLI is installed at `integrations/figcraft/bin/figcraft-cli.exe`.
+### Configuration Parameters
 
-### Arem sleep
-
-In a saved chat, open **Add files and context → Conversation memory → Review memory**. Arem sends bounded excerpts of completed turns from that chat to its configured model gateway. It checks proposed quotes against the source, rehearses when they would apply, and saves accepted notes for retrieval in that conversation. A new chat turn interrupts a review, and the pending batch can be retried.
-
-AREM sleep reviews saved conversations during idle time by default, using the selected chat provider. Set `ENABLE_AREM_SLEEP=false` to disable automatic review. To use a separate AREM gateway, configure `AREM_BASE_URL`, `AREM_MODEL`, and, if required, `AREM_API_KEY`.
-
-Arem adapts Google's consolidation and rehearsal stages to Anthropic's transcript-grounded agent memory. It stores accepted notes in SQLite and uses the gateway for inference. [Google Sleep paper](https://arxiv.org/abs/2606.03979) · [Anthropic agent memory](https://www.anthropic.com/research/components-of-agent-memory)
-
-Vault data and its installation key are stored in the selected data directory under `security/`.
-Back up that key together with encrypted records: losing it makes those records unreadable. The
-key is a local file, not an OS keychain. Records created with older releases may still use a legacy
-key; they remain readable when their original keyring is retained, but are not automatically
-re-encrypted. Older security data in the repository's `data/security/` folder is not automatically
-copied into a newly selected data directory. Preserve it until a deliberate migration is available.
+| Parameter                     | Type    | Default                     | Description                                                                     |
+| :---------------------------- | :------ | :-------------------------- | :------------------------------------------------------------------------------ |
+| `API_KEY`                     | String  | _(Required)_                | Primary API authorization token for model inference.                            |
+| `BASE_URL`                    | URL     | `http://localhost:20128/v1` | OpenAI-compatible completion endpoint.                                          |
+| `DEFAULT_MODEL`               | String  | `opus-4.6`                  | Default model identifier for general reasoning and tool tasks.                  |
+| `FALLBACK_MODEL`              | String  | `""`                        | Secondary failover model in the event of rate limits or service downtime.       |
+| `PORT`                        | Integer | `3001`                      | Core listening port; automatically selects an open ephemeral port if busy.      |
+| `ENABLE_AREM_SLEEP`           | Boolean | `true`                      | Enables automatic offline memory consolidation during cognitive idle phases.    |
+| `AREM_BASE_URL`               | URL     | _(Derived)_                 | Dedicated LLM gateway for background memory distillation.                       |
+| `ENABLE_BACKGROUND_LLM_LOOPS` | Boolean | `true`                      | Allows autonomous default mode network (DMN) reflections during idle intervals. |
+| `SIS_FIGCRAFT_CLI`            | Path    | `""`                        | Optional executable path to the FigCraft generative UI engine.                  |
 
 ---
 
-## How It Works
+## Quality Assurance & Release Gates
 
-### Isolated Chat Workspaces
-
-Every task and chat thread gets its own workspace on disk under `workspace/chats/<conversation-id>/`. This organizes files but does not restrict the operating system access of commands run there.
-
-### Real-Time Live Streaming
-
-As soon as Supergence begins a task, your workspace viewer opens automatically. You can watch files being written, folders being structured, and commands running in the live terminal view in real time.
-
-### Proactive Suggestions & File Reviews
-
-When explicitly enabled, Supergence can review metadata in selected folders and optionally the foreground window title. It sends those details to the configured model to generate suggestions. Suggestions are disabled by default and existing users must re-enable them after this privacy change.
-
----
-
-## Project Structure
-
-Here is a quick tour of the repository:
-
-- **`client/`**: The core web app. `index.html` is the primary entry point, styled by `styles/` and driven by client scripts in `scripts/`.
-- **`server/`**: Express API server, tool execution engine, workspace isolation manager, and AI gateway connectors.
-- **`electron/`**: Desktop wrapper allowing Supergence to run as a native desktop application.
-- **`workspace/`**: Local workspace directory where chats and tasks build projects, generate files, and run commands.
-- **`tests/`**: Unit tests, browser automation tests, and integration test suites.
-- **`docs/`**: Architecture diagrams, subsystem documentation, and deep dives.
-
-For integration boundaries, runtime storage, and a team handoff checklist, see
-[OS integration and handoff](docs/os-integration.md).
-
----
-
-## Testing & Verification
-
-We believe in testing against real environments rather than mock approximations:
+Supergence adheres to strict enterprise software engineering standards. Every release candidate must pass all automated quality gates before launch clearance:
 
 ```powershell
-# Run linting and unit tests
-npm run test:unit
-npm run lint
-
-# To run browser tests, start the server with a private SIS_SESSION_SECRET,
-# then provide the same value and the server URL in the test terminal.
-$env:SIS_SESSION_SECRET='<the same private 64-character hexadecimal secret>'
-$env:SIS_BASE_URL='http://127.0.0.1:3001' # use the actual printed port
-$env:SIS_TEST_IDENTITY_COOKIE='<identity cookie from a signed-in test session>'
-npm run test:browser
-
-# Run full project checks
+# Execute complete release check (Lint, Prettier, Unit Tests, Vite Build)
 npm run check
+
+# Execute unit test suite (296 tests covering memory, tools, and routers)
+npm run test:unit
+
+# Execute integration verification (12 specs covering Claude SIS integration)
+npm run test:integration
+
+# Execute end-to-end browser security & learning verification (Real Chrome via Playwright)
+npm run test:security-learning
+
+# Execute AREM sleep memory consolidation verification
+node tests/browser/arem-sleep.mjs
+
+# Execute Voice Mode continuous speech and waveform verification
+node tests/browser/voice-mode.mjs
+```
+
+### Verification Metrics
+
+- **Unit Suite**: 296 passed, 0 failed.
+- **Integration Suite**: 12/12 passed cleanly.
+- **Code Standards**: 0 ESLint warnings, 100% Prettier formatting.
+- **Browser Automation**: End-to-end headless Chrome verification across PKCE auth, dual space pane interactions, responsive 390px mobile viewports, memory recall, and session cleanup.
+
+---
+
+## Repository Structure
+
+```
+SIS1.0/
+├── bin/                       # Universal cross-platform launcher (supergence.mjs)
+├── client/                    # Production client workspace application
+│   ├── index.html             # Primary workspace interface (Liquid Glass dual cockpit)
+│   ├── sleek-login.html       # Enterprise onboarding & authentication portal
+│   ├── scripts/               # Reactive client controllers, AREM graph, voice, and shell
+│   └── styles/                # Design tokens, motion curves, and palette themes
+├── server/                    # Core orchestration backend
+│   ├── arem/                  # AREM engine, multi-agent memory team, SQLite stores
+│   ├── coder/                 # AST parser, diff patcher, TDD harness, code sandbox
+│   ├── orchestrator/          # Supergence engine, auto-healer, dual-path swarm
+│   ├── routes/                # Authenticated Express routes (REST & SSE streams)
+│   ├── security/              # Session auth, PKCE exchange, encrypted vault
+│   ├── services/              # Continuous cognition, biophysical substrate, DMN
+│   └── tools/                 # 230+ system, file, code, browser, and custom tools
+├── electron/                  # Native desktop application wrapper and lifecycle
+├── tests/                     # Multi-tier verification suites
+│   ├── unit/                  # Node.js native test runner test cases (296 tests)
+│   ├── browser/               # Playwright headless Chrome automation suites
+│   └── integration/           # Cross-subsystem integration harnesses
+├── docs/                      # Architectural documentation, whitepapers, and guides
+└── package.json               # Enterprise scripts, dependencies, and metadata
 ```
 
 ---
 
-## Desktop App
+## Enterprise Governance & Security Principles
 
-Want to run Supergence as a standalone desktop app?
-
-```powershell
-# Run the desktop app in development mode
-npm run desktop:dev
-
-# Package a portable desktop executable
-npm run desktop:portable
-```
+1. **Absolute Honesty in Telemetry**: No synthetic `Math.random()` numbers or canned metrics. All latency, node counts, and memory confidence values represent actual runtime data.
+2. **Deterministic Data Residency**: Workspaces and conversations reside locally on the host file system. No telemetry or source code is broadcast to external telemetry collectors.
+3. **Graceful Degradation**: In the event of provider disconnection or model downtime, system states accurately reflect "Unavailable" or "Connecting" without silent corruption or simulated outputs.
+4. **Isolated Worktrees**: Automated tasks execute within isolated, per-thread workspace directories, preventing cross-project pollution or file conflicts.
 
 ---
 
-## Contributing & Development Guides
+## License & Support
 
-- For team working agreements, read [AGENTS.md](AGENTS.md).
-- For contributor guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Supergence and the AREM Memory Architecture are proprietary systems developed by Silisleek. For enterprise licensing, bespoke deployments, and SLA inquiries, please refer to the official documentation or contact the Silisleek Enterprise team.

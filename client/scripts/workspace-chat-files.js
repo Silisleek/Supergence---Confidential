@@ -138,7 +138,9 @@
       }
     }
     if (!compact && fileViewTabs.contains(focused)) {
-      (fileViews[fileView].querySelector('button:not(:disabled)') || tabs.firstElementChild).focus();
+      (
+        fileViews[fileView].querySelector('button:not(:disabled)') || tabs.firstElementChild
+      ).focus();
     }
     requestAnimationFrame(() => editor?.resize());
   }).observe(filesView);
@@ -162,18 +164,25 @@
   const terminalHeader = make('header', 'cw-terminal-header');
   const terminalFeedback = make('span', 'cw-note cw-terminal-feedback');
   terminalFeedback.setAttribute('role', 'status');
-  const copyTerminal = useFileActionIcon(button('', async () => {
-    try {
-      await navigator.clipboard.writeText(commands.innerText);
-      terminalFeedback.textContent = 'Output copied.';
-    } catch {
-      terminalFeedback.textContent = 'Could not copy output.';
-    }
-  }), 'Copy');
+  const copyTerminal = useFileActionIcon(
+    button('', async () => {
+      try {
+        await navigator.clipboard.writeText(commands.innerText);
+        terminalFeedback.textContent = 'Output copied.';
+      } catch {
+        terminalFeedback.textContent = 'Could not copy output.';
+      }
+    }),
+    'Copy',
+  );
   copyTerminal.disabled = true;
   copyTerminal.setAttribute('aria-label', 'Copy terminal output');
   copyTerminal.title = 'Copy terminal output';
-  terminalHeader.append(make('strong', 'cw-terminal-title', 'Terminal'), terminalFeedback, copyTerminal);
+  terminalHeader.append(
+    make('strong', 'cw-terminal-title', 'Terminal'),
+    terminalFeedback,
+    copyTerminal,
+  );
   terminalView.append(terminalHeader, terminalNote, commands);
   panel.append(heading, tabs, filesView, terminalView, activityView, sharedView);
   tab('files');
@@ -310,7 +319,8 @@
         const note = make('p', 'cw-folder-note', message);
         if (folder.state === 'error') note.dataset.error = '';
         rows.append(note);
-        if (folder.state === 'error' && root) rows.append(button('Retry', () => void loadFolder(path)));
+        if (folder.state === 'error' && root)
+          rows.append(button('Retry', () => void loadFolder(path)));
         return;
       }
 
@@ -683,7 +693,9 @@
           if (doc.notice) doc.notice.textContent = 'Fullscreen unavailable';
         });
       });
-      actions.append(useFileActionIcon(expand, document.fullscreenElement === stage ? 'Reduce' : 'Expand'));
+      actions.append(
+        useFileActionIcon(expand, document.fullscreenElement === stage ? 'Reduce' : 'Expand'),
+      );
     }
     bar.append(modes, title, actions);
     preview.append(bar);
@@ -923,7 +935,13 @@
       const segments = url.pathname.split('/').slice(1).map(decodeURIComponent);
       if (segments[0] !== 'workspace' || segments[1] !== 'chats' || segments[2] !== id) return null;
       const path = segments.slice(3);
-      if (!path.length || path.some((segment) => !segment || segment === '.' || segment === '..' || /[\\/\0]/.test(segment))) return null;
+      if (
+        !path.length ||
+        path.some(
+          (segment) => !segment || segment === '.' || segment === '..' || /[\\/\0]/.test(segment),
+        )
+      )
+        return null;
       return path.join('/');
     } catch {
       return null;

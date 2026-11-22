@@ -2,13 +2,13 @@
 node_modules/
 .pnp/
 .pnp.js
+.source-vault-backup/
 
 # Build Outputs & Releases
 dist/
 build/*
 !build/installer.nsh
-release/
-release-new/
+release*/
 temp-extract/
 *.exe
 *.dmg

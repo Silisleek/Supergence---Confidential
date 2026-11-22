@@ -17,6 +17,7 @@
 
   const actions = {
     'creation-studio': () => window.openCreationStudio(),
+    room: () => window.SupergenceRoom?.toggle(),
     'focus-chat': () => input.focus(),
     conversations: () => window.toggleConversationsSidebar(),
     'new-chat': () => window.startNewWorkspaceThread(),
@@ -27,7 +28,8 @@
     features: () => window.toggleFiftyFeaturesModal(true),
     learning: () => (window.LearningPanel ? window.LearningPanel.show() : null),
     suggestions: () => document.querySelector('.proactive-open')?.click(),
-    preferences: () => window.openStylesWindow ? window.openStylesWindow('general') : preferences.showModal(),
+    preferences: () =>
+      window.openStylesWindow ? window.openStylesWindow('general') : preferences.showModal(),
     styles: () =>
       window.openStylesWindow ? window.openStylesWindow('styles') : preferences.showModal(),
     help: () => shortcuts.showModal(),

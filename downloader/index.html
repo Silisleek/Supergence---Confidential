@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SUPERGENCE — Downloader Portal</title>
+    <meta
+      name="description"
+      content="Supergence standalone downloads, installers, and deployment scripts for Windows, macOS, Linux, and CLI."
+    />
+    <link rel="icon" type="image/png" href="/images/supergence-logo.png" />
+    <link rel="stylesheet" href="/styles/sleek-fonts.css" />
+    <link rel="stylesheet" href="/styles/supergence-tokens.css" />
+    <style>
+      :root {
+        --sg-void: #050608;
+        --sg-page: #050608;
+        --sg-material-pane: #07080b;
+        --sg-surface-1: #07080b;
+        --sg-surface-2: #0c0e12;
+        --sg-surface-3: #12151a;
+        --sg-brown: #5c3a24;
+        --sg-brown-hover: #4a2e1c;
+        --sg-brown-pill: #6a4b3c;
+        --sg-text: #f4f4f5;
+        --sg-text-dim: #94a3b8;
+        --sg-text-muted: #8b939e;
+        --sg-line: rgba(255, 255, 255, 0.08);
+        --sg-line-strong: rgba(255, 255, 255, 0.14);
+        --sg-font-ui: "Instrument Sans", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --sg-font-display: "Instrument Serif", Georgia, serif;
+        --sg-font-mono: "JetBrains Mono", Consolas, monospace;
+        --sg-radius-rich: 6px;
+        --sg-radius-control: 8px;
+        --sg-radius-pane: 14px;
+        --sg-radius-pill: 22px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--sg-void);
+        color: var(--sg-text);
+        font-family: var(--sg-font-ui);
+        line-height: 1.6;
+        min-height: 100vh;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .ambient-vignette {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background: radial-gradient(circle at 50% 0%, rgba(92, 58, 36, 0.09) 0%, transparent 60%);
+      }
+
+      header.site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(5, 6, 8, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--sg-line);
+        height: 52px;
+        display: flex;
+        align-items: center;
+      }
+
+      .header-inner {
+        max-width: 1080px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--sg-text);
+        text-decoration: none;
+      }
+
+      .brand img {
+        width: 24px;
+        height: 24px;
+        border-radius: 4px;
+      }
+
+      .brand-wordmark {
+        font-family: var(--sg-font-ui);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--sg-text);
+      }
+
+      .header-nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .nav-link {
+        color: var(--sg-text-dim);
+        font-size: 13px;
+        text-decoration: none;
+        padding: 6px 12px;
+        border-radius: var(--sg-radius-control);
+        border: 1px solid transparent;
+        transition: color 150ms ease, border-color 150ms ease;
+      }
+
+      .nav-link:hover {
+        color: var(--sg-text);
+        border-color: var(--sg-line);
+      }
+
+      .nav-primary {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: var(--sg-line);
+        color: var(--sg-text);
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 48px 20px 80px;
+      }
+
+      .hero {
+        text-align: center;
+        margin-bottom: 48px;
+      }
+
+      .badge-launch {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 12px;
+        border-radius: var(--sg-radius-pill);
+        background: rgba(92, 58, 36, 0.22);
+        border: 1px solid rgba(92, 58, 36, 0.45);
+        color: #d4a373;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        margin-bottom: 16px;
+      }
+
+      .badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #d4a373;
+      }
+
+      h1 {
+        font-family: var(--sg-font-display);
+        font-size: clamp(34px, 5vw, 52px);
+        font-weight: 400;
+        letter-spacing: -0.015em;
+        line-height: 1.15;
+        margin-bottom: 14px;
+      }
+
+      .lead {
+        font-size: 16px;
+        color: var(--sg-text-dim);
+        max-width: 620px;
+        margin: 0 auto;
+      }
+
+      .download-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+        margin-bottom: 48px;
+      }
+
+      .card {
+        background: var(--sg-material-pane);
+        border: 1px solid var(--sg-line);
+        border-radius: var(--sg-radius-pane);
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+        transition: border-color 200ms ease, background 200ms ease;
+      }
+
+      .card:hover {
+        border-color: var(--sg-line-strong);
+        background: var(--sg-surface-2);
+      }
+
+      .card-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .card-title {
+        font-size: 17px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .card-meta {
+        font-size: 12px;
+        color: var(--sg-text-muted);
+        font-family: var(--sg-font-mono);
+      }
+
+      .card-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: var(--sg-radius-control);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--sg-line);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--sg-text-dim);
+        flex-shrink: 0;
+      }
+
+      .card-desc {
+        font-size: 13px;
+        color: var(--sg-text-dim);
+      }
+
+      .btn-rich-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: var(--sg-radius-rich);
+        background: linear-gradient(180deg, #6a4b3c 0%, #5c3a24 100%);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 6px rgba(0, 0, 0, 0.4);
+        color: #ffffff;
+        font-family: var(--sg-font-ui);
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 150ms ease, transform 120ms ease;
+        width: 100%;
+        text-align: center;
+      }
+
+      .btn-rich-primary:hover {
+        background: linear-gradient(180deg, #7a5645 0%, #643f28 100%);
+      }
+
+      .btn-rich-primary:active {
+        transform: scale(0.99);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border-radius: var(--sg-radius-rich);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--sg-line);
+        color: var(--sg-text);
+        font-size: 13px;
+        text-decoration: none;
+        transition: background 150ms ease, border-color 150ms ease;
+        width: 100%;
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: var(--sg-line-strong);
+      }
+
+      .section-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        letter-spacing: -0.01em;
+      }
+
+      .scripts-pane {
+        background: var(--sg-material-pane);
+        border: 1px solid var(--sg-line);
+        border-radius: var(--sg-radius-pane);
+        padding: 24px;
+        margin-bottom: 48px;
+      }
+
+      .script-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--sg-line);
+      }
+
+      .script-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .script-item:first-child {
+        padding-top: 0;
+      }
+
+      .script-info {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .script-name {
+        font-family: var(--sg-font-mono);
+        font-size: 13px;
+        color: var(--sg-text);
+      }
+
+      .script-desc {
+        font-size: 12px;
+        color: var(--sg-text-muted);
+      }
+
+      .script-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-sm {
+        padding: 5px 12px;
+        font-size: 12px;
+        width: auto;
+      }
+
+      .checksums-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+        font-size: 12px;
+      }
+
+      .checksums-table th,
+      .checksums-table td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--sg-line);
+      }
+
+      .checksums-table th {
+        color: var(--sg-text-muted);
+        font-weight: 500;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .checksum-hash {
+        font-family: var(--sg-font-mono);
+        color: var(--sg-text-dim);
+        font-size: 11px;
+        word-break: break-all;
+      }
+
+      footer {
+        border-top: 1px solid var(--sg-line);
+        padding-top: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--sg-text-muted);
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      footer a {
+        color: var(--sg-text-dim);
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        color: var(--sg-text);
+      }
+
+      @media (max-width: 680px) {
+        .script-item {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .script-actions {
+          width: 100%;
+        }
+        .btn-sm {
+          flex: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ambient-vignette"></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Supergence Home">
+          <img src="/images/supergence-logo.png" alt="Supergence" />
+          <span class="brand-wordmark">SUPERGENCE</span>
+        </a>
+        <nav class="header-nav">
+          <a class="nav-link" href="/installer.html">Guide</a>
+          <a class="nav-link" href="/guide.html">Documentation</a>
+          <a class="nav-link nav-primary" href="/">Open App</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="badge-launch">
+          <span class="badge-dot"></span>
+          <span>Supergence v1.0.0 Sovereign Launch</span>
+        </div>
+        <h1>Downloader &amp; Distribution Portal</h1>
+        <p class="lead">
+          Official executables, portable distributions, and automation scripts for desktop and headless environments.
+        </p>
+      </section>
+
+      <section>
+        <div class="download-grid">
+          <!-- Windows Setup -->
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Windows Setup Wizard</div>
+                  <div class="card-meta">v1.0.0 • x64 • 162.1 MB</div>
+                </div>
+                <div class="card-icon" title="Windows">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.901-1.799"/>
+                  </svg>
+                </div>
+              </div>
+              <p class="card-desc" style="margin-top: 12px;">
+                Complete installer with desktop shortcuts, Start Menu integration, and autostart background daemon support.
+              </p>
+            </div>
+            <div>
+              <a class="btn-rich-primary" href="/release/Supergence%20Setup%201.0.0.exe" download="Supergence Setup 1.0.0.exe">
+                Download Setup (.exe)
+              </a>
+            </div>
+          </div>
+
+          <!-- Windows Portable -->
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Windows Portable</div>
+                  <div class="card-meta">v1.0.0 • x64 • 161.8 MB</div>
+                </div>
+                <div class="card-icon" title="Portable">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                    <line x1="8" y1="21" x2="16" y2="21"/>
+                    <line x1="12" y1="17" x2="12" y2="21"/>
+                  </svg>
+                </div>
+              </div>
+              <p class="card-desc" style="margin-top: 12px;">
+                Zero-install standalone binary. Unpacks to volatile storage and starts instantly with embedded SQLite memory.
+              </p>
+            </div>
+            <div>
+              <a class="btn-rich-primary" href="/release/Supergence-Portable-1.0.0.exe" download="Supergence-Portable-1.0.0.exe">
+                Download Portable (.exe)
+              </a>
+            </div>
+          </div>
+
+          <!-- macOS Universal -->
+          <div class="card">
+            <div>
+              <div class="card-header">
+                <div>
+                  <div class="card-title">macOS Disk Image</div>
+                  <div class="card-meta">v1.0.0 • Apple Silicon &amp; Intel</div>
+                </div>
+                <div class="card-icon" title="Apple macOS">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.78 1.06-1.85.94-2.94-.91.04-2.03.61-2.69 1.39-.58.67-1.09 1.77-.95 2.83 1.02.08 2.06-.52 2.7-1.28z"/>
+                  </svg>
+                </div>
+              </div>
+              <p class="card-desc" style="margin-top: 12px;">
+                Drag-and-drop DMG package for macOS Sonoma, Sequoia, and Monterey with full Metal acceleration.
+              </p>
+            </div>
+            <div>
+              <a class="btn-secondary" href="/installer.html#macos">
+                View macOS Instructions
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Downloadable Automation & Launch Scripts -->
+      <section>
+        <h2 class="section-title">Automation &amp; Launcher Scripts</h2>
+        <div class="scripts-pane">
+          <div class="script-item">
+            <div class="script-info">
+              <span class="script-name">install.ps1</span>
+              <span class="script-desc">PowerShell web installer &amp; bootstrap for Windows 10/11</span>
+            </div>
+            <div class="script-actions">
+              <button class="btn-secondary btn-sm" onclick="copyText('irm https://silisleek.com/install.ps1 | iex')">Copy Command</button>
+              <a class="btn-secondary btn-sm" href="/downloader/install.ps1" download="install.ps1">Download</a>
+            </div>
+          </div>
+
+          <div class="script-item">
+            <div class="script-info">
+              <span class="script-name">install.sh</span>
+              <span class="script-desc">Shell script installer for macOS and Linux</span>
+            </div>
+            <div class="script-actions">
+              <button class="btn-secondary btn-sm" onclick="copyText('curl -fsSL https://silisleek.com/install.sh | bash')">Copy Command</button>
+              <a class="btn-secondary btn-sm" href="/downloader/install.sh" download="install.sh">Download</a>
+            </div>
+          </div>
+
+          <div class="script-item">
+            <div class="script-info">
+              <span class="script-name">install.bat</span>
+              <span class="script-desc">One-click batch bootstrap for Windows cmd/explorer</span>
+            </div>
+            <div class="script-actions">
+              <a class="btn-secondary btn-sm" href="/downloader/install.bat" download="install.bat">Download</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cryptographic Checksums -->
+      <section>
+        <h2 class="section-title">Cryptographic Integrity Checksums</h2>
+        <div class="scripts-pane" style="padding: 0; overflow-x: auto;">
+          <table class="checksums-table">
+            <thead>
+              <tr>
+                <th>Artifact</th>
+                <th>Format</th>
+                <th>Size</th>
+                <th>SHA-256 Digest</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Supergence Setup</strong></td>
+                <td>NSIS .exe</td>
+                <td>162.1 MB</td>
+                <td class="checksum-hash">FBCC578E839290A596BC704F0766477538B9B9C822ACE80FC481DEF7D457E2A9</td>
+              </tr>
+              <tr>
+                <td><strong>Supergence Portable</strong></td>
+                <td>Standalone .exe</td>
+                <td>161.8 MB</td>
+                <td class="checksum-hash">40DB6D32B5DD583E096FCA1A2F7F10228B7AB6FBE92CE8CFA8F8E677814E7092</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer>
+        <div>SUPERGENCE © 2026. All rights reserved.</div>
+        <div style="display: flex; gap: 16px;">
+          <a href="/">Workspace</a>
+          <a href="/installer.html">Installer Guide</a>
+          <a href="/guide.html">Docs</a>
+          <a href="/silisleek.html">Silisleek</a>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      function copyText(str) {
+        navigator.clipboard.writeText(str).then(() => {
+          alert('Copied command to clipboard: ' + str);
+        });
+      }
+    </script>
+  </body>
+</html>

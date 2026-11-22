@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SUPERGENCE</title>
+    <link rel="stylesheet" href="styles/supergence-claude.css?v=20261121e" />
+  </head>
+  <body>
+    <a class="skip" href="#composer">Skip to message</a>
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="word">SUPERGENCE</span>
+        <span class="chat-name" id="chatName">New conversation</span>
+      </div>
+      <div class="modes" role="group" aria-label="Conversation mode">
+        <button type="button" class="mode is-on" id="modeChat" aria-pressed="true">Chat</button>
+        <button type="button" class="mode" id="modeVoice" aria-pressed="false">Voice</button>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon" id="newChat" aria-label="New conversation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="pane chat-pane" aria-label="Conversation">
+        <div class="thread" id="thread">
+          <div class="greeting" id="greeting">
+            <span class="starburst" aria-hidden="true"></span>
+            <h1>What should we work on?</h1>
+          </div>
+        </div>
+        <form class="composer" id="composer">
+          <label class="sr" for="message">Message Supergence</label>
+          <textarea id="message" rows="1" placeholder="Message Supergence"></textarea>
+          <div class="composer-bar">
+            <button type="button" class="icon" id="addFiles" aria-label="Add files">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </button>
+            <input id="fileInput" type="file" multiple hidden />
+            <span class="model">opus-4.6</span>
+            <button type="submit" class="send" id="send" aria-label="Send message" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+            </button>
+          </div>
+        </form>
+        <p class="voice-note" id="voiceNote" hidden>Voice needs the live workspace. This preview only shows the chat surface.</p>
+      </section>
+
+      <section class="pane tools" id="tools" aria-label="Workspace tools">
+        <div class="tools-head">
+          <div class="tool-tabs" role="tablist" aria-label="Space tools">
+            <button type="button" class="tab is-on" role="tab" aria-selected="true" data-panel="activity">Activity</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-panel="browser">Browser</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-panel="files">Files</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-panel="team">Team</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-panel="memory">Memory</button>
+          </div>
+          <div class="pane-actions">
+            <button type="button" class="icon" id="expandTools" aria-label="Expand workspace pane" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-6 6M10 20H4v-6M4 20l6-6" /></svg>
+            </button>
+            <button type="button" class="icon" id="closeTools" aria-label="Close workspace pane">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="tool-panel is-on" id="panel-activity" role="tabpanel">
+          <section class="block">
+            <h2>Messages by day</h2>
+            <div class="cal" id="cal" aria-label="Daily message counts"></div>
+            <p class="hint" id="dayStatus" role="status"></p>
+          </section>
+          <section class="block grow">
+            <h2>Recent conversations</h2>
+            <p class="empty" id="recentEmpty">No conversations yet.</p>
+            <ul class="list" id="recent"></ul>
+          </section>
+        </div>
+
+        <div class="tool-panel" id="panel-browser" role="tabpanel" hidden>
+          <form class="browser-bar" id="browserForm">
+            <button type="button" class="icon" id="browserBack" aria-label="Back">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6" /></svg>
+            </button>
+            <button type="button" class="icon" id="browserForward" aria-label="Forward">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+            </button>
+            <button type="button" class="icon" id="browserReload" aria-label="Reload">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5" /><path d="M6 9a7 7 0 0 1 12-2l2 5M18 15a7 7 0 0 1-12 2l-2-5" /></svg>
+            </button>
+            <label class="sr" for="browserAddress">Address</label>
+            <input id="browserAddress" type="text" spellcheck="false" autocomplete="off" placeholder="Search or enter an address" />
+            <button type="submit" class="icon" aria-label="Go">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </button>
+          </form>
+          <div class="stage">
+            <p class="empty">The shared browser runs in the live workspace.</p>
+          </div>
+          <p class="hint" id="browserStatus" role="status">Browser is closed.</p>
+        </div>
+
+        <div class="tool-panel" id="panel-files" role="tabpanel" hidden>
+          <label class="sr" for="fileSearch">Search files</label>
+          <input class="search" id="fileSearch" type="search" placeholder="Search files" />
+          <p class="empty" id="filesEmpty">No files yet.</p>
+          <ul class="list" id="fileList"></ul>
+        </div>
+
+        <div class="tool-panel" id="panel-team" role="tabpanel" hidden>
+          <section class="block">
+            <h2>Team chat</h2>
+            <p class="hint">Agent collaboration in this project</p>
+          </section>
+          <div class="log" id="teamLog">
+            <p class="empty">No team messages yet.</p>
+          </div>
+          <form class="team-form" id="teamForm">
+            <label class="sr" for="teamMessage">Message the team</label>
+            <input id="teamMessage" type="text" placeholder="Message the team" maxlength="500" />
+            <button type="submit">Send</button>
+          </form>
+        </div>
+
+        <div class="tool-panel" id="panel-memory" role="tabpanel" hidden>
+          <div class="mem-bar">
+            <div>
+              <h2>Memory map</h2>
+              <p class="hint">AREM, this chat and shared memory</p>
+            </div>
+            <button type="button" class="icon" id="memRefresh" aria-label="Refresh memory map">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5" /><path d="M6 9a7 7 0 0 1 12-2l2 5M18 15a7 7 0 0 1-12 2l-2-5" /></svg>
+            </button>
+          </div>
+          <div class="mem-meta"><span id="memCounts">No memory loaded</span><span>Preview</span></div>
+          <p class="hint" id="memUsage">No recent memory activity for this chat.</p>
+          <div class="canvas"><p class="empty">No memory nodes in this preview.</p></div>
+          <p class="hint" id="memDetail">Select a node to inspect its memory.</p>
+        </div>
+      </section>
+      <button type="button" class="reopen" id="reopenTools" hidden>Workspace tools</button>
+    </main>
+    <script src="scripts/appearing-text.js?v=20261121"></script>
+    <script>
+      (function () {
+        const host = location.hostname;
+        if (host !== '127.0.0.1' && host !== 'localhost') return;
+        const seen = new Map();
+        async function stamp(url) {
+          const response = await fetch(url, { cache: 'no-store' });
+          if (!response.ok) return '';
+          const bytes = new Uint8Array(await response.arrayBuffer());
+          let hash = bytes.length;
+          for (let i = 0; i < bytes.length; i += 97) hash = (hash * 33 + bytes[i]) >>> 0;
+          return String(hash);
+        }
+        async function tick() {
+          let reload = false;
+          for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
+            const key = link.href.split('?')[0];
+            const hash = await stamp(key);
+            if (seen.has(key) && seen.get(key) !== hash) link.href = key + '?t=' + Date.now();
+            seen.set(key, hash);
+          }
+          for (const script of document.querySelectorAll('script[src]')) {
+            const key = script.src.split('?')[0];
+            const hash = await stamp(key);
+            if (seen.has(key) && seen.get(key) !== hash) reload = true;
+            seen.set(key, hash);
+          }
+          const page = await stamp(location.href.split('#')[0]);
+          if (seen.has('page') && seen.get('page') !== page) reload = true;
+          seen.set('page', page);
+          const field = document.querySelector('textarea');
+          if (reload && !(field && document.activeElement === field && field.value)) location.reload();
+        }
+        setInterval(() => { tick().catch(() => {}); }, 1200);
+      })();
+    </script>
+    <script type="module" src="scripts/supergence-claude.js?v=20261121d"></script>
+  </body>
+</html>

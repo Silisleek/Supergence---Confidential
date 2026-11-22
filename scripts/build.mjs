@@ -47,7 +47,7 @@ const result = spawnSync(process.execPath, ['node_modules/vite/bin/vite.js', 'bu
 if (result.error) throw result.error;
 process.exitCode = result.status ?? 1;
 if (process.exitCode === 0) {
-  for (const page of ['index', 'guide', 'silisleek', 'installer']) {
+  for (const page of ['index', 'guide', 'silisleek', 'installer', 'launch']) {
     const html = await fs.readFile(path.join(root, 'dist', `${page}.html`), 'utf8');
     for (const match of html.matchAll(/<script\b[^>]*\bsrc="(\/scripts\/[^"?#]+)[^"]*"/g)) {
       const asset = path.join(root, 'dist', match[1].slice(1));
