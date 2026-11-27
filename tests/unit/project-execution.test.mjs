@@ -8,7 +8,12 @@ import {
 } from '../../server/services/projectProgress.js';
 import { contextualInference } from '../../server/services/contextualInference.js';
 import { workspaceEnvironment } from '../../server/workspace/environment.js';
+import { WorkspaceManager } from '../../server/workspace/manager.js';
+import { operationPolicy } from '../../server/services/runtimeAccess.js';
 import { extractToolCall } from '../../server/services/assistantStream.js';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 
 test('project repair and finishing requests retain the implementation workflow', () => {
   for (const query of [
@@ -391,4 +396,71 @@ test('workspace environment reports actual installed dependencies and native she
   assert.equal(environment.shell, process.platform === 'win32' ? 'cmd.exe' : '/bin/sh');
   assert.ok(environment.packages.three.version);
   assert.ok(environment.packages['playwright-core'].directory);
+});
+
+test('discovery tools and general non-project inspection loops advance and pause cleanly', () => {
+  const available = new Set(['write_file', 'read_file', 'grep_search', 'search_files']);
+  const discovery = Array.from({ length: 4 }, (_, idx) => ({
+    tool: idx % 2 === 0 ? 'grep_search' : 'search_files',
+    status: 'RESOLVED',
+    args: { pattern: `q${idx}` },
+    output: { success: true },
+  }));
+  const progress = projectProgress('Build a modular calculator app', discovery, available);
+  assert.deepEqual(progress.toolChoice, { type: 'function', function: { name: 'write_file' } });
+  assert.match(progress.instruction, /4 successful observations/);
+
+  const repeatedReads = Array.from({ length: 4 }, () => ({
+    tool: 'read_file',
+    status: 'RESOLVED',
+    args: { filepath: 'server/routes/auth.js', start_line: 1, end_line: 40 },
+    output: { success: true },
+  }));
+  const generalLoop = projectProgress(
+    'Explain why auth redirects happen in server/',
+    repeatedReads,
+    available,
+  );
+  assert.equal(generalLoop.toolChoice, 'auto');
+  assert.match(generalLoop.instruction, /Stop rereading unchanged lines/);
+});
+
+test('workspace search skips dependency/build dirs, reports syntax warnings on write/edit, and treats workspace_git_inspect as readOnly', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sis-ws-search-'));
+  try {
+    const mgr = new WorkspaceManager();
+    mgr.root = dir;
+    mgr.createFile('src/app.js', 'export const answer = 42;\n');
+    mgr.createFile('node_modules/pkg/index.js', 'export const answer = 999;\n');
+    mgr.createFile('dist/bundle.js', 'export const answer = 888;\n');
+
+    const files = mgr.searchFiles('.js');
+    assert.deepEqual(
+      files.map((f) => f.path),
+      ['src/app.js'],
+    );
+
+    const grep = mgr.grepContent('answer');
+    assert.equal(grep.filesScanned, 1);
+    assert.equal(grep.matchesCount, 1);
+    assert.equal(grep.matches[0].file, 'src/app.js');
+
+    const badJson = mgr.createFile('broken.json', '{ "a": }');
+    assert.ok(badJson.syntaxWarning && badJson.syntaxWarning.includes('JSON parse error'));
+
+    const validJs = mgr.createFile('ok.mjs', 'export function greet() { return "hi"; }\n');
+    assert.equal(validJs.syntaxWarning, undefined);
+
+    const badEdit = mgr.editFile('ok.mjs', {
+      targetContent: 'return "hi"; }',
+      replacementContent: 'return "hi";',
+    });
+    assert.ok(badEdit.syntaxWarning && badEdit.syntaxWarning.includes('JavaScript syntax error'));
+
+    assert.equal(operationPolicy('workspace_git_inspect').readOnly, true);
+    const gitRes = await mgr.inspectGitStatusDiff();
+    assert.equal(typeof gitRes.available, 'boolean');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

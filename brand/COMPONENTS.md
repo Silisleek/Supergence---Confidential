@@ -28,11 +28,15 @@ Workspace tabs: Activity, Browser, Files, Team, Memory.
 
 ## Composer
 
-See the sizes in `TOKENS.md`. Do not replace the pill. Attach, notes, memory, workspace files, and specialist stay in the add menu. Dictate uses the real microphone. If it cannot start, say so. Do not fake a transcript.
+See the sizes in `TOKENS.md`. Do not replace the pill. Attach, notes, memory, workspace files, and specialist stay in the add menu. The send button uses the flowing chromatic spectrum color (`#b126ff`, `#ff177c`, `#35d3ff`) with spherically projected highlights and subtle rim reflections, preserving the canonical button shape and return arrow icon. Dictate uses the real microphone. If it cannot start, say so. Do not fake a transcript.
 
 ## Chat
 
-User text sits in the query pill. The agent body is `.response-body-markdown`. While work is in progress, `.tasks-running-label` shows one short phrase such as "Reviewing tool results…". That phrase staggers. The timer does not.
+User text sits in the light query bubble (`#e2e2e5`, dark text `#18181b`, 18px radius). The agent body is `.response-synthesis-card`, a dark charcoal bubble (`#252528`, crisp white text `#f4f4f5`, 18px radius) with a perched circular avatar badge (`.sg-bubble-avatar-badge`) featuring the Supergence purple eyes glyph at the top-left.
+
+Reactions sit in capsule pills (`.sg-reaction-capsule`) docked on the bottom border of bubbles (`#1c1c1f`, 1px hairline border, pill radius), showing emoji reactions with counts and interactive toggling.
+
+While work is in progress, `.tasks-running-label` shows one short phrase such as "Reviewing tool results…". That phrase staggers. The timer does not.
 
 Do not tell the person a folder count the app did not measure. Saved chats are files in `data/conversations`. Chat workspaces are records in `data/chat-workspaces`. Neither number is 405.
 
@@ -42,7 +46,21 @@ Activity has the real month and recent conversations from this session's actual 
 
 ## Voice
 
-`#sgVoiceStage` in `workspace-liquid-glass.js`. Orb, mic, return to chat. Heading and hint are visually hidden. Transcript is hidden except for words the person is actually saying.
+`#sgVoiceStage` in `workspace-liquid-glass.js`. Center visualizer orb, mic, return to chat. Heading and hint guide the voice loop. Transcript is hidden except for words the person is actually saying.
+
+### Liquid Glass Orb Showcase
+
+- Located at the bottom-right corner of `#sgVoiceStage` (`.sg-voice-orb-showcase`).
+- Vendored from ReactDrops shadcn registry (`brand/liquid-glass-orb/`) and implemented natively via `client/scripts/liquid-glass-orb.js`.
+- Renders real-time procedural simplex noise (`psrdnoise2.glsl`), procedural film grain, and spherical light refraction over WebGL.
+- Features animated agent states (`idle`, `listening`, `thinking`, `searching`, `speaking`), dynamic voice response, and six selectable color palettes:
+  - Azure (`#3898ff`)
+  - Fuchsia (`#ff38ee`)
+  - Mint (`#38ffbd`)
+  - Coral (`#ff6038`)
+  - Honey (`#ffd13b`)
+  - Indigo (`#69027e`)
+- Synchronizes with active voice state transitions and allows direct interactive testing and palette switching.
 
 ## Setup
 

@@ -1,1 +1,190 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"cb2029b522838d636cd05eaa","tag":"7d1098246ed6dc4022ded780a537c145","data":"220735d8f0af9f02837e89ec31f1ff392fb3e31eba36af1b9bf70d787b6166bbc6a3ffb9075255009b69ffd86c6a2993a65aaa7d62bf314bb66cffd65e2f5d2ef37c7d699b2d1abb5be88c65424f1a2809b99ccc8592e07353fe1c8b40fa249e61bf95ae699fbb4db9c4816cae0b8928bf45315ecdc85a7d55ba26863e54b2f05ad55ad6fa548975519ab4837690039e42ac58587cb205df538de3f5271bb70fa5979dbacfee25123de4fdb6440e58b36ef4d3846974db0430f7e5da7ee3f357c333d04e6ac3f9188da5e0169d30b850d4f35682f8e4e27ad8fc3e5d6a759ea66be7caae27afb9a141fccfed802eee5a742f06dfc80cd6de705fa21854251a0910552149b1d0671b4d3fa41a5f23a764ade36c1132470cd5caceb28596385c7cf6bd486b62e6832c042a3bb8776d0b41800dad21056d4bc245378491a41f4bbe2b0383a608c6c078ac2234927fca2df3433cc4d4c03aa22056b235d37993076c3fe53fde06d966dcd939dc443df60bc33a057c857753e9e1fd96898ba38f4e40da437bfd522a5b8388e85707e77913f96d0a276ec6ae8b67884be22f72477a032593fae1d0a413341e657178a216738541a63e22059871631e77a1f39e1ce5c410f7d0880615b6799034b08a550b5083cf50c52a3545aadb0431627fd0c419b2e05775deb7e860c73dc2e994f56a893873cbb11465d9c57b45e419b27fedba2e656c0a447569d27ecdc683a9cf53d03b9d906c42ad59a35e6c81fdceb84fb1516119ce2beae64ab0379bb82b4622b713468ebf85e32938a050dc4659145dc2504678a9ea4875d8bd67ce6142d6a38ae910527be7c7874d353b6e2589804b992e63bef75effab14d6677adfa36c6c89f7376d559129daeb3580e5156483e11099f096c9856da2be92901f107693d8284afa1c4c32effa7e64026becfb60d432782abb326badd37b69978f065995b7a3927b1b96fac68aff1a0178c815b0bbdc521993c611f6b6c8dec4aab65a09b0f4befee6799f9ce664be53e74e705c8ebed77c8e258b68fe623cba45a76e0bd433640f3a9f853c9c27db10fe78860e25f139a0f609d02e349e72a31a15bd61c00527787f4b7b9401f903a6ea69b9977d72ac235671505650018ba63561e13834d15b5a8558439674cf58272670a4af553cf0949fecf911694e57e2ff368d275286e01aeb0f2c0e23ca758cf5c59a6aaeec7048c0815766eefbc87d8ec4e97008ab4c48efcc6e3d09292d6670e124ac68fbddaa97eca9ea44a066d33576d38183d5778029c17c7b1453278a93dbb218ae9614cb6a1141a80502e02e856a1c6f3afc21cf33f649a848956ef4af2071d2bc9c0b1bc94bb48037a231f19e380e92320ae3fa0e5f776f7798d5d86dc79e34b8ada15a5f4c4776849f9dde857ea7c8bc3f9c331209bb7841c593e21e8dcf7fbd226668c56bcc78d26b38ca47de888630adae590f52696c9abcb19d9fe7c85f4ad4b12559f978be4e44c63e8567a1f4d26544dff96f91734704b015dc571d3b340fcdded407058fbba910459e5e55e36506a9cbceecd77a4eebecb8fa8071d2be526d516355447fe15339a4f0de92887130b5b0d3e017f647e31170c2ff95d42453de57975faeff3c60ef59938d936af6dbf066b97b241966c02c2884a0a6916e9306dc1838bbb07eb3c15214bca961aa24290e438f74db43f208b0d137a0c458239568280fde20b25cc21d46976da7ee21833801fd979913854f29b512876476f3ca8e793800d8d465820ceffc9e46dafd43922583f9dd3ac4b075c17883d98fcacb17d1114c48ed3302a33eb26046bad9fd51134f3af6f8adf50ba0546023aa78b92912815e1d2a70f9a88a3c612fbe61eaf5bd11e944bfb59bf67bd4aeec34ed9951a393c3aa3646cb4d62dd48b3604e49f7dad3fac6b078a8d52ecc20e9beb242a481559ab2c6fb306ea75c6fa41069ff1c130369159f082c8bed72be8b26f1a72835fa470cbdb6a070fed0fcf84a2f2ac30c46283a366e56cc91951d89499c1fc1d306644757306d5e420232bb72084c56827e0c4545d2ebdf87a680425cc6724df83d0ccd7080c2e38041950419a6dededcbee9748b59a0c6b8ad86de2598b5667c6bc70691b149504f5b221c2e4797270c57e817e9f37ae2d585f032c52036237ddd433dbb560e898f5e4e2731b00800cd0103f5d887a7f20171800e29cab1af6b481c4868e6af1be495c07560ef50c251bc4be2731037a550043f0a5a956d286eb91d20a869ecb265285d22daab678b324143f47e2bd4b3cf3984d516466c809fcc37fba85e86435fa719a9d63ff945795fd173a64ad80ab106ddcf08c514eae28fb86bcc6cd33fa4943769c355694aa9772a9f1c79630da21f848f1a1c4e16e46d36f43d55f8e137a90eb4c901d9a8680e451b8db3fc848dc5c288487fe8f3c9e209e73a2770a2adbd173e2da820ed59852b1458578cb6fa86e84c701720454824107bc0bc08c28f15d75a690238b50a6aef06ec85b59423e6945149e67861bdcece16b58e2292c09c7293f7ad8a50d251a89dfea490d81a16bbd09fd86c22988b246aefd7a657dc3a687e0fc9040cc3df5a4aa12aeb997cce46b87764f80270a0a25cd25df7a9575a7501719ed4ff3cfdfd13b1ed2911424d7c2757e01225b635196308c7e73b94d6b4f5b102929591f5bfccb3c428c7b0b359de2fb834dc205786b4e91f56e947fcdaf9d06d0ee8e95f7af5c724a0a20e0621608863d556bb6f24356d78750e2b1ccd44574b122774db48fdd8f9ff2f914f7f6c1a8110f53222b7e79cd7c66a84cd21f877cbbb76fb2222bb2acd50e2a8927c4f6fb0bb5f08b34e0bebb99ca50b11c393477d5411f80f1265732a1920f5d16f383c1c131871325e86dedfe43ca10e8656bafa39ac8f1a15cb71ad7385ddd0d20cab793974090356ee4bb54578d537e7279bc353734516d442f05b0bc41f2be1a48bb55abde32082aca1b871533265a69b8f89907b22df2d0e2002765038acb84b90a02e6c8f0ce1ab361df085ecc1e3c666163d5be30890ef2107577b9f9d3c1dfb7ba904aaf5ebfa9ea713e44b6146952cbd7307d5f5d603e43ca29fc97b10436531fab7c0b6e96cc468847ab3599bdbd87f23c5ed5cb75847128d51ebe25268eb19101bb48eb6bf0b290254b1694c068de1ffbbc869000671b33168a24f7defcfa8a09e721688519c1cb4e44d7a30d9b00dd8cbb109ece118b1fd69f1a7796798b8dcf8bb7f1ad7c8c3b523b0ba2f01507a6ab287b282237b27a7737538c1a52ed1ee802c472ca186c2d938db132566ac189a938d7046fbd26c5c3b38af5a298eec893c5feb2444ee8567becd7b027327e091bf0109d7cc06c0cbc6232d18e7fcd06da7d6415c6c7e18a94ea5ac80c3fabb3714396ea96ede5a8e7cdd20b5478cf3cbcb46dec0da8f77b47f1dd7f4e13f3c408b6d6e85af9d3a5693d850812151410c5f28bdfbe69631a932a3cb1f7b8ec155fad7cd953aa62d9bf47e1d60c8c3b116301f2a4ba228b016a4dce44d16b13cb769715f673115925baa283b0ee852fe996c797313684f0200efcb2fee440650cac7fdf8b28df0651f89caeabfa76aaae39dc67a631ba1e27af5d82f28f36a47653268f51e4ec77fe38473265f871e7d1bbe8cee8027a715731edf8000c06796b4290d5da00279f4ba0a56211b9d83f1a8b09ec7b3b9aa0d4168f7ed291cdf06484477128a9ba415a95e1fe40e7b6d47dd8fd330474f502ac71456769a21bedad350f3ca85451f81c17c4640dd7631a28b3ddccb76c32e1b0deeb015e6e8015e3fa87986a1907319ea701b259ba6d19e87f94778cb0a6a1443262e99a71b47def1d7c84a197ade489ec7b289add65ccd485d3a5f2a3455c8862b0815efbafc8f8275ad09962cf5afeefba0b4c4d215326c5b1d28ef3a3a70a7864eebc603e0e3acd616ac75f6f7a0c8a7bca506faae7e48fb18150d14d2d58cf043e634ce8de68c775af97c95b76122f51621f063988ccf7eae4ea9d3ba6ddf1ebdf9365947a0674bd17f7ca434b18c9f20cf4e12cf2bea948428ab1f407634aad857f872e5e2fb6720b35ece4c6bda608f3b8889b35aff8644a5faa621875879f2a734dcf60e6f8204db3c8d093d2898242c56b118c7fc696d6d74492bdeff035d335ec6c38df8663ca1a33a8525b69fdc02140accb6695ec1ec59019d476d5607603cac2702b561576fbbcd3396ae84b7b0144f13fd6bbae5d9cf31f3d5b4851f54142fbf423f5bf7481a0f8a011ae304bf217669399f07f07facaa9174d463fb26082488d46b082eed06193f08f412ac308c447dce172d6a345fd0f7c25e163a14e28ef688c5964cdd42092aae094a8b1ce0f09b39b299434d542abbbf3fc660d76f0645da11da3bc66e5f0acf7958d5cc24073a5d5c1154f2d4002be709b2c0f0974c36db5e2fe5ea250aa237b250991615a09535144def3dc763965081e589f8d664d77e2ba6f1f92a0724a34a868b4c8960289e25d8129efc57d7aa2cb9016880529d0eea74abb0f005e6985c85ccc8898b705699588596958e66be28590587639b9e3feebadfc2a12cc65138fcdafe50bebdc82a71b52ad4fe6ca0725db57a99afee0c70d897b1fac193c8cf3c25ef0de836ac68c339fd4586b564c6978aa255e4daea2416361a94b083f53110c3d47c60be61bd94ee65a6314419a4fbddbc832f34d2e2ad202aebb93688b1d07a5c683b5b899c9d849f57385e46886314a708a5ada71af4436019d7eb1adaf503fb1364d9d422accc2244bf06d0346881471b78126634755309aecb035e860f620f9790f3142ac6343153424f4277728dd6c5ec13aeb49becddfc1506ea9bad66adc495bdce708d7b50aade22f29395c6c5400c859da0e613453d490118363ba4482e51ed2ca52c84bfe95eb2654f2caa3ecf2001a91fc24619335a697c74336bdb8f71f14ae488a870a2143c24892b00bc3264cfa4f854767c4dc729dc950eef2b37126515a1eb291d4e99c4fefcda7d69e32160a46cf92c3ac5de3dd0a253f731c4b749eab873ddbe383baffd6d2392b58244391922df2b51533c585f7eb4a795e3718fd176844b2ef006d780563243b5a194619f2b6b661e7bb790e63caf6d247d7dd8dfc0b59818664b06048e3674008796044129aa5ee5113a5764463746f1ffbc7bdf2b1f8d1aa4fc747aef7fc102e519250bf2e8a48acde6b1f3447813b2b65270b0a45072783c0fd8ac86981cfb8b605af5b77dc76c4f31b865136981d224c958639eb1860cb33725db8fc589f9321756f12f0e7cfcfb9fdbc1c4cca0c6c0788a0a0d5d4f646858f65c60627addc2288239277fb977ee006d0ef60f4ac763ed027d3c5884ac39674f03f5dec2084ba3c77cd403cf7a0831d2a5de4a911e0cc5e1649a09f517af900a4c703e4724cfd0a89dbcdeafe912c4c9e304cd2fd6189a63267003106b5b1c69c982ecf6ccfc090cfd79162014a9466d44e3eb47056ec3cb758e6b602869b0779c17490c66483bdc42c937e5d8ab35e1c54a13df5b62b20abe9311496ab201d98cb4998f92e2dde39b744285e9aa42183f382b763fc9474ed5177fbfe57ed0442d5d84bc2221754d5fc0f59985bd6cd4dc5aa2d29729142bd876b65318ab1eb3556a014f56d801abc107193a0be400f5e58cd30a6bc8e1519aa66cdc4d5feae1726eea31dd42990fc9708d0f11e748e20798317f985a6e8c51045b292dce6118d74aeaff6f9ec91d5fb9ae3890f47f8453b54ee9e5da429b9ddeb250b4ed29cf7a1960e99ba90dda66459cea1869f5375b577b9b32fc2c6fccdac9541fd34b76e2ed98f475982aebc06c777df4b0d5c3f493efd93ab6a97f13a7004b48467ac91ffae6b78ade52f741da8b4b1f388c7dfade735137c79cfa5bef4946e1041cdf20c463bc5d3e267ebc4959746691bc47ed18b74ede96c1938aed00ef63fc67604b725cffea7d6271a93013a1c911252191a21eedc3b6c5dd41e18429b4e843fec35b5c3ec6e494b666a6db32a21be1c06ffdb303868db3b6827a07dbe72c1ddcd4e2bdf742d8ba8672c5128689e26b41b8b9fc2642c63600b6071ab9b00f27e30731610720ad862426347bb344b2f7be53a759290305f924d4a933525678c6f6288fbea410767c199f0f2c894539345d2016c47217204652f1ffbbb81bf98ae6041e6438f6db08dd3203264dd77dd4074443ba5fa0b24fc40ec762f247c3a204e277eda952e0a64b94a0901cca469f7c0ab6c16ca8b706d3ab43fd0ae2fd071b26bc25bdb8af6c99350b21992320f65a9ae951d8314900e0b6d69706b4f7aab35253e2d4c8b31a570410177af9e87c5fa84de07eb92e11396c4df26d6b82012707460672e2c77ff0309c7f9e53b59d6e5dc8f73b4de5b8a81a0300fd65c7c5e6878a96c7ae7b1f1de16f639be87099fa47dc0434eaa2b58194ae8ae9365a720157eb718344405f62602888e160dc59ff009a9566ada72d19ada0da605c2010007f219aabc6fe64525eb0aa552e64d5a70dbd8cf1a0cedf620c0713181964cfcc28a3f725b22a899f0e43c0b0a9725fdd639c9f4b168bdd9f1ac0e94ce56efe9eadb2a5bcd9cbc95178f1830825280f36a5c2eae93dae2e3f8178c531069ffa834f1be90d3511bfec5f179469fd02e45d6915fe9a5b7b27f7f5e44cce54bd462042cd00bf0391f2491d749ff1f5285281dfbd014c065bf9cd6c6e6831b64f76730c6e7ddde3e03810cab38210a24395f951ad8476925287c86f2986c86ba56beec80255b7f5b518348ccdd0d79f2f8914aaeb960ae7a57c49413bbb7ac54d79d28d5991679cf880cd05cbad276a482e2e38379f6ee7f96b3a71a0c87be535af856e248ad3b91ea85574343300ae6394323af9c2cc405f9473e11670f58709037a3ada7154e44c52c9756542e2232e7d26fd99906621f10bd3e5fee057de48dbe6c39ea204592674a18d524ebb6862fd9be8367ec5221f866a307fb0a55095d7b4be57dde6f509049d791d53288f753423a1c3688efd5bb9c38b4e050a31e0016a50ac4e31e4e23729bd","t":1795247014927}
+import net from 'node:net';
+import dns from 'node:dns/promises';
+
+/**
+ * Checks whether an IP address belongs to private, loopback, link-local,
+ * cloud metadata, or reserved ranges.
+ *
+ * @param {string} ip
+ * @returns {boolean}
+ */
+export function isPrivateOrReservedIP(ip) {
+  if (!ip || typeof ip !== 'string') return true;
+
+  const cleanIp = ip
+    .replace(/^\[|\]$/g, '')
+    .trim()
+    .toLowerCase();
+  const version = net.isIP(cleanIp);
+  if (version === 0) return false;
+
+  if (version === 4) {
+    const parts = cleanIp.split('.').map((p) => parseInt(p, 10));
+    if (parts.length !== 4 || parts.some((p) => Number.isNaN(p) || p < 0 || p > 255)) {
+      return true;
+    }
+    const [b0, b1] = parts;
+
+    // 0.0.0.0/8 (Current network)
+    if (b0 === 0) return true;
+    // 10.0.0.0/8 (Private-Use RFC 1918)
+    if (b0 === 10) return true;
+    // 127.0.0.0/8 (Loopback)
+    if (b0 === 127) return true;
+    // 169.254.0.0/16 (Link-Local & Cloud Metadata, e.g. 169.254.169.254)
+    if (b0 === 169 && b1 === 254) return true;
+    // 172.16.0.0/12 (Private-Use RFC 1918: 172.16.0.0 – 172.31.255.255)
+    if (b0 === 172 && b1 >= 16 && b1 <= 31) return true;
+    // 192.168.0.0/16 (Private-Use RFC 1918)
+    if (b0 === 192 && b1 === 168) return true;
+    // 100.64.0.0/10 (Shared Address Space / CGNAT & Cloud Metadata e.g. 100.100.100.200)
+    if (b0 === 100 && b1 >= 64 && b1 <= 127) return true;
+    // 192.0.0.0/24 (IETF Protocol Assignments)
+    if (b0 === 192 && b1 === 0 && parts[2] === 0) return true;
+    // 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24 (Documentation)
+    if (b0 === 192 && b1 === 0 && parts[2] === 2) return true;
+    if (b0 === 198 && b1 === 51 && parts[2] === 100) return true;
+    if (b0 === 203 && b1 === 0 && parts[2] === 113) return true;
+    // 198.18.0.0/15 (Benchmarking)
+    if (b0 === 198 && (b1 === 18 || b1 === 19)) return true;
+    // 224.0.0.0/4 (Multicast)
+    if (b0 >= 224 && b0 <= 239) return true;
+    // 240.0.0.0/4 (Reserved / Future Use, incl. 255.255.255.255)
+    if (b0 >= 240) return true;
+
+    return false;
+  }
+
+  if (version === 6) {
+    // Unspecified :: and Loopback ::1
+    if (cleanIp === '::' || cleanIp === '::1') return true;
+
+    // IPv4-mapped IPv6 address (e.g. ::ffff:127.0.0.1 or ::ffff:7f00:1)
+    if (cleanIp.startsWith('::ffff:')) {
+      const remainder = cleanIp.slice(7);
+      if (remainder.includes('.')) {
+        return isPrivateOrReservedIP(remainder);
+      }
+      const hexParts = remainder.split(':');
+      if (hexParts.length === 2) {
+        const high = parseInt(hexParts[0], 16);
+        const low = parseInt(hexParts[1], 16);
+        const v4 = `${(high >> 8) & 0xff}.${high & 0xff}.${(low >> 8) & 0xff}.${low & 0xff}`;
+        return isPrivateOrReservedIP(v4);
+      }
+      return true;
+    }
+
+    // Unique Local Addresses (fc00::/7 -> fc00.. - fdff..)
+    if (/^f[cd][0-9a-f]{2}:/i.test(cleanIp)) return true;
+    // Link-Local Unicast (fe80::/10 -> fe80.. - febf..)
+    if (/^fe[89ab][0-9a-f]:/i.test(cleanIp)) return true;
+    // Multicast (ff00::/8)
+    if (cleanIp.startsWith('ff')) return true;
+
+    return false;
+  }
+
+  return true;
+}
+
+/**
+ * Validates that a URL is a safe public HTTP or HTTPS endpoint,
+ * preventing Server-Side Request Forgery (SSRF) against loopback,
+ * internal private subnets, cloud metadata services, and local networks.
+ *
+ * @param {string} rawUrl
+ * @returns {URL}
+ * @throws {Error} if the URL is invalid or targets a non-public/dangerous destination
+ */
+export function assertSafeExternalUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') {
+    throw new Error('SSRF Guard: A valid URL string is required.');
+  }
+
+  const trimmed = rawUrl.trim();
+  let parsed;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    throw new Error(`SSRF Guard: Malformed URL: ${trimmed}`);
+  }
+
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    throw new Error(`SSRF Guard: Disallowed URL protocol: ${parsed.protocol}`);
+  }
+
+  const rawHost = parsed.hostname.toLowerCase();
+  const host = rawHost.replace(/^\[|\]$/g, '').trim();
+
+  if (!host) {
+    throw new Error('SSRF Guard: URL missing host.');
+  }
+
+  // Reject local, internal, and wildcard-loopback hostnames
+  if (
+    host === 'localhost' ||
+    host.endsWith('.localhost') ||
+    host.endsWith('.local') ||
+    host.endsWith('.internal') ||
+    host.endsWith('.lan') ||
+    host.endsWith('.localtest.me') ||
+    host === 'localtest.me' ||
+    host.endsWith('.lvh.me') ||
+    host === 'lvh.me' ||
+    host.endsWith('.nip.io') ||
+    host.endsWith('.sslip.io') ||
+    host.endsWith('.xip.io') ||
+    host === 'instance-data' ||
+    host === 'metadata.google.internal' ||
+    host.endsWith('.metadata.google.internal')
+  ) {
+    throw new Error(`SSRF Guard: Blocked internal hostname: ${host}`);
+  }
+
+  // Reject IP literals if private, loopback, or metadata
+  if (net.isIP(host)) {
+    if (isPrivateOrReservedIP(host)) {
+      throw new Error(`SSRF Guard: Blocked private or reserved IP destination: ${host}`);
+    }
+  }
+
+  return parsed;
+}
+
+export async function assertSafeExternalUrlResolved(rawUrl) {
+  const parsed = assertSafeExternalUrl(rawUrl);
+  const host = parsed.hostname
+    .toLowerCase()
+    .replace(/^\[|\]$/g, '')
+    .trim();
+  if (!net.isIP(host)) {
+    const records = await dns.lookup(host, { all: true });
+    if (!records || records.length === 0) {
+      throw new Error(`SSRF Guard: Could not resolve host: ${host}`);
+    }
+    for (const record of records) {
+      if (isPrivateOrReservedIP(record.address)) {
+        throw new Error(
+          `SSRF Guard: Host ${host} resolved to private or reserved IP ${record.address}`,
+        );
+      }
+    }
+  }
+  return parsed;
+}
+
+export function isSafeExternalUrl(rawUrl) {
+  try {
+    assertSafeExternalUrl(rawUrl);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export default {
+  assertSafeExternalUrl,
+  isSafeExternalUrl,
+  isPrivateOrReservedIP,
+};

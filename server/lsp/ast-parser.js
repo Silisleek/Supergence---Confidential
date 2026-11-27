@@ -1,1 +1,176 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"eeb8f739e789c16b9d2350c8","tag":"1d19dd6a408d3c7362e3c0219d13363e","data":"87cc9efc3ac5f5d76ae4974f524eb9c3cd233b391913c2f7a4721475290cd8c6f517b03990f191388d45b19ed9f8d925d2ee6b4a3d77fa4897a14f1a717ad4ba0fa0762b4707cf1fa3872c5b33cb397c7187cbad0ccb61a7d6f6187cde802c0e95be762e8f7135b94b1b24e1c2956f38a5bde9a9218f4aa507ca044a5acfed18cd5b0d3305a1952e21b2788bbd491b96329f0df171e5175911aede42753ffc28b39039ac822fc25ef92fe968920419351d60d2e32a0309bfe808e6da97ecec0cbbc797fededad5d8711185c6fd2ef3757c242251dcc2bab66c743dff56fdc3676eb9216a8874caf2030a1521b20a33aff919441a57d6fea4ccb4fdcd4b7b4fdf44f74c4f356433e464c5b7d8e74f6207b83108a7555bf108059bdbd0bd550e90d773805f5e5e498bc9bd2e5f43c6735ce91dfb1228e80b1a87a2ef506c9c48e4cf3db19f5b6036819d9789af95e49293741c063e7061ff0596ae4ea253528ec72448c95ad6e22f7e482713f8cfd03389569091616f62ec12c6b3d2c015af3541cc6267e4cf2a021a6e7cc24072adda7663069996e40ed1d2bf4a5584c318dad1aae761b70bdab0e7927dc57ac26b7ab40502cac7a7386c0a4c0897288ffb1f5560c5b98f58dacbd1abe4824157335d53e47f833f55174b7954d5f37546f2a87260c5d43107bd985406c8de401e86c65dcec1ff56a96e82e90fc46611564982e8915bc91ac229125a6cb48b7d718dbddd081e6c67d8bb7fe6b376c2bb374753d488000acb55d26113a696e97088f5a838b33e6aecf2a0f48f188b70e5e34d25f34e309b8d37e04f59b5fa1dd9624fa8fd403df03dd04e9af76ed369d27fd29df292c2f37eec3c22652ad4a6f8e9bcbcf0ff0dde42ca07dc54045d226307d8a677c0d2aaaf05fa2c67548550e45b3c88068086fa3ce7e60de235d95adac838cfca435f242f7a0147ae05a6387bdc487f343b78bbf65e8ae862a187478721588dc4ece69b92072eeb1c089a1b48878020c317cc15522a1229bb67a55d3b77d19e9a9be9e2162e1d1a8b16164867568c19ba29165019f3bab06d47e17605ae030d649900c035c8009fecae5100ea972d14186e5e972242b80098b5a0b989b0a0b0a129fc76514b0e7f1aaaca521ce1bd563ada3d8ba96268ae8181e488198469a21a3a99015f3cca4de1a8821401e003ae684976b6dae2cee622fd510a377f42c230ee0936ddd3d3c7d0df90e02965a7ad405461393bfe93d418f8bd071d123f44bef05e96ac230987eea03ceaff9fa1e3f12bd0cf8b6fe31a0c87b354d4aa843d0b4e6c957de3745af2061d8a09611365e9f863e03361632f02d8e5560c71d72ed9eca53e6bcb5e782b9ad834d34fc920d30f03a10a67988379d5601a8020d7824739761778206392351fcd3d4b24664b857ca302e51c15754d4d44c4e954d382857d04a74c422b27afe39f33dc7ca5fe7a01b1456086390bacac0d83e440f5ca68551f3c1a72b21a84e114207056c223ad2876f3aa975b0a2bd48d3250836d673801e9d124132cfe2dbf61e53b94726f0a798e782140603d2c748a1a538a9bf21d4822ccce2c37bb7d36c5c3e1f9f0ebd3d8aebaea2eb1d08026e47174bc615a402e71c900c92b0fb998a279f17a8368aa32ac4005c3f8d34b62fe6218a40e9ff58e95aae7ee67fa045d66a6cc3dddb26822497c6767294e655ad809a1cdd62a919b2454d0375c7f2f5c4ebe41becf61c4f86b76021ea967cadb185ffeb4590c941396eb08395a52536136810108421efd2bf3cc7687921d92101d07eae043d44670c23a76a6a95e1f6aa7f8d2c8ebbd800a5ebb3d04157a33f973b61fad87e26ed7fe881f66af4922e0ec3dd36626acc0ce60cc9200746e6a000ea77754312cefb2fb5e94a282b1735502e228f53df95f47a9bc332fae4e294e2904062dfef4f2eabca37f8a65143b5af5fd4dbf2bb96b73623ca8b05bc997a3f46f3caa126c18d8cace22711b90fc87cb8923cd5b39108a6704fca0687a68fe242bc2a3e48b681dcb88eb2ea1d7e466c225db26c9bf5dcf05e2647ac141166370af37a3bac2ec85089474ad20708324d352b871c3e4f41882c4a0d5d38e02f8795cd9b90e0193acb4d949db8729f3976716ec078af34768a5cfab96d06034c0cfa7c99ae5796bea69362c78bfaae1ab4bd2107d1b6b04a5b4b6b25fd3bbcbb3191a4a21d04c1a72c9cfaecf7f81bec8603a14dba200583c86591d95a1d368600cde1197222a6e85ba947f5a30b390a0187655289b2fbc417d21ba9b06d6896798beec55e2416e9bc2dba559cb7619ac9a7bab35b2b7b28793039ff02922f8d9bf5fbf06d091178db9d0fd785c1ab4cf8e2f28dfca12e480ed3a9ded2634a832d242fa51292ece80c4e8c29ee6033b2f0a4f5d6b49f7f5bcd67dfc30f46b214857ae3061a19ec99b8334240575d30d9df6fe8fc0005b90415674652cbef0f1916944a19aba64a420b40b67accd19b00acd58f4880bfdc3c69a918ded48dfecccd9f49f810e7441fb0896c7ed47a2fc98600b3c39c9403d3ef5f0c7bf91345dda349df41819b3aa19b80f10e9a401610abe0cb4145cabc541a4c9b8305072acc347e08f88b9e5e13f3c179efaa252cd17c8fb1540b3d139dc61b38f1211ee6ba0ca0e2b6a591f1b9991c69b9b51c641c08b2edf92a1789c47107418ff66c2ff20d7db462d4b28ddf181e2e213a7234f9da506ce2d8c66f52a4a8d1630c7b2e8fd8a01f654c7ad819493dc844cbf96d0fae31af21e86698b4be5c60f7e2fc01dc949e828ded7296968d682711db100ce2a4a6205a1c5dbf1789e8115337d35b2c9a5b60e1f9fc1f8391b45574b2a698ae90f3fef401861c88411b213e245ac3541ba8faa6c06068deb6aa5b065ebe97c324a0382f7628a14dd9c3a7ece67d93e7e0235f78e3fc23ec039be436cb42378d16f81205edcf6859815367eb8967da6cb4ee15ae88a078c0e743efd95ec59e6702a1a0ddc680b61dd0cd99cd4367a26be065e2c075816a80c45041206a0222d48e86e2cf10e4f65618978ac0f6ac435f30c51c242208c480d0467b17c35d263fba7a0e0429db3e48dea3f0f3069de299b1a0d2110de8c093cd1f8110ac4d1f22bab337551449a763d2976a6c3bfd28212ce84b2c39b99ed37689cc16579a0123433e20e6a64e3bb8763c3d79e626a1c805f2ee3b6203dc56f316320eae4144ad4ad51023c74b20317b167780c67ea97a4751a041a5b185a3e36b02ce7a5e26a175e9e890bf02683684168ea189d307c2fa05decd04245079fe12370c2ea7fdb73b6a87c78e1f72fa76b210fe8aec3373de429d98aeca6d2ffbe14ef51b71aa19e9b1ce9e4ce8318de519428a57e815961bc3254d9fe549e9071c100251e2d4c61430ab0d1120603a229f40ada24eedb4f84439d55d624fae112e5843a443b12c3f0660728b6f742999bf96ccf029fcee26f41a2711034eb48db8fb92e5fd2a0c4ae1e385a000b35eeb47560d8147d7a71a921a745aeb8b16e5b8df939fbf4a935bdd221feabad2cab580526c8652d1f2b0df31e595f26eabf2fc530a01f98011326d6249bd2e8f6309a66e835ed5df1c1e1113247d44349cd7960a2c8967d79f792417eea782f0fff19ee7c6f1806b4700f6b0a6afea770f734e9cabc6804be84d973c58380792f5dfec2be4b387cd4c3e881b6a7cbd26e9e3875c9b720b5f2f36a9b65afb0d8cd6593cda43ae67e34a8875aa3c46bf12ec2d4c052946258531516c4121251a7017718b8dda93b98408aed3b5f4f7befc485b3e9719f1e54430edaf35eae3ba1b200d44473a398b0bbfecf7a657bfa76c35ee7847d0e643e7556485dd457cdb93be417c102b2e319f40e7e8e99d86b9f3e32466595e7067a21a7a3da0b467f7d48939ad83c46ee65a209e859357b23bd523b38e557d38f64fb06172785eb94bec8673cb3aea33d1fb0442dc3a40b038242f9f323f6498d224207c7aa33ec65b54fdb53b7c76558adb5f03fdc5e35e16a22a06e5a1a43ea4041fec0deecef4302c8f0fc334da497e8b0c166a74ff96008b12b6d9257228a7bf3cc251dbf13a3f085a9c57d9702ae4ae4dded610c825208e8dea2b538b52027a442ac9b523dc8c8fd78dca448ca1a618c9b396b621368a7a0567b80c1fbe9e2bedc2198fcb871fdb0a529355c8c44c66836647e4fa9bf0352bd0fc450608fc772c68fd403df83ee0e5bfc12e87e4844e421633a77b02e90d030c1daad7e83c45e9f540ae8de7461e253d969bb33ff57ae2f0bb8a3774d9fe817685b8d4a080515e1ca363f05b3d4f6db358474b6e0d6e758ac0da281470b1218eb41d1d854a31ae67a4a6adbe6ca4707bdb20bac6ce73355e1a0fa371b91370d62fa1a0c3ebf9304df98ff9fc7e6c858c25613024fadae6d613ccf4b6a9d5eb03f4a402f025d506bb84a56f059634d1d822bba2963b469532ba67b27c70f9272dc7ac962e2ad312bf20782e7c7d123c4b50914ef2de58cac8478c70343924c02635270317983c16636ea91a8929f06f5ddd1fed009ae8d2ca577f8351ba13de33df5e3d87beef577314d673d91b5fb0a5389afae5c4076ec4ad6a93da07e53576a55dd8fd44d2c79a21f62105279d774c5be346eb696e2190a6c18e0be7b77104c58ef0f1a4a7cc3f4c1f2e6815996c2eddc46923b79cb2bfb84cab254c9436e751c0e0ac2381f1f7f381f931d3ba01c824c05f7ce8b8fb92aaf0edddb94568c5a29d1b3031a691f9b453b15693051a50a093a49ab9441e8c38b256259ceb3335f1cdc561eb9e2f2470cb4a9c38749033a7f0b74c397f67ff2c87e06e865e033f546f85eb4f231007fe811e624f366ec01b8560ec54dc84a364b4b6ca112f13be15c0054dd1b315e0ffd8de979e437ae1ba0770d1e16ea0064acd6d8fd459ba9a8ba2d983a536c536769f78ed415d93a6a166f03db349f56f09a84676b524d2e972421e05e4016c940d0781b34681c5ee5e67458ec7a9b103b974a94adf2c963663f5f2d2a90eecfaa41115ad58cafe27366448bd73cfeaa1e45fce4ba81cae2ae67710ca6d2ed7bb6a29ceec92caf046f6dcbf09c7340af1a70f0055bbc6bfa18600443e6fdd36fe086e9635d66adf8e0aaad34597e406435632e4ebd89b70de7a9459f48fe91444a646e0f5cfab5ecc1e2ded44ebe3510766aabd1692192537abe7b032c0ceb976a971811cd88ccbf4aa2bb2dcf75f55f2ca2294a3e26739ab9ca60830a28dcb7a21959f5f1f21849ecec7b7b7e7801150789b3123e953fbe77f3ac42011c4db6a713b3174d0d23474d845254c64ae182622c448513466fe6356166acb1d603d1884b609852494c0b9e9b750b8182b1078ee3fd6797a59adf4452d65b6a8efb4a95fc60b05ef9f5168fd0cbd985418c727880def46553dee383d56760e2f8bffc3bd08566f71d74e6f9aa51116cda8f75006c6e97532bc4de488de20cf13ee51e3a7d7b4c6674e36d62290523ab8a2babeb4e4c707714177b9d0e745d552cfc165d9b2dca7eda6cfeee92e58bf53311a6c71443a8186cfa0f675da5eb0cee5e185a92822b621557af517bb3552139314b5b2403a9b5f19f2804cb8125dee0fddc53c057d32aaf55b2507de4b4bb7c596164bc56ea9be00f1fef3f31e5dd2a6f2c3467996e1a4862a564508d3c291960dbfeba99322ba2fd81a2aaaa492b89731194a0f6a88dd1b9a8e582982c85b4b18010f2f1d9e2050782baa31fe51b5f5a3ee879edef774d6cd95eb370fcd1870afde489e262556b19e71ca274c0a04fda88d9cb15f5861419962d475d77c178daffdf71ee77126b4e65ea1ab4c288226fc854562ddbd1cda647f16cf3cdd108410786aae0f466138142896bf92d0ba6a3c03ba2d8ec4ad713f51579fe883e7cb3dad381afc66c2c951a7af4d2e540a04c470d77b3b2f69c213db69726b51a7e2c228345c0bd51b3fcb7366232f432f49489e12c36b3eb487113666cd9a81ce7a1153f4884a19d14ca3239946ae2f231736c9522b8fcc5004c94e9b1779e42a0164d454643fd81a14d31a033df68c4970f8cfbeb86ad1db4415aaae2bfdbfb30442080929306632467ba098fabf984f7fe44c8847f3917852ca4923f91dd04719ef4b5c179b716dd85440c4d0673d5b7abf4cbdfd312651da521042bd9a602ab755682c307c61ad40b361f10945fe194bf9b23b82f233f64eabe14578e9504cb93b1170ba12dce089f8dc0db87461f5295dcab1c85a5ad63a2ce5e0cb94895759aaf3fe2fff0fe9aed318ed3b9a720ceb8fe91249a7f631e605aa8e218c105b10d28397457d30218ff231e6f206021ab53f90150fb7bb7f462b3ba144868ccbd4bb1a551e82c81d8d32d98c6db43559e6d42b5652a146b2fa0e822b8fbe50cdd97e29283bbd5fa348a8582870515208d36a6c777dbebd10ed67e3b885d0eba289dd28b22aba0b99f8545f9792a1f044f05e62495b9f1e7bd66fa23f030fb4cb716b6ac9d6ed2b25249d7d50af7b3f66d687fa0ee3f783dadc300c226561644a9e96e8931c9f1f84008ade032f93f9a872151fef6f5078204a7a62e8466aa97a79a49a4143436cfb38b251eae836e80ef18181008ea6fa69b4b997148bb5d436b8f1d6c5c43d97e2889b905221a9793217bc8bf52b1ee4644566a50af197313328a2b0a52ad20dc3d0bde1b87d6b7241202e113a752642fa5342918d9739b12c66ccfd85d5de3a6bc6992852d48ea8107e51999bfcc6464395039fce320571f3a3737c5eef7df43ece615bdb588c8f200ae37afbc1da04f979a82d83e594ffe2fcb6c28a2d00d2890b13079ccb0a4415942437fe06bdab82df8faba05e4f5db41baabfde8448f4e2dfa00d46a93bc2307fe605173b1ebdce16b6c69a62f13dbbb7f22dea10023ac1ef6f03416527f65c0ebd8d82ae27ee9c63cf44a33531edb65ed89e66406c355426b7cf08280678c4daee9c851166904d027fbacc22b505c66394e5e0522aa6eacc6b368dfbdb3c93371f1ae528c36be634083cf902255608d242fe63fa037b7b1c749cda9399a2e93251a6c89712b6f0d3ec5facc4df3a176e4662ee7c6e0122ace4872fc3ab86a73db7a711d2044f5aa074899bc8bc47bfe37f76d78614beebfcb85617eb46032bd90c6d278e920ef5aec47e4a47d60cdc9b7b71ac96b8f247a265097f25be8c969235c15ca0dd756f59a0beae022387bb38d9e100f6c092f2f6f6f2149b11f3dd1df5a459bbbc9f6f0fcabb56ca8e54266c743cce186199af6ac06f18e4d3c1e508b85b32cce147b2a645232a644d54c0b7cdc08717074f8f708403585cf391bafd918baf8f08670387918d8aa102f3b2dedca00d0eb13b327285f04473023bbbce91c34ebd546a5f22ce7f479582a0cf058e1eb37c5edd7c529d2b07732e6c2bcf631b4410a09b91b248860cb2797052db4156afb60821e8aa753e7c2e89234a0e20fd2f127f848b99a9fbd4e7d700ef1b5394d6dc895a5b8673494b4d436fcc8fbaf53ff9315c90f3429e6089d9b1666d29505b49c9e631538db1d564584cded7819fe19c418b5ef1585356a433a997be89111cbce57d01a65fccf13508b7be0dd07fc73da2cd4159d32e090f86573a8248d2cc86dd6df8c7e864187a94eecec7b8268ee2540790823955c89b7ee03ec18f03a977f56443507b94c32225f37491e6ed38c43a7b3bc9c0c6ac896dbfc023991fb5724d723312146dd3bcf9a17329796136bc3c10ddb4de2a93f53eb1b98adf14439d3df4b92c910cb8764f2fefcad5bb7636046cdeda7c60977a785600e69f429884c12508ca252dc92fa421f82b1a4e42cb121ff249f8281bd83774c2656e101408e210443e635f1b33f6ac2114082609cbe56180bda7c73454dd3a3eaf8cd82b92d80a59f9d975586ffdb2c2c0fca31a1b214f800cff9bab4def2fc99c54b12a759fbf8240c83b8b03e7e8b6885f74eaded04be06094981b3a9f27d8ecc8ed10f2a75168453383bb5c433355d325ff1e219d97a84e4bb0492d055400354ff28543af74500d9ff32d94e21d8cd6f3dbb098fa5193d9a9ad0467fa680954ecb0e917cb1eaf92a2c6267050ee37f200cfe6729d5daa95e6b29ecad8b42f92b2d143176ede8b3cab959d8653cac00d56075042161ed5b8da9c3dd15619a7e13d59857975160348f6893c8168e562791b586512afe92d91af35de95014e1d9b5e62ec0f2c82a0c58a2ca2b79d3ec9bb882503b5afb686bd3d3596a835e24aec1327c29c9a1ff77eab54336e606dddb1c6b56b71983097681ffca549ab9608783d3a5da9959533d77b35b6b348d6196797145b964a61cc1d72c7e52fd0026a5c11f2076ee4d1dd8827645faed5c27b3b09aac6ef4f7702dd47c2998bec209e27bb7047452652a12fb89a41303f62612127abb9d3e960ad6781481ab79517fe03703cf1f669157b98bf92423a28298394444281caca7a4c874456b7d6e79e2094b5c5bb88e6e559a97fc7d22dda898c2cf953b78c3d1bfe24b6d036a48232192cee77ee83f0b7a7491d7cdbd4ebef1de58b0dbeecf62ee3522ddc2f90baabf983adeedc694fcc36b2754669ec3e2daaf8186fa788a7533af6ece3a9b51989b2c5118c40a34fcb30d9d38cc8e15ca2fcca5efd73014051c8d3deb49565d3dde40724dc539bc1e1be03846e48ea4aad813a350cc719129192a90a8d9388d07b2b64fc8abdccef5cd3f1d155e235ca37b3cbacb6f9b5ffd1c27fa71f87f9fc018becf14f40a77962d422f08b005342956f70a7c68a4ac621944be09e395b51c2f78b1e4dc9a4505af585835196c0b3603889ee20a068bf79997312f0820ba4fdeb4d2f394746db9dc0c5adc8fb917c69020991cb5d908531f3133eefd0b631eedc3ee60e6fdef616351d015834265927207482c753faff3ef7b2101eb6e61f15c867c8c3e01062e437ed6952ba54b0393f0c59bbfe107d9db0c47e6ab997354f57c03fe564e48357749b39c5d6f481378a592c1c56d879fd955a757bab083ac28d54694c5842f6f336be8f252adbd1659c39a9a4de48e9e75542ad6351814c187de1a59713672d2cdf9351f2e82317bae25cff4555916cde988b9c271e7a1d6ef10d3887571555943f734608da0782aec9df559b57f7dbf48ce8925f98c25b824ba60ba5b262dc547a0a75e7c56c0cb6ab1c6d889200fbb768c35a56c8273897145da4ffe9dae3536373fd39c730c1cb4bc358be53c13ba7750201424592deff0ecde2743787b993f9a57f8f6e6a2c42192aa44aedc6a049f8eb570e66e38ab3e8a2d048a078941f9b2fc395b1084630f62a4dde485a3933a26a2b33008f4bdb663cd84511368ab675ab6f0d4329aa5e2eebe6246700c7a692280be1ffcc4cd3d61ef81168ae8f6a5e02a63b98ded385e7a0e1805","t":1795247048426}
+import treeSitter from '@vscode/tree-sitter-wasm';
+import { fileURLToPath } from 'node:url';
+
+const { Language, Parser } = treeSitter;
+await Parser.init();
+
+const parsers = new Map(
+  await Promise.all(
+    ['javascript', 'typescript', 'tsx', 'python'].map(async (language) => {
+      const grammarUrl = import.meta.resolve(
+        `@vscode/tree-sitter-wasm/wasm/tree-sitter-${language}.wasm`,
+      );
+      const parser = new Parser();
+      parser.setLanguage(await Language.load(fileURLToPath(grammarUrl)));
+      return [language, parser];
+    }),
+  ),
+);
+
+const languageAliases = {
+  js: 'javascript',
+  mjs: 'javascript',
+  cjs: 'javascript',
+  jsx: 'javascript',
+  ts: 'typescript',
+  mts: 'typescript',
+  cts: 'typescript',
+  py: 'python',
+};
+
+function location(node) {
+  return { line: node.startPosition.row + 1, endLine: node.endPosition.row + 1 };
+}
+
+function functionSignature(node, name) {
+  const params = node.childForFieldName('parameters');
+  const param = node.childForFieldName('parameter');
+  return {
+    name,
+    params: params ? params.namedChildren.map((child) => child.text) : param ? [param.text] : [],
+    isAsync: Boolean(node.children.find((child) => child.type === 'async')),
+    ...location(node),
+  };
+}
+
+function declaration(node) {
+  return node.type === 'decorated_definition' ? node.childForFieldName('definition') : node;
+}
+
+export class AstParser {
+  static extractSymbols(sourceCode = '', language = 'javascript') {
+    const symbols = { functions: [], classes: [], imports: [], exports: [], variables: [] };
+    const parser = parsers.get(languageAliases[language.toLowerCase()] || language.toLowerCase());
+    if (typeof sourceCode !== 'string' || !sourceCode || !parser) return symbols;
+
+    // Feed Tree-sitter by offset so its string input limit does not truncate large files.
+    const tree = parser.parse((offset) => sourceCode.slice(offset, offset + 4096));
+    if (!tree) return symbols;
+    try {
+      for (const statement of tree.rootNode.namedChildren) {
+        const exported = statement.type === 'export_statement';
+        const node = declaration(
+          exported ? statement.childForFieldName('declaration') || statement : statement,
+        );
+        if (!node) continue;
+        const name = node.childForFieldName('name')?.text;
+        const isDefault = exported && statement.children.some((child) => child.type === 'default');
+
+        if (node.type === 'import_statement' || node.type === 'import_from_statement') {
+          const source = node.childForFieldName('source');
+          symbols.imports.push({
+            raw: node.text,
+            source: source
+              ? source.text.slice(1, -1)
+              : node.childForFieldName('module_name')?.text || name,
+            specifier:
+              node.namedChildren.find((child) => child.type === 'import_clause')?.text || '',
+            ...location(node),
+          });
+        } else if (
+          [
+            'function_declaration',
+            'generator_function_declaration',
+            'function_definition',
+          ].includes(node.type)
+        ) {
+          if (name) symbols.functions.push(functionSignature(node, name));
+        } else if (
+          ['class_declaration', 'abstract_class_declaration', 'class_definition'].includes(
+            node.type,
+          )
+        ) {
+          if (!name) continue;
+          const heritage = node.namedChildren.find((child) => child.type === 'class_heritage');
+          const superClass =
+            heritage?.namedChildren[0]?.childForFieldName('value')?.text ||
+            heritage?.namedChildren[0]?.text ||
+            node.childForFieldName('superclasses')?.namedChildren[0]?.text ||
+            null;
+          const methods = (node.childForFieldName('body')?.namedChildren || [])
+            .map(declaration)
+            .filter((child) => ['method_definition', 'function_definition'].includes(child?.type))
+            .map((child) => ({
+              ...functionSignature(child, child.childForFieldName('name')?.text),
+              isStatic: child.children.some((token) => token.type === 'static'),
+            }));
+          symbols.classes.push({ name, superClass, methods, ...location(node) });
+        } else if (node.type === 'lexical_declaration' || node.type === 'variable_declaration') {
+          const type = node.children[0].type;
+          for (const binding of node.namedChildren.filter(
+            (child) => child.type === 'variable_declarator',
+          )) {
+            const identifier = binding.childForFieldName('name');
+            if (identifier?.type !== 'identifier') continue;
+            const value = binding.childForFieldName('value');
+            if (
+              value &&
+              ['arrow_function', 'function_expression', 'generator_function'].includes(value.type)
+            ) {
+              symbols.functions.push({
+                ...functionSignature(value, identifier.text),
+                ...location(binding),
+                isArrow: value.type === 'arrow_function',
+              });
+            } else {
+              symbols.variables.push({ name: identifier.text, ...location(binding) });
+            }
+            if (exported)
+              symbols.exports.push({
+                type,
+                name: identifier.text,
+                isDefault,
+                ...location(binding),
+              });
+          }
+        }
+
+        if (exported && name) {
+          const type = node.type.includes('function')
+            ? 'function'
+            : node.type.includes('class')
+              ? 'class'
+              : node.type;
+          symbols.exports.push({ type, name, isDefault, ...location(node) });
+        } else if (exported && node.type === 'export_statement') {
+          const value = node.childForFieldName('value');
+          if (value?.type === 'identifier') {
+            symbols.exports.push({
+              type: 'identifier',
+              name: value.text,
+              isDefault,
+              ...location(node),
+            });
+          }
+          const clause = node.namedChildren.find((child) => child.type === 'export_clause');
+          for (const specifier of clause?.namedChildren || []) {
+            const token =
+              specifier.childForFieldName('alias') || specifier.childForFieldName('name');
+            if (token)
+              symbols.exports.push({
+                type: 'identifier',
+                name: token.text,
+                isDefault: false,
+                ...location(specifier),
+              });
+          }
+        }
+      }
+      return symbols;
+    } finally {
+      tree.delete();
+    }
+  }
+}
+
+export default AstParser;

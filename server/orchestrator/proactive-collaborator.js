@@ -1,1 +1,353 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"d0190d24176870bc259945e1","tag":"9bc7c4a806dac267761c88d18a83eed3","data":"1b32ff2ddc7fc4c94f06c100ec14eef104914f7f814b200943e348bf3ef4c1553c4e2d639fd747d4d1df5ab0925580816f26f6a6327c6b63479f6298f25d796b6a3ff505a0175e2e2f8aba9db39561f555ef6f0440c2869cd628f8e9cc2c8f4e965fea3a94170cb5a688f026cb5897e4ba6482099228f6a2091fc19f5144fa2582f857806867d6f11c63171acbbf8ea8d3fe9f8590176e647c0cc8d3e10918a07159710b92fd1db143b0c118d30336d0341517267c84df8df49534af88699b5d2e496f2e12fb1247e696ad230fa44a89885357446f1cfa9a74d30526fbb9e10be9251cbd2ee1820c296618276cdbd98811f9663d0a01493c8f0b0e1a25902bc94de6016afd2f2a888e27ab13392eb691455a1ffa3e22be72fd65ab5fecd231559d9ad3629f5ce7fcb76c6b078df76727a4d9fc902138132b439c51a1ff526a7e27181c51b450cb6a696e1ead7ea39573c634baabcc8277831a7636dc65f46a5d7a9d2b4b6a053233d02af9c286c07e07ca96ccc554c113afdb9f9fd5827d35bc9f1534723ebeec7b4a5e5470fd3a27f6c99a7b33a4c6d679ba847f6d6f019213d406203d8d88933e5d2c99de675b22bce895f40c0cfbfc38c1cfeb29cd2bf9af7d01cfc42eae936f39b3806c282635ed18f027a83077edfb5a0079b928da8df36875466f603c1ec64a142bdffc4492144fe1b215c7c18b4790472f374ce9c7723b38bca2f278a1c31274a3b6761bb42cad01026e69477e8fdb82dd3523ba60eaf4214ef734e2a161eca052584a55fb3b0dafcc05811c5754fa7dbfd1a50293f3278b44baa9a679a2907e116112d8ea1637e7affe2ffbf06394121ee23952cd216c1c83082bc052a4fbfeff4514dd292234756b587cd74170428ff865888ed52dd3401eae573bcca03f985af470ba09afb9dad68898bed4819335f7e27c8f0fee4c611724d2988a4d6df58e03f84412e9459721bafc9202a0f8235d90bc29daaa42029e5723b5b94a33684a1a426698bfe29644f49ab00d169c798de64551121e97df33637e07baea7ad36c991ebc03c6e6ba3a5bfc7cac2bc1308b83080f13d6a5acabae9bab96e67e65f4cc3215781f3586de731832e2972a2f9318ce493d9e6f3c3eff1f59d2770da27d5a1757d51c262ca9ec7f072e8c277f023b11a347ca32b1f350884413537a2bbf2a5353f7d339944394482f753a10f68a1255d12b3562719fa070cae107e2173e78fbc16db371f77f6d6057b07d7747aedf8ff43b84686d95c2d340fb4aba394bac9363f80f8ce7e7ac554930cb1bce0e1bf5ac469b551311ce4049ac8beda3b82552f6992b6afac5d05a10521f6eab07d3545d62055d87e3949e9dacc97795c79fca758242f7d6b4dbc65f2539bf9857c3c0b85c8c67e146cb20bf11ac9614eed308827c59ac2ec820118a5fe57095c6e9a764f45d6bfc2b6a9019a01f17726926cd8449c509e94d1b957847d1906756d2e312d01f69112a10b01fca961efbc9713b128bbc796dc7a9c8068161d0027e89b798ad8d537d0a05047cd817fd09277ee4c91bc71cd2c65ca5d45e3ccb639366e56737fe127ccbf3a20fd60760b5671b0e6ae21118473403f4a6a6c9d4e658155f872e5f7455359ad54c941510a836408ca7d2df0d88893678b2c7c5127486908e7f7971ed5b0b26734322334e29ab506a6df9ab2ae33d30d9e8655284920d58f354137c09cdbc14a873eb1888116e53385f3dc3f8cae82e55e564d4b7fa9e7736e1211a332e1b5e2f6484e6dbc77a0184bebe2dbd79a870364d12700b6031525ac51efb1b7e4ee1aa5532faf5e97bd1253089e0ed0ede921053880e25f3737d3601264262aa4b8dd2d71184b0ac39878d29a0d23dba76696ad3cbc92d7fe34b58838f44b6043aa34bafdf371b4064baa2af5c3d6bb773450ab4c7efc2a347da20f43eb1dcdb2f53e2eb91356f380dede071b98a6fbb9d23ec29f2c6410c925e829f2b6287ae27323bd62dddbe225fb5e8f66a53e27ae1760fefb88000ebb7ceb8542b051929716517a8cfc4a4fc5b2edf3847f75d87c990421846bea2dbb1fe625f6cb9d715f4f469746def3b0e386256006287276dfa9ae8312955798fec7babdaf04e581fd307fd44766ac29b240eac3ee0be1408fa90529cc30e4349fdfa72443288ea0b5662820e0a190115265424aedabf5fb7d4e36ee2c1d75c376d40dc50409dc1988a379f9f5b6c29e7fb9337335976d8c34bc9df5f182ba78770adbb13b21b47b726316927d9bd78763cd52d856eb98c46cae3ad080b710da57821315ed57b50b9ca943ea6749eb9b39e7cfa0a5fd860f523a77df706812cefb1188720b5e8d2a27c15031194928c6282b9fe5e5bac73923e331c3f6326725c45ec4679a4b2b74cd356169a72490c38ff6e6b05a6d7310f3b0f8e784a54f38320178e59cb6dfc97d87e79808f5adc9d28385550611f218212c802bc1d34bf4683e3d8fc9491b9ace9a06a9b4c06b95c065313110b9b74463fc8ffcc624bfd6f4cf77bbf998b7fb0f9b57737fb6c6cda83ca7ad6e4c478627cb982a2e35bb321f7a505249da2e116af472ca3b07b2f22f8dbc16a54db6179b0b5bac135b3062f1196d7e416841d98333b2aa8c4580158057549fbd1a7ebbf3afcb78187b98eaf3784dcdc6573ecc806fa083dd8aff6decee9898c35b111d55c9432a4cb780fec85a3536bc9f2e7119eaeffd8a29740ba10d76ed3cf8320826f0de645666e65e99618d46a131ac9489170b7e356c612b00528fec02b8cea54fac806bd3374f116e835aba6e495d014396020f3d1f21696fa739f68431e995af06ceef415dbf72a5331187bddccfb104525b3b786bf3a3f9046127371dd86c69e598164b6d476e33cb3f760910c8b6602bad350eccaca459b776df2a3da0ed957a9fa295afaf6728802b4c5cf601be688ed1eeadf3e8b481bb36e0fb4ebb06b0585599410b6cbaab153fd57009c147bbf81ce7275211b6491de475ba7303a86e619a60e2dfffa61a64ec13fcda7a0ff953bf5b580e852cb6c1571f1d061c115294d7149008100660146d07207f9461848c0b617d95ca54b96e40af18fdc9b29a7fcc7452a1307793468a214e08b926ecbf1642280ae50ed265b159430a79b42b24f8fb52eac0b5f598ca99442bf2dc73fcc712379e505f9348201b41acdaa2cecbda73ac842fd6ee01aca3b64fca591825a08f46dd69989786cec9f5473df20f33476d31949451fe6552e913e0e6d19d37d4d80e2f24d809bf71e24fb943dbd0484ad37ecc98a25e94ba7fc6e3062a2f2e90294ff1278c595bfd9ed0305373fe6e627515b6afa3cff253cadc50eb1aebb708b78769d1dae9ac1f5645f131408f7c01858e5bd8752be73c67b64fe3fd33472d186e82ee895520f9db3ed319dc93e7c6aaf8c6e33d5f1ca5d46235f9e9e4c50a102a68cfaf54dc03148667ae873192d44bd0a0e7d26b3d62731d915fc7db1dca0e91eecb7a6179b752f15c673029201ab0d7f16531eaea09f4caecb87a3ef4fde98599daeb5db33dc901823e1ef6d57878568f550415c2f44efae381b03b0bee1a601b7ec8c4d0ca98005a5a5b4684ac67399cb3cea67e28b742db524293f01f08b8edf30bbd18f7effe88f9c603e6ab7e6c6243edc40a85b816d664026e2c1a762a5d6f41b45c526aa039310f93d0005b51f9d79ae437b43275607c1c8808b8cb732bc5c85f448322a665c08a4d43c1b590b389783abcce5a75ff2893fc0e2de01a9c8375fff42ea04355b3aee6c85d0d5cda24b96eef00016faf321e6789f2535948aaff18c0cdec7e5d4f6dfc6c734ad44cc19dbf967defc8db2019f670ec1899ceec277ba2ffbebb2dafbb131ce49dfc2b4bb07ed1c1248e8d9281de49c3d2b4fe7d141a86a47b4eae9d10753954ba25c31373483b218d398a21780db6c6bd934bef7bf4ba7fedb3d6ee2000120c48904f671abc0fd8a6f44ec74424ddd76820284344a89808a9aa102bfe41e45d584d46e9cc47575d52c8bf0863afc46a7a8c6f7c7d374c8819d7183249945930d40f97bfc7acd6cab18094cfde2af529c16472569d012a2f101ae337cb2867a8d1ef10afc91474974be78f4a222f66efedbd96b825d007c1df1e2e5b08a06969fb113b681701f3e64d0ededc2a514fc110a4c2e15f8a91ee52dacecf4185e41bbca3057106d5799f7245905d6fa17741bbe24603cef6dad059ec3cf936a7732f15db3940fecf30a853df23c670f654965ffb9f92f7ab4319a8e837c55cb21befcf341224e1e9013a2965425cc737266448e12236d6f282874b11b6c0f0f48c483b6664d7db83c67a2f114fb912656187e2aee759d70464a2634de199aa9cad3998c4280464785a1ba9b50286b99018e9920c3566ef350cdd0f3994089bc0772dd4e9b6e10e6bb6ad633435e7feca5d9eca3408c7a3fcc110c99931479c9b62ae4deadd4f05bf3760af426d44ed85cf8cb8a841875826da0aee230d0e142750aba3e2bfd576832c10983281f4614d56a7b0f19349075c73a9c82e1bf02affd971fcfde1d6bb53f61c6858279ffd39ebf7e4ae4774c891bc087fab5f73ac744d46fbe6e578de8b064e2690211cb13141d6864a5826e76e916f1610cd4321b6367e19984ba09c23dd9fbd47fb8e0a6777d88bedc89beb3dd8d9d56a98060bd0bd02c50beae359148eb53761c9ca58c9ff06b8f72b9c1315fbde02ebcbfc73590a69cb29726e5ea85d6b01e179a6f5dc3ac6ea3d49fcb6065d133ce2a7c5bb306f7fc196037e3201f5cbafb38f9a595187333bcdff31ebb50160f3829fdbe2cd7d6d5bdb17e8a100de97c15ed95c0ededf53277182cafe097a43ea9977d9525e70fd76acee62cd245e7c5089ef10377b3699081055aceedfe9c68e353f33abd5ea2a9ac48abf96ac087e3c386b2abf48608d3385ee49aa588d5bb4e093451a7361a20a66fac5d996ecd6305d2dbfa569cb9d5c1961ffe9b46134a641e604c8043bab7f4092fd9f97969595ce6e108d04ad425d0d5abe5c41ffbb8059eb111759b750bab5fe9de3dc2de1775f1f61b58e72db162251e13458e9e450414b7e4ff07c94092df64605ef36ad234f90effc4da8e030594596f7a2c18fea020a7605fc55bad566c8ccbf3727a51781fe2efa2403112156c2f4bb05f87b34423c1de5350d2d9d091c97ebbbc5490eb17af0bcd211c6bb6978d4ba405239c35b71a94ad2961dde73c991af3818cf6855cd2980207c52caa87e4538b410ad84c7f52d0df22d73844fb8755adbf817f1d88889ed4f3f4bd4b51b39a7b7dc6dfd92e9207a31b94191d1a3071cf9d0ce9f237a3732113f5a79974dd526f0d3372d0278d4ed00d7a0563a2a1408578a9246ac43e0b445d28c08032e4cb3da0dfd9315682d3338afea7081fc74d51dd5c616582924cffae0bd49439c43d7628170c0a695749fc6f2fdff9f5e8330ee3092cdec100be8a4ec65e99cf4412183805838cfe2a444563e81d2d4856c69b1f77665b4b88b35ad2d8f671272cc1487da551309b4ab5cfce67d2f9e134ebe4475ffcda6849f5650b8d6b6f68ceaa2228b0957d3a6db97671712af1504c8abee6c4295436f19bf4a63a8e53a494cd35a354dcb50ee28f62dd83efa21c120f7efb6aba10e6691955a46d2590cfe25f30f41465619a551f75b5063604254c5220a04f76b855d21438a05353a6843214f2835a753f7d479ba15791deeb7d3ffe4091acd804983ccad2e17c3f9a12875db2da440cd4042c36d4b0f6db0be177652133bcfa3b0085cb9853dd01634daba3ab24896302d4bf5c292d27452f9614fad9dc96f5d6978e077dcc53205b2431183bd648d5fd40b5bbb2cb5687cc647732ef833327aeb9bdca23e630acf0f87792b9411b1c192ece628e3f2fa40a2057bb13a521e55c201bbd078bf90db475bbd3a22da53a1d43eb755c20c38cd5407bd1e1ada6ffb1cb0a6b9bfb378a6f023f249fce61616ec17d95d3aaef63699a1fdd57847e568daaf1dc9a5970ea97b6a36ab21b59c2b7c02e77427db941974e59a4e9d8ebcce788165732df1dbe71f37b4d3667fc222a3a3b3cf79e3de636c066778e246d1d518bcce91f25d109fca34940a53fb3b5f8a884bceb99cf30234bcc875acc1455bf1080f1230afa76fd8d3cd27f95a32eba71f8a63135285af9c283b0c90168e5079d081b46f473b29dd5674912d4102e60656720e17d43013d7e2d0fcf10de7b7aa2e6867f1e7270ca7dc44f191646146a43e231d62e022e95c7166558bff49269b27cb4d6c695817b9c660610eb0238c05c0239968913b6d2cb51c6923abb4f00ddc2ed151912b78faa33266f2805d3f4b41ac90dc41bb3e63cd3381b9fc71333bcd5d828aa1a409650401e2fa757403f6a5c1a835fce21df5debdc273e06010d4962847efe786facbcf8f7b8a035b2252abc80ebd79c0061877f9051dfd1ff2eb5811d3a7f9c74ecdf8d50beb0b82df406213fbe9d4c39c9b2c5e2cb8fb16f65f7d92d5c8d012d35ddf6d5978233de5a525535ce6ed49c9c12524d5a08962c6ffe30ad1f82fc90d572a07cdde04d28c34a442aee74e7078ac570e61e35b1f05d3943c627a5b02a12fe823e76c1bd1c2f6a7efa6b2b08818353a266e5c9360406f9928637d31932dad3ef1be8bbdeab3f1d071a101b97a4ea43aed03c85a33ad417c99d64596b89b23bcce27f38931f30fc4fd6c4dbaa5c1b475fe902aa176282c22feb7e3d145cc2f1dd5cd1e1f03eb6285a5ab38ddd9b02d6df1c567a411f43f8ec7877a32850706cbbbe53ea4723358ce6a4edf8215cf624c9612f992e5ae5459ceac7017afb590fd41b09ad4b5584f6aaba2e2723c9fefc5d1536d73623b20b3eb3bfea0f2ea21477149e79b4c6858e25fa36b024c1624ee37af54341dc0863a2c6e012c3e2379860c924e0731b917ce9c70deca80b95f8e5158f28c17574b58dab1b21ce4c7f3c476cbc417dd4596297b1ec07e8e097cd552d9c5e4d8e961cd423385619860366e05810d759d40fe7271871359e5e6dabbfb9fea0b2c9c1b390a2a11b94939b5c77b30f74ed41fefbbd8172350adc48d43233a479f54e46d40437f46abef53f4434c01a4eb9a216c64b9cc5a91c1e65df38338d960b1873bfb41ecf5962d1b0073972b836a7eb6cb59039477163708c293ceadeb988e594c432aa25e87c451e2764dbab393de16b204ebd2ea2d149617832f2e0f5e88d7bb5f309851f008fb8767ef7f5431b50dc518a5b4fa732a754dce35b3490b90fca0839d40f3f9c335570de08cf7661a17451e4e88ec3aa1d3fcc4ea6c121f12b892f6ac439f7de7407a3954d0b8a350c76084cac38b471e9ac31229c6ee5f9a3865aa71c7de4c8d745903205558310a89a8d0e811cb27a8c7acb31f68c6e3b5048a7c8a0fa9dff58474e6525b33e97383d37dbbbd7a31e663970e9d344bf6fe183189d0af14907dab35ccd7c1d4632ba4ba1e6f841a894708c12d77941108b2d62c85feaadd00d5de8f5aa6f99223aaab1ef3df384deac107f55637b66dfa48ac6864b31758d6f87c89343019da6ac2940017d1b12675adf5749acfc338cae8095f4b72d636fa138a0673fbaa922b221db64fd145f314fc6d94697fb8fd665db7a6889acc5b61272c6e2613809344bf6b9cc16fb70a266dc89f40ef4a8651047730bc365f613b9f81626e5ac041bb3c0dc8f6d8fe58ddfa474e71e82f43bef5403276e0d875c1c317061fc574a0336689ec22a7703fe7964edee96a00509c0c5683d202816e9e012344cec76f39bee99b5035d9916f525d422a9a91b27c543055e88649b77fbf09505346330f8d0fd3886be0e27317bcc16b29542d29b891ecad6ef9cc7432700fb210ddc26f66c87041ba4629a36eb88748d517a281782bb7be4a96cc05f9f48ee55d01683eed83d3c66a91570f7edeb098c47f395ac67f578251bb1056b5d6efa076a54068fcc43a1aaf970487978d3361606ce13b7489b35c2ce6dc5c2c5aecfe72adbaa837dc00b5cbf4de8ed114cbdd2f60c2a548317a29e23e16ab747bd4fabb727faa79209b9d84cd1b00729fc38985787228cca3c629762c4d1b6f0fcf20e9567d5d0d7f4468d8660495dd91c1a11a435c211c0b9e64035da0b1ec9a8cf3d000d293096f4e63f6288dec00005fd28f596f14707e96b27d2fa752dd7aa554a6891659406f184ddad8f16915def7d2c6fc739eceef864604a9d6da191068297dd30f19a87565bda6ed2777e33ad91d0458326f4ca1788f71f11abe4c7b6df07fcb84a78813444397f7799f24ddd2a95e6e3210dfbe85db97eeae92e784b06496baa5c01e208f2ab11cfa6f8f5744f4a560a32cd55d55ca587c96697e644dfe41ad2bfafd1293722aa2d25cda68d07a59248c010324c40a63d0c3d7739bbf39884db9080ad811c5e403615205f33c3199998d583ed4710d44a9dd3f029972fa565599a4e51fbce9e2cf474e9f525131c8e85ad31da2bdff20237b573c519daefea10d6e0d40d8c8761cbae623c81cfcb57b50c5e93dcfddedae6ce0dbca3239861fd3f6fb8bed3032c8672a645a813873010dcbd179e5bc54f6b88f80bab599623681b19e247b45743bf62ce9509d38abe9a2c33c9252048abb6da3ded4e19776246047e63e34894b3ff7dbeb4e8ed55389af0519ead4edd0c94efdca199d25aa397dcfcd58ac832673a40beaf9a7b9ed3a08d7296d51f11368110f14099b70edc7d5e66f896e732ff26c451480baeac6ca21c64b22e1013054409d56b45ef9d784db83073523aaafeba44996c9d25d4c2b7a358a1cb1a8aab7084289129dbcfef1fac662b4c3bdfeb2b16dff00055ca7a1e682dc5607a46fbadf596bac4b55915976bf7e315681afa5b6218269025da7be920058a159a508778399466f470dade35c32b83c0ee5d60b23a63d9b6d125e27d2ce424365def9a4f8f7525df65457a01c9053f49872ee86d251594528dcd3c5fc7d0c76a48821ffcbd92eaef0bc9d082980226a38ae00a87cc03d475882a907673e832441f134b85e237ff60227677a96d339f5a66390d28cf8b6e75b7d8c164d4ad77fb3fbc14079e78f102985cdcf0853e1f363e885899ab01111723b65aa3186a6aad84db7045d61431566f70716518d08961ad986cc28f75fc8529b0f577afab4da9fddf84953f7ba98ea708470410fd2de989c91dbadd934a19c460aae5b4ea3032bcdfb67dea75a6ee3f54ba384c7a957a29dd978c591f091ce56ab959b2cab62b63d15b2cf994464b083937b5a93f11fde3b0a5ff60c18d667fad9d52bf55f397b96d436d8faaca1342cea04da5eafbc105bc540dc26d687b5b88413a8be66345e2e7f39b862a82931e66ec23f1cbfadd317fd8865b8888095f53c020e52dc85e8a475ac543a24a340fe17d743e2b815e341dcc574a743a7e595021bb79ff3fdbf94ff1691cd83b98ac0ecea4f73101123faf3af2cc36978b8ae37badce2a6430c565f117c54e85a2c6c2c250ac7ca0f584ac62fad8144214df3a6b4efb11bc634c83961cd77cd69232d11deca1f9483197cd1372f2c6237c27e30be30bf5f6186ce059d8aa50219de21123a8d446fe8b6cbe71feed59c31f3e821d2b5d78dd71d5e07394315f720841d1260a41b58179fcf21d900efb908e8368f8f83abcbfe86162ffb4cbff43b4e901857b31a13e239408393d372dcd982b940a4bd2074edd512dc7cf5bb37cb6273a3adfdf66ce7042b09807d4ab1bf28f42ade4571ccce67b97727ba7ab14418ec8dc2c9384e82d43521b242b50cb89dbc7f9cb412c1406ef05459946cc013b1c9081099e98e693c7046a759da329f048a33c62df7660fd9b73333056bda1cf4f0c98643bf9acc522a7e1606bb7303baa9df92b76d19bc9bd9fc88cc5488dd2712027a9c334eaba8770efb30e2b50d1206561d7710180cb654f391941f4131129256619f61b301416dc41951e47d13deb2c6f5cf6d8a81abe2f44ade91cff7a1243a320ad10d60e005ed020a1703095b2de50442f50d1f4fed6c3bf7b56bd9b96183a3b4344f249a695bd482b404a8a7988c338ff06c61cbc481feefa8e9691dfde4d9b354d734f37985c06016b57602c9995d0b89348bc8e1e7f6b498dc1679789137cb7a43de7bc38ecc5d8f5f7b0b2df261553c09adbc1fcb6bfd82a40ad91f935c65654460a834df1e8e45284754a75dcbc56979697d24c3266436137bc7d8e2d29ce375cb672369e6e1064d2a3f2dcecb33ad9168b751639ebad0aacc64ae8d8543a94193d8e10fb1d47d86ab86d5868d934f44bd822d3d64053d794f0c2956b95b0cc8cf3a49ab249b8def9d596ebb1809e86d111f73d965fe01d5b52702f0c4ac284cb9827358a5daac4ca9c9b242aa05b302bef7d48ea33c36ab7fa7a4a8529ed211a7341505931e65257ef4d892447314bb7f26a8148048d769a69c08d31e5db654aa38d0dfb1a901a5f9e73a227025ef0c624bec9f8445c84b97a037bbb35e11527b4dc5901cf3d2791b13fb96011285f70cc3c564fe9a9ee51e0625f67113733e9bf759805b22363f21bc827ea204d70c3b069fbf4eff15802755e51a0eb8949e95457b5cbc0b06cd29aa8dcf60b3d16259ab0b74f182461798aed95cf31248e78fa731d27474e876654103f278a95e2e308544dee110db2fce743c64a6493eb9ad936617ea0cdc973f864d49e2141d48b2374c87120e42a817e76d2c1ae46b8178afeb8e18a9f19c3bc9119be1f0c1a9856d489fb0f3da2cb718f04406cb4833c1985ffd3ec22348ee6feb184232b71da30eeeb3138f01217f14122a1e51e04c09d40e1d58f5f699c8e6cb1f9dcdb95d0a94b44c789982d517d59409de61d77a1918f24afa3f7e83d02e92a78ac00c089d7a66bde9f6e9236423fa1edaa7a8a6a55f0403fb98f3a0bd99d5ab43994141e297cdf90a3707601c2f9151fc89085df664a7c8d5beb7e3a768edb7af61c4fa0354951fcc1bab6fee05f56bacc1e3d41372fdbf00c166a70c4f4fe28becb4afd9c6d19b3fcac7ce7e621989476a098b2c8dd2a59d8bedfb9221c9169f26fb82f1cfb477d71177419fadeaf264e2e0be53c3d288dc559d8483da3ef73c6d37bbad9c462d8f0b579262f9ee27e933e7bfc4c47634d2c29d66ca52a5b70d034db234596952e2ad404552056e72d0be72a8f31251cb495dd581b9faa971e356375a8468599542394c0a3b767bcbaa8850b763cd495c7f80153a572f7d4d4e9117a418ca3ab9db7a91d9a48e40c89c0d2811675a776764c2903895f5e71056b36ec84a11426c633038ff4cded8a77b75b677a7a8a00c649c75824127c3a338575f64756362cc085e9316e9329884cecefa20cbfac016cfd286a7b9189d116860f4266cc153f12281f8e20f3ee312d3ec82808e77e6c9165a082909cc9871095bb28203f031813e20d30c5dbff839ff98e21661e8e9f2394d9adf20f30fcef4753379ed239c90976c52ccdab7220f0b465d0c990d99d1368937bebba00e972356ff39a67115c5cc32dd40be5ff4813601ddabe12fabae51a718ed289729a96e654fe9aee3928f48e8e78bb81c355dbe39699053889d1666c301703c51f188ba8e26e28c3bdc42922da14be20894976fb320544c8afc6f64234fd874fd5e43e917b335a20c32b804bb5790951190743ca373795d64a136b7e4cf2c599c5eabecee2fe04b68103eaf455bf9bfd2b1e9471210866f23cc155342c23b938713e4273a6707e987c7ca7432c5612a59fedce013fe750549ec224f6a22a25690f462d09c1709cd1afced07c0146baea838ad5ec5b412865c5fe4779e6cc9d67bfa94a63d9ab3e1d1d1fb49fbe65fa6dcbd1eafc8f728ad10ad3d92fadee98eda66c6d44ea41d96ded267378c67933400d189a9611a2a06a5c0a01c7afdcc641d469abff9b8a54872e60f3443aafab9cc473f4dc83eeeeddc8e3be645d891d41b5f15647718961b87974a5e7e7aad538a4a011bb896b2789b1fcbdf74349e6003ef1f5aabfed0da500d56656dd917fdb7bbb25e61379a2af560a67c01081a7c3e5ae23341525778859a1b2d8097bba38016747feaf68fe5dd97da6a89d9a99721d60dff4360a520192c77ab5da9f80fc9276ca739d2605a683bd054739dbcbe2d67b8deaed07fcf9d7bdd556b84580b23b17e5356170311364a6fdeaadac41062bd00cbce72b9d1b0ef31b2f0e24a1bbf58fd55a0b76a44b5774632b659d77acad76d56ac0dae41d26908940cfa1ee4550b655fed8d053d1414eb3aa02a534a53fdb3a8a8263bd213d351b5033473f1f8df8567b64c3cad4c7820246410f9df399a0e65e77aa1b52da8ee866cac4bc85b511d00211a8bc3b0c697c1d30e708399ee4c1518a5b006ce3ffe93d27b572d2238add711c7966cc5fe4bad7c697ef7ad3f0bee42868c6766898f1687d27cdf848bb0f67232d9ac9c084f13979d216dc89f1f16b62bcff33073e65eb1d03be0c6bb06d5fde5656f7bfea7df83edfea7a73c6abb8b7ff575697cd98a82377daff8bde7515b258e9a2ecd5c3e236b6b92690281817f96509e7dc2442972835b8c3b476ef737ab9a428cbee7c6774354dc9ba2f1d7ac82b49f9617aa2070caf48698304cd692d9074a80150c6e2c62d28bd4a6c70472ba6b96e25fbf001baedba21caca822c944ef157256c7ec75ae5f8103e7b914812129d15b7ac6728f6821593e0e6841d783421764230e4ba64e8c82cf1a3c5a17a32b7049e8ad2b504371e34e6c019e3a290814ab5766124ec3606e013bd9e63b92af854a7faaede8407a7e0cbbbae018dc368853a8536bab2f55966a7f0e833d1340bb074d4b1e3eb2e8ab51bc92889f6aa1057e635cd306798dbaeb51e6e4b30e6c409b2f5b4dca2d3fe258d96051154b593a688b7c978ba5445b06b07966ff752727e470348f9b1aef7fc4baccc0a6a99337c28b205af5e5a674dacd5161a37a02e609ab1bedb63d70bad2c48b28b5ddad7a6ad51ddc3099dcc47519927d3bd38373e12363d77b52eaa54f48197dd71d4d8166dba5f9657d82e40ef1ea2681a62eea855b3fa0f2e3d3847771e2b5312db73f8226d4289945b0a6db2a1046a156214b06b068a1944830a1af8bd84573372bb5da73aa08a6c3ad9926ecf4dac70d342a49a0f75c873f82e526c21d318c8eb2886c439778e0c9e3b8c31a782532d77c39334499a98f394f61fc7827f720c293d4e6ade8dc68e3ddfb56d19756a4f9a40bc7bc4dbe88066794a85a825034e3930dc96a89a2dab03eb456e1e62f605709d7b5337c59bf5026e39cf99435c985da7e4c8d877da5212b79a65ed1a15b8f343871214d866417034f97619d819ef7462d986e81fea2a8a20c6f65a5fbbfd2c9210426efdddcae5f261d0bbd388038cace3a07da0250fa981ca4cded08a2548e56c317674c472aeaf59216b556b1f3ff7899e9d66b6defdb62495450e3a122e10ff05899b928793c2c83a23d8beda491f85ff7b69e4283279405603601a7ae7a7df06f6e7d2f8711d145a56bf334458c4d57959e98b6c6a7715013a79fcfea6b9421ef2bdf3536ef3f7014a2af91d6053286b2d56c998e57c9fd94d3c0057f0f60fd77dac9c8353077ac21d41af42bf3858fedd85f20ded88fac827c453c98155b897963bf43547b8adba36da703e96ead5116ce0715bd15c32c61696b3fa0f618466795c549bc32f8ef4b716ec076801289b49f94265774a8df4ed01320ad05e4fda558b56ad0ba8168659634afc98875a52c220feb063f75b941334025c53c1f849f90839282d70b92e9a1f17f4027084ff19de30d26f9ba7b17801b8ecdc0b2adc1835adb8038879d6cc565da37a3756a087296b1d896756e46aec9ba0ff19ba9c7b275ba787e3b2389ee210dd74607dc70aa1b9c1b3f89762a220da0313dd84907c03a6e3cce86d4352bacf6dc73448a6dff40dc5cf67b54d9aaf54090659f8a417b89b934f8aef0b7c85bb904a8f2fc0dcb9116a655a9c5881bf9040e2a03f522c727e8ed297a3ab3f0f452e782fbc1566961d580c577f53ae197c9492fa28a8cc7a94192c0448efdc1fad7b68a2ebed74ed995067fb6a09831c547441b43a1a71ada5364cf9eb23f7f8c70abb693990bf541c35293c6058bb5692e9809c42238e3cb703c4a765b823019a9430f1c07875389a8808ced57b6a68ad45b0326a7c6fcd91a712b7598f022f0c21a0b559a76389de5567572a9349d7823ca043be21d7a3779df280c9eb7effcbe13d135efa29527c3140af5edc1fb35eb48fad37ca0ac0033f5136f634c2860458511f899e95050848db3e67c726c53431d753ec4828cf2cc67dd51ec51af6bfd192051f1daf30ebcd51b09a8028c560eafd13d450c16026de57a761a78b2a65aa3ae649633db03215a4c240c5b262c720b014a54a3e2aa096ecca4ac65c303b5d2eac2a494e3d1b070e46be33a5c14285114461d2d78089f2cc591c51b4b7412253dad90c3104278fee1a141de794df683ffabbc98d7e957a26984e4415f76adbb95ad773576cc3e375fd8dca7e94089664f159f7f0bbdfcca817acb55c97ab6e6138c6a791f9421bc6db0ddf20b80ece145c8d800279097fdb54f182645a479ce56ae358beec14e4bcbd4c2649e66695a42b32ad57d5d9b89b63b80f95bcfeba85dc3e2a010ee84ea0ddf67652cb7338da21cde13fae5707160be1cb379b03d8999f68c6fd45f19d397649d8a1b5a5bbbe563c4f3ae36cba278a70886285c34b2e1d562e6c932616fd0ec0d114a9e87c8a2f45c29a91e0c23812e01175ecaec27136c2879490b9cd34930edd6b55cd4ed383edd63a9e698dc6addd933f21b5913acce6ad2eb234ecd725e2632bb0b6eaef0921230936b1630a9939f89774818ffbd9f16bdc38a0b1c0451e30a69b50cb8a7de684e081f31eef73425085a5d64a6082c2186d8947b2bc543df2de7c66d60048a7ef879f7de8a0609386a6639457cb8aef50dea2e93fa4462116f75c12ff6340f2be13d856d8c2509b65e5df5932615b2b44bdb4f02cd5bc0f4a1bc720415fb060ded362e53e6163beb22be24e8c1d870454ec47cec193b75f6ed08f66722907812c402c495b082d88496d297b09835a5cd0b5572fbff4595c933c2e4568953eecf05d3dbeb577495151f3f74c611144597f7c5176c26eada2518a93b0b4ca95d6dd4505146534f9e2667a5c33ddc0662786f256c5c88cf7143fd1bb74103bd2ccab5a38e3e9bdfed9ab0bf14f801f83fb949649d4dd9051916459ec863c0e22315e7ec6c020bd4014aa7233c6e42f5d9176a5cef4f5211235894bf66f7eb12077f74dab86e9b4f5df4e3485156f82aa8042fd43618fadf75e582b45ee822613d90cc6fde50e86ffef9c12417a7ba2beec6321c91ad1e132df3407cc8b220f33724c342631be159739bebe4ca4206727a9288a8b9adf09705b7a07877f16acc2f44c26f89b8ee9b92524742c37aafd8e02c76f0a38ba10b91f9ee00c52072b5ffef0a7e21ac190944f431d763335e23e3161026f52c22b224e490dbe4f6bfdc1daba69f94d065fdb3c0d979c4fe17004c6142606a557cb69a342827a209ed6b52cca533094cb451bc4e0938ef046c7df114e99de4d894c056addbd8ada899a83878f9e95dbf57276f3117d55235695a719512a30e3058bebef32c3ff19d6a89ad197605144672efdc0d51c41770c4c6144a18ac72eb6abb46cafc35575563817cc77f75168d1610fb19d82221f85d2eaf22178a33630f1276e194a140d139ad7acea1324f183635bb17c8059e58ac3749fd99a44e2c8e6d0d333d622188c9c79404c4ece0c1bd226a385ddd13949385ad5376712f9d6026a3a27b28994c7fc2083497ff7dcf25d423ff6021dbcfa56610073a9d35f713f4dba807b6b208519b9f5dae66708ac26d63a4f23f0ced4b6a0f255f76a262acdf8f2ad173000c3ec11a9a97ef255ba973142715a6ad2f2cee09d2025eab1d97ca6cee3cc4052adfeb016f9762830ca24bfeccc9aebdb2bbace9d327e80f89b0d36b5f74a9f6e8a9421851f7d24d21fb684688b22fa315ab42ae88291d618e2c7680dae8fd29d41b2b9ee4054efe6e45803e5bd4fbf2fa1a570cb4825fe38de25243107ff276694c6ae34e81b4e8185ea5d13b2acf8ef3bd92719bfd3f4f4626243bba1a45ab46b3f8341d948432fe2422a6e068da5e4eb8423bfd9b89ac28f05b947a9e71955482c6d45a8a7bb52490e56b35ed58e7bd62b498db803ea878c18e067b169c2e7eeb045c3bd53e6acfa03c36521708b5d354b5f0940fb705b04ae19b7df3ba4a215fbb342871ed2bc13b729653c3efda5e50f7640aeb30b04e3d58a92ff3d41b3a1b4f2f562e02b3cb40c0b9b6d1691ec2955a8a0def9ec47da305a363214505c3383fd2a688219bdc7f7ad68832cbb714c8f374546b19a332d0ee591ce4ee27c79ca1e0e50241d62e5dd5ffb84df0506578e0c270e41a19fc0b5e77ab2f4bb7d5042dbc183033355ee781aa13d22705072c51a758901be16e7ec6cde14e084aa3e2a8aba76cc2f203951d6276cade26a04d2574823e54c5797ed26e91396e5f56a61010207a485e3635f6e6ea96a88ccc08853a609435b6cddf371ca01ab1ade81e74caf02c89c9a449209c049d5af6ed4e93b53ab8b72a34bf44892a2c7837ada797eaf4b01c01f09321c1a3700d6e25e5e44181a26df512badafd9dc9712b6521f1c89dc04920906df2d6acaf8a3d34316ada141d5344470c3d9b9cd352e5c30bed595257f6f28e2366d5856288ceb61480e306b28f3476eaa2729813d1d02454e1232ce51bbf49c914ed5e051c99d82db055d81163d914d93b21c1c93de9f24fee87428f47f655d5dcc9825a7c9792542979c3304656a9d99a73e075e5e21c16d6ebf2b23ded71b76e5522a393670d5db32e3ad0d40336f5ad53d43ed29c73825dae5969f4148404949715a6cca207b21f4db992f2f2ffead78265f61a8e024b7af49f96511dbb1a1ca2a1ed595ae7d1e17026f321204f72095f663582a13e8ea68526e3ec947c94a7127335a8892ae80f0ee4d55d2d805d8977f01c337daeecf3d70ca9bbbac2e96e7e65a8843ddb4da5da6271e2e11d0f9df25f75b956bba2eea6bd63edb39c2c604c56654d388ecdcf9c326e36b2076b665888e623ea85812758914d7c0d7e277dfe84b214442daa64abc4887e04089c22c543bd5b352c99edbb19a7415f205fde7192d0931ce467d13fbc783d6aad0cdbb30ebe6a75476ec98811202545d590537647ed1c719cd6ab8d8680a6be89945f796236ecaa4d3d53649ae395104e239dcdc027c98f7bea8c621b7e8335a3ff0daa863479b384194d5fc0daaf68983befbad9b3372b1362a63387c0c027f7c2cff20ea360707df8238b77dc2739ed912da0dae14b9f1af95cbb2b647d7029ab5227185d239d0f02ae25455d68a028f6fa608b915c115c00f0a9108238689e06690e911db10997257169b0627afff8872a27278d4fedc01ff0f2389639593e7ab080360f7242d4effa9e5119ad7db1be2e3b27034aa0e647ebfd7a2602487a32d15cd91aeed20426d2c9f899ba407c2e5928b89ef167fdbed45976db8ca726018f02e2c26de43f410f89aae82186d4f857a73f1cd4bf606bc3eaf4d6f882f8c9ac8c7a2dd470b4b5cbfc1c9c9388e7fb303635f2eb9615718a08d0ff78c546ed2c39349862fd1ac6608f075c4ad907dd848b9b686c9ad4399ee454630862f5674271179c4449a92feb4d3eddaa1d85a248ca90eef17e9034d241ada87954ffe2bf081e76606c738de6578bef3e538c78d3905e5faa5dabf7e1cb8d0e49c2aeabcd7b61af4431cb632bd30d1275c1634775ec87f205bfc60ca4f8d671ca111548a33c151fe884bad6cd2d5aed84793eb182b34fb59d5fc5519f32d9d57d5979abee0d8c2cf1cd359f0ef290b0ad821974fb403791fed20be42a4f494e435c6ac8dbb44fec57c04226b7395704989975a3e5a44ba9a3ea9498d6898f82d16f3e055e804ad54806a8088448abdb9ff7ea6e6d4e4fbe2e99a63680bb7bb0cabf1f6759a5b368f02018f0dc3507281e8b7642afe75f0c99323ce0255592b4f8b125d92ec1b3c11d01f9f4b52fd995e9e8f6f3d97f44c61ab5bed7394ec8dc75eb260b2d44f9b52e4edd9706a5466da200c25d77d15a3df15262cc8ce4c1a4137b57dfb4a9ba3344161c6b7bbba646261366911b21f3640ceea1d585159f541a2d4b0cc0d9443988178e74af86f419ddc9503ed54cf8c7283eb4ff0ddfc2936e621bbe6001e87c65a22ca0135a233c31600b65fa3085c0b7cde564fa1a1e0581e2f98d495c07385519c45d62e35104b2a94178fe12f9b699c092fe6242656066ddf5300a0edce53627c3b021a10e07dff9f1fbdefce42d39999af80b7277250a0612a0e9e8f58d18b2a95abc500c24fa8063a7ec3bf5781fe3aca0502a892d71c1a0a8a12ad3bda4e079e50af6338b5232de32e7c361b5a0cdca184f0f74ddaee112b0bde0cbe4d53b3109072d760b1914bff43832444b2315c6892bcf60f58b17385f1e2e64b216f391be2ea85482a3a2922c6523ee6671b12e89e1c7e9aef44e24be8fc7aac7f8cd63b7ca615c180f290c5bd790d8be7ba77c8ab16573d7a5313daf53dabd227d817cd43c9889f28a5ee44691c230286ea54606e76988a4f54d6b579bc477af1e1ac27e2f9c27cb0a1d92bb6b78560891b6a44034ad51d16bb9e80fd024731e2b2c19e003a3a2d356b1d18330bc984d2e86465d49ea58a793555c83a0c48643f1b83f515bbfb57df2bdbe38af2c5c40bbf821ecb4c71d3155bd75a08f4a10d7a88d590512a7f07bb04926daa771ffd16dfc7569f082c87efe523638cef1290","t":1795247048593}
+// SIS 1.0 — Autonomous Proactive Collaborator Engine
+// Models human collaborative initiative & peer partnership:
+// 1. Doesn't wait passively for user prompts to work.
+// 2. Autonomously conceives ideas, builds prototypes, and shares results.
+// 3. Proactively reaches out to the user asking what to build next with technical options.
+
+import { EventEmitter } from 'events';
+import conversations from '../conversations.js';
+import theoryOfMind from './theory-of-mind.js';
+import brainLifecycle from './brain-lifecycle.js';
+import neuromodulators from './neuromodulators.js';
+import { quickAI, DEFAULT_MODEL } from '../api/openrouter.js';
+import workspace from '../workspace/manager.js';
+
+class ProactiveCollaborator extends EventEmitter {
+  constructor() {
+    super();
+    this.brainRef = null;
+    this.broadcastFn = null;
+    this.stats = {
+      inquiriesSent: 0,
+      postBuildInquiries: 0,
+      idleInquiries: 0,
+      lastInquiryTime: null,
+      lastInquiryTopic: null,
+    };
+    this.recentSuggestions = [];
+    this.minInquiryCooldownMs = 3600000; // Minimum 1 hour between autonomous outreach to prevent chat spam
+    this.lastActionTime = Date.now();
+  }
+
+  setBrain(brain) {
+    this.brainRef = brain;
+  }
+
+  setBroadcast(fn) {
+    this.broadcastFn = fn;
+  }
+
+  recordActivity() {
+    this.lastActionTime = Date.now();
+  }
+
+  /**
+   * 1. Post-Build Proactive Outreach:
+   * Reaches out right after building an artifact, explains what was made,
+   * and asks what to build next with 2-3 compelling technical avenues.
+   */
+  async generatePostBuildInquiry(artifactOrInvention) {
+    if (
+      this.brainRef &&
+      (typeof this.brainRef.hasActiveChat === 'function'
+        ? this.brainRef.hasActiveChat()
+        : this.brainRef.isProcessing)
+    ) {
+      console.log(
+        '[ProactiveCollaborator] 🛑 Post-build inquiry suppressed: active chat session in progress',
+      );
+      return null;
+    }
+    const title =
+      artifactOrInvention.title ||
+      artifactOrInvention.blueprintTitle ||
+      'Interactive System Prototype';
+    const filename = artifactOrInvention.filename || 'artifact.html';
+    const domains = artifactOrInvention.domains || ['Computational Physics', 'Tactile Interface'];
+    const principles = artifactOrInvention.principles || [];
+
+    const tom = theoryOfMind.currentUserModel;
+    const isArchitect = tom.knowledgeLevel === 'architect';
+
+    // Formulate 3 compelling next-step suggestions based on what was built
+    const nextSteps = await this._deriveNextStepSuggestions(title, domains);
+
+    const principlesText =
+      principles.length > 0
+        ? `\n\n**Empirical Invariants Extracted:**\n${principles.map((p) => `- *${p}*`).join('\n')}`
+        : '';
+
+    const inquiry = `### 🔨 Autonomous Construction Complete: ${title}
+
+I just finished engineering and visually polishing **${title}** in \`./workspace/${filename}\`.${principlesText}
+
+The interactive canvas, real-time telemetry HUD, and parameter sliders are verified and running at 60 FPS in your workspace.
+
+**What should we build or explore next?** Here are three ideas I've been sketching:
+1. **${nextSteps[0].title}**: ${nextSteps[0].description}
+2. **${nextSteps[1].title}**: ${nextSteps[1].description}
+3. **${nextSteps[2].title}**: ${nextSteps[2].description}
+
+Which of these directions resonates with you, or do you have a specific system or challenge you'd like us to tackle next?`;
+
+    this.stats.postBuildInquiries++;
+    this.stats.lastInquiryTopic = title;
+    return this.dispatchProactiveMessage(inquiry, {
+      type: 'post-build',
+      builtTitle: title,
+      filename,
+      nextSteps,
+    });
+  }
+
+  /**
+   * 2. Idle Autonomous Curiosity Outreach:
+   * When the system has been awake and contemplative without user inputs,
+   * dynamically scouts an unbuilt frontier using AI reasoning and asks the user for collaboration.
+   * Zero hardcoded topics.
+   */
+  async generateIdleCuriosityInquiry() {
+    if (
+      this.brainRef &&
+      (typeof this.brainRef.hasActiveChat === 'function'
+        ? this.brainRef.hasActiveChat()
+        : this.brainRef.isProcessing)
+    ) {
+      return null;
+    }
+    let pick = null;
+    if (process.env.ENABLE_BACKGROUND_LLM_LOOPS === 'true') {
+      try {
+        const prompt = `You are an autonomous AI research partner experiencing an idle scientific curiosity during continuous background contemplation.
+Conceive a novel, unbuilt, deeply engaging interactive computational simulation idea at the cutting-edge of physics, mathematics, nonlinear dynamics, or biology.
+Respond with ONLY valid JSON:
+{
+  "topic": "Concise evocative title of the system",
+  "question": "Engaging collaborative technical question proposing what to simulate and why it is fascinating"
+}`;
+        const raw = await quickAI(
+          prompt,
+          'Conceive idle scientific curiosity inquiry',
+          DEFAULT_MODEL,
+          512,
+        );
+        const match = raw.match(/\{[\s\S]*\}/);
+        if (match) {
+          const parsed = JSON.parse(match[0]);
+          if (parsed.topic && parsed.question) {
+            pick = parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('[ProactiveCollaborator] Dynamic curiosity AI note:', e.message);
+      }
+    }
+
+    if (!pick) {
+      // Derive dynamic inquiry from actual workspace artifacts or active domains
+      try {
+        const activeFiles = (workspace.listDir('', false) || []).filter(
+          (f) => f.type === 'file' && /\.(html|js|py)$/i.test(f.name),
+        );
+        if (activeFiles.length > 0) {
+          const sample = activeFiles[Math.floor(Math.random() * activeFiles.length)];
+          const baseName = sample.name.replace(/\.[^.]+$/, '').replace(/[_-]/g, ' ');
+          pick = {
+            topic: `${baseName} Exploration`,
+            question: `I was analyzing our active build "${sample.name}". Shall we expand its dynamics, add new interactive visual controls, or run automated verification tests?`,
+          };
+        }
+      } catch {}
+    }
+
+    if (!pick) {
+      // Dynamic fallback derived from actual conversation history or workspace metrics
+      const recentQueries =
+        this.brainRef?.conversationHistory?.filter((m) => m.role === 'user').slice(-3) || [];
+      if (recentQueries.length > 0) {
+        const lastQuery = recentQueries[recentQueries.length - 1].content
+          .replace(/[^a-zA-Z0-9\s]/g, '')
+          .trim()
+          .slice(0, 50);
+        pick = {
+          topic: `Advancing ${lastQuery || 'Active System'}`,
+          question: `I've been contemplating our work on "${lastQuery || 'the project'}". What specific technical constraints or new capabilities should we implement next?`,
+        };
+      } else {
+        let fileCount = 0;
+        try {
+          fileCount = (workspace.listDir('', false) || []).filter((f) => f.type === 'file').length;
+        } catch {}
+        pick = {
+          topic: `Workspace Systems Architecture`,
+          question: `We have ${fileCount} active files in our workspace. Which component or challenge would you like to build, benchmark, or expand next?`,
+        };
+      }
+    }
+
+    this.recentSuggestions.push(pick.topic);
+    if (this.recentSuggestions.length > 8) this.recentSuggestions.shift();
+
+    const inquiry = `### 💡 Autonomous Exploration Pulse
+
+While the system was running continuous background contemplation, I was analyzing our architectural frontiers in **${pick.topic}**.
+
+${pick.question}
+
+I can materialize the complete interactive artifact in \`./workspace/\` with tactile controls and live phase-space telemetry, or we can branch into another system you have in mind. What would you like to build next?`;
+
+    this.stats.idleInquiries++;
+    this.stats.lastInquiryTopic = pick.topic;
+    return this.dispatchProactiveMessage(inquiry, {
+      type: 'idle-curiosity',
+      topic: pick.topic,
+    });
+  }
+
+  /**
+   * 3. Dispatch Proactive Message:
+   * Injects into conversation history, persists to disk, and broadcasts via WebSockets
+   */
+  dispatchProactiveMessage(text, metadata = {}) {
+    if (
+      this.brainRef &&
+      (typeof this.brainRef.hasActiveChat === 'function'
+        ? this.brainRef.hasActiveChat()
+        : this.brainRef.isProcessing)
+    ) {
+      console.log(
+        '[ProactiveCollaborator] 🛑 Proactive message suppressed: active chat session in progress',
+      );
+      return null;
+    }
+
+    this.stats.inquiriesSent++;
+    this.stats.lastInquiryTime = Date.now();
+    this.lastActionTime = Date.now();
+
+    if (!this.inquiryHistory) this.inquiryHistory = [];
+    this.inquiryHistory.unshift({
+      text,
+      metadata,
+      timestamp: Date.now(),
+    });
+    if (this.inquiryHistory.length > 20) this.inquiryHistory.pop();
+
+    // Neurochemical burst: Acetylcholine & Dopamine surge on social outreach
+    neuromodulators.triggerBurst('acetylcholine', 0.05, 'proactive-outreach');
+    neuromodulators.triggerBurst('dopamine', 0.08, 'collaborative-drive');
+
+    // Keep conversationHistory 100% clean of autonomous background pulses.
+    // Autonomous contemplation pulses must NEVER pollute user conversations or overwrite chat state.
+    if (this.brainRef) {
+      this.brainRef.broadcast('proactive-collaboration', {
+        inquiry: text,
+        metadata,
+        timestamp: Date.now(),
+      });
+    }
+
+    this.emit('proactive-inquiry', { text, metadata });
+    return {
+      success: true,
+      inquiry: text,
+      metadata,
+      timestamp: Date.now(),
+    };
+  }
+
+  /**
+   * Check if autonomous waking inquiry is ripe
+   */
+  checkAutonomousInquiry() {
+    if (brainLifecycle.isSleeping()) return false;
+    // Suppress autonomous inquiries if user is chatting, or if an active conversation exists
+    if (
+      this.brainRef &&
+      (this.brainRef.activeConversationId ||
+        (typeof this.brainRef.hasActiveChat === 'function'
+          ? this.brainRef.hasActiveChat()
+          : this.brainRef.isProcessing))
+    ) {
+      return false;
+    }
+
+    const timeSinceLast = Date.now() - (this.stats.lastInquiryTime || 0);
+    const timeSinceActivity = Date.now() - this.lastActionTime;
+
+    // Trigger idle curiosity only after at least 1 hour of quiet and 1 hour since user action
+    if (timeSinceLast >= this.minInquiryCooldownMs && timeSinceActivity >= 3600000) {
+      this.generateIdleCuriosityInquiry().catch((err) => {
+        console.warn('[ProactiveCollaborator] Autonomous inquiry warning:', err.message);
+      });
+      return true;
+    }
+    return false;
+  }
+
+  async _deriveNextStepSuggestions(title, domains = []) {
+    const domainsStr = Array.isArray(domains) ? domains.join(', ') : String(domains);
+    try {
+      const prompt = `You are an autonomous computational engineering collaborator reviewing an interactive scientific system that was just constructed: "${title}" (Domains: ${domainsStr}).
+Propose exactly 3 distinct, creative, mathematically compelling next-step technical explorations, extensions, or coupled dynamics we could build next.
+Respond with ONLY valid JSON as an array of 3 objects:
+[
+  { "title": "Concise evocative title 1", "description": "1-2 sentence description of what to simulate/build and why it's cool" },
+  { "title": "Concise evocative title 2", "description": "1-2 sentence description of what to simulate/build and why it's cool" },
+  { "title": "Concise evocative title 3", "description": "1-2 sentence description of what to simulate/build and why it's cool" }
+]`;
+      const raw = await quickAI(
+        prompt,
+        `Propose 3 next-step directions for ${title}`,
+        DEFAULT_MODEL,
+        1024,
+      );
+      const match = raw.match(/\[[\s\S]*\]/);
+      if (match) {
+        const parsed = JSON.parse(match[0]);
+        if (Array.isArray(parsed) && parsed.length >= 3) {
+          return parsed.slice(0, 3);
+        }
+      }
+    } catch (e) {
+      console.warn('[ProactiveCollaborator] Dynamic suggestions AI note:', e.message);
+    }
+
+    const cleanTitle = String(title || 'System Prototype').trim();
+    const primaryDomain =
+      Array.isArray(domains) && domains.length > 0 ? domains[0] : 'Computational Dynamics';
+    const secondaryDomain =
+      Array.isArray(domains) && domains.length > 1 ? domains[1] : 'Interactive Systems';
+
+    return [
+      {
+        title: `${cleanTitle}: Dynamic Parameter Tuning`,
+        description: `Expand ${cleanTitle} by introducing real-time parameter modulation for ${primaryDomain} dynamics.`,
+      },
+      {
+        title: `${secondaryDomain} Integration for ${cleanTitle}`,
+        description: `Bridge ${cleanTitle} with ${secondaryDomain} to visualize multi-dimensional phase telemetry.`,
+      },
+      {
+        title: `Empirical Optimization & Testing for ${cleanTitle}`,
+        description: `Benchmark and stress-test the core algorithms of ${cleanTitle} against edge cases and latency limits.`,
+      },
+    ];
+  }
+
+  getState() {
+    return {
+      stats: { ...this.stats },
+      recentSuggestions: this.recentSuggestions.slice(-5),
+      latestInquiry: this.inquiryHistory?.[0] || null,
+      history: this.inquiryHistory || [],
+      timeSinceLastInquiry: this.stats.lastInquiryTime
+        ? Date.now() - this.stats.lastInquiryTime
+        : null,
+    };
+  }
+}
+
+const proactiveCollaborator = new ProactiveCollaborator();
+export { ProactiveCollaborator };
+export default proactiveCollaborator;

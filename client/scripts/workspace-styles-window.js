@@ -7,6 +7,10 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
   let cachedSettings = null;
   let savedProactive = null;
   let loading = false;
+  let activeConnectorCategory = 'All';
+  let connectorSearchQuery = '';
+  let connectorCatalog = [];
+  let connectorStatus = null;
 
   const svgIcons = {
     general: '<path d="M4 7h16M4 12h16M4 17h16M8 4v6m8-1v6m-5-1v6"/>',
@@ -14,6 +18,7 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
     provider: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',
     paths: '<path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9H3Z"/>',
     runtime: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    connectors: '<rect width="14" height="8" x="5" y="12" rx="2"/><path d="M9 12V8m6 4V8m-3 12v2"/>',
     system: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
     close: '<path d="m6 6 12 12M6 18 18 6"/>',
     check: '<path d="M20 6 9 17l-5-5"/>',
@@ -42,6 +47,7 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
         <button type="button" class="sw-nav-tab" role="tab" data-tab="general" aria-selected="true">${getSvg('general')}<span>General</span></button>
         <button type="button" class="sw-nav-tab" role="tab" data-tab="styles" aria-selected="false">${getSvg('styles')}<span>Appearance</span></button>
         <button type="button" class="sw-nav-tab" role="tab" data-tab="provider" aria-selected="false">${getSvg('provider')}<span>Models &amp; providers</span></button>
+        <button type="button" class="sw-nav-tab" role="tab" data-tab="connectors" aria-selected="false">${getSvg('connectors')}<span>Connectors &amp; Apps</span></button>
         <button type="button" class="sw-nav-tab" role="tab" data-tab="paths" aria-selected="false">${getSvg('paths')}<span>Storage</span></button>
         <button type="button" class="sw-nav-tab" role="tab" data-tab="runtime" aria-selected="false">${getSvg('runtime')}<span>Access &amp; autonomy</span></button>
         <button type="button" class="sw-nav-tab" role="tab" data-tab="system" aria-selected="false">${getSvg('system')}<span>System</span></button>
@@ -196,18 +202,22 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
             <div class="sw-path-item">
               <span class="sw-path-label">Workspace Base</span>
               <span class="sw-path-value" id="swPathWorkspace">workspace/</span>
+              <button type="button" class="sw-path-btn" data-folder="workspace" title="Open Workspace folder in Explorer">Open</button>
             </div>
             <div class="sw-path-item">
               <span class="sw-path-label">Chat Sandboxes</span>
               <span class="sw-path-value" id="swPathChats">workspace/chats/</span>
+              <button type="button" class="sw-path-btn" data-folder="chats" title="Open Chats folder in Explorer">Open</button>
             </div>
             <div class="sw-path-item">
               <span class="sw-path-label">Data Directory</span>
               <span class="sw-path-value" id="swPathData">data/</span>
+              <button type="button" class="sw-path-btn" data-folder="data" title="Open Data folder in Explorer">Open</button>
             </div>
             <div class="sw-path-item">
               <span class="sw-path-label">Project Root</span>
               <span class="sw-path-value" id="swPathProject">-</span>
+              <button type="button" class="sw-path-btn" data-folder="root" title="Open Installation folder in Explorer">Open</button>
             </div>
           </div>
 
@@ -283,6 +293,142 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
           </div>
         </section>
 
+        <section class="sw-pane" id="swPaneConnectors" role="tabpanel" hidden>
+          <!-- Animated Tools Onboarding Hero -->
+          <div class="sw-tools-onboarding">
+            <div class="sw-onboarding-header">
+              <div class="sw-onboarding-title-wrap">
+                <span class="sw-onboarding-eyebrow">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  1,500+ Connectors &bull; Zero-Config Plugins
+                </span>
+                <h3 class="sw-onboarding-title">Autonomous Tool Synthesis</h3>
+                <p class="sw-onboarding-desc">Connect your software stack in 1 click. Supergence auto-synthesizes tool schemas, validates safety, and executes real actions directly from natural chat.</p>
+              </div>
+              <a href="https://composio.dev" target="_blank" rel="noopener noreferrer" class="sw-connector-pill-link">Platform Portal ↗</a>
+            </div>
+
+            <!-- Floating Tool Badges Strip -->
+            <div class="sw-floating-tools-strip">
+              <span class="sw-floating-tool-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub Actions &amp; PRs
+              </span>
+              <span class="sw-floating-tool-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Gmail Inbox &amp; Drafts
+              </span>
+              <span class="sw-floating-tool-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8m-8-4h8m-8 8h4"/></svg>
+                Notion Databases
+              </span>
+              <span class="sw-floating-tool-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Slack Channels &amp; DMs
+              </span>
+              <span class="sw-floating-tool-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Google Calendar
+              </span>
+              <span class="sw-floating-tool-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                Linear Issues
+              </span>
+            </div>
+
+            <!-- 3 Step Flow -->
+            <div class="sw-onboarding-steps">
+              <div class="sw-onboarding-step-card">
+                <span class="sw-step-num">Step 01</span>
+                <h4 class="sw-step-title">1-Click Zero-Config Auth</h4>
+                <p class="sw-step-desc">Users click Connect to open a secure OAuth popup. Zero developer accounts or API keys needed.</p>
+              </div>
+              <div class="sw-onboarding-step-card">
+                <span class="sw-step-num">Step 02</span>
+                <h4 class="sw-step-title">Dynamic Tool Synthesis</h4>
+                <p class="sw-step-desc">Supergence instantly inspects authorized schemas and mounts safe tools into its cognition engine.</p>
+              </div>
+              <div class="sw-onboarding-step-card">
+                <span class="sw-step-num">Step 03</span>
+                <h4 class="sw-step-title">Natural Chat Commands</h4>
+                <p class="sw-step-desc">Simply ask: "Review recent PRs", "Draft email to client", or "Post alert to Slack #engineering".</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Connected Services Strip (Shown when connected count > 0) -->
+          <div class="sw-active-connected-box" id="swActiveConnectedBox" style="display:none;">
+            <div class="sw-active-connected-head">
+              <h4 class="sw-active-connected-title">
+                <span class="sw-active-check-circle">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span>Active Connected Services</span>
+                <span class="sg-brand-badge champagne" id="swActiveConnectedBadge">0 ACTIVE</span>
+              </h4>
+              <button type="button" class="sw-btn sw-btn-secondary" id="swShowOnlyConnectedBtn" style="border-radius:9999px; padding:5px 12px; font-size:11px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); color:#ede0d4;">
+                Show Only Connected in Grid
+              </button>
+            </div>
+            <div class="sw-connected-cards-grid" id="swActiveConnectedCards">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <div class="sw-card">
+            <h3 class="sw-card-title">Connector Credentials &amp; Session</h3>
+            <p class="sw-card-desc">Configure your Composio project API key. Managed authentication (OAuth) handles token refresh and security automatically.</p>
+
+            <div class="sw-field-group">
+              <label class="sw-field-label" for="swComposioKey">Composio Project API Key</label>
+              <div class="sw-input-row">
+                <input type="password" class="sw-input" id="swComposioKey" placeholder="Enter Composio API key" autocomplete="off" spellcheck="false">
+                <button type="button" class="sw-btn sw-btn-secondary" id="swToggleComposioKey" style="padding:10px 14px;">Show</button>
+              </div>
+            </div>
+
+            <div class="sw-field-group">
+              <label class="sw-field-label" for="swComposioUser">User Identifier (Email or User ID)</label>
+              <input type="text" class="sw-input" id="swComposioUser" placeholder="default" autocomplete="off" spellcheck="false">
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap;">
+              <button type="button" class="sw-btn sw-btn-secondary" id="swSaveConnectorConfigBtn">Save &amp; Initialize Session</button>
+              <span id="swConnectorStatusBadge" class="sw-status-badge" style="display:inline-flex;">Checking...</span>
+            </div>
+          </div>
+
+          <div class="sw-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h3 class="sw-card-title">App Directory (1,500+ Integrations)</h3>
+                <p class="sw-card-desc">Click Connect to enable any service for your autonomous agent.</p>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <input type="text" class="sw-input" id="swConnectorSearch" placeholder="Search apps (GitHub, Slack, Gmail)..." style="width:240px; padding:8px 12px; font-size:12px;">
+              </div>
+            </div>
+
+            <div class="sw-category-pills" id="swCategoryPills">
+              <button type="button" class="sw-category-pill sw-pill-connected" data-cat="Connected">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Only Connected (<span id="swConnectedCountPill">0</span>)</span>
+              </button>
+              <button type="button" class="sw-category-pill active" data-cat="All">All (1,500+)</button>
+              <button type="button" class="sw-category-pill" data-cat="Productivity">Productivity</button>
+              <button type="button" class="sw-category-pill" data-cat="Developer Tools">Developer Tools</button>
+              <button type="button" class="sw-category-pill" data-cat="Communication">Communication</button>
+              <button type="button" class="sw-category-pill" data-cat="CRM & Sales">CRM &amp; Sales</button>
+              <button type="button" class="sw-category-pill" data-cat="Data & Cloud">Data &amp; Cloud</button>
+              <button type="button" class="sw-category-pill" data-cat="Finance">Finance</button>
+            </div>
+
+            <div class="sw-connector-grid" id="swConnectorsGrid">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </section>
+
         <section class="sw-pane" id="swPaneSystem" role="tabpanel" hidden>
           <div class="sw-card">
             <h3 class="sw-card-title">Host &amp; Process Telemetry</h3>
@@ -344,9 +490,18 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
     dialog.querySelector('#swCloseBtn')?.addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => {
       const key = dialog.querySelector('#swApiKey');
-      key.value = '';
-      key.type = 'password';
+      if (key) {
+        key.value = '';
+        key.type = 'password';
+      }
+      const cKey = dialog.querySelector('#swComposioKey');
+      if (cKey) {
+        cKey.value = '';
+        cKey.type = 'password';
+      }
       dialog.querySelector('#swToggleKeyVisibility').textContent = 'Show';
+      const cToggle = dialog.querySelector('#swToggleComposioKey');
+      if (cToggle) cToggle.textContent = 'Show';
     });
 
     dialog.addEventListener('click', (event) => {
@@ -446,6 +601,24 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
       .querySelector('#swTriggerProactiveBtn')
       ?.addEventListener('click', triggerProactiveCheck);
     dialog.querySelector('#swSaveBtn')?.addEventListener('click', saveSettings);
+
+    dialog.querySelectorAll('.sw-path-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const target = btn.dataset.folder;
+        const originalText = btn.textContent;
+        try {
+          btn.textContent = 'Opening...';
+          await fetch('/api/settings/open-folder', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ target }),
+          });
+        } catch (_) {}
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 800);
+      });
+    });
     window.addEventListener('sis-model-changed', ({ detail }) => {
       const active = detail?.active;
       const provider = cachedSettings?.provider;
@@ -458,6 +631,80 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
         if (input.value === (provider[field] || '')) input.value = value || '';
         provider[field] = value;
       }
+    });
+
+    const compKeyInput = dialog.querySelector('#swComposioKey');
+    const toggleCompKeyBtn = dialog.querySelector('#swToggleComposioKey');
+    toggleCompKeyBtn?.addEventListener('click', () => {
+      if (!compKeyInput) return;
+      const isPassword = compKeyInput.type === 'password';
+      compKeyInput.type = isPassword ? 'text' : 'password';
+      toggleCompKeyBtn.textContent = isPassword ? 'Hide' : 'Show';
+    });
+
+    dialog.querySelector('#swSaveConnectorConfigBtn')?.addEventListener('click', async () => {
+      const key = dialog.querySelector('#swComposioKey')?.value.trim();
+      const user = dialog.querySelector('#swComposioUser')?.value.trim();
+      const badge = dialog.querySelector('#swConnectorStatusBadge');
+      const btn = dialog.querySelector('#swSaveConnectorConfigBtn');
+
+      if (btn) btn.disabled = true;
+      if (badge) {
+        badge.dataset.status = 'testing';
+        badge.textContent = 'Saving & verifying...';
+      }
+
+      try {
+        const res = await fetch('/api/connectors/config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ apiKey: key || undefined, userId: user || 'default' }),
+        });
+        const data = await res.json();
+        if (data.success) {
+          if (key) dialog.querySelector('#swComposioKey').value = '';
+          await loadConnectors();
+        } else {
+          throw new Error(data.error || 'Failed to save configuration');
+        }
+      } catch (err) {
+        if (badge) {
+          badge.dataset.status = 'error';
+          badge.textContent = err.message;
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+
+    let searchTimer;
+    dialog.querySelector('#swConnectorSearch')?.addEventListener('input', (e) => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        connectorSearchQuery = e.target.value.trim();
+        refreshConnectorsGrid();
+      }, 200);
+    });
+
+    dialog.querySelectorAll('#swCategoryPills .sw-category-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        dialog
+          .querySelectorAll('#swCategoryPills .sw-category-pill')
+          .forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeConnectorCategory = pill.dataset.cat || 'All';
+        refreshConnectorsGrid();
+      });
+    });
+
+    dialog.querySelector('#swShowOnlyConnectedBtn')?.addEventListener('click', () => {
+      dialog
+        .querySelectorAll('#swCategoryPills .sw-category-pill')
+        .forEach((p) => p.classList.remove('active'));
+      const connPill = dialog.querySelector('#swCategoryPills .sw-pill-connected');
+      if (connPill) connPill.classList.add('active');
+      activeConnectorCategory = 'Connected';
+      refreshConnectorsGrid();
     });
 
     document.querySelectorAll('[data-v="settings"]').forEach((el) => {
@@ -485,6 +732,7 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
       window.SisModelSwitcher?.mountInSettings(dialog.querySelector('#swModelProfiles'));
     if (tabId === 'runtime')
       window.SupergenceAccess?.mount(dialog.querySelector('#swAccessControls'));
+    if (tabId === 'connectors') loadConnectors();
   }
 
   function selectTheme(themeVal) {
@@ -680,6 +928,172 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
       if (feedback) feedback.textContent = `Scan notice: ${err.message}`;
     } finally {
       if (btn) btn.disabled = false;
+    }
+  }
+
+  async function loadConnectors() {
+    const badge = dialog.querySelector('#swConnectorStatusBadge');
+    try {
+      const statusRes = await fetch('/api/connectors/status');
+      if (statusRes.ok) {
+        const sData = await statusRes.json();
+        connectorStatus = sData.status;
+        const userInput = dialog.querySelector('#swComposioUser');
+        if (userInput && connectorStatus?.userId) {
+          userInput.value = connectorStatus.userId;
+        }
+        if (badge) {
+          if (connectorStatus?.configured) {
+            badge.dataset.status = 'online';
+            badge.textContent = `Active (${connectorStatus.connectedAppsCount} apps connected · ${connectorStatus.totalCatalogCount}+ available)`;
+          } else {
+            badge.dataset.status = 'testing';
+            badge.textContent = 'API key required for live execution';
+          }
+        }
+      }
+      await refreshConnectorsGrid();
+    } catch (err) {
+      if (badge) {
+        badge.dataset.status = 'error';
+        badge.textContent = 'Failed to load connector status';
+      }
+    }
+  }
+
+  async function refreshConnectorsGrid() {
+    const grid = dialog.querySelector('#swConnectorsGrid');
+    const activeSection = dialog.querySelector('#swActiveConnectedBox');
+    const activeCardsGrid = dialog.querySelector('#swActiveConnectedCards');
+    const activeBadge = dialog.querySelector('#swActiveConnectedBadge');
+    const countPill = dialog.querySelector('#swConnectedCountPill');
+    if (!grid) return;
+    grid.innerHTML =
+      '<div style="color:var(--shell-muted); font-size:12px; padding:12px;">Loading connectors catalog...</div>';
+
+    try {
+      const url = `/api/connectors/catalog?category=${encodeURIComponent(activeConnectorCategory)}&search=${encodeURIComponent(connectorSearchQuery)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Catalog fetch failed');
+      const data = await res.json();
+      connectorCatalog = data.apps || [];
+
+      // Calculate connected apps
+      const connectedApps = (connectorCatalog || []).filter((app) => app.connected);
+      if (countPill) countPill.textContent = String(connectedApps.length);
+
+      // Render Active Connected Strip (when 1 or more apps are connected)
+      if (activeSection && activeCardsGrid) {
+        if (connectedApps.length > 0) {
+          activeSection.style.display = 'flex';
+          if (activeBadge) activeBadge.textContent = `${connectedApps.length} ACTIVE`;
+          activeCardsGrid.innerHTML = '';
+          connectedApps.forEach((cApp) => {
+            const cCard = document.createElement('div');
+            cCard.className = 'sw-connected-active-card';
+            cCard.innerHTML = `
+              <div class="sw-active-app-info">
+                <span class="sw-active-check-circle" style="width:16px; height:16px;">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <div>
+                  <div class="sw-active-app-name">${cApp.name}</div>
+                  <div class="sw-active-app-meta">${cApp.toolCount} live tools &bull; ${cApp.category}</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span class="sg-brand-badge champagne">ACTIVE</span>
+                <button type="button" class="sw-active-disconn-btn" data-slug="${cApp.slug}">
+                  Disconnect
+                </button>
+              </div>
+            `;
+            cCard.querySelector('.sw-active-disconn-btn')?.addEventListener('click', async (e) => {
+              e.stopPropagation();
+              const btn = e.currentTarget;
+              btn.disabled = true;
+              btn.textContent = '...';
+              try {
+                await fetch('/api/connectors/disconnect-app', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ slug: cApp.slug }),
+                });
+                await loadConnectors();
+              } catch (_) {}
+            });
+            activeCardsGrid.appendChild(cCard);
+          });
+        } else {
+          activeSection.style.display = 'none';
+        }
+      }
+
+      if (!connectorCatalog.length) {
+        grid.innerHTML = `<div style="color:var(--shell-muted); font-size:12px; padding:16px;">${activeConnectorCategory === 'Connected' ? 'No connected apps yet. Click Connect on any app below to link it in 1 click!' : 'No connectors matching your search.'}</div>`;
+        return;
+      }
+
+      grid.innerHTML = '';
+      connectorCatalog.forEach((app) => {
+        const card = document.createElement('div');
+        card.className = `sw-connector-card ${app.connected ? 'connected' : ''}`;
+        card.innerHTML = `
+          <div class="sw-connector-card-header">
+            <h4 class="sw-connector-card-title">
+              <span>${app.name}</span>
+            </h4>
+            ${
+              app.connected
+                ? '<span class="sw-card-connected-tag"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Connected</span>'
+                : `<span class="sw-connector-card-badge ${app.badge ? 'popular' : ''}">${app.badge || app.category}</span>`
+            }
+          </div>
+          <p class="sw-connector-card-desc">${app.description}</p>
+          <div class="sw-connector-card-footer">
+            <span class="sw-connector-card-count">${app.toolCount} tools</span>
+            <button type="button" class="sw-connector-btn ${app.connected ? 'connected' : ''}" data-slug="${app.slug}">
+              ${app.connected ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Connected ✓' : 'Connect'}
+            </button>
+          </div>
+        `;
+
+        const btn = card.querySelector('.sw-connector-btn');
+        btn.addEventListener('click', async () => {
+          const isConnected = app.connected;
+          btn.disabled = true;
+          btn.textContent = isConnected ? 'Disconnecting...' : 'Connecting...';
+          try {
+            const endpoint = isConnected
+              ? '/api/connectors/disconnect-app'
+              : '/api/connectors/connect-app';
+            const postRes = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ slug: app.slug }),
+            });
+            const postData = await postRes.json();
+            if (postData.success) {
+              if (postData.redirectUrl) {
+                window.open(postData.redirectUrl, 'ComposioAuth', 'width=600,height=720');
+              }
+              await loadConnectors();
+            } else {
+              alert(postData.error || 'Connection update failed.');
+              btn.disabled = false;
+              btn.textContent = isConnected ? 'Connected ✓' : 'Connect';
+            }
+          } catch (e) {
+            alert(e.message || 'Request failed.');
+            btn.disabled = false;
+            btn.textContent = isConnected ? 'Connected ✓' : 'Connect';
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    } catch (err) {
+      grid.innerHTML = `<div style="color:#ef4444; font-size:12px; padding:12px;">Error loading catalog: ${err.message}</div>`;
     }
   }
 

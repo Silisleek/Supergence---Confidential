@@ -1,0 +1,364 @@
+/* ==========================================================================
+   TASK PULSE — Live Tool Observer & Honest ETA Engine
+   Scoped styles rooted at #task-pulse and #tp-toggle-launcher
+   ========================================================================== */
+
+#task-pulse {
+  --tp-accent: var(--accent, #6ee7ff);
+  --tp-warn: #f5a524;
+  --tp-bad: #f2555a;
+  --tp-ink: #dbe4ee;
+  --tp-dim: #8b9aab;
+  --tp-line: rgba(255, 255, 255, 0.09);
+  --tp-panel: rgba(9, 13, 19, 0.92);
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 322px;
+  z-index: 60;
+  box-sizing: border-box;
+  background: var(--tp-panel);
+  color: var(--tp-ink);
+  border: 1px solid var(--tp-line);
+  border-radius: 12px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(14px);
+  font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  -webkit-font-smoothing: antialiased;
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), bottom 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: auto;
+}
+
+body:has(.sg-space-panel.active) #task-pulse:not(.tp-user-positioned) {
+  bottom: 228px;
+  right: 24px;
+}
+
+body:has(.sg-space-panel.active) .tp-launcher-btn {
+  bottom: 228px;
+  right: 24px;
+}
+
+#task-pulse * {
+  box-sizing: border-box;
+}
+
+#task-pulse.tp-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* header */
+#task-pulse .tp-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 9px 9px 11px;
+  border-bottom: 1px solid var(--tp-line);
+  cursor: grab;
+}
+
+#task-pulse .tp-title {
+  font-size: 10.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--tp-dim);
+  flex: 1;
+  min-width: 0;
+}
+
+#task-pulse .tp-total {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--tp-dim);
+  padding: 1px 6px;
+  border: 1px solid var(--tp-line);
+  border-radius: 999px;
+}
+
+#task-pulse .tp-min,
+#task-pulse .tp-close {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--tp-dim);
+  width: 20px;
+  height: 20px;
+  line-height: 1;
+  border-radius: 5px;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+}
+
+#task-pulse .tp-min:hover,
+#task-pulse .tp-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+#task-pulse .tp-min:focus-visible,
+#task-pulse .tp-close:focus-visible {
+  outline: 2px solid var(--tp-accent);
+  outline-offset: 1px;
+}
+
+/* state dot: colour comes only from observed state, never randomly */
+#task-pulse .tp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  background: #46617a;
+}
+
+#task-pulse .tp-dot[data-state='busy'] {
+  background: var(--tp-accent);
+  box-shadow: 0 0 0 0 rgba(110, 231, 255, 0.5);
+  animation: tp-pulse 1.6s ease-out infinite;
+}
+
+#task-pulse .tp-dot[data-state='writing'] {
+  background: #7ddf9a;
+  animation: tp-pulse 2.4s ease-out infinite;
+}
+
+#task-pulse .tp-dot[data-state='done'] {
+  background: #4fb477;
+}
+
+#task-pulse .tp-dot[data-state='error'] {
+  background: var(--tp-bad);
+}
+
+@keyframes tp-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(110, 231, 255, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(110, 231, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(110, 231, 255, 0);
+  }
+}
+
+/* body */
+#task-pulse .tp-body {
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#task-pulse.tp-min .tp-body {
+  display: none;
+}
+
+/* current step */
+#task-pulse .tp-now {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+}
+
+#task-pulse .tp-kicker {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--tp-accent);
+  flex: 0 0 auto;
+}
+
+#task-pulse .tp-now-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#task-pulse .tp-now-time {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--tp-dim);
+  flex: 0 0 auto;
+}
+
+/* step-counter bar: real steps only */
+#task-pulse .tp-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+#task-pulse .tp-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2f6f8f, var(--tp-accent));
+  transition: width 0.35s ease;
+}
+
+#task-pulse .tp-bar-text {
+  font-size: 10.5px;
+  color: var(--tp-dim);
+  margin-top: -4px;
+}
+
+/* ETA block — always states its basis */
+#task-pulse .tp-eta {
+  border: 1px solid var(--tp-line);
+  border-radius: 8px;
+  padding: 8px 9px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 8px;
+  row-gap: 1px;
+  align-items: baseline;
+}
+
+#task-pulse .tp-eta-num {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+#task-pulse .tp-eta-range {
+  font-size: 10.5px;
+  color: var(--tp-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+#task-pulse .tp-eta-basis {
+  grid-column: 1 / -1;
+  font-size: 10px;
+  color: #6f8296;
+  line-height: 1.35;
+}
+
+#task-pulse .tp-eta[data-confidence='low'] .tp-eta-num {
+  color: var(--tp-warn);
+}
+
+/* recent steps */
+#task-pulse .tp-recent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#task-pulse .tp-recent-head {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6f8296;
+}
+
+#task-pulse .tp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 108px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+#task-pulse .tp-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 2px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+  color: var(--tp-dim);
+  font-size: 11px;
+}
+
+#task-pulse .tp-list li:last-child {
+  border-bottom: 0;
+}
+
+#task-pulse .tp-list .tp-li-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--tp-ink);
+}
+
+#task-pulse .tp-list .tp-li-ms {
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+  font-size: 10.5px;
+}
+
+#task-pulse .tp-list li[data-status='FAILED'] .tp-li-name,
+#task-pulse .tp-list li[data-status='error'] .tp-li-name {
+  color: var(--tp-bad);
+}
+
+#task-pulse .tp-list li[data-status='running'] .tp-li-name {
+  color: var(--tp-accent);
+}
+
+#task-pulse .tp-list .tp-empty {
+  color: #5c6f82;
+  font-style: italic;
+  border-bottom: 0;
+}
+
+/* Launcher toggle pill for Task Pulse */
+.tp-launcher-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 59;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(9, 13, 19, 0.94);
+  color: #dbe4ee;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  font: 11.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  pointer-events: auto;
+}
+
+.tp-launcher-btn:hover {
+  background: rgba(18, 24, 34, 0.98);
+  border-color: rgba(110, 231, 255, 0.45);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+.tp-launcher-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6ee7ff;
+  box-shadow: 0 0 6px rgba(110, 231, 255, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #task-pulse .tp-dot {
+    animation: none !important;
+  }
+  #task-pulse .tp-bar-fill {
+    transition: none;
+  }
+}

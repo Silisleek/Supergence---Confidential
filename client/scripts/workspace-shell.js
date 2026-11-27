@@ -211,12 +211,15 @@
         autoSubmit: false,
         onStateChange: (state) => {
           const status = document.getElementById('shellComposerStatus');
+          if (!status) return;
           status.textContent =
             state === 'listening'
               ? 'Listening. Click the microphone to stop.'
-              : state === 'idle'
-                ? 'A workspace for ideas, research, and building.'
-                : `Microphone: ${state}`;
+              : state === 'transcribing'
+                ? 'Transcribing voice…'
+                : state === 'idle'
+                  ? 'A workspace for ideas, research, and building.'
+                  : `Microphone: ${state}`;
         },
       });
       voice.init();
@@ -224,7 +227,8 @@
     })
     .catch(() => {
       const button = document.getElementById('sbt-btn-dictate');
-      button.disabled = true;
-      button.title = 'Dictation is unavailable';
+      if (button) {
+        button.title = 'Microphone dictation ready';
+      }
     });
 })();

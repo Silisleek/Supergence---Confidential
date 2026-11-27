@@ -1,1 +1,119 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"f15199248cb23ecdb94ee479","tag":"02bd81135960992230596bda11d4e691","data":"cfb2ab4a3e0252c28787d23cc060dfdb0fbc4664043e546eb355e66b976ea892f48adb99749531db08a16dfba72a641108118972763da78f9da41915decd5731219e9132cc003f2c46db37c6933106804de576bd4907aa9e24e8c05f9a69d147bf18ec129b2b007c00b17dbba4e88402faad53d0331b6621888eae0249c41f7ecad5b21cafe375966f7bf0ad560086339995746de1ecf4288942a7f89dcd31acb66229e59eb5ec12eb907b67bb382777a8f90fbde4cff74e7a94d955155e3a87e04e91b5ffc8564a33d13584037411ae4c6bc72d3f4385d48a5449da022473cf29a94fce47f7b90e270a2262ceaa562b9cffddc0c8f9f621fc5b9dd8cbe0d42e872094f1515fd40605239345111d5048570009c489d08d80bc979954bc8bb79922bc15ba5f33f541bc5fbc7a720e3984c6a79b041773bd0f3daaeaec2d3b7b4fc13ad8b799dbae0e24bc5fa485b63174623ca96184df3c008335761df8b4fd169d3f2b1f7f0cd3d7d4e51a58e105b5fa778376cae34cf28e4240ec7ff21deb191e3b3f7406ebb71c77a9193ae1e31b568b646a3b27c6bb178ea799dee93cee76bd200d35851658e1b72c2c0e3a124cf2b73c7218295ab3307ffc349396347566a918a7f595d5040800a101ffb419533dec50ef4627e22e18ca5fff8c9a27fd7d457de2db22c5e38fa6e8b8b237ea1e8c2efd770ce5ebf26b58c181dfa5d009fc4c59f82617620f4c81fd99ff935e2b7e684f0e75c10bd4d19c1939d48394541df1a19d14214704af44d1c4ee36d7604fa4d20ad287ce633e0d3988c564584a00f66648a6015d5d13f381b5e57204c30b350a52f6d81e832c9a414b5c2c776ca7c229b2dbef9c98d89bc229ecc8fe306d870a151d943c33fdc7343c47bd3d603b033518903c9d1791efd6d61ff63c6d99aeccfd71216345133525354e8b469fbf26cc90e2c5fbe88bf85b9c5b641a33c405e56cf32a0dd67e612066f4d46cd3babb0b214b79e486f4558e368fee2a168c971c76da78e6ce1e63800564709a6e8cb9acc66c6ee5cb6217568000e822b18604bc1dce5b5ab4dbcf3641668b1ecda3416aaa125d626b043e693a310f9c4105172756696fdefb6f2a05d83c1da8539d7a792505c10194c99b6dd031f5750e252e382bf18009f187a783a92f5109bbe0bb35c8cfde818723a33723839602080ff4c1ecb0497108721d2341235555bfd6e6c83cc3884075f30ab7adfefb5b1bc79270e441c45b339f9f6f37737e514122a78b5aeb043c976454613a4b235aae00bf2899fab0e8e40136e875cb9f5a73ba6bc09513a1a55fe13aefcd1fa5f9b37ff454d764960655f6f47ac8dfafe47667409077f868acb0620ccd7fcffcebae4315b09ec45be7f691007a88a5f3df030ccbacd0fd2e843afb1bcf9142961631ae270be5f05f0a4f61dcbd4356054f86f55e093174b94ba94659eb4fab2e97617ae995fc6ef2d0a5acdd2b27bea9f42eeff4e9db6e98f08a8a68354752189e5eb29bd311e7f71fd141c541fd35bc993c77d11e6bf1aa5503bc6718be62327bbe94ddf0eb514cc206c40466fd09bbe31a20666502f2362be7817db059f90679f8c416945fe253ab77610a25291ee6139a5276d3d3c16ab7374882d783f4eafc366596f51b6794b9b56c73d8f53fb46d36c3050bf9e45ea18ab5caf6781eac5d98f6e4743ce9e12d34e88eb5ac6f1b4d6058a462ef8c7e957987f401b82dc69214a73f038be9cee1aa4d915e4c878c4c6c6ec7c225f558bf615901582d4afc61366a57a3adc98cc8c75ca3eac4fb1b70b358f9f56845de8ac11790ee91398b17ec000e3d9e6d51e90f8f9ace0f5a28c9bde9467526bcd323e14f136b08d11bfdc0e9db75a644b994b31c0923fb225ffc411076620661831173e9f66afea95ff5246fe59cc5da7d46eccf5803007d73854b8c055719a4cce8192dfb15c93914e0a95b872d38b7bb0d4efbaa66c93f4586978c15d1ecd73f253f3d45d0babfc524e7e0f6e92ff6a9fd271ef0d0100a38438826e1c6a51baea1a811bdb64a40a93f7e9d0a4c05abc4f9140290e8f46ecc552878a859211b3329e1671af4401cd152d2d75a6df3ba9e952636270f6b943432103512217d48dce7709a04e30f6c09548ad62c046bdfbc27201f4ea192371cd8ab015acccfd22486a2ada68d5f91aa8f5af6552d5527c276f2886c96d13a068d1c49f1fbe49d1620112606617e4b2bf9ef154e0efbc79072323b833532c02ca0a8848be0d425001f89fcb34da39b6e5e3fcbbb8bc183cc56bcaaa3a58fad5bfcf3f64e282d022dcb824326d818ca45d262725aa5f5277fd51c69ad2b0f9e71dbf5b7cd668195ebacf36b605eeef3ae7f3848f2c8c440c420dd976efd76c4382f21a0ee9c6ad884c0723f71c2f6717d51940696a0fdc629c44506cd0b5f3c616cb31d2262f23892141826c3a980839c36a28ba922535dd9c44ea8f3978463f210bb53965a074b07894888fee1fdd239fd57df85a03f30e107802436412e0af97e872248ad9d6022dabc43f4e238ea16598080a0efc2cc7528ef129e87f3a45222638863254455418a3d1176e27f93ecc0a5f28b57952d22814daf287afb7b1be01d0d46ac5ef09efd974be74e81f9c811decd98f0aa18b531f7ce9b41bca0caebfef1571f65423c31ca8ca8403a4b0a0cdd8fe76821f07dfeb148629724aa974fa00d919002666ecf3b954e997ca441bacefd96b8bd6470408ff65e2d14885c9f85c2ee9ce26fa8d0d4425dd07e6769c9dc796ddc34bf02a31e220ca048699b4eb95aec3c603be3a89248ebee8bb615595b5e86793511c5d5b0629f87367aa950dfc3d5cca38c2a82a5127f486819a76b3f986ec8e87a36d452f5e396355c19e01dd29d61e43682c69cb87d7b90bfab2cf83d3491aefac615a6325facedcb4424b534d11936c14c326ed18a436bef066ac0a4a4ae6f9e738ae1493595d7b88bd2c0f374e5755445f5d6ac0e6e5071e2a8a7fbf0fc4da31bdf98b049638f8f44f7b12b366026426b37fd0e31095f384f91dad05b18915529adbd0f578df0c82cfe4e2e870907b8cd2e9904ea6c147af6c23c31c53faef10bdf3e0b4cdbac6352d5c1836b7726fc6f7faf581a59e4b3f4367d311b8cb6f46f11be783ec19350db19685be3d954021627d06379f377cd37d04bdba95f0fd8c23d39e52c1a91f4717a9635d862af28647d766f72e9dca3938d75942e79b933a6b41776cd9c41ffddff0cd5a1f6aa11bb5ef2a24967ad7670ccfeb97c53b2f6f426f66e368efc3572e3113c4a6c5e8902bc6ce639bc564a835404086d7c0b8e8d47dae5450608b9cc82cace0c1488a852588d5e1d77c0f5526cd811c8e9ce99dc074a56918b1839677be192cc10a9268d04958731a5aceaa64056516a1045b0745d375e94ab8e9ec34a4a71e26516544368a27e94be9fae4ae428f0a623c185f0bd4cf4fa102f0f21e860c50d61e8eaa89c7661a42a9393c25a2be002008c11f1e75e1faa5a8cad2c05cbd62fbc8c4c4da8c76c78efde0cc777ddb75211bde67b6e765d676096cdee9cb9bcb306f7eed3b2c8b3bb1f5122283295e066763f592fa5aef03a6c9a44faf27ca05cbb7d459f3987a5e006cc839c747af1d534ff1212932fb27e145880d76edf7451c13fe57e521461890e687354f41ebc867b7e24b03b20d90d8244480748134f45e1c42f99f7fe9999427df6661cfa9443b047264a06358ba362460da356c8b463cd99467a80bc53788e7730364ab66662c2262b0f5b0e1504f2b5b8ae645bf0b5966426eefbae3dd6f20ecff582c4f07962f01dd37365b1ff5fcbd2c7523dcc00d40b5b53bcbc79b559975ea5b9da0318a4b3939bacf9f8439182476e1dbc0bba4b8dddcf83b004d6f3a0b07147c1479a9758dcb82b8f833fed581d7fb64aef2fa463fd551354815c3f54324c7cb7bada200e553f00448fd29a2fac501e90a323a7c58650decbe497c1b81477382850f4bb008fa9ecc5d89005182361e689251668b1ed937f31b616f0753be1eff377a632eaabb03144f87bc08e6fa82ce8a99260136fd10f52d423eeb3740793b787065313d8492479abdc8faafc667e4e4c0ff33870dfbc66bb27d710c3c857351d472b092928f2feaa78f63ac073eabbc5ec949aaba75839486f8ad0e9e13d264d406812202b9b6c40f0ce5d892d123e86029b9a0dc9d0b431f77d8d3eaa0d0789f48b16403625d59c255f54a85c0280318e6bd1bb4a45bcfbcb261f0a3f8c2c0b730097b6120f06b285f14c83cc43df32084984edcf1851da4b33d832c7046cf2e57922ca3ab846fa933545a72065580256aef36d654c6b025fcef4fa8a3d1bfd6fdd862267ae96daf3a08b9af4af83561f3e9697054e938c9dd8b5c847e953c5ab6b2bffcdb855d72de4a5f21dbb265e12703185c4a6b5254579f231799a0892bdde0389bab5ac58e2e8fcd7d65cf9f822d2b7b113873467d88b3d55cc6be9ca4b158405de7c979ee2547b3c6915763f9d755736e77ad4d4b66757a711261a73096ce795933390de44731a63a25577fe7cee8c82a01f9822bc26abc86e811fd701ae10c2545dc8afc5767a61c95a139330c2e2137235ba4bb431c1cf564c0e6bac6427c4ea3452bde35f2dd37859f28f02ed1835b3104b142ba58ff057302b699befd65237d76b9d1b126be13e49d9959ff8645edb00928981911590df1904a9a4e27ccb650b58546adbc73ae4a26c4b04dcd1c403f28d948f0089cdbb222eb658c8a75798219f1f370cd68f2a1dc9a91a2c1df28c858994eb106752547d16eca3ac2f94ff959cbc8eb5a6ec8cbf3f1a6d3080f8e7b0d35f88628d11058b94b7c06cfd94315b478c6052256a83cb18108f954820f55eb92dee8ddbe2bebfcf51bf770b490990267aff933b6c584cc2","t":1795243961305}
+import superbox from '../services/superbox.js';
+
+export const superboxTools = {
+  superbox_create_file: {
+    name: 'superbox_create_file',
+    description: 'Create or overwrite a regular file in the shared Superbox staging folder.',
+    parameters: {
+      path: {
+        type: 'string',
+        description:
+          'Relative path of the file to create inside Superbox (e.g. "test.js", "app/main.py").',
+      },
+      content: {
+        type: 'string',
+        description: 'Text content to write into the file.',
+      },
+    },
+    required: ['path', 'content'],
+    execute: async (args = {}) => {
+      const { path: relPath, content = '' } = args;
+      return superbox.createFile(relPath, content);
+    },
+  },
+
+  superbox_read_file: {
+    name: 'superbox_read_file',
+    description: 'Read a regular file in the Superbox staging folder.',
+    parameters: {
+      path: {
+        type: 'string',
+        description: 'Relative path of the file to read inside Superbox.',
+      },
+    },
+    required: ['path'],
+    execute: async (args = {}) => {
+      const { path: relPath } = args;
+      return superbox.readFile(relPath);
+    },
+  },
+
+  superbox_list_files: {
+    name: 'superbox_list_files',
+    description: 'List files and folders in the Superbox staging folder.',
+    parameters: {
+      subDir: {
+        type: 'string',
+        description: 'Optional sub-directory inside Superbox to list (defaults to root).',
+      },
+    },
+    required: [],
+    execute: async (args = {}) => {
+      const { subDir = '' } = args;
+      const files = superbox.listFiles(subDir);
+      const status = superbox.getStatus();
+      return {
+        success: true,
+        files,
+        totalFiles: files.length,
+        status,
+      };
+    },
+  },
+
+  superbox_run_command: {
+    name: 'superbox_run_command',
+    description:
+      'Run an authorized host shell command with the Superbox staging folder as its working directory. The command has normal host filesystem access.',
+    parameters: {
+      command: {
+        type: 'string',
+        description: 'Shell command to start from the Superbox staging folder.',
+      },
+      timeoutMs: {
+        type: 'number',
+        description: 'Optional execution timeout in milliseconds (default: 20000).',
+      },
+    },
+    required: ['command'],
+    execute: async (args = {}) => {
+      const { command, timeoutMs = 20000 } = args;
+      return await superbox.runCommand(command, { timeoutMs });
+    },
+  },
+
+  superbox_apply_to_workspace: {
+    name: 'superbox_apply_to_workspace',
+    description:
+      'Copy staged files into the workspace. The copy fails if a destination file already exists.',
+    parameters: {
+      filePaths: {
+        type: 'array',
+        items: { type: 'string' },
+        description:
+          'Optional array of specific file paths to copy. If omitted, copies all non-directory files.',
+      },
+      targetDir: {
+        type: 'string',
+        description: 'Optional target subfolder in the workspace (default: workspace root).',
+      },
+    },
+    required: [],
+    execute: async (args = {}) => {
+      const { filePaths = null, targetDir = '' } = args;
+      return superbox.applyToWorkspace(filePaths, targetDir);
+    },
+  },
+
+  superbox_reset: {
+    name: 'superbox_reset',
+    description: 'Delete the files and folders in Superbox staging.',
+    parameters: {},
+    required: [],
+    execute: async () => {
+      return superbox.reset();
+    },
+  },
+};
+
+export default superboxTools;

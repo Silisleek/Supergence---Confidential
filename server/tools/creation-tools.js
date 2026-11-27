@@ -1,1 +1,138 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"738119f159864f81532e7590","tag":"f428a9de1d549d8a9b4d4c75b4bc1dfe","data":"b891a7937db59ab566f7485755dd060fa8c08d9b2db1e58b4f72b430dc710702ec3a475d29f7bfadce74db4657972a49a5dac00de03ba5033898ba736baff11c3fef484aeaaa46b9c994176e3701fabb8eaf5adef8c95ee528f4a568007caeb8df0aa0cbac334fecef0085706d014ec33acecdd3f2ad6bba0826469df013c55ce9390193fec8dad163dbe385590fa4c15dbd0bbc102d35a7f4966afb414ab72e64a7ae764b147b46ddaf9a42050e9b0eeaccee6764007d23599fe6c1658121dd822cd30f217e6896682d6b93655871f75422100d35114c7765fd19243f6daa72f99e2963c80f5f143ea8de67fd8d073db0c73694f4276701b1fd9438f28993a74e7316d537245f7ccbf0e8cccf5000d18d114a556abba9f7031f4bb4e2a5ecf9f37a659bc14f95e13b691d1e78a63fdffe902a0f85971688e749f4c62d7a5b2cb958660e294a62fdd215dbd4815799faa8f8e67601eb356addf3968d4727e6ac8b192da63345849e40f15973f83a22bba7e47fbdf6d83e1e3a15653a2b660854c8aef15d4b4448b99a3941267d62f9d01a746bae9289e476eb5290fe59b79944c450fe3dcc4bf379a7d5b7ca2f517384cee18bd7b04d4dbd938812d8c2c7e13e5f632eb7492319e05b11d5fbe02591d73fd661e55607f1cd261961ffa9f280c5e590a1aedfabbb5d9c88492dc926175f44df52ce0b2e5ad5659e92cf4d826b43d04398cd7ace5a14d0f6c68a45c6832714f8c9f712f667662699956b4975960e4bb388032395b08b9c4b08d918fc2ff4e4b43f0818ac4fa7ef378e46019837283f8715f5476feec9955f7e2555eecdd2673ffd364d32985debec9f17b11a6cd6903657518c98fd46082b46f729725d6ed5bcdcda38f3c16dd8f093adbf0239c95dc5d5948d39a5a8a237c1d05aae253548c1200ed0c93f0923db7d42c241a3184333aade4f20571c8148efd140d8f7732bd220d859b4458cf6e980a847fa937af36a2a98b78bd7bf2d27b7925bc32b3efe0c6cfad3cb3ec319ab83c9c9b8e2488494bef693cc8ab6dfd47158c3a229ead1e0b919e8720dc04a85e001ff30385e6e662622ee8a4c1d9b515fe08c04b45e72c4920a8870ee89c39879336f0b180d698a84ceb98290dc78219c5db94511b18bf9c140514912226f348e3aaaa811330545309c39aa7b26d08e2947bf55aa6207ffc74eda8a38d369184e09efd22ad3b4dcb33582a099760885432005dd72e5bdc4438656f3d866fc4a7e84fd77f6fa6cdfff3c60f56246840d188b7a27db3352ebd7baa2ea763659f2f24e8e13162e70bc6c495b4e672065ddcc8406e7826dfb0aa4085b4e8e8ad8cef210dd1c00985dea7048da5d51a05225a341c5e852ae32fe6c0065457dee18fba772cb4d71eae611753d522ad7bc858f2a80ae04b0f2eef8adedc039c2af8b1bdfe99295fcb64c152c24310358980472631375aa093a22c26bcc0dc9fc49708e80975a28ac278a364d550a3261ba1b10eb5938f44d4b65a4696fc5bae800aeb53fa17219d8e889b54d5046c7b8992fcf110e1b8b488801d34988653d876202f39c0fa44755b3c682087c00fda092694f123625b90b02ff9f0849c56a0b0bcfdeaa05ffd512331970b3e225eff3814cf9f2b68d7b7397b2e3edd1818daf7ea257f2ee884bdb558d4a40d96407fe145ceb362ce4e92c6607709f8ccd97327b1ef8f57c35036ab4d8da0e7e3e89b1fc4c220c2c515e81e5e2dbea1fd645e77116087f50ee24207bd960f475e2a6837ffc259c2ad6971da686ace2bdf270d4c93682f39d5743a4865bbd2ecdb8e5e2a4ff377d4c863dfaee101c2ae1c93d2fbd4e1d8b89e8c082b12a883e332768b26f20a5898872e27a94f5c874341359e56ec6e5840420679c8d3363d0ee8602afa91b047bd2c545833c00882ea13359f52e19b7bda1c22da58a7337ad73a67257e6db5e1375091339d1a6bc24887b6994d0275b0a9694e550962c2cf2e8f90cb54a86cb681802f7c575fddcec85c5523549519ea7fa4ea8d1b46713a6399e63c3828b3189a0d359d8d241ad26f8762e4ab89a581c24e180c488f4fc0165a9541662941236d64c2ad03184c3eddd9f3856ecfcb1b020a646718f21071f77b0fd32a93d8ed43cb88d79a7b094823e9642e3ebc55ebd137ce4f811167e78c38b4397be34aa52e138f5c27cc5c70ef2e477e1ce2bd48f1b41838b0f31508b3b40c92c6742a851b51b34a9777b687148c1dcdb7a9c5be1ff32a29f9c8d575419abb6e2b0be525e7f09862e0ff85a1e73ced6f52837b9ca850146f94cb56d3bf816d67c53ec32dfb85dfc2dbc520ef992811553869dca092ab4cd19013724cf22cf59a17f3aabd1552cbba23028498705135f9d81cfd93d447110d45734c00ed3f18fa9e6cda4e204de77a0e0c1c859d38fd681b3e68894806d784e0cee4c72c2a01d3d51cf712560f789902664233df684caa7adf99fcda2815a1259c57eb524e328d6f3f3a632d3b27b4dcf4b2fb557d35fb10190261478485e864341a3fa2f707f8d088ac2e2fa0c479c5ef07f04d7ce87d1c0f83079213801649a4f4db44d28bb3ef3a5921b09b9f2387eb86785ecb293615c6ddc8847a6693fa5c18cf4dadb04b0898f05587a549244108c43854f1c95dd261b17d7acc3453cfbaa7546c808098a829f006af0bdf5a0eabd54a1506d1724a36f6d2ca5ba4f3588cbd11590ee02ca56e5b28a369499ae001215a7e75ed421590082a618b661ac726e4b72cf209c6e730f25da64b04fc67d345c09189e20fb30c827916281fa661d08a5d4c9be4ba7fef7139b7494e5af2cb6579c1f6939481ce30620d30f867eaec51243db61f2ba81236c67be89ff9eb40aa18129a6801573c633159a983a1cd90a6fd6ee868981f4ee9881f220741d5200347e17423e72f6b6cabcfd7e35c33eed00564c91ae633042900ba36fedfa38cca41ac3f84f549f301cb354345a1e4355ae8af5ce18de57ef8b95415754446eef44185ff1b7ee17fa443a59ba71f3f9fc4e01bc33c4407ca3ac0fb60acf95f99028ae01d8e21459ab110839ad49de8f2eb7c275c29f53ea5929f8bf81e6321f960b13a5ed4a484b3a06afac084f1756b4b656048ecea65e3ccb7b3792aa994899b391ec22b2b0b5bd77dabef1e6f29f59e1be33ab9130da917578450d81227ac5267631b5fb24b510fcd824a4b639fae96b3970b92f027181de31f5c57a6df31c3f13c2279f4c7fb8af14c267d631f7e11c50ca2ae0b041a9e6866438d36c32d03c435593bbf87ea7d00f1f6c74f565143cd3da6c3a3e69b804ee220f6ba652c817b9ac6c2d80c566c94f68aded9cbadfe72bcc3d98ec711ffb244e0c28f6200285287dfa97857d127129e3d344250b2c0eabbb599657d48d75cc391870aaea5a4f8a4ece6a7da63088459dcfceb3d53ec88f886ae52aff38edfa4612e3d8be38c118ae1d52df2d9227ca13311efcb3a7c8dfba104a50a10575b20d5f014f19add10f9a642c9df57b82e137fd5d5a87deb41475eb856f5f345a048e62f209a9ca1b6a7d6612d09d8b9313d3d004ecd08145c535f3e66931d0fb43b4b6ffac7a6a2ceaa9a5fbb71a5c5e2828124ff04d9f9863c582fa3d4ef579467a3401c4e6352ab17693cf4857def8596b76600c2525e66d6ef619d515f960cd0af766123aeae9649cbb69e141f8bcc21d332bae90d343ad79f149194f6081cf596eb7da0d04e5db0845b3246e3cae93697711d6c986a287ff4c828088719f5c0f8cd26b81ce918ee27aa8ad18ba69e4eccace849b5f2602a1838e9810e0c1ba2497106cbf48ae857a8da8ca4ec89bd53722963bc0f0f59cb8496721dd30227fdb56ba27c450f98813d0bb7523f338a7fd029b4f3c9a60d15ba56e758561a77c285d72c8151987c8731375f346ec8a8d738ca28890c302ffc099b0ff0a93b64ceddfe4fc8c34ab5c2037e6784d15c792b17d1dd7dc09551aae10607f806170a9dcc8ff9b7dbb5f0f4e5bd0130b1a7f959a3cc11c2f553dfa3f20a525363f1316bf0e23601521f4974001a146f326ebecbb89d0a7ae79ab4c70ea31773be281573bd6c14ab9b6f4c17b50778c1a57b5b32d72b52c572027e56f338344f2716cac5b6b00122a1a6d589033781e9f26a7e445a29ddafc9edc833accbe3d7b3e41e8e2792c210f8c39546ad24a679132f18cf162d646dbaacdee32cb4865953bd5dbaaeb08ad3bbbdb2144987deb41428de4ed2e9432662b0e59f1c3492f2b6a6c115099f1a51404e1782ae3442497caf76143c97768e468510543f30fb43a16b1298ffed181859696a25ef699572acf7248cf6644c6d5c56a6e3966264a72f750967a09cd634e116b2cf201d04dfeb594167c79db6e63c7cd7beb78407003a7f87761b51f34c368c3ee4374366c33fdd617ff05492e52466d6d398886a4c2cc820adabfee8211b96b2c8f51524e22fa76c4030cefbe74f321ed37ad8e792b7c6ecf8599f52f340ce1da78febce41b946297e94a803255e670a82bc1a7d83444caf166662733fcc7ca3157c9c0631ba231acf67c611c63b88ff8bf7f46f9ef551a78fd9c044b8c6a6c21aca486c9b9491fbfbc0b217fdb8320d006c435c5ee9caffec94f346aace9d4b7fe550f8b1262fca8f49452a9441d3418afe3d766b1db3c8dac88d21aa931e632c14f50719408f164540115bf1ad8d850ee81d5aba97035df2db556e2079dc3a93603e4751fc675005ff64be1fa88543ce2a3ead61cbeaa17d1bc107c644796f5d75342c2b6bf1e9e4bd723f1f8397eb7e1af945511ce8013c83ce7c6243478e6365dfbba2c78ed30c9d2874f44a00e0b73c587f86e019e547756c564c882bc10a75b7a51b08da3ee6c40b7bd8e866bd724e243d792ee0285f1d9dfff181f06ecf2b579b762610128cbc6f202b09d20a0756f86b5c81bbd1a54c44284efa10d02cf49eb6a2304978356353976c8910ea2c8060a5055f5f0a28ec98a61c06bcd17f54bf0c7d1b22a57eff896929355cf4edee9be82002621236c4632fb2a2aa2c687c5e2550aec4516bdbe0210d29933536a75284703b04259268f01047fdd8b768c255729adf55bddc84839245f8da11d1f1cd12f82febe970d05431d7476409f47096a1edd1f9eafe8c4a4673e8843f5ebc1f00c6e66d5707cbcb2f7b2b5e095f029c7842e2c6f794b89f4632bc2e0d9820b3903c5f5b42d7c1f8af9e5feaab204f0e75909d782a16257b3a6302e9035b68d9468eeaf2a859e6f2930abafa5e42854f0a337d61aa6035e8f4ee1fa35dc0edbee27180b4f9e9bb98a7e6026237448f2b36909fe7afcbf3bc6eb65b37d99cd085a4c7ea41d86b3d946846db740a3142f0acc27c059b53a390fdb2247ab8baeb08e60f11eb37868178de37199caebc4f6d1e6761743ef333ad3fc3c752d4c680044e5554a4778e21a001c7fa1cab961ec506ec56392955f57d46e92a08bbb41a27e69278f8ed65df7782f351ad1ac1fa40024a035294ed79d4ac481d251bf47dd44ef6ff8525df502fd1b2fcdae8307d03454e195142f823ec04b6751503c59c701a79feee924ce95029d8ad17914d601d2b66a84582ad1af0b994eb9e2f88cb40a5c27f93aa8cb4e81ff995472631d4c11ce980608199c7270f75fa3c4995ee65a5fd0145d9189e78dcb1cb1533de19c8138fda2f83224b00463448eb5b7ff98136882a79fab3fcb46887aa57dd9ac06db7ff449b3ce4ed085dcd2911549de6d01b3b924d7a64284a767eb0e4d623e6fef4f035cf6d60706938ad654b1c4ff55385d27fffb451df1514e47ec869bd9ec66d5056be0827a6b0facaf86f362c7d8f8dd09ab2a6feb21f898b0efa00b0e506eceb99e0fc59948a5ffedc8ec0c5f4cb819f9e07a46a8cfbaa6e9c4ddabfa120ff7b82cf39f9dc16bb38ee678ff56d8b9a695b97d906ac9da9d9393ec4204bf75c38efe59154bda1c3ff273934b71e8a8ad10cd0bdade5a386a7d236dae3addd503b56841a83495fb9f26efef3da110ee24fcef8be7ab6ea9281c29ac6b6b25c1cb014fd1e9babaeb1bf7e90f143ba4752d43ae9d5742652d722778b3bcfa845c82760d892598ac9a4d42ecaf5c9ec5100871f07b9b4caf0147defc98659866b421934b530b41355cf8919717ac56a3279619d2cdbe2baca86ce47c322e9910eda40077ace54a24ae8e65156d162c4237e7aa18b9eaf1eaeda6d678f8ecd98cf6272a1c189357718179023751538d3461600553ca5f47dcfcf2a0f0738bd1942d9b78de7a7b0a79cc9ea7590516b753c3ace24bed6b133a0ac61d538e6b5dd25027ea6152df129c99a83e9818aa77ad58d123ec89a16c70a382f7498bf5977bc9946db7841ecdb206749dc11b3d7cccd5ba8871f73fde9a976614dc7bdaa59178acfe81356ccfc1934d00e997b6d6f8a03e22dc9186d5d8b653b619bf593cbd6b78857fb90e7357a39c2cbb1621bb76fb9a5d565ec966385e062dd97c36021e07587bea713a800823b804fa773d07e89b68dea9926e326cf3ecf40e6a506754ea7ac1ebf652173a3c77755a5f979119ff44ad4220d906b9a631a97e3bbe99e7ed78dd76ed043dfc214ce24cbf048378f8fc981c2b442be962c29da424ff94f96d85cfec53ef3c82cc13b085e83272fba473292224936df0f31cce5c1c67da26a07f6a71b7bd833560466906124b87b22b93d204936c58038fc9c5e61c4ba22687e7f4eed2572460f9b5382d47501a85b77d700b195b7e8352b83cf4f98c7949c2097586133054a015ed785ae952c25bd78b39a8962b2c86d1388780f496a540c83c39a79d3467e622f70b9e95b96aa6ede1d0536444da64683254176663615361ab666a8b2ce926243cbb4c6a8750b561a978c6e19b07360fb88b4dab0db28901896ca127c2c8f8434b7b051f388b7c37b25f4a09341d7abb29532d400a025267f80c6f6514913d07b6490abc8005df8bb633669a537aaf8c2ccf68f4600046c8b36d5af5bd09f57ba958f00ccedcf1f44f3bd79f6ad6bc04dec1fa4e34dd12650e62c6f7f0d0679221f5d38406b3b7dfa55d15da1e95aa7265de6e071bb6e379c82094d554d657b36701553cab7528967706d6fde2cf959d283fa9478ca5563dc4ee275db28a16fcdca0978ff29d25020819f7061d14a4219d7dfd0cb554224672ec3db93965ec0153aee27c4a6c3e786ad9522b9a5ae17e5ea4c08a3006797e781d55753e2505ad802523b142cb7f25ea664b7d909d52a783cd220eff105f0bd68c1794c26660025b28f87739d0793073634de98bb7410212dd729277216519a730111a6182bf9c577968998f9c798dad9024321410a2d1a2a95befec4142ec1096f96343b1d25576255d2474509809d499ac5f9dd38fddb95531205e9a6277ec6f18ebf790bcb9916dc9ec864d962f77d6a290c50f036658ab200953b082a870b3ff448b496d6db16111ef39219d1a9836852697a8845e67b2e9950c21718b90b98d27771c5d965a43201b1cdba5ab95aac011b7175176825fce61f98e3d5201a93c4c4cdc2192c47a157b78d0adac88c9745b7541de3e2238a1e9beabe67701f2a7fbe82396186a77786a7367becfe2815349be654fd57b3cf1c98f67e617d5ae4a073d8eaaac90801dc090520f13a0a37707ae67817c87d850a564d23e04ab151ab295a1de17cda81e2956e566b26ad6947a074e97775ee2b8b5650b790cd675df4b14e29c1ff73a2e4be77c244693f09537b901ffb4763ccce6418ac0fbb76aa7550fb8eae4ad88ca942b58ac0f983b9df322b51d5a609fc7fa6af192606b02c08ac162e6bf47ab545c525e4b0fa9a5796c3291d43aa3746450968cd7dcd387caa9df48a9fcb66252edaa7c0fc2250f00b3f701fbcbbf9db08831c630d97c8c51e6b42d2abf48bf8d033a637ac8ec7519f4a9b8d0e31308bbd54bc2e80dca087916d0066ae1406ad70812dd40ea9de1d636dad49b61df7fd713dd0b7ec2293823ef6e2a465226d54247500f9c93091a46e9f95b44e99a44743401e0f1e259ecfbb652cfc870778b3927113e5f41e215083d0370763bda185fb671585d59d714bdb2fef6adc2707a9a1a5ab5158d4eaa39db593f7af93a7227763bfeb12839696624fee7ab25d0070fdf5a67f6bfe1829ce7c16fd98725788c79f8236590f6abd0595c14ae96c557f7fdcd19422f365a9385f02994d876064e359edcc1f867d5b8baa0db4fdf83019420da649efbd25866398d78a2a0c80010dc94f6df4029ce56fbe4d3511e4ae762c90e533636742ff3fa6e8b273612aa3be01afb5609a1ce05cdd29c0f144ae6135cc8101f0028e80252cba9333b64cb6b0ed0a0f7b4d77fbc6aa74dcbabf136460ac2043edee04b6b16855220ffb23d2b76196afe2369639b763bf1a62c9027f929e20918c4dce6fa7bd6e6a15a76d527ac123f9e2f07af1544233da4b7d78a384fc08155bedf4d543c0c96d85a0f7b4b814cc130fd464f71fb4ff3b26e7c87af461980e7226d856c9b6f765ce5fe5dc4b555f34a84faefb662dc62810cb39f65076e65ec8c497261a1fe3478c18b561fb22f9464a9a13d1ad4edfe06d8b78ed24fc8cb7cc8afb5e0e1ecddcd6920cdbd239c8b539bbc781c25175992e6cc1a50c61bf67c995b3b283ffc3c5e5fc43e5323c877f20b98890fc1c1da5f68f5ee2766ed4aa47b3a941a64099687244912d318255ac2fdb26c8b3c922b1425706a90f9ac3abe53a8d8501df33a56dedb1c8e110ec473bffffec916e55a141711d9084d11d6b42c4995370c35d6c3f49079e5cefc298b71686b72285fdc4f532a1e669b1fca8d61c148e6258f081d11e8bf2d7f4e2b393fb73ab5a84d057dc06faa04b1b13e7ddcf4f35c935af96a559a658448573e91503687cc50b393b7a652fb4de1e1234fa4175e96c5d2324afd608a9da41b6a5b74150e75cb077ff9e063588e0e570344203b2744febd61ef2a35e9701970d6c1a5926025343aab7cef29e25ca7fb9d81b7125fa82a2c5c254baeb1eb1b139e4ace7d4863ea75e601ef214d80de5cf0e41bf8980b4870bce78dca8c6cbee0a839178dd15a57838a62929de0aab48fdea707a1e56cda205a593e03f1edb9f38988cc30a33ebfd949b4660df4777cd9c9d9648d2e41d47cc55608c1a44786dd5a030f467d481a4f5b753e27680018a73fa698829abd94149be7624fbfb281062ff9c2f039e90ded41a83cf99c902dd925e670d5c48a502c17e6490d54b26e9c9fc0ec3547c6ece9cf","t":1795243961289}
+import {
+  createStudioProject,
+  studioStatus,
+  generateTexture,
+  renderGraphic,
+  verifyStudioArtifact,
+} from '../services/creationStudio.js';
+import { verifyCreationTask, reviewWorkspaceVisual } from '../services/creationTaskVerifier.js';
+import { generateBrowserApp, repairBrowserApp } from '../services/browserArtifactBuilder.js';
+import { generateBrowserProject } from '../services/browserProjectBuilder.js';
+const browserActions = {
+  type: 'array',
+  maxItems: 8,
+  items: {
+    type: 'object',
+    properties: {
+      type: { type: 'string', enum: ['click', 'press', 'wait-for', 'hold-key'] },
+      selector: { type: 'string' },
+      key: { type: 'string' },
+      frames: { type: 'integer', minimum: 1, maximum: 120 },
+    },
+    required: ['type'],
+  },
+};
+
+export const creationTools = {
+  generate_browser_project: {
+    name: 'generate_browser_project',
+    description:
+      'Build a substantial original 3D scene/game as a multi-file project: design/API plan, detailed materials, reusable models, full experience, then actual Chrome preflight and up to two runtime repairs. Preserves the complete brief and real receipts. One autonomous build uses multiple model calls; it is not strict single-call generation. Use a NEW empty directory. Follow with task-specific behavior and visual review.',
+    parameters: { brief: 'string', directory: 'string', repairBudget: 'number' },
+    required: ['brief', 'directory'],
+    execute: generateBrowserProject,
+  },
+  repair_browser_app: {
+    name: 'repair_browser_app',
+    description:
+      'Repair observed defects in existing workspace HTML or JavaScript modules using a dedicated code model call and bounded relevant source ranges. Applies exact unique or scoped repeated patches atomically, rejects invalid syntax or concurrent edits, and saves the real model receipt. Follow with behavioral and visual checks.',
+    parameters: {
+      filename: 'string',
+      instructions: 'string',
+      reasoning: 'boolean',
+      ranges: {
+        type: 'array',
+        maxItems: 6,
+        items: {
+          type: 'object',
+          properties: {
+            start: { type: 'integer', minimum: 1 },
+            end: { type: 'integer', minimum: 1 },
+          },
+          required: ['start', 'end'],
+        },
+      },
+    },
+    required: ['filename', 'instructions', 'ranges'],
+    execute: repairBrowserApp,
+  },
+  generate_browser_app: {
+    name: 'generate_browser_app',
+    description:
+      'Generate an original complete browser game, graphic simulation or HTML application from the FULL user brief. Validates document completeness and inline script syntax before saving. Returns saved URL. Follow with behavioral testing and visual review. Use file tools for multi-file projects or targeted repairs.',
+    parameters: { brief: 'string', filename: 'string', oneShot: 'boolean' },
+    required: ['brief', 'filename'],
+    execute: generateBrowserApp,
+  },
+  verify_workspace_code_task: {
+    name: 'verify_workspace_code_task',
+    description:
+      'Run real Chrome acceptance tests for a matching published task: invoice, articulated-lamp, courtyard-museum, skyline-courier, northlight-workshop (doorway circulation, actual steps, cameras, roof/light controls), canal-rescue (acceleration, inertia, braking, pause, bank collision, rescue/delivery and restart). Also checks phone overflow, runtime and rendering errors. Fix failures and rerun. Other briefs require their own tests.',
+    parameters: { filename: 'string', task: 'string' },
+    required: ['filename', 'task'],
+    execute: verifyCreationTask,
+  },
+  review_workspace_visual: {
+    name: 'review_workspace_visual',
+    description:
+      'Capture workspace HTML/image in Chrome and send the actual screenshot and original brief to the configured vision-capable model for specific visual critique. Returns the real provider response or error. Opinion is not a behavioral test or certification.',
+    parameters: { filename: 'string', brief: 'string', actions: browserActions },
+    required: ['filename', 'brief'],
+    execute: reviewWorkspaceVisual,
+  },
+  get_creation_workspace: {
+    name: 'get_creation_workspace',
+    description:
+      'Get the real local creation workspace path, saved projects, and installed graphics capabilities.',
+    parameters: {},
+    execute: async ({ includeAssets = false } = {}) => {
+      const status = await studioStatus();
+      return includeAssets
+        ? status
+        : {
+            ...status,
+            totalProjects: status.projects.length,
+            projects: status.projects
+              .slice(0, 6)
+              .map(({ name, directory, createdAt }) => ({ name, directory, createdAt })),
+          };
+    },
+  },
+  create_workspace_project: {
+    name: 'create_workspace_project',
+    description:
+      'Create an isolated persistent local project with src, assets, renders, reports and a brief. Use the returned directory for file tools and run_command cwd.',
+    parameters: { name: 'string', brief: 'string' },
+    required: ['name'],
+    execute: createStudioProject,
+  },
+  generate_texture: {
+    name: 'generate_texture',
+    description:
+      'Create a tileable procedural PNG material plus normal and roughness maps locally: wood, marble, brick, metal, fabric, noise, checker, grid, rings. Supports size 64–2048, seed, #RRGGBB color and a workspace-relative filename including project subfolders. Returns real URLs and decoded dimensions.',
+    parameters: {
+      kind: 'string',
+      size: 'number',
+      seed: 'number',
+      color: 'string',
+      filename: 'string',
+    },
+    execute: generateTexture,
+  },
+  render_graphic: {
+    name: 'render_graphic',
+    description:
+      'Render your custom self-contained SVG artwork to a real PNG, preserving SVG source. Author shapes, paths, text and gradients to match the brief. No image provider or API key required. Not photographic image generation.',
+    parameters: { svg: 'string', filename: 'string', width: 'number' },
+    required: ['svg'],
+    execute: renderGraphic,
+  },
+  verify_workspace_artifact: {
+    name: 'verify_workspace_artifact',
+    description:
+      'Load a saved workspace HTML or image in real Chrome; capture a PNG and persist observed runtime/load errors in a JSON report. Inspect the screenshot and repair failures before delivery. Does not prove artistic quality or all interactions.',
+    parameters: { filename: 'string', width: 'number', height: 'number', actions: browserActions },
+    required: ['filename'],
+    execute: verifyStudioArtifact,
+  },
+};

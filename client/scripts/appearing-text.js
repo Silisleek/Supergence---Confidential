@@ -31,7 +31,7 @@
         if (
           !parent ||
           parent.closest(
-            'pre, code, .sg-word, .katex, svg, script, style, textarea, input, select, .tasks-running-status-wrap, .tasks-running-timer',
+            'pre, code, .sg-word, .katex, svg, script, style, textarea, input, select, .tasks-running-status-wrap, .tasks-running-timer, .sg-bubble-reactions, .sg-bubble-avatar-badge',
           )
         )
           return NodeFilter.FILTER_REJECT;
@@ -111,6 +111,16 @@
     for (const selector of roots) document.querySelectorAll(selector).forEach(watch);
   }
 
+  let scanQueued = false;
+  function scheduleScan() {
+    if (scanQueued) return;
+    scanQueued = true;
+    requestAnimationFrame(() => {
+      scanQueued = false;
+      scan();
+    });
+  }
+
   scan();
-  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(scheduleScan).observe(document.body, { childList: true, subtree: true });
 })();

@@ -1,1 +1,5 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"548bec5bc7d8358fa772871d","tag":"20b9ab32261af3bd5d10dfe7a623cad9","data":"c652bb42f8893022e5f38bdab711a5e5dbcd7330e60d08a51f423b3fa330b8a52978d7ec168a3497c1ec37b951c5e3fdf619bee51d8da0ad5a09b1e9bec96257869f0342562aebf16d8fbe6eac57bf5b742537c7df79542cb613caad2da538ee1a50a5645b1a65043ff63e236830bf4e064247c3a7d3b22871d968c9e34144a52a2f8cf548148be0700571e38ff05b899ab96da6fbe7b174a9b50dd239e830334b98e4e71701d5c276781bcb97ab0465a6032fb0a370af9d396f811c1a50e4f125513432e92860998349be95ba6615e71d008dd8cd88c747a2839388d8ceec9759ab95a6bd293b8feaa4f09f07f927b9fcf64a6a82b65484","t":1795247178738}
+// SIS 1.0 — Unified Provider AI Gateway (Compatibility Re-export)
+// Forwards to server/api/provider.js to ensure backward compatibility across existing tests and modules.
+
+export * from './provider.js';
+export { default } from './provider.js';

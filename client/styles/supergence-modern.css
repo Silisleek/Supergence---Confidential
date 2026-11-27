@@ -214,21 +214,56 @@ body.sis-workspace-ui.hud-liquid-glass-pure .sg-composer-model-pill {
 }
 
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-composer-circle-send {
-  border-radius: 8px !important;
-  background: #5c3a24 !important;
-  border-color: #5c3a24 !important;
+  background:
+    radial-gradient(
+      circle at 35% 20%,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0) 38%
+    ),
+    radial-gradient(
+      circle at 80% 82%,
+      rgba(53, 211, 255, 0.5) 0%,
+      rgba(53, 211, 255, 0) 48%
+    ),
+    linear-gradient(
+      135deg,
+      #b126ff 0%,
+      #d91bbf 30%,
+      #ff177c 65%,
+      #35d3ff 100%
+    ) !important;
+  background-size: 140% 140% !important;
+  background-position: 0% 0% !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-top-color: rgba(255, 255, 255, 0.55) !important;
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 7px rgba(177, 38, 255, 0.65),
+    inset 2px 0 6px rgba(255, 23, 124, 0.45),
+    0 4px 18px rgba(177, 38, 255, 0.45),
+    0 0 10px rgba(53, 211, 255, 0.28) !important;
   color: #ffffff !important;
   transition:
-    background var(--sg-spring-control),
+    background-position 220ms ease,
+    filter 200ms ease,
+    box-shadow 200ms ease,
     transform var(--sg-spring-control) !important;
 }
 
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-composer-circle-send:hover {
-  background: #4a2e1c !important;
+  background-position: 100% 100% !important;
+  filter: brightness(1.15) saturate(1.12) !important;
+  box-shadow:
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.7),
+    inset 0 -2px 9px rgba(177, 38, 255, 0.8),
+    inset 2px 0 7px rgba(255, 23, 124, 0.6),
+    0 6px 24px rgba(177, 38, 255, 0.6),
+    0 0 14px rgba(53, 211, 255, 0.45) !important;
 }
 
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-composer-circle-send:active {
   transform: scale(0.96);
+  filter: brightness(0.95) !important;
 }
 
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-floating-composer-card,

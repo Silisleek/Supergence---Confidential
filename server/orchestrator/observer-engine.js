@@ -1,1 +1,120 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"09a5e59e43b7093f64f5b28c","tag":"38126da90a0f0ac51c10d32c9680bad6","data":"191f5fc7bb41e72291aff6b544638158eafc9d8d0088a450dad5905b8372148fd9d244f8e1308e078713cce274cf988e73e2172fad9227d8a5dd730b8cf805f7b5e4adc7a4445f87e6df1d2d9e6cee5d1bf2092312caa665fb644a4f91779e4614b3cc42e7a2ded8598ac03461977cd7af7d8185b135a1ab4a9add8de6b2e9607ee0c4a3451c589821166c2b51e3d9a59522f97b5d3ef07f9461af1dc81e001607d83d0d8e408a58ee59faf18242a8163d7f1c0aa326bb542c0976e8ce3eb55445b90faf86c46495770539bc99a344cbedcfe225bba00ac9c82f1ff34bddbba2f10cd5e5859c663ab37a145210078d6cd660f10a5a552d737cc0ed9c80d625bdee7adfdbca4eece46696cdcf1062dc2d662aa729d7ed97c6950c5964ad422041fae514d07745b2eeddac07cf22173e16c7dde95c29d0c51b3145367ad60fba4011ef6c291a2e39ceeb5f18bb63f6b66bffe6b3b9dc433d7f34c242610031eebd4af4c97589a8c27a07ac00dce569a33cd645625d010550c8187728c5e77fbc784c550f9518b38cabd9dc0cd2c1d679570e56ae15a719292338a4e853fc7c47674ed17a60c79501d894dd22385253a4a5aa65177a6e824f99c9269f7edf386c8d61c9e367bdd4f6ddf5162786cddc33c196e0f02a5b93c79e762aa5c9c2abc3ca009fdec4d09272b63c080239278db8a62232df0cbb070def4e53762a51021c36e050ca08076a18f7aef4e9dd73fa5c08794231b298250ef1c9df29e041ef6111e37178fdc8faa51fcb3423fa980b7af454052a1b65f30878a0b35475c28fb393a2f788330965fbe8dcb569afd7ff07ec024444acdc448b1d076db1cffb9501f33639ace2cae29ae5c17f870d1e3e6593528e163b724d72da3308a162ae1521cb50351d2baa73bdcf316d06bcffe6d051d6ee05b0ecbb5de9560854cd526d9ffaaf2c8f543c5bd0f84ef15e8ffd5e8ccacd41ed572d9104fdb1d6d11f8397c4ff6590a30f8b824acfd2dddd607046b2b745c6145dc0b1ea90988cf9b111b1e0aa98e93268982b162e33e69da0827c8d6c87daee1e7dd259b3c1a7773b3b6af1b33ca16260dcb4e2a0a12fdaf4a457f0ddc1b80b6000afea539e2c6581dd2bf6f6d468f800c3c5724b425e3b65b2f2a5f7c0f1db0e7a266cbedf8ce66e8993ef732f6959362ae3659fa8516a8c60284534e83346e5875381fb9dd4be492c713b9363292269b3299dd3d338fddedbd7942713deb20e3d87a5fc8e5cac6958f64bc3a104ffc6bf9b9a913bbf75a80435b133d1035f35392caa573dde051635e1d552697f3530aa6f72b5b562070678e683a47f4c38382203e43b1a81b44568ef11b1f5b043a51e9a01cc2288d1f6f8cb9459b38f0039b99a221008b183d3b24d9c366ba7d3e57da36d95886ed2bd04f8d53b6572ed22e6873aefd41cc3d9104f66b1e652417aaa5d7de46fa621486f04803bce762eff079858d245181db2d99367116200c5dc9c68f20d295833108c02cd46ad8770c6b7a24e1dccba07789cf12a4af72975c88ad0f2ae5e6a29b4ec49c00586888f15c4f87f3beea2367912a729caf0aa99dc5b7400e4159d6aa573fe457423d3c9721dd1e24197ce2350277c6428cf28ac0a8ebd27d1d4cab50833ed9167492685ed182d01ea97110f756eba11bc868b76468bab4089fc4d40c910cc23503ae048fa8e243e51193b24bdeb0d8dc3edb4b9f9766f13dc9b0ce583a525622db831ea2dcbffeea47a9609688205829b27131d1695a8c26e766ed6c0d789bfb66e366ac1098ed0690736a6b84bee47758bbe98267773b9bdc033e324f0f429bf3760c69a8c3532929ac71ef04ca75794691c8041c178dd9ee908ed5c62ca46b6b985e28d01600313c463f2a4130ae8856a986165d413691647d7ea67a6929131343095c7a4c8ea01571d559dfc34ad7f88ac8c64464adba535b2502d3eff39864b72589dc8019c3100908cc4a373daef1fdc14143033821dde41b457866cd4d193d84ff0fac01f746d0b0857af8e7ccde7bc8b8c0b007c38ea4eed51a29455489a5d62ec4cee701ac0dcccaceb14e7e95518aa566bc343696f6134ade756de853d0d826cf571960c3f4cc223b26ae593dec310a5f1794ccb3e604b8c07c6866d1980f526c72728eed5cb56e301560b5968388e5e9da861c60cab42749ee9a17493cd26a45f03907ed2ef492c6de16eeb88b418bce2f1c699b838b9c8c1c3ef280127717761143ce14888da515018c18416c2eec4680a73733ee5d4fa57585615364bb8ec2c16b7174e3c49f60d5883d6ffeae4758742a13541f12477ec69aab59dfc9d6c314434a834768a281d0cc546598d686e4f3cdc8b55e87bd6efd70f9fa600879b814dc3988556bbf468f9d514e2f0894069219fdd4b0f52b73a1980a5c010cbd55c6298a3720a2e7b79646b542eea462ffb1963ba9fb74b3ce76f618d3f74e033102868ff36b0a168c8e8969ddc0a1dcb9c5f4732dcfb61e77abd57ce1b3cf9c73bc5204ef064b5d84adc8bab081d6894c80a88c965d6c564c0aacda00fd8787f41c1941b32001d6a45d1de3154af14c6b6c1385b370c0bdca600b3633b29cce6aa994d60c5f31e41dc93ca9adceabe971e5d3fa83e168eb8fb2dc656309c58c5f6be9f45b17ea7418c09818ad188f4c1f244a29f2e8e49248f6038ca4c22420eae6685cfd4eed97f21e4899a9b0cc1988c7f5bdd6ae44607bd29457963510f84bf5fca5d62183848d82c9030d476e91648e6c60f899a954bc1aec1e598f527a9827da410f7962858a9fddc5b89048d866b6e7a108d850d2f239efe96e58903d46e1a592c18bd4e5fb0127621572500bcafbac598412f355cd15da6069e861729dff37590e41f630e00428cb916dfd6bc4dd3f48a2e0a4fb1f8facba571a94c63776261594ab8916046411a82d33129dc314433fbaf57ead7e28096f737a6c341b532a54dacca8d376b1312e98b2b7824574b003e468aec4e2d5374da613bf7e8d6e8aa685994a621ccea9830fa8bade88fa6cdf57b4433a0639b33cd852e1cfa7425aa4e158d96195d1c702f10d093db78f6c313d257c9114db4040f7986774d04578a9d2c7f9f915da2ba0259eb6d5f5265b236f002b32f1432378be672fe1628ba031c73eb090bdc5a8a888a39c1ab68d04d1d28f09b951bb72a7e9f8a3a756adebfaf90180689f9b3ebdb406142abcf928f69c3c7b56bc1b41c2b264609ffd2995fa488af95ea1952add46889976ed786c8155359a429bd7f192f3020d67ca158aec3038d60ad529385b73f7a486069c36bcb8c0494136f4700b4254b5466885f742687b0400ffde7ecbf2366f4e8464ba18316d4d8b6ddb83e4ca7af77cb3ca769e9c17f26d175b28b3fc09ca57589fe09b06d53dbb9a4bc55f4c8dd7be690ee8e01e27897e5b08251200453915afd61f3f9f192b829806aab890bda18fe771b34555955762818e7cd0458f27320e924e09f3b81f30dd6541eb429adf3dbbad9ba1d722b8926ed52123965d925674e9052b23cb9a80850855fa157f13ae5f8b17c4523ccd280b78e2a4acad2bdb0d59aa3d1a37547da32d0918e351ebdf5fd46d5aa75638ebd32d5fd2c3a8ffd4bdb0fb6d4d6fb352319f3871f251acdfd1865ccf62067e3d7e11facc2c05ea83e089d39dc1f19d5e50fe373286b8d58db0da950def78483e18928f12ece076d4536e677d410909174925451118eabbabc6eacbca62ebe09080d6bdea14ba318b404ed845adbd0af52ce1b509bb8470fe239c10c5c9288767e237405b712e5c64060e75c9f21f765c3d128a3b9b62e726323827d178375ce9a3214ffb3bd20264766569bf2ef48a106a259df15fee4d17b679da381f9b091722fdc5a6d0e86a2854a53d24bd019eefab1e2680e4b8136a931c40748be6c5a5ca694ef4aa7e95bd6bccc422b72207323c9ade7d8729320dbffc9249065c063d750c56932fccdd383043096083cd816b3ae73334368cb100d46dc402f10e821036503440f45541fa58507b66b2ed64fe656f35d2377c21404ad2a4308bf3b610d897d59860be58ff06ea8b40bf758531e79f0c9317a6d43af91c0f7ddd91910c2cbfb011226c9e5f7d2682d834d6368f534380eabe4913adbf7629c7f32bf99407dd726a1757ff3c9140f2022557af758de1994c28dd6470808baa6be1583e2c2c1fbbf74b903f743550e169186fcb92777f7377c0ea3565f08ce0df3efa0d1482d52e18c45d1d1505d7dd95d299bf937f4123f0f76f16621794f97cc230b4787e5e03f3e71a49899e26c1106bf9a2a6c4bc58b00e70d724554722185ca036ed8c60355fd948a00d23eb12bfe363de40f17b9e1d6a7fccb2816d182046c69b7705a72111b95ca0273d0977d7837ad552414add686ed42381fa8d48b6fe979d43a0e8e4def6c56d329a0b7e3b4ab60025a8622db583fa7c3c83e3fa1e4e6d4ce78411ebc62266598f5944a70a29a0533918d4d8aab77de6d16f1c06af9d9db81b601294e6be1c2fc17d876f1bcc7e735165f8b2e96086a4f9638898c274b97bf0e97f8c5c715384376feb8b732dfda7c312b8caac32727d256eeb3633dd3a066f426d36d9781ac2d6b858a96eef046ac62e40d8dad3a9a7e842edf86d9c6f694a321b9653a5803a2e5fcd30a701d74e9545f17a294a81b6b4c7b16f15f936b42c7b03b25328c7dad495136ccf33b5d5af92459c08273c8912212094a1087f88b57d072acc5805cb12706d599dc97bce99a38ef6814a4aa9b2ffcbac6ced3575e2f6cfef44a81f7fa05986e54507ac0ba8db35141529798b3f6102714bbae362f640271cb134decca175d705bb72a41d7c10e0599d15ef3eaa2234ccf7bf22d91be68f04d2df6a1adbae191d111e04286b29bb4099379bd27a23a185f603bf248d9096bc8088ef47fe3b73140b5eebfe41eccfad23be45c869427f3224dbce190d2259361a30dd338fed332698e2ef0149e496aea56e50799a22642ed924823bacd2a7345009e6b15f534f005db342ddf1407897b080314871f78e6a677f548cab60419517d10a864b9bd8b7e1a22ab05de2377d78313095126096172478dc8f9fa098e1c5f170291","t":1795247048579}
+// SIS 1.0 — Observer Engine
+// Pillar 8: Cognitive alignment, sensory inspection, and output integrity surveillance
+
+export class ObserverEngine {
+  constructor() {
+    this.observations = [];
+  }
+
+  /**
+   * Complete multi-dimensional observation pass
+   */
+  observe({ userPrompt, currentDraft, images = [], workspaceFiles = [] }) {
+    const startTime = Date.now();
+    const cognitive = this.observeCognitiveDrift(userPrompt, currentDraft);
+    const sensory = this.observeSensory(images, workspaceFiles);
+    const integrity = this.observeOutputIntegrity(currentDraft, userPrompt);
+
+    const report = {
+      timestamp: startTime,
+      cognitive,
+      sensory,
+      integrity,
+      overallHealth: Number(((cognitive.score + integrity.score) / 2).toFixed(2)),
+      alertFlags: [...cognitive.flags, ...integrity.flags],
+    };
+
+    this.observations.unshift(report);
+    if (this.observations.length > 50) this.observations.pop();
+
+    return report;
+  }
+
+  /**
+   * Monitor for cognitive drift from original prompt
+   */
+  observeCognitiveDrift(userPrompt = '', draft = '') {
+    const promptTerms = (userPrompt || '').toLowerCase().match(/\b[a-z]{3,}\b/g) || [];
+    const draftText = (draft || '').toLowerCase();
+    const flags = [];
+
+    if (promptTerms.length === 0) return { score: 1.0, flags: [] };
+
+    let coveredTerms = 0;
+    for (const t of promptTerms) {
+      if (draftText.includes(t)) coveredTerms++;
+    }
+
+    const coverage = coveredTerms / promptTerms.length;
+    if (coverage < 0.35 && draft.length > 200) {
+      flags.push('Potential cognitive drift: draft has low keyword alignment with user prompt');
+    }
+
+    return {
+      score: Math.min(1.0, 0.4 + coverage * 0.6),
+      coverage: Number(coverage.toFixed(2)),
+      flags,
+    };
+  }
+
+  /**
+   * Observe incoming sensory inputs (images, DOM, visual media)
+   */
+  observeSensory(images = [], workspaceFiles = []) {
+    return {
+      activeImagesCount: images.length,
+      workspaceArtifactsCount: workspaceFiles.length,
+      sensoryGrounded: images.length > 0 || workspaceFiles.length > 0,
+      imageTypes: images.map((img) =>
+        typeof img === 'string' && img.startsWith('data:image/')
+          ? img.slice(5, img.indexOf(';'))
+          : 'image/raw',
+      ),
+    };
+  }
+
+  /**
+   * Verify output completeness and absence of anti-patterns
+   */
+  observeOutputIntegrity(draft = '', userPrompt = '') {
+    const flags = [];
+    let score = 1.0;
+
+    if (!draft || draft.trim().length === 0) {
+      flags.push('Empty output detected');
+      return { score: 0.0, flags };
+    }
+
+    if (/\/\/\s*TODO\b/i.test(draft)) {
+      flags.push('Unfinished TODO placeholder comment detected in output');
+      score -= 0.15;
+    }
+
+    if (/```[a-z]*\s*\n\s*```/i.test(draft)) {
+      flags.push('Empty code block fence detected');
+      score -= 0.1;
+    }
+
+    // Numbered list completeness check: if user asked for N items
+    const listMatch = userPrompt.match(/(\d+)\s*(?:things|points|items|parts|features|pillars)/i);
+    if (listMatch) {
+      const requestedCount = parseInt(listMatch[1], 10);
+      const enumeratedCount = (draft.match(/(?:^|\n)\s*(?:\d+[\.\)]|#+\s*\d+[\.\)])\s+/g) || [])
+        .length;
+      if (enumeratedCount < requestedCount * 0.7) {
+        flags.push(
+          `User requested ${requestedCount} items; detected only ${enumeratedCount} enumerated sections in draft`,
+        );
+        score -= 0.2;
+      }
+    }
+
+    return {
+      score: Math.max(0.1, Number(score.toFixed(2))),
+      flags,
+    };
+  }
+}
+
+const observerEngine = new ObserverEngine();
+export default observerEngine;

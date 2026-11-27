@@ -8,7 +8,7 @@ import { localBoundary, isLocalRequest } from '../../server/security/local-bound
 
 test('HTTP and WebSocket require the same private session', async (t) => {
   const secret = 'a'.repeat(64);
-  const session = createSessionAuth(secret);
+  const session = createSessionAuth(secret, { autoPairLocal: false });
   const app = express();
   app.use(localBoundary, session.middleware);
   app.get('/api/private', (_req, res) => res.json({ ok: true }));
@@ -103,4 +103,23 @@ test('loopback addresses and arbitrary bearer tokens never establish a private s
       );
     }
   }
+});
+
+test('local clients requesting root page automatically establish session without redirecting to /launch', async (t) => {
+  const secret = 'b'.repeat(64);
+  const session = createSessionAuth(secret);
+  const app = express();
+  app.use(localBoundary, session.middleware);
+  app.get('/', (_req, res) => res.send('workspace-loaded'));
+  const server = http.createServer(app);
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(async () => {
+    await new Promise((resolve) => server.close(resolve));
+  });
+  const url = `http://127.0.0.1:${server.address().port}`;
+  const response = await fetch(url, { headers: { accept: 'text/html' }, redirect: 'manual' });
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), 'workspace-loaded');
+  const cookie = response.headers.get('set-cookie');
+  assert.ok(cookie && cookie.includes(secret));
 });

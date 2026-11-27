@@ -1,1 +1,141 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"f1f52dd59fa031075c541fc3","tag":"209c49b34fa47498351e9ed405493f38","data":"400a4e299499626d02a9407096e913660624f9f9689f9a1e226f8e5139e5e3087e5607f8fdce23ac4a344d7ed46704ee93d4eba1f31858bfbc0636eb82734d03215fd3afaf0ac929876585d9561e9c5a8abf3698a070841307bbe7a1ea537a8e471f0caaa675524a1d937c74e55c4ec438dc0b022c9895db909e649e09b350f8f4216fbbc79a106d0c5e536aa6bf9710dbb70a56ec915f2089c384c1572e9d3048debb8e5885ceae3344250042f92d3b5783b47d1355f800d16548c89bc131d67cdf110d38eba29c52a7a99eb6a79c5e71848012c40909d53893aafcf10bfd0b3ce07e3357085e69042596ab37c5d780f083d686e21198c44bb5c39bdf2a91ad22d5a9af489f5c12c34d83bb15bae7233bdc29898657763b435af751e4b5901ab44bca6780ed89786c46d044288c422e67d5b3d55d9515a1b4a759f6520f461f6ff3258eaf9342c93d592a506ef13c5832bfbdaa36a01d33029da3c4d6bd7d3ade1467a8af9cb68ce72a69aa75465380291a5b725095a2bf717b563345a2930714cd2bd46d5188ab2490722c54f694fbab86b25fe8a539bc18dcd2f050ca34f624774a65b21550cf64cdefcd613d88037735255ee4d0319c0f96b11ce8e6270670ccb29a542931f63e4255a8495950dd4976fcf4e1dd2169cc65f374a1734274f85726c3391b9b9ab2fe829449754b9568e1aaadcb40e7effe4bdeddfd898840e441889842c620d5807219977746e9c2fb6ef3a4094a78407c9dfb2f7526360ad56ffaa5d9f729d4859a1afa901939d9ab7adb73664209f0c0dff750568f0dbb3d321199158b581ca76528701caaf1a7f0f39d034387876fb31c74a675666babbb24fea32182add8fb6017e1f7d7433ddafb6942d1d882429aa048edb38dfe82aba9b3751aa497e51e6388e8a3d3387f034f400a7929ad28158dcbb1a9aa41a884c3c82d999ac503c0120c7591e57df092d6364f1a53d9d6e336a86cbcc67cf5b538811df1e88a478c52375fe3bf31392eda7fe1ace20b29c8be602812284ee347abb81cd278c76c5105776e0c202ad410b00f35b7edbcf9fd72da66771b7ac9e3f045e906d373c32382835346fb2d1021d74a21afd241484d1cf2be4654ded5763b69b044e9e030e442d429fb8e4ac9b635277d0f0e3be7a6ae6a6f0e8abbfc7340050d98f3fe4b064ea5c48b32f3c59cb058ba04d93605f97f9ff1607b3f16b9025b0a8ad99d71b72843ba3a5b2f283847a5431550926b907d3c578bf39998d94fdd68a169fdccdaf541c45537c421a898c281278a10b90966074e1d10ec47a598e70967acbeb523e2468d3790ee50a5a0b52ea2cdb4b22fcf4e9ab0be2bee4b75cf87ed5445295ecb69d9cf3994857ae1bf2123689cb5f5cff66b53a5df342db49d0bcf238b0cabf5e538dc2687a5ded70512cb00cf0654bc0d61d74fa49668d8752dd56d9052382498c3cf261948b3e469bdfa850b3737f9cb925b778f4c05dc0d11ac9ba7dcfe284e2a121de192f25314fc3853e51f1fbb0a64f8e4737685f60ca98ad4e237dfeecc1d6beb900a1e6a4018fcfa4c737e08ff4a6723b3aa74c0c8ee01907728b93b1b3dcbc4b217fd95a8c371f1ed3fe7f114b76f4943c4acbc9252ffd03e7c9f5c346211342cb23a2978c080340799579aab599c1c69ae444954474119e7cb74b32b53fefe71890af36f6573b3e070d0178d67885b6255627743f4802e9b9fc7865aa76bc8a6a75b8fe0dacb53af9db6d1334fa72a3b41dbf501133e73a711d6b45229f93f36f5de7b68a8ca2ac4555e9a2a45c659b1d73a772ea48f22b702185b6faaaffbd5f550c2b30a358b38c857e612d544ebd1693b108374a4ff3d5095b82bbbbd14649ed397ab882db7fd7636aa469d0c42a19b9eb636d9c20cd02ff0733ad4b600ce35cae39b30ad8139364e0ea6b61109579085804ac6ed9edbd9300d95354b5a8f58beeafa8db745836f88456402af01eb7ac832842ebd667a801ad3e5ee03964db56d350d9f8fbef186228fe36f39b3b4b510021d0727f41227f48dc594704e703963a9966971d2acd635fbf3692ad5944a11d22c4a11210e4acb92c0682a63a473df4d03d07a25582f54518ea040a2d65d71e5f85f7deaf58f13fdd10c91c997d28bdd6c446ea8553e265189f655e90473525d8e821e1bb6df382a06d675f0be3dbc78ec943cdc7a59886031e509380b5f4801a046fa31692871ce640310ef32e95f97c820ca0f656f2e70121f9184e02c22d33c5ad68e8ec8c031cb80616bbbb328a6428165e6d4f439dca33d1046918d9a1c76b02521fd37eff928d9b8ba24b6490c70589d8804df090a6b567aef5c124ac7fbd110ec7be6929869f488d2b5eb14a43da086abafffb71e5469a8380acc38bff70748f1a8ce4aea58a24e27f3e8556a9be2d434fa1afdf496ab31c6a5be6a15f2f86f063bc720c0c2d7af432764606de9f9eb7737b9efedad6043549db0368095337d5987b2a51af95ed8f5ea89f8120ff254cac24668c526eb5d705efad49910261a5dffc96f3f1b69197d3f1e465d435d47abd9784496f6b931fb8ed2bd308d292dfe4def3c48e409efd881150c7613dde6043cb3e91e6bc3c3e34a4d55b11564b8a93b8f0f5e6b1fcbe4e9e958723a119993a3aa4ad021ef467dc69ff9dbbd1b8ec14f416ce626ab8295bb5672ed7da1746321fa623eb86616d06446051b978032c4189169535fae2d20f3215eb69fa1c9d1bfaf0c177a32fbb66cf70627bf8b07bbf185ef692f979dc93f0902b3562c71b6c7705370baef39f0dd879853e3735846512168e489d85d327b09014a8968d3cb98e2cf48d0cf848d7b7f5354d2aae5612b9ccc2da017f6040397e95a67073e44e7d46782497887bd4ad03725ca9c63378019267f55e8334c18b2ef61b3ffee99d71b5ee2c8104857f23b71dfe2365372d21da7b91bc53f65240926961ed0733c06dd4906ceb73d96b42181a203a6b365dacafd0a7a8e43cbd36311685b3c4fd297d76fa3a31bcc2b493bc391eb7aaaebc6e784de05b2a8fec420051c79669504fb91631fb2d7200001709d1b484b39fcade58f5e92ff8d45b2a994516073ec974e0861b2eb7e739e907cf024bbeb4f7711f7c8305c64b72a57791ebea1fa02c0e439e73d678c63c54c4c6ea887360dba3a15e652ac97c30cf13d9fdf37a06bde2a1727afbdafffde0969008b3f56b0669dd7567f2ee7c5f395ace30915d3b0723fdf9d395fabb5b3ad61bc3ae84e1a107e9444b0ac2bc9aa3f5de814c0f8db77708e0fd173cd047e6283de3f2729baad0ee925c20783bf94de9751877a30ebd785c49c5fb48dc28acf1123d655c50fa7a2ac55fb9aea8f4e6cc8230aa9a9e52a63c831237f6f67b52f97540c63484a75a62b72defe91663eb79aa39c1c31c8d5799c01366bfa361fff36eeaf9fd4df5326e663afd357ca1f1ca6ae5b53047079bbd2b3cd192e417d9f3e941dcf875734f058b21e9bc0391b01b9da1b3b81de18b49b1b9af13d1f0156b3ce86afd24ac2094de63bfced025d1b64199622c8fbb6b5276e405703e43c5325cbd54be7278bf04249e72ac890028f06b5a2a3cd73b5c0c1cd6a190f349855bf95396e20042fa0e9b3e66be3931e986eb50b3dcb70dbb8ad9559dbeab08df3fb2df42d199348f6f93b1c0f8c52be6a5acb18ae5fd017bf19a59c1d34413b29d0e2c1f50b2cc94bb72700e0529966b6afab570f1676cb868f37f65ae71f7453f867eb17fb7843112788d5b2e675233060095fb71175ffea3303d85201808f6f09aba3a91842643f25636da05554987654a8a9b6b8df2e87e9cabd81f4e264809b80d7ca04c744a3393161ae0a3dfad4f9a8029618b54fa4ed70f590d0d6af84d817a3166f2d772dc1a1c02c00086ec41438d140ce221e15a5058879ece7216c88f85879645470292608173b01504ea2aac11c1f3f48fc1d40bd1940cbf27d1adfe4a3e8253e573fdecfc263a5223dcb125fa88e16cfad8a5974fb87789ee6b4e4ecc3d74ae53c67e0658cafdc4ba30d9e03a0204f46db13b8b05d6ba80535d223c7e69ad51f79a3864fedeab909fe9913b1c6eb3575d4ae37e172b28c650dcf3e904906260ebb186a2c4ac6d1d866c1def7fb52b76bd8f8860439ba355f45f404a384cd2127a8bc553fa61731061abe0b445e39bcd02d23b2082949c2d33dddc4d3da57211d21c03fb5267bfb2bd0b0d2960f754641e04c6881fc6aced3612ac772d29e6d8445e6a9475116023d931863ca6ea26cf1285255061df15643080625251eaa897c0f66cea6960b9121003215a1c317bc4034106ed9d331036ee76577260a39be09c411deff79ab9ad49308ff80884ca8de9e35403008c058822e2df7e281cfe37c1abad96399a4a1a32c27f3ea992183414007c4b57553c9f36556c52ea456b4bac1ae49f326d8e6e6aa7c4ef7a0c106d4a152929b7173db129d09d8e23b9d8b5b4a1c0e98ffb8b6f060de60fd0e72d4492618fb61c3abc2d8c96e44c50e090e38931b23ee19f6cd74c5cf8a6a8c03dfa004c27f5203334710dc6d32ad965972a980f7b5eb33d3d36b0df1377eaccae2299652dba8d2b35500b17282b629eb07a21f717c54c0cf38b692a51ffc5a76e8db4d6fbb3bd606748678932ce4e809c5d782b32b582a181b70ddf6de0897a18a642da8e6be9208b82eb7ec3840b5b4c3261d36b8c74a4c73c4f65fb806a38d3ac75e34ab991cb6a534b9f2b592f7f4147d346d5e5992bc5aae21403d2f98f9ec5985f398d6985c59f5e9054e6a4110ba450c025e9c3551b223e4d4c10270aea34afc8654120f220953844513dfcbb66bbb3af4c6144db362ca36fcb1c823d164719ad9b665a3649bd03111a93fad50bb766e0ee667d567b1ff7727067f4d86e2760fcee6bc2f8bb8a51b7d73a177786f7220ae02a7b9e09d2525df3590ee9a95b233f4794d544d6ca7849b52ded5dee1bca1e51638db81e3ca73b90489dc62554bd0940f2d9f52de2f0b1e3231a55f0bff68bf1865b6430d5cc5520d9373bf468fa6fd10dcdd39d9ae1303a6953451008e580a7f7cb6f2ea01d256105c48a825b96e598bc78a93cc777b8e15d836df811e023159f9d4a51f1d4c30be37815e72e1a5f99babee2b3d84a68c0647db88d6c86f9daeb309fa11ab8e61f8048547acb0b4d96a91183daabd28068f22982ed33f54e03dd5275265c0ed474ea81b7ed7e90a89163a8f49866ff53a762bad7033452f9e12f8f3d76c7a7ae45e221452a64e7bdc46874d463dc92cbde6109983009bfb24ed58a3f317b3beb03314907b794b2b918de135bc1d54951a435caa9da55ee9ccd923e931100c1f8b3a28c9391c288e0f9d0141638d349181a976c53f2fb2da3cc1396aad9286d3196d0a58fa29a60c11c79b25aa744eff1b53a2ff3e4e644c242a3df69f0aae05b8fe37f4419396ec85a3f9c790cf5666791c581e2dbc5ca5734b648c679573448aee874db74a0a680121bfdf5710ead52358df593420463ffb1467ffa6765dbe986f62da888d662b22529f43d19c589b7c152b8a7f92fedbeed4eabef4fa32ff8c1ceb2e8cf72dfae96f437215950e8d01d91a756b55700850e0463bb6f78af6b19f7f255384d3e40d052fd466a09413762f616732278610c99e69ed5dec64f24654f67d7adef78025316b4b2d0aee15e94569a98c45e9f028794c4942b8594103841949de99ca6ef98a85b4341b223157926303bd02df596ed12a187052381029bd29d06cd2bbb55f5e1e717d9a296b2a2d0ef30580edea1c8714a55610d16ae98cbef2cd9e81473d1fd1aad3d9e4c6080ba95f070bb991d84104d1b047874838aba9f76fd270f5ce5de91efef71a89d344f31acac70707a63e0a34d7815a886990f6aaeb3c6dcabfb98619187abb19282ed489555d80b41cab908bd450c3a9ac284744de60494b65768360f0639fe17541311d527a80d0d7383eff3046bcffd70f3c712afad307899605ff49f180666294d324fdf45335934d630979fdf891bbeedc8981d8047eac15ac6658f56cbeeefb3e8704315520c2bdac84bbd9c875fb74b8885b7b4d1f44d25e627ce7d37d762d0d3c1a467a7cc1bab07aed78a9f20777967cf2e8bcdd170bd65aaf41a9ca4c4c533402fc160bc263875f803358cb638b4f7a1f5f5b9ee1d728a4ecb9e951a81ff577d7ee7dcefc77714ea08916b1a07e0dbeebdc5fed720d33dca8cdba6691dd7b0305e96a6777e16056e014ac5f34b008bd8e89cef84f42a92494bcde4328be4e222de917c0a4c602ead1cc0e809b5c143abd9f919658de73a71c9f2b2008708c542a1ab0d7a29e1a1b0fb8cb74fb7c54ef0bc54bd68cd06249f9e058b16e620e22ffa2c4ad2383a01b64bd443b4617789654796cddb21a5c7fe1c86e96b2c11e16ee25c29663c0f3790d908d0423b06db23cbbe593986687ce9d3db8bfd56f4d5f1cfe7755bb08da1c90dccb222979173298abacc8d77545859ff6bb49ae4ba6d474dca87c7a4663d11429ed72f94d9a97dd38b4ba0dae8236f5e2541976f603abcba2e26eb9a1b2d1dd356c3ec5debc823ba1edbae09d9734bad1c431dc70ca9ce04a610da2b73a17fcd1c4979bff32dbb5a41230891bc54dd15df7097015a072f166334f384a92e89f159d3367e75f9bdb1bae1599b7eb0700ccf118dc9eba5bcd35c56c2d3dfb0b81947fba05b6fd22961eb84bfa61078e79c3c80e7dbca321629efc4346181d65c7645ae5f78da7b925581c306bc5393204f6aa6aef3034a679dc3a25dab4a2e89077040657257e4f779fbef2e3a62828321fa8bb4c4e8d8c2a1a2633153a8805","t":1795247048571}
+// SIS 1.0 — Neural Oscillations & Thalamocortical Pacemaker
+// Simulates continuous biological brainwave frequency spectra:
+// Delta (0.5-4Hz), Theta (4-8Hz), Alpha (8-12Hz), Beta (13-30Hz), Gamma (30-80Hz).
+// Implements Phase-Amplitude Coupling (PAC) for multi-item working memory multiplexing.
+
+import { EventEmitter } from 'events';
+
+class NeuralOscillations extends EventEmitter {
+  constructor() {
+    super();
+    // Power spectral distribution summing to 1.0
+    this.powerBands = {
+      delta: 0.1, // 0.5 - 4 Hz (deep sleep / slow wave)
+      theta: 0.25, // 4 - 8 Hz (episodic memory / associative chunking)
+      alpha: 0.4, // 8 - 12 Hz (thalamocortical waking baseline / idle thought)
+      beta: 0.15, // 13 - 30 Hz (active problem solving / motor actions)
+      gamma: 0.1, // 30 - 80 Hz (feature binding / conscious synthesis)
+    };
+
+    this.dominantFrequencyHz = 10.2; // Baseline alpha peak
+    this.pacIndex = 0.42; // Phase-Amplitude Coupling (Theta phase -> Gamma amplitude)
+    this.cognitiveMode = 'waking-stream'; // 'waking-stream' | 'active-deliberation' | 'deep-sleep'
+
+    this._interval = null;
+    this._started = false;
+  }
+
+  /**
+   * Start the continuous oscillatory pacemaker (1Hz tick)
+   */
+  start() {
+    if (this._started) return;
+    this._started = true;
+    console.log(
+      '[Brainwaves] ⚡ Thalamocortical oscillatory pacemaker active (Delta, Theta, Alpha, Beta, Gamma)',
+    );
+
+    this._interval = setInterval(() => this._oscillateStep(), 1500);
+    this._interval?.unref?.();
+  }
+
+  stop() {
+    if (this._interval) clearInterval(this._interval);
+    this._started = false;
+  }
+
+  /**
+   * Set the cognitive mode which dynamically alters the power spectrum
+   */
+  setCognitiveMode(mode) {
+    if (
+      ['waking-stream', 'active-deliberation', 'deep-sleep', 'cerebellar-reflex'].includes(mode)
+    ) {
+      this.cognitiveMode = mode;
+      for (let i = 0; i < 4; i++) {
+        this._updateSpectrumForMode();
+      }
+      this._oscillateStep();
+    }
+  }
+
+  /**
+   * Periodic oscillatory step with micro-fluctuations simulating real LFPs
+   */
+  _oscillateStep() {
+    this._updateSpectrumForMode();
+
+    // Natural stochastic micro-jitter (±2%)
+    for (const band of Object.keys(this.powerBands)) {
+      const jitter = (Math.random() - 0.5) * 0.03;
+      this.powerBands[band] = Math.max(0.02, this.powerBands[band] + jitter);
+    }
+    this._normalizeBands();
+
+    // Calculate Theta-Gamma Phase Amplitude Coupling (PAC)
+    // High PAC indicates active working memory coordination
+    this.pacIndex = +Math.min(
+      0.95,
+      this.powerBands.theta * 1.5 * (this.powerBands.gamma * 2.0),
+    ).toFixed(3);
+
+    // Dominant frequency calculation
+    if (this.cognitiveMode === 'active-deliberation') {
+      this.dominantFrequencyHz = +(25 + Math.random() * 20).toFixed(1); // 25-45 Hz (Beta/Gamma)
+    } else if (this.cognitiveMode === 'deep-sleep') {
+      this.dominantFrequencyHz = +(1.2 + Math.random() * 1.5).toFixed(1); // 1-3 Hz (Delta)
+    } else {
+      this.dominantFrequencyHz = +(8.5 + Math.random() * 3.5).toFixed(1); // 8-12 Hz (Alpha/Theta)
+    }
+
+    this.emit('wave-update', this.getState());
+  }
+
+  _updateSpectrumForMode() {
+    let target;
+
+    if (this.cognitiveMode === 'active-deliberation') {
+      // Active multi-agent reasoning: Beta and Gamma burst
+      target = { delta: 0.02, theta: 0.18, alpha: 0.15, beta: 0.35, gamma: 0.3 };
+    } else if (this.cognitiveMode === 'cerebellar-reflex') {
+      // Fast procedural reflex: sharp Beta spike
+      target = { delta: 0.05, theta: 0.15, alpha: 0.2, beta: 0.5, gamma: 0.1 };
+    } else if (this.cognitiveMode === 'deep-sleep') {
+      // Slow-wave deep sleep: Massive Delta dominance
+      target = { delta: 0.7, theta: 0.15, alpha: 0.08, beta: 0.05, gamma: 0.02 };
+    } else {
+      // Continuous waking stream of consciousness: Alpha/Theta dominant
+      target = { delta: 0.08, theta: 0.32, alpha: 0.42, beta: 0.1, gamma: 0.08 };
+    }
+
+    // Smooth relaxation toward target spectrum
+    const alphaRate = 0.25;
+    for (const b of Object.keys(this.powerBands)) {
+      this.powerBands[b] += (target[b] - this.powerBands[b]) * alphaRate;
+    }
+    this._normalizeBands();
+  }
+
+  _normalizeBands() {
+    const sum = Object.values(this.powerBands).reduce((acc, v) => acc + v, 0);
+    if (sum > 0) {
+      for (const k of Object.keys(this.powerBands)) {
+        this.powerBands[k] = +(this.powerBands[k] / sum).toFixed(3);
+      }
+    }
+  }
+
+  getState() {
+    return {
+      bands: { ...this.powerBands },
+      dominantFrequencyHz: this.dominantFrequencyHz,
+      pacIndex: this.pacIndex,
+      cognitiveMode: this.cognitiveMode,
+      timestamp: Date.now(),
+    };
+  }
+}
+
+const neuralOscillations = new NeuralOscillations();
+export { NeuralOscillations };
+export default neuralOscillations;

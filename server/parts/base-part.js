@@ -1,1 +1,190 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"2370ba32bbbd7465e7cbe06f","tag":"cc3313e3429c24a48c84428b8f59ffad","data":"1eca57dc7ea4bede3513d7804b9747e30c1bd350b170bb5226aae1f5558971e5df38e2e69d9573836364eda16b3cc578a6fefedaba97ada32abfd859469ef030c272a7e1df5f24e681f7132b5bf87f0ca1ec1c86f9e6aa75c6f7163cab0be6df67ab8745551fe6c30eff0f11fbb8f453d32a788add6764ad58bde4e7bad0aa7248f4e3bafd5c9ad39bb63714895b5e2ce139ce2a3d60bc00e22cd434c4046be8523ce760440bebd96746409463310f9b8a6abc69c5493e58f2136d7363ad409bb5722ff33a670339213f5088a968ed5f50e5f30feeceed1ec5745e962b0775bd06a242fc661d0a2541dfa98e954dc8565a0312d1ded3f515b9de6d009b06e9822feed9c6400e5c11c3d774985931b4287838b32dddb32756e11631fc6d4876507483c64c7e1500b8a7deb6d5fa6910e3d3b53881ce8dfb8053195f3b8762569fca7dc5c71849d95d71940c22c16e9ff4c0106c26fe081b6b58e6787e96b94293c2ab6ef5bdbc53717daf2ecc558d45d0b0d3f210a827c718b3872fe06f2e3738cef2bbd04d7c1efeb95d11e39b15fb8be716b0d53b788c8205ae031933fea1cef026135b389ebd3b52586df34628f0349df57561e8a90e1b3ad8df3e765242c9a175a8f6af1ffe9cecb42e7405ad3c4d3a062c4457f1a9df06a7356c8b5f4c654a00f3034317372465f0cecace18b7a734681c0c07f5c0fda6d369a80d5a84f508a451c1e33b808b65667cc4d862b982d949ea4692909d7320b4e77b2f9ea072ef1b19258bcdb374eba04d175dea61d392d6eae5bcdccda8974a4f632c25f97253b01f06bc5c00ff0d1d66b6e94e37c3630c580bde1094d251e456230c7d168fbacacf782042c5da179ff3f0c83e4495770a6aeae887d7139ecbb9be51b3353c5a9e9719b4a66b95776f272ae3053d2142df80d3777824a6887fc5cc946ba550bb0cc03191be7e97defc6e9ce89d35aba9b16546466186b0db94ee1764d838e447101a5d6f4c797ad9471d8c3b345c3dc66f8a6633297542bbc9e409e4a6e2b8cd01aac7c1aa55cd7878fb31562cc31aafea5492a254b6d71a72a74fb1562f5e6420c1fc1b7453b0d4932a8856f6d02114555c75c8f6408beb6ea8610d1d9b8fac2101c1217222dad25ee517f3fab3559d44f464e20c57cd8910fe4f0830d874d27ea4ef2986df999b52b2be1ddbd4b66918bde9b97069f601095e96b64f9b561513211b26410a42a97b4ebcd668f9020fc51b2cfdc8b961226610d8ac03f12e8d906df6cfa1d00fa01038d1868d85124521b86273e2df83f25df9c43880023c99f40021cb1e83979d153a0482ad267f698fccfca009e7b1a21d6cc23724906b9c2d2eaed5be234b5a503a86d563a6df7732516cb7e30eabd34cb6faa0cbacf3c212e5d1011cb3897a7ce6b728a76b6cd320abdf8e8e868e24fac9551e1d0e98152bf7beda20ef5f879ec1cec9cb2cd4dfc24ab2df7f85915114cd52945ee5266106b1791ad12c3acb7b437f1b79c23cf69aca6312e48406281a55711ee5f7cd5d8c32d4feb227de74f5b23695f24ca9ff4c5768a70cf598b84d9b52a3fe41c4b5ea4443cf617088e6bd21b92a6003ab4a917be43f5646de9e39fb490d6b01a900f5f13a0c12007559848b65580a9a0eee72476f312da14d762aef18ddc3fde32ddc93bd9f713595ba6c71a8c46bb624ae9be15657e9e7f06b2bd7d537cdcc82e23f92b1d8eb33a0be9b9040cbb36e6b037193525a97fe7faaa76e32b0e6dd0388aa26c7299765bc3be227c3bdeb33bdd1ff229eac39c4ab879750c842d4fb19eb6df18d878904c4fe6b274881ec9063c42ad1ca151878e9e9fea93f8d8b8689a1e0f3d4a60c7e7dcd0b8fb0c973e87708590f42b2c635639926843c1c694a5fe83292f0f49662add75d0f8598e66c74a92357ad6bc51bc4d9b623832e133828f8826bc166ba2ca59d23d0ed4a1889b16c7309a809204d8ad98540452695ac5a846368dcd7006d97d991ebd243a7d7c8df7477143c26df64fefd38c8f12ca2582a8b19f59f4f6bf6b6bda3bfb376fb04cfe781bcfda943f9a4250c216f10ad8c94cb39c77cd6d4b8848bc3f196be6a605cedb531970c7fdcec9d0ca8fed4f5671b75979a6bbe44d26f513e587df07133fd90a0529d87c7b37e1ca755a27ac819b35785d884f697097910f9cbb0408fb066f192b15ef361f73a0b8439577ce7c99c9e04d5939e3375108d07a97e4dec7c8c8da9ad3ed8f627ba6a93af7c45488d9de67bfeceab00773a1a3d564a0dae63dc82d3cc3aee5dd371f5b36003db44d5dcdc25f7528792c63469527b61dc5794d93e304f2f5e017a4498cdaebab423128b15c0eabba139a43491865dabcf140f27dd1d86bd82c4880c595ccb64b1578596ccf1060c2208a6079f7e235f2b21db02d050b3f9be6f6d60a4fbd246b9434b69d56099e3523a778d0d47577ad056015d36516b91a5ce389e73e32ff6839f18423c48676be5fb1bca28f4d8b24145a5339c5f4c2d338271f428926d3eaff8a44a7e1e2f6e86f49778241829146fb9ff6952728834c6678f2aa3146369f77e1e428c8dd8a4360df5e6613f59a98ea8ea34c2b604f444a50ed672fb941af89b55e1f6f73b383ec9c06c10dbb083d204a83bc833a47a07f305d1193001421311e8dfd82e933509f7c098b7a353c9f2fc24f4f7edd722d21f2e61913b2132689c761f8b8ced535c7e88e35d1b4a2e847cd43de304bcddbf272e4a43e33336e61ad96354a8310fe25338d277a98654782e2a4b23deb81a20633a59546bbaee872a7dfb8cca9277f3fce645857aea3cec402eb9326830958a98e171582c11e71c160e53eb80c3ebcab14ac889f94ca71890be842a954e353e92f58fd3540310f8075a95b3dc9920e9208137d54507bc765508b5507710cf110311d54997a56e53eb0cd5ed58e4831124e540bfcfe0afe71be875041eedd97e05b377fe86953b93e4d6a5ab4403852672a5622364dbdccfbae0c2ee089c9b1602865b39ad3433c8ec88b5f0364144c2ecb72224e165b6b1c07ee354ad91fd37d51e19ebc5df84b0626ae4a8f90f78c25581f18ec0c3aef86a4cb6d67dd64da1e72bc7b1ad5f7b67763d8f08da1d4635c58d59e897b7b33a21377444f67d314289bc53ddf736b576e8af8278b7a131cd9f7c723e77e683181b155c0fb29e30385ee5e6b368dc5bc944c5b54125bb48417eefcdbef00950ae80cad5d7e850f9d8591e11ba0f07dc120f9a103ee73e6e298eb9cfab7f66f3bb84d761b9d07768f71fd0d9800310de23869bdba9ba5bd598014c3e891c30811cf3a6eeb7fe90414b2226d45c1b832d13be0f76bbd50d5a4b1b9cea6a79539276592dfb94443636c580310c39ce2d9823d113e1c041ae2330c803ff3df6446ffe5cee1bb2ed97e5ac862a821abafe90ce229c872393298d569eb80e4db8b90d61a177728b9ccb2647a0c4bec572c78ee740ef4881ba0be4a8d9e94d496a83cf457ab892991bb7ab8cb30eb66d3ecb928869d3dbbb1493ee5914a0eb98d4d045c8430037d06746a7542b76e288890f708c396ec54235a948f7ccdbf0a76c0488f17a83695ffedfb6b01ba3dd758fcf4ea6aadfef9928e36edd64ee1823e20ead0dcddc9393dc6b0c3272018e74aae169f9ff272638d098ed4484006b1862e9851884e435b3ac0b9e95e00ec6716c0391306481ba0a3600bf666082e200d63c63add84c70e0eeffa72650a997aace9293c68c2ba69c6dbfd66661b119c72a284bebf1ca7431c8b17ce23f924f33cbc7cc3d7e2644f944ea5531ac45147d7c362dfccf57a88330d0375442ad1fed7bab1ec3eb88e35f8723b04f2c9d031fd8c7071a6f5e57a02ad9f96a2cdb1de7929bc45c8ef95d6ff4d195ca343d9a6c322c9a43b7450b1cf1945393edda155eaa6f6bdecd221477c01dcdc68b61cf6f7785a167f082919a115a38ddf2df7d5d3a95f543c73c9ad92e3a3770c50365c9de71191bf2466dce61f6ad241435569035ee295540e2bf5ba8d581a14956b6e4b5147028cf52c7873d120b665683ecfed15b726c7a3c120f0ea6216357c9ac426835ef5ae06486d7b0680314816c031f3e201b56fd9da17f5b97f126d47d153eae283da79d90a33beb1090095b21ccf3405e36ee0b01d096ea32e1c68784a10766685d3b641c8cd407a342b56ef08e5f8a1c4cdd3c2dc8ad497b32956694f2ba8641f30edd8e2f5dac5eb785073d21eda8271d8d9ecb0165ff0208ec08b23f76ac72381a2f21c31b4e03c873469a90b61bfc52cdba41bdcf1142f8d572b8ba2bfddf15b5f96e4fd46bf98ec65169c2928822d3ab1a1922e51e84d1d8e43520889bd547889be7e94b76ee952887278c99285d65d6026eb7ff04545daa9efd4f2c6199916d9764d45829ad4c014df110f4a817bbf2283f23f1a5276cac43805ca7bb6e754e1acd913c00bd41ec2f971dd998c0343b1661654cf951cf679c060c9b4da08d801627b3f534f00f3d734217bc5168218a8b27d2269208ce2831bfa5a81c5fe5ca261c7ef57da05f2953baed79a5e9635a545376267b3f5fb0b759b3fbd4aba1f8b23b3defd998b9e48dad2ff9fd947223866d748b2417ad6b10e3bf6a6dfbc0ec68d40d11a107fbca31f184b883c217bd72d300ec61bad1aa2cd03a419218547e2462f4a3ba015cc2f01ffba1fd2a86c6f435aed5b8e3d25d31062bf6071212ec724b3a957a5e4f4a621b6d2ecba15938918dfd3737b80741986c802f7e7e984c001b857caa8e58ea42e0f98d154cb63911069b6e9aaa27aad319e51d38b2831c70acb97668bc0fc1422d23cc356fa07f9972b03530104fd906f27de94f44914e20f26eea211e5cbee12d4285e5a02a17bbaf9e1e0b4de18244e1199472adee6581b039050cb2c4ac44debe794e26323b7fe2166d0e42c5d108339eba9fa71aedabc71f79e9b84052602774709e6eef3fe7c0243a1c5bfaaf5a4f8a2f696375aee152c315acba9c1b6a58f5cabe2f6e8e87494f0260e9a7e0fe4eda61cb5a596d67ffba22e386157616b51059a07fb06ce3353518999b0b7767fbcd1e4d8cd6ac33fd42cf4837cb7bc40c537875829d3157adc51a1531ce416cf74cfa15c4e60f7d76d6312f57454ece805b3322ba75650829cdca18961ab9afb2d0879e1c740d21a2df34047d35fd53404694fdefefcb1b5c0daf0d29df4052e7960dce3c19388c910302c6b762dac14d869a1d6b797aacbf2f296e9c4078f882e1a3906a8fce629830073a0503356f5e0af23095e006549ba19ea5cbdb57d45bc5cfd992401a799076fe6cf95ef358abf17ad0bbf98d790ce5f7e9c464c671f375dd6dcee6b2407c58f21c3c5df384924afa9e3e9e5e697b7038237a87284b655a8b015f459eaa1dffc573390a1022e2fcb6500e60802d57b8972ae2950b7571e0f9e4a2de391fa16cd49618075ae963b6a05cb559f249d4b98705975b20a3fbf72cc539998c2ae6f5394801168c456d0bdad55f566fde73dd93c0ead9ce0406980349caa5438bdc9e5e41ead870b1c5e1a762b7e051bba9b454e9072c349f40111b7f07abefc24e09579539eed7e554d54fa2b13b1861d9a4943d72a801558285a139de32fb4f618126027e480c6659397b89a41628e0c4f838ec851484aa7d0b7ddf83beaf7b5107d6c52e1d9352229e596b7011e562c77cb582b1c6d57cc1e7c6932fc74c11567ae461983baa4e923cb6886fe737b0a1f57baca5ec49a722b72c06094b502925f13e6f2ec513959a49079f27daa8e762e9934ca72d3bf879afa731f68492ca81acb566610500c8ca8cdca5d85e2e3b9eefd6948e5f07d15115101188153137a18724f294bbcd8b8c6d8250801c3ef6a189cde1693dc96a107fc1fa52be52f48b0fed059509014393496a5593b7d9c7c814d0694d9ba70a809bf922738c675d65953b63f6550208dcc1fdd3a0b5e43f0a8d2356a2bbb876d088f6e8e91a8b55ed84a0dc9d0898d1c2ed3feeaecd6e5bb4a31ca62c085a3649e03976e864281f6452cc9668d6b7ba70665e8a27943b6d85855e5bc5f64ced59baf24958b959dc42b7cc88b9543a86c235c2f451e6c410ce463a902d031566720c18aaa4cee897df11f28dca54a68918f678bdeef726c841059e9d2e7a0383778a455485f0bc4014cdfbbffcdb9137f26b9a07099d3edd25a5500b0b2ee32a18e75bb6e133248753b71d6c1aabcc98d7301c7b659187c2babf04995cec4e05d7bf876940195bf12b236c340f013b931794e80c0f4c23de23f6b58fda4175b10f79149692d62c99021f9255858f2440cdfba69fc6bc91060e0ca9bfd70e065e41d1f62fdb839900f5f437e92e3ccea0b0cf84d66ce5e14e23dbbb34e4f07dec224826f5a3cb55f3a435a33340169a82dabf4ffcf71f1a0a116de45bd7a85a0b2a7e1b446eb19be572fbedc481e928882fb9899aecf770f7e57312ef4bedfb307388799bb0bb2a2280918bf17792884ade3c5ab2d5519404811806d78eb70b9d286b3087db54e2ec06921df785bd874667169c8082c5a28b93dcfac5eae563b162b9bee901786d041db20ecaddf8e813706ba43ee5f19f6b8ce780f7fc8e785645a6acfdd2288e801a8e7ba9cb0c771fcfa7535479fd2b99915ef2a3e32ed367ca599e541c72d80658846ba86e2e264aefe206f901ca0e2b29241c83522c6f8310d80f6707a689b92334506a18e7201b8379754ea122006115912b98782422a830f5d520910ef0a6361a85a3dd5804b827be155f97abe7de985f992942290d65dfd588c91db824368ea118b592077c33b2e027789680398c5603dd93d33a1dad55e5d1d904ce4d62fb7de10569fd771b8fb647aae068de14d441fd8dd1835c68727b2c585424b634787c7e1b68a20cc9f894a11d3e745c16c715a87c04c1026cafd8e7506b796d561e62569dba40fb8410d12e3b3835d4b20213bc1bd66c95ad5762c9af9f9b64ee87ffe6b00221ab9d39f7086350a1feccfb9d81c7c4dd78758908c30b85fcb311e1e246119010eff56f896775d66b55cc6f6ac0a51df0ae191d38743dc0e51132750e","t":1795247048643}
+// SIS 1.0 — Base AI Part
+// Every AI part extends this class
+
+import { callAI, streamAI } from '../api/openrouter.js';
+import shortTermMemory from '../memory/short-term.js';
+import longTermMemory from '../memory/long-term.js';
+import patternLibrary from '../improvement/anti-patterns.js';
+import optimizer from '../improvement/optimizer.js';
+import autonomousLearner from '../improvement/autonomous-learner.js';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+export class BasePart {
+  constructor(config = {}) {
+    this.name = config.name || 'unnamed';
+    this.id = config.id || this.name;
+    this.model =
+      config.model ||
+      process.env.FREE_MODEL ||
+      process.env.DEFAULT_MODEL ||
+      'deepseek/deepseek-v4-flash';
+    this.promptFile = config.promptFile || null;
+    this.systemPrompt = '';
+    this.isActive = false;
+    this.lastRun = null;
+    this.runCount = 0;
+    this.capabilities = config.capabilities || [];
+    this.priority = config.priority || 5; // 1=highest, 10=lowest
+    this.tags = config.tags || [];
+
+    // Load system prompt from .md file
+    if (this.promptFile) {
+      this._loadPrompt();
+    }
+  }
+
+  _loadPrompt() {
+    try {
+      const promptPath = path.join(__dirname, '../prompts', this.promptFile);
+      if (fs.existsSync(promptPath)) {
+        this.systemPrompt = fs.readFileSync(promptPath, 'utf8');
+      }
+    } catch (e) {
+      console.error(`[${this.name}] Failed to load prompt: ${e.message}`);
+    }
+  }
+
+  /**
+   * Build context from memory for this part
+   */
+  _buildContext(userMessage) {
+    const stmSummary = shortTermMemory.getSummary();
+    const ltmSummary = longTermMemory.getSummary(userMessage);
+    const selfLearned = patternLibrary.formatForPrompt(userMessage, 800);
+    const strategies = patternLibrary.formatStrategiesForPrompt(userMessage, 500);
+    const partBoosts = optimizer.formatForPrompt(userMessage, 400);
+
+    let context = `## Current Memory Context
+
+### Short-Term Memory
+${stmSummary}
+
+### Relevant Long-Term Memory
+${ltmSummary}`;
+
+    if (selfLearned) {
+      context += `
+
+${selfLearned}`;
+    }
+    if (strategies) {
+      context += `
+
+${strategies}`;
+    }
+    if (partBoosts) {
+      context += `
+
+${partBoosts}`;
+    }
+
+    const autoDirectives = autonomousLearner.formatForPrompt(userMessage, 800);
+    if (autoDirectives) {
+      context += `
+
+${autoDirectives}`;
+    }
+
+    context += `
+
+## Your Identity
+You are the "${this.name}" part of SIS (Superintelligence System).
+Your capabilities: ${this.capabilities.join(', ')}
+You work alongside other AI parts to produce the best possible output.
+Store important findings in short-term memory for other parts to access.`;
+
+    return context;
+  }
+
+  /**
+   * Process a request — override in subclasses for specialized behavior
+   */
+  async process(userMessage, conversationHistory = []) {
+    this.isActive = true;
+    this.lastRun = Date.now();
+    this.runCount++;
+
+    try {
+      const context = this._buildContext(userMessage);
+      const fullSystemPrompt = `${this.systemPrompt}\n\n${context}`;
+
+      const messages = [...conversationHistory.slice(-3), { role: 'user', content: userMessage }];
+
+      const response = await callAI({
+        model: this.model,
+        systemPrompt: fullSystemPrompt,
+        messages,
+        temperature: 0.5,
+        maxTokens: 400,
+      });
+
+      const output = response.choices[0]?.message?.content || '';
+
+      // Store output in short-term memory
+      if (output.length > 20) {
+        shortTermMemory.store(
+          ['parts', this.name],
+          {
+            content: output.substring(0, 500),
+            type: 'analysis',
+            tags: [this.name, 'part-output', ...this.tags],
+            metadata: { partName: this.name, query: userMessage.substring(0, 100) },
+          },
+          this.name,
+        );
+      }
+
+      this.isActive = false;
+      return {
+        part: this.name,
+        output,
+        confidence: 0.8,
+        timestamp: Date.now(),
+      };
+    } catch (e) {
+      this.isActive = false;
+      console.error(`[${this.name}] Process error:`, e.message);
+      return {
+        part: this.name,
+        output: '',
+        error: e.message,
+        confidence: 0,
+        timestamp: Date.now(),
+      };
+    }
+  }
+
+  /**
+   * Check if this part should be activated for a given query
+   */
+  shouldActivate(userMessage) {
+    const msg = userMessage.toLowerCase();
+    return (
+      this.tags.some((tag) => msg.includes(tag)) ||
+      this.capabilities.some((cap) => msg.includes(cap.toLowerCase()))
+    );
+  }
+
+  /**
+   * Get status info
+   */
+  getStatus() {
+    return {
+      name: this.name,
+      id: this.id,
+      isActive: this.isActive,
+      lastRun: this.lastRun,
+      runCount: this.runCount,
+      capabilities: this.capabilities,
+      priority: this.priority,
+      tags: this.tags,
+      model: this.model,
+    };
+  }
+}
+
+export default BasePart;

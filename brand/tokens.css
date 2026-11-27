@@ -19,6 +19,9 @@
   --sg-line-strong: rgba(255, 255, 255, 0.14);
   --sg-clay: #d97757;
   --sg-clay-press: #c6613f;
+  --sg-chromatic-1: #b126ff;
+  --sg-chromatic-2: #ff177c;
+  --sg-chromatic-3: #35d3ff;
   --sg-setup-paper: #ffffff;
   --sg-setup-ink: #1c1612;
   --sg-setup-soft: #f3f1ef;
@@ -31,4 +34,17 @@
   --sg-radius-pill: 22px;
   --sg-spring-control: 400ms linear(0, 0.2531, 0.5773, 0.7868, 0.8991, 0.9541, 0.9797, 0.9912, 0.9963, 0.9984, 0.9993, 1, 1);
   --sg-spring-panel: 450ms linear(0, 0.1787, 0.4522, 0.668, 0.8096, 0.8947, 0.9432, 0.97, 0.9843, 0.9919, 0.9959, 0.9979, 0.999, 0.9995, 1);
+
+  /* Modern Benchmark Card & Data Visualization Tokens */
+  --sg-chart-bg: #000000;
+  --sg-chart-card: #000000;
+  --sg-chart-border: rgba(255, 255, 255, 0.14);
+  --sg-chart-axis: #d4d4d8;
+  --sg-chart-cobalt: #4b8bf5;
+  --sg-chart-cobalt-deep: #2563eb;
+  --sg-chart-gold: #e8c56b;
+  --sg-chart-amber: #b47b2b;
+  --sg-chart-slate: #71717a;
+  --sg-chart-graphite: #52525b;
+  --sg-radius-chart-card: 24px;
 }

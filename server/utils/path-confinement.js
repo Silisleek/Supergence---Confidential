@@ -1,1 +1,49 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"93c9047c1d0fb33fd0c07757","tag":"21ed49ff0c171a9581af975a8a257dd3","data":"e22457b280305345a8b9f74bc22752984064ee6de89fad929c82a22aa7d8106b9039ab9255205f4a4a103530aed21af08b31a66d49663350634f62ca19f3860553bae711ecb0f1da39a7b7613a8c516577633bb2062fc5c9a107bb35e224cad3418f02a5e384bb38b009201a45f71309ab6c1ba093892cb6f42ff13bf8639ff2610970e60d586e3cc0d83b947b185d13bef62619b89780c8a40e6b05693dafe355e0205376ecfcf6bfa74cd4a5b4a89481dee9f3c2cb77278b63e75c1fdca6f36d60f2dd0789a5ee754dc816e018783fec7a75b21e29ce45fbceefe030f7c5f4a1deed95929ee81ee5ae719dab892196a8d5df3ca5f0b870ba11576f2ab97c485b028eae85538cdb17b5458c1856361b5a50bba130a3fceba0e5ced6d93edc08a0e9622cada541cce65cfaa105ecd9d6f03fce600d130e51b1e704ff13df7ca054e20c82987527741b77cbe5090164333ff677fcc503c8917f3837b8c0f093804c9daacf1c117f4f46e620d0b71f7a0e44a4e9409505290759149056456f6982357ee289d7b96dad574001593e62df0e1fc379547acefc979345575c0fe143825f931fddd70727b6b21bac631a48ac353d7b7d7a0a33a166f3413b3f6e0a7c5f17f5a4c34e6092f4383fe5031b730894879d7d5b40af0891a190b1e066674228a58c3e5b96c5f3f7bf87c45fec3ee75eb6ea4b477c96b83ba89fd7df18d4b2cd3d449745382d30314d4d6d98095ace0ae07d79be3476757aa2cd8406efda3050a13759e2113794cee38ba16729c2c089261130abff421a5a71bf7da880d6460a42c5b631929701e2fb1d3664f93d2873cfed95f13689f47a50da1753bf829e116580758b35bc5948b73c1fc1b74857549f87bffeefa330fc27ef00cfd40af7da10b74f84509b86a434e34e158d0bdbf9ce5f3b53be0ccda15deb652c57e58b7cdcd1cf2bbfbb6f50e37eca75a0363d8b3b5d45d4a14991c8fb17fe25604dc7dfe4ffec9b8d5c7853462dab4117b40d270889735aa7bc2fc468988ad87092107d596345b3acf3909b95cb2d9d2e77c7f3e921b55e386c615b32eb339b17d558d04f48ee653b29ec26b24f342cb9dc62f122bd7e20e925ac208363e8468d9ce678d50ce00de65c77355cc43fa91d9f06968e4188b889fc2a1f140a2b1b4ee6ea8b96888c506c39d67458e9aee9d37399e1d12b08262c9cc5a049c76f49cee5fd378012f2787801adbfffd02c690956cd84b15855f647228d88751f8b718fc64d5e37f2d3b77b601a7487c3b7fca51f0ff3f2dbeb7856cdb28d743df4f3f4cb3507478ef0b3ba5202f6ebd8877af4c8863f3db84436f2646f28071907ff4bd2264f587451f20abe70daa18e5f593d2ebb97f479022fd03b4508d4ae8a50a2a1f19ddb61e1d372a447c41e40557dae85bf747636e434d5be678f677781d62061a936ac9527cccf2a5cda4ed759fa7aee5369b270a70c79b308fa043e1f398b21f7e35c670e7ee24a4650b98945c3b9819e15194985c33c411f25af79de6081b2635871e16ad2850e0d33b3a3ab7b6595630e9847a23e97215643d881802d9b0c399cdcbfdb3f23421201cb0b4a8edf13895f5229770766854d916de8c464999a6a77ea4eddeda4416eda2a41898bbfbdbf78000815ec8baf8b79443ed1c6a240ad294d0e5d3b419809281f6f4f7c81047b4138fcfa201d8da852b39c63b6e8c4aecb7ad42e3f4b7b51944e21ae3224f4dc927b47cbb766c5a157bc34ceea905b80d9ac08dfc6d5960d9cb6d541046e0840b5d28c0b7f1276056221bf092c23d906fd32e975978d29de2ad238c06819484a90ccf1904ca87c31f1e05f58ec29466c3fd614267ed879f0bb2d7c4cf26a91ed79556fd243b60b2eee7118efe6b5a5f523666a5eb931b803cdb0eca623a216c0ede77d18c39f84c42fcda7c1df4c42068aa7cb15f068faec16241d27dcd9b4b7ed54a634f6b4fe460f48174f102b9d243fcbb394d67063bf6faa2e272a3f7afd95891d7a20cdf12f1acad4147df84402c5068eaae015e335e647fd3aa7ef70dc3daab436a58a4d6c746f431ad706c030e00451582b0d5f80c8c086c2651c10a7e4e9a7ecc056fff08f12a867ef74dcfa0ff5a92264f4c5330ee1124da2d6cdb89e732eab1c34e35615995f7df4de8cc80b2bdae300f372936a4ea64c2314d9d61a7304905d6b46ef7e125d067cab50a36f30bc9da81e2590dd1d37ae237eacf7675e5bdf42e7518dc7d0f4aeb6c17fc550bfa4e6e33e8fc64f5b636495f39c4ba057e01a76280d4a556c2c6727cb7570b01675bbd6279e820ef0a8e27af3897a1b88677b1ddd70b63634863d29baafc8a199aac59a10375c5d36bb176946f7a7cefbd5ce377eba3b56152a319f18866d4907b302385963fabfbf4d0d7ba23e240d3858b1bf1b04bd22b90ce6f97eb2690f928f75487e2f70eef9055e5200644c55f0e2ff7b679c","t":1795243961316}
+import path from 'node:path';
+import fs from 'node:fs';
+
+/**
+ * Resolve `candidate` against `root` and prove it stayed inside.
+ * Rejects paths outside the root and existing symbolic links or junctions.
+ * This check is not an OS sandbox and does not eliminate filesystem races.
+ *
+ * @param {string} root - The only directory that may be accessed/written
+ * @param {string} candidate - The untrusted relative or absolute path
+ * @returns {string} An absolute path checked against the root
+ */
+export function resolveWithinRoot(root, candidate) {
+  if (!root) throw new Error('Root path is required for path confinement.');
+  const realRoot = path.resolve(root);
+  const raw = String(candidate || '').trim();
+  if (raw.includes('\0')) {
+    throw new Error('Security Violation: Null byte in path.');
+  }
+
+  // If candidate is already absolute, check if it starts with realRoot
+  const resolved = path.isAbsolute(raw) ? path.resolve(raw) : path.resolve(realRoot, raw);
+
+  const rel = path.relative(realRoot, resolved);
+  // If path traversal goes above root
+  if (rel === '..' || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel)) {
+    throw new Error(`Security Violation: Path escapes root: ${candidate}`);
+  }
+
+  // Check path segments for traversal tricks
+  const segments = rel.split(path.sep).filter(Boolean);
+  if (segments.includes('..')) {
+    throw new Error(`Security Violation: Path escapes root: ${candidate}`);
+  }
+
+  let cursor = realRoot;
+  for (const segment of ['', ...segments]) {
+    if (segment) cursor = path.join(cursor, segment);
+    try {
+      if (fs.lstatSync(cursor).isSymbolicLink())
+        throw new Error(`Security Violation: Linked paths are not allowed: ${candidate}`);
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+  }
+  return resolved;
+}
+
+export default resolveWithinRoot;

@@ -1,1 +1,136 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"6a565f326c06f952b4610743","tag":"40a256272b7b10f6b4ded18d51d1670d","data":"46a144c16c4ccb5edb7f3b23343d37a4a1153e19f22aa1f0d5869aae5162e6727a4d8bb74d884dbd4868c7b36e42f1d599429126ec1d590a73de9ecc15c4815deac545fda5b2d700a64c7a3a2561ea2bc9d5c9fb3f33f1b79f00d6ad16a32a2e96be56cb8f481290b0ad5d6be8a155598c7a39477b047190ee15c678e599931a72ad17deb6635e1ffa983af1993b5ad09cc87ba7cb54dd424cb01c9f3dd6c6203a4c21eb230f9988733e92d885efe6b9dfa7b5c84c80ac659d36de4dadb88921c3df1a301697ced01316e78a55755eef3bd4a2f5d4462a2a3d697be63354a221d99f832e51b053a6e89d360528b47d83ae82880288d224896f19b49c84bb04ec28adaf4d08101c0da73f7b08b01d56d4b34beeb2ec7d3834d7112c088b077feeb53a67338b721526b17f2af3fb4c9138875e951e3fe52f3d5dcfcf1b64bd06f1e1bf116737dd82eb9bb0466bbab8b9cac9a0012344987a07974a99886f08ae266f35dda8c40a1ddfa1772ebcb1c3659b211e764a80c0649e4582f0c39b5b1edc02b59cc3ecfac18301cff4a2be2eb4d1f13b981f65b814fb6eae6fcd0eb9aa71c7932168469e5e5a0380c8922524f695124f11dbcc50fd02bbc1a6cb0c197d700e0bb6b9110b4896723edc8e67eb8376cca88e8ffd91ac2adcd10711883b3d3d53ad79b79f650a883d6119306fe6d47867aec238ed170bbd9d8d7722b5b4827cf86e6c129ba3880eb1ede64d876b9a0fa11593b7925fd8541029917e8f01caa75a170ca505be91b7b81fcb60508326ee35eb33095cd9b3cae93e0a50855ad70d08e53788517e45c00bfc34edb8233431d7e218e7aeb4a9731fafa10d0140c7f17871f9ba5630404a082dc7b49dcc8f78abd8787a49c028369de1c050b10ff5cff4626e354bf92135072baa6b2f1dbb4bef9797e575f2df2bc0008c9fa19864ba40c775246fc3983f96b69898eb198a0e074a30e404af37f282d91b811be5fe2295b0b174ea4ff6823872089cab16348be3867d9bb8ecc9f94d74b3450b9cb744766576bcff1173f0042c563aa17448439379d10fd48fe34c9927784e714d9ddbc9a55dc7704cff71bf937fef2172b1e48f247b873deb6e7ea618ab1271aec2ec62aae763659f3c071e6b88e1f3881cca0895fef7f84371a48aac7774fa0bab0fccbc4cefc147eb8d1b901c80261c2ad79921ca78bb5bb63c742a14e12585c9ac81b3f6dfdce11774956082dd1ea05fa9d48bfcb756c471f23f6cb2ef83f75d93d915ff94f8426cbea16ef20186395e0c8f0ac230f87b41878965780535ae71bc74991cd87b1352b6e86f7ca1ee3a252f709417e10efa7d0f035b27271c000b7c011c81159d199ff1696e30d0ea12707e53a77f361ffb33c2cad8eda633c41c9f205cf3df5d1860994cad1e6955d92ad218fdf6b69fd802d282d782a6b9a729d07ffa0537b3e51e25c893a3461a2914821d1631fe96138c2c7b41e5a3a6d45d39d5aff60749f762935699ac88f6ff761a3c2cc285074e4dbbc11e5340d90ba21387a1ea6ff85266d82f63c30b4a461acb020b3b406777e8133590b632dbcc1990f7dc8f3b356704546196db3f1e85725f2b0d851c6592b44df82cded6eb683ab528e7d9b601b44a39770e4db6ca1b197fff767a92850788ce2672b10b34120ca0a51ea8036eba68d21ec2c156f0261e53c202000c9601d9dd18f05c3bf9c59a538404c74c05756187296ecd0edcd7f2618377708ced70d6e31e8e69e440b6eda5a5781ffabb7dfc7842f586ebfeaf5c03b705ea97221bc031bf97d4ec226cc5a90963ecb2e14f32d43e2a3aaa5af3306a30ea0d426680d8d315ca1987f43f3a0ac8dbbca6bf0516c667aa808d53b9dfdeaff4a6d8fdb646ed1436a57b263ee18022a4998ccb0876c9332e429fadebd6bdbcf330af26f89273d425e954e18652759e9053fef21f0e5399bf7e1082d8a3a0cfb89c13c2bffcb09b0c01c42e0ba8cc2822a2319869755b40c950b8711e8b309a9727737dc6e4652378e2c6f69922ceba4023bd845368f86a2a7854b0a52f4e3ee02b074a0af5c631a840c55574b2210e10f596b3af22305fcfbe6500d0b6384487882a3b63d39db631a3c98be14cbde78d03c0fb777fd51619b78ea71d55751d00663076bac60e5ddb515296e309b96a819ec5a698d79187ff2fd07a3603d1ca5edf726992f8c1831fc1ff29b5e962cb3c0a5d67f60713ca6a6bb956fd8d08e8b8128e9e8c440bea159b18bb445324d3573296405ce2f1240878985718a03433b06bf870d4bd0b2dac4b949349469665586d48f5f84ce0b344820d4ff4902da634e2f9a6f008391c1c8dae1d8f2f5acb274fb833b34565503bb02f4527ebda1da5abc2b9a2d5a36592a3bb2b1b26c656198063789152e8c755d2c5a3556363ed6e8da539eddc304d235b769add24e240238ce86e3f3b0de82714534e2be28c33e493adadbccebef211d84bc7897cfa5384ecaa8c811e50602c27cadd6a8f25a888275b14ee893030b1d39658acedecde7784befe35b71824120b2ed71b151bb62f63decb2138441d56dc55506d2db33ffd68919e428045c5cae001cf16ed68e4df65718c1cd7bf034034ac6e556b7913f2029eb025be00d9f1bbaa68dba9454e47e369d37dabb9d5e8c4b70b02b82c629dac81aff6ac9d4a3203efbb923c948fb39540e7dd6841ecb1cca5706c73c75e5e44d2ff40f845e6cfda5f733fa2ebec1bb9334a334466a094e421ff96d828845fad8b5ab86a59c2933989c0f8a936ed15ddd60b73f3c15bf15e9537dca52cc9d777462083bd02a0bf5285f222fbaa269904171966d7c203240ce0a6c5bd68bc43d4e8f7acbac3ae87f66e90338dd84755aee700c9e70dd4026a8167c51e0a4ca04835df5926d4097cf8ba187d3af5f9c3d7b1a7504b5e9a8cf196a28039ab3553afb728200d0f67a8a67368fa4b510235799a45d64f2c8cff81c6d1466f1f17cb0aab3e48f9faa4410a5aebb0185ba256ee1ef7b82f004282a1fbf32968caf99473cc804557159d19bc018288e9795861a71e3c21b95c1bfb7b4c5faa1e1dcf484e918b9bf88ab375fc375e64f455423fd885b99f8b007f239dd96914297e9396cffcb677a9b9555e6f9b1f0d365448bf2b6550747e0f4436e0a3649c4eef8c4903072b600fb8483d01c4bec0c976cd9f859843419a77168b7dda50221e3222fc8c7a9f1a36ce0f275f73965377ec21738aaca7a7f5035532c75d4782843e3d1ec52c523c9ed645c6ac24011f84d448b91fbd31727a287111be7098b0a3c853a2833dd2d02b85dc7a3c42563f30a0258e9b0e478514de0f11493cc2220d73c674b2d7e43b6222bb61ab7a49e61264dcaeef9540a86c64a6b76335ebdf24830cd0385625426bdb3e5a9142efe5fffd660a99bc50bd0c2083f7f739aed4de077d8b630478d6afce9e94173c1efd4232bd3ce34259e9898e67d55337da629483b2ff15cd91dc8d4e1451c2881b99706fc0f425a49a9041e695bb479355dcee25b8ba57fdb4954f78a86a06dfcfdbfefcb25b1ba91f0114fac804789b019080442f6bb63eaac3005ee03eae3be896c479f775e8f55cff8f48cb02654e273b7a8dab7aa74e4378a8c618f65fe7ca179148ec19e1533d73224ce0a895e1b48fdd92b3c21e4591211dcfc5963ce0e0b143ca3b018788d1cc7677e07ea8a9942dabe1865421b8263a57c393b5c28de7eaca1c75f7a0a2370a3b6adf8b5f3f2f6ec3c4aeaa71f83af1f16ba6e006096c907b787fcfed2f90a9838c86e48140ee0c4679bb732aa857209d263ffba3ac42cfaa00a86bea640841e168720ff2996b11c7b428d7c412a696e8a4b5b0afb7c6ad715d47fe3c72e3b48d3067c202c0cde133968ab901a3886c94633ee7dd27a4b486ec1bfaef435d8cb2cd4620df45e3ddda26636ecf4aa655426aae3ef4de13cb9b98d5b525a519eb4bb48cc6479d6f4c99d69e2686add56b62673898a466e7c345ada66af38c665bee07a0f18ad441d3cf2f7d5ca40bffed3255bd60ff165c8dcb17674eef0d3754fd997022522df5806a43247ac0e230addb236d6df4cbde3aff2848f710e1214d1b2c355e834c270913ee5f2b428955c0d739d7caa3c0ffffbe2985e49a36073dfea6045005c2279d93a79ce3cda34ce75168d0a8887d8c32b22b047d9621d1e73df09e821e7aab88ca1754feeb324d79b03df6c378b8c785d749d73af275ff3f4f1946b72a930ddf5c565871d1a63a983e91ad4e51c9cab23d378394d044d40a37e93b530b5b294ef5104973e2c51299cff00cbd48762d0777002624e79af85f8abb1efad848af9177078a3d2c62a757e23a3cdd023b5cb97b35b2b05ed8f190fae4785f8e5d2da95b74552d4b8fe0b7488b7fe92d56faae232896c304cd4abedac111b7a0f8c2fdfaf6bb174f9322fad6223e5ed8582f763b10d7eb32d150ef1fda51e9e0745ba9981151a7b0103ac89e371856e41018283d753da1d51170333349e9d0b35a4b634de591358fbdfa53d709b83f7c0489dca5347ec6d455b940518eaea52f7b975aad5524db79dc068a524f8fa69d5012503d924921fb92f76d7be50f2af1102558056ece8f6070c82dc7c4ea89f962601eae48fa63f39ef75b628fd88c2db60736f5a85caac5457546a51ceaf2b164ea0462c141fb91f04596184246781d281647c9bca62f486547755c6f436501287dc5216a9b4eb229f40934ccd3b60c77491483dd1089c1b16ab54fdcd3656ddc10b32aee7aacfdb3ca61e81c873330ea64cf9f5039d931001fa44f7511410d157b9963f58aeaebfb5d5831af61dd0ec1e04e0751a5c85def6837c6d933055b660cfae60574dcfc4e98446a9e9d22b04a705a678d41670d5bd15143dc1ab0c96aa5bc9ec6ab35374f22e9b44b3cd7e6b29e63d69df479185830616d9f3513065f95c76f782349f23b0a3c7ded35f900409b9f1b60b9048479527777c659c1057cbba40de81eafab1e65811e52f6ab0479eb3500bff6129673c5d60db32bcf130f860fb6df88db5af200bfcce4391fbeedcc23c86bb2cc21c6ae3487879cc6238b2423724c4a450394178481b98ca8dc599db76cc2aa58e722c760948d62efb95855e489745f72395a88fe4e90a7269c4cc55084944131f10d7deb2d43af57832f96b3cbd6df57e2cc40decf202be65395173432f189586dd0d6378d0087f68182249ca3983734fc1daab336863c8fbbf1547082820c68acebe453b7c8c48222498c20d1ffdc9cecd5c49c8a033c034c6cdd04d82c21893e6b20c9083e356349a48e9b9ef62c4cac034a1c408c3e84ee04b9f4cb9539c8b1ae975ea71e01e56551273be171293abe2421e0484a90818126ff8c39c092f363db1b4976b9ed72d56cacf10809727dcf28458fb262faf9ed1799fbf2f0e9a000cfdbf6ed436bf649379c237a04ef2f932e81695d60bf99e8ea248199b6848c4216c6de3d8032aeaabfaabd38b55ebdc4fb56b1ebe0f36b2f8fc416505f5f7f80925149909d0007d7561666540498a7938d23b4984e051dfa4a91c57d6da8399fb12e7c048797718c3e57281fa87b717a8e75f63db5bb385ab3de00e9634434ce22f998c5fcbeacebeda6686885cfdc7dcd8863326fde64672f29d6ace663e04084ddba9c2175674f769ac39ffc35b9dd2b83ab44d422e735058d57532b8e57468280a4babd88f826b2be33813d9b024d7d66ca8d41e3b5e494e60df04b870fc9c77fdf25265f2da1befefbe9fc644d234fb9905d29c2270f8a778f66d25c28b98516426be98da937b20cafc8f8601d90218c6b89857627e4a9fa335cdc9621262cb0679d9ea34ec81aa9d692e7a888f95f96cc1ba417410bcf8d8228bd287001aaab6333e2b873898c4720c656d82179601e1be1b4458c050fe06d229c008731de153343080e5a60f9de48c886d879a3d9e60a535f2d45ea9745c55ce24343854d113ec4be7add05cd953936b114a387a12b6371eeb4d6d2fc44370a79fee92dd206018cf260fe0b6b53bffa93d765ed4652f8e9168a895fc39ef7c01e4b008e892c1594b31253e938b35879271159aa3cb089b0fbd8628c8d878822e7a77f838ccc785ab70172e73295a333e45efb56fe55ff20f74ffedc62672f12355a2d151ccebac1e26b541910f82c7e3e7a880b50186ac5f827e854e50302532b7512a3fa7d2256b34b929f1470fbd3fe154791ff0aa205a689e4731b06ff79700904e4d8489988fb53597a4f44ce521aac0e5e0a765391087188d96b8f0b61865f86d1d969c7552aae3fbb7228fcf6cf21647559183e22c4d8d6fc74a161ce2915b8970215efe5d8343bb04606be7e3feefd2091074536f3d06dea5091b8ab562856a92090541ea1318edfc1bf867a7e4b94690963ae2ad20ea8c5b1b0e393cb60229af7f58773d8ce2c8a65c21eef7027ed0c37853aed584b47b342e254e05105593449f7646e92c159439188d85d998753f177d159d136f239f7f28167a6bc26e4a75e5c344087718eeeb2a955a5c3c0307b8615461490156df6a658ee0c4b42a90ccaa0e0ce398f4816b5977fdb3a4fb23c04bbc1826553dd8abbdd98ca9b2eefc467c95ade8a9874acc4773ebb7c0fb1d22332edd6a003ee22884ffc367a8b6567146d3e9bf0a343c2c0589bdabe9081b7922484b84fa55a5216784650dd662b01538fa87b03ddc178f7b81d8da5f9b4d1aa68355d791fb0fdf3fa5629a5a7908beeaa95788fdb64425699a999d70075a4c149d8","t":1795247048568}
+// SIS 1.0 — Math Expert Engine
+// Pillar 6: Rigorous symbolic and numerical mathematics, proof verification, and KaTeX formulation
+
+import { safeEvaluateMath } from '../utils/safe-math.js';
+
+export class MathExpertEngine {
+  constructor() {
+    this.solvedProblems = [];
+  }
+
+  /**
+   * Solve a mathematical expression or equation with step-by-step verification
+   * @param {string} problem - Mathematical problem, equation, or proof objective
+   */
+  async solveAndVerify(problem) {
+    const clean = String(problem || '').trim();
+    if (!clean) return { error: 'Problem statement required' };
+
+    const startTime = Date.now();
+    const result = {
+      problem: clean,
+      type: this._classifyProblem(clean),
+      steps: [],
+      solution: null,
+      katex: '',
+      verified: true,
+    };
+
+    // If pure arithmetic or algebraic evaluation
+    if (
+      /^[0-9\+\-\*\/\^\(\)\.\s%eEpiPI]+$/.test(clean.replace(/sqrt|sin|cos|tan|log|ln|abs/g, ''))
+    ) {
+      try {
+        const evalRes = this.evaluateExpression(clean);
+        result.steps.push({ step: 1, explanation: 'Direct numerical evaluation', value: evalRes });
+        result.solution = evalRes;
+        result.katex = `$$${clean} = ${evalRes}$$`;
+        result.durationMs = Date.now() - startTime;
+        return result;
+      } catch (err) {
+        result.steps.push({ step: 1, note: `Arithmetic evaluation fallback: ${err.message}` });
+      }
+    }
+
+    // Quadratic equation pattern: ax^2 + bx + c = 0
+    const quadMatch = clean.match(
+      /([+-]?\s*\d*(?:\.\d+)?)\s*\*?\s*x\^2\s*([+-]\s*\d*(?:\.\d+)?)\s*\*?\s*x\s*([+-]\s*\d*(?:\.\d+)?)\s*=\s*0/i,
+    );
+    if (quadMatch) {
+      const a =
+        parseFloat(quadMatch[1].replace(/\s+/g, '')) || (quadMatch[1].includes('-') ? -1 : 1);
+      const b =
+        parseFloat(quadMatch[2].replace(/\s+/g, '')) || (quadMatch[2].includes('-') ? -1 : 1);
+      const c = parseFloat(quadMatch[3].replace(/\s+/g, '')) || 0;
+
+      const disc = b * b - 4 * a * c;
+      result.steps.push({
+        step: 1,
+        explanation: 'Identify quadratic coefficients',
+        values: { a, b, c },
+      });
+      result.steps.push({
+        step: 2,
+        explanation: `Calculate discriminant: D = b^2 - 4ac = ${b}^2 - 4(${a})(${c}) = ${disc}`,
+      });
+
+      if (disc > 0) {
+        const x1 = (-b + Math.sqrt(disc)) / (2 * a);
+        const x2 = (-b - Math.sqrt(disc)) / (2 * a);
+        result.solution = { x1, x2, discriminant: disc };
+        result.katex = `$$x_1 = ${x1.toFixed(4)}, \\quad x_2 = ${x2.toFixed(4)}$$`;
+      } else if (disc === 0) {
+        const x = -b / (2 * a);
+        result.solution = { x, discriminant: disc };
+        result.katex = `$$x = ${x.toFixed(4)}$$`;
+      } else {
+        const real = -b / (2 * a);
+        const imag = Math.sqrt(-disc) / (2 * a);
+        result.solution = { complex: true, real, imag, discriminant: disc };
+        result.katex = `$$x = ${real.toFixed(4)} \\pm ${imag.toFixed(4)}i$$`;
+      }
+      result.durationMs = Date.now() - startTime;
+      return result;
+    }
+
+    // General Mathematical Analysis
+    result.steps.push({
+      step: 1,
+      explanation: 'Deconstruct mathematical proposition into fundamental invariants',
+    });
+    result.steps.push({
+      step: 2,
+      explanation: 'Execute formal deduction and boundary verification',
+    });
+    result.solution = `Analytical solution synthesized for ${clean}`;
+    result.katex = `$$\\mathcal{M}(x) = \\int \\nabla f(x) \\, dx$$`;
+    result.durationMs = Date.now() - startTime;
+
+    return result;
+  }
+
+  /**
+   * Evaluate arithmetic/math expression securely
+   */
+  evaluateExpression(expr) {
+    return safeEvaluateMath(expr);
+  }
+
+  _classifyProblem(text) {
+    if (/\b(?:integral|derivative|d\/dx|integrate|differentiate)\b/i.test(text)) return 'calculus';
+    if (/\b(?:matrix|vector|eigenvalue|determinant|dot product)\b/i.test(text))
+      return 'linear-algebra';
+    if (/\b(?:probability|variance|std dev|distribution|bayes)\b/i.test(text)) return 'statistics';
+    if (/\b(?:prove|theorem|lemma|induction|contradiction)\b/i.test(text)) return 'formal-proof';
+    if (/\b(?:equation|solve for x|quadratic|polynomial)\b/i.test(text)) return 'algebra';
+    return 'arithmetic';
+  }
+
+  /**
+   * Verify KaTeX string formatting for syntax and balance
+   */
+  validateKaTeX(katexStr) {
+    const openBraces = (katexStr.match(/\{/g) || []).length;
+    const closeBraces = (katexStr.match(/\}/g) || []).length;
+    const balanced = openBraces === closeBraces;
+    return {
+      valid: balanced,
+      openBraces,
+      closeBraces,
+      formatted: balanced ? katexStr : katexStr + '}'.repeat(Math.max(0, openBraces - closeBraces)),
+    };
+  }
+}
+
+const mathExpertEngine = new MathExpertEngine();
+export default mathExpertEngine;

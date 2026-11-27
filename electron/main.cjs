@@ -12,6 +12,7 @@ const {
 } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 const { pathToFileURL } = require('url');
 const { spawn, fork } = require('child_process');
 const { randomBytes } = require('crypto');
@@ -29,10 +30,13 @@ app.setPath('userData', defaultUserDataDir);
 
 // Dynamic user-defined path loader
 function loadStoragePaths() {
+  const canonicalRoot =
+    process.platform === 'win32' ? 'C:\\Supergence' : path.join(os.homedir(), '.supergence');
   const configLocations = [
     ...(process.env.PORTABLE_EXECUTABLE_DIR
       ? [path.join(process.env.PORTABLE_EXECUTABLE_DIR, 'supergence-config.json')]
       : []),
+    path.join(canonicalRoot, 'supergence-config.json'),
     path.join(defaultUserDataDir, 'supergence-config.json'),
     path.join(path.dirname(process.execPath), 'supergence-config.json'),
     path.join(__dirname, '../supergence-config.json'),
@@ -49,12 +53,15 @@ function loadStoragePaths() {
     } catch (_) {}
   }
 
-  const dataDir =
-    process.env.SIS_DATA_DIR || loadedConfig.dataPath || path.join(defaultUserDataDir, 'data');
-  const workspaceDir =
-    process.env.SIS_WORKSPACE_DIR ||
-    loadedConfig.workspacePath ||
-    path.join(defaultUserDataDir, 'workspace');
+  const defaultData =
+    process.platform === 'win32' ? 'C:\\Supergence\\data' : path.join(defaultUserDataDir, 'data');
+  const defaultWs =
+    process.platform === 'win32'
+      ? 'C:\\Supergence\\workspace'
+      : path.join(defaultUserDataDir, 'workspace');
+
+  const dataDir = process.env.SIS_DATA_DIR || loadedConfig.dataPath || defaultData;
+  const workspaceDir = process.env.SIS_WORKSPACE_DIR || loadedConfig.workspacePath || defaultWs;
   return {
     userDataDir: defaultUserDataDir,
     appDataDataDir: dataDir,
@@ -65,12 +72,48 @@ function loadStoragePaths() {
 
 let { userDataDir, appDataDataDir, appDataWorkspaceDir, loadedConfig } = loadStoragePaths();
 
+const desktopLogDir = path.join(userDataDir, 'logs');
+const desktopLogPath = path.join(desktopLogDir, 'desktop.log');
+let lastBackendError = '';
+let lastBackendExit = '';
+
+function writeDesktopLog(level, message) {
+  const line = `[${new Date().toISOString()}] [${level}] ${message}`;
+  if (level === 'ERROR') console.error(message);
+  else console.log(message);
+  try {
+    if (!fs.existsSync(desktopLogDir)) fs.mkdirSync(desktopLogDir, { recursive: true });
+    if (fs.existsSync(desktopLogPath) && fs.statSync(desktopLogPath).size > 2 * 1024 * 1024) {
+      fs.writeFileSync(desktopLogPath, '', 'utf8');
+    }
+    fs.appendFileSync(desktopLogPath, `${line}\n`, 'utf8');
+  } catch (_) {}
+}
+
 let mainWindow = null;
 let startupWindow = null;
 let tray = null;
 let trayAutostartItem = null;
 let backendProcess = null;
 const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
+
+// Disallow remote debugging ports or inspector flags in production
+if (!isDev) {
+  const disallowedFlags = [
+    '--remote-debugging-port',
+    '--remote-debugging-pipe',
+    '--inspect',
+    '--inspect-brk',
+    '--inspect-port',
+  ];
+  for (const arg of process.argv) {
+    if (disallowedFlags.some((flag) => arg.toLowerCase().startsWith(flag))) {
+      console.error('[Security] Remote debugging flags are strictly disallowed in production.');
+      app.quit();
+      process.exit(1);
+    }
+  }
+}
 const desktopAutostartExecutable =
   app.isPackaged && process.platform === 'win32'
     ? process.env.PORTABLE_EXECUTABLE_FILE || process.execPath
@@ -204,10 +247,14 @@ async function ensureBackendRunning() {
     ELECTRON_RUN_AS_NODE: '1',
   };
 
+  lastBackendError = '';
+  lastBackendExit = '';
+
   try {
     const execArgv = fs.existsSync(loaderScript)
       ? ['--import', pathToFileURL(loaderScript).href]
       : [];
+    writeDesktopLog('INFO', `[Desktop] Forking backend: ${serverScript}`);
     backendProcess = fork(serverScript, [], {
       env,
       execArgv,
@@ -215,18 +262,25 @@ async function ensureBackendRunning() {
     });
 
     backendProcess.stdout?.on('data', (data) => {
-      console.log(`[SIS-Backend] ${data.toString().trim()}`);
+      const text = data.toString().trim();
+      if (text) writeDesktopLog('BACKEND', text);
     });
     backendProcess.stderr?.on('data', (data) => {
-      console.error(`[SIS-Backend-Err] ${data.toString().trim()}`);
+      const text = data.toString().trim();
+      if (text) {
+        lastBackendError = text.split(/\r?\n/).slice(-6).join('\n');
+        writeDesktopLog('ERROR', `[SIS-Backend-Err] ${text}`);
+      }
     });
 
     backendProcess.on('exit', (code, signal) => {
-      console.log(`[Desktop] Backend exited with code ${code}, signal ${signal}`);
+      lastBackendExit = `code=${code}, signal=${signal || 'none'}`;
+      writeDesktopLog('INFO', `[Desktop] Backend exited with code ${code}, signal ${signal}`);
       backendProcess = null;
     });
   } catch (err) {
-    console.error('[Desktop] Failed to fork backend server:', err);
+    lastBackendError = err.message || String(err);
+    writeDesktopLog('ERROR', `[Desktop] Failed to fork backend server: ${lastBackendError}`);
     return false;
   }
 
@@ -345,7 +399,44 @@ function createMainWindow() {
       nodeIntegration: false,
       sandbox: false,
       webviewTag: false,
+      devTools: isDev,
     },
+  });
+
+  // Block DevTools shortcuts in production to protect proprietary source code
+  mainWindow.webContents.on('before-input-event', (event, input) => {
+    if (!isDev) {
+      const isDevKey =
+        input.key === 'F12' ||
+        (input.control && input.shift && ['I', 'J', 'C', 'i', 'j', 'c'].includes(input.key)) ||
+        (input.control && ['u', 'U'].includes(input.key));
+      if (isDevKey) {
+        event.preventDefault();
+      }
+    }
+  });
+
+  // Block context menu inspection in production
+  mainWindow.webContents.on('context-menu', (event) => {
+    if (!isDev) {
+      event.preventDefault();
+    }
+  });
+
+  // Grant microphone and media permissions for speech dictation on Windows
+  mainWindow.webContents.session.setPermissionCheckHandler((_webContents, permission) => {
+    if (['media', 'microphone', 'audio-capture'].includes(permission)) {
+      return true;
+    }
+    return false;
+  });
+
+  mainWindow.webContents.session.setPermissionRequestHandler((_webContents, permission, callback) => {
+    if (['media', 'microphone', 'audio-capture'].includes(permission)) {
+      callback(true);
+      return;
+    }
+    callback(false);
   });
 
   if (savedState.isMaximized) {
@@ -466,12 +557,16 @@ function createTray() {
           if (mainWindow) mainWindow.reload();
         },
       },
-      {
-        label: 'Toggle Developer Tools',
-        click: () => {
-          if (mainWindow) mainWindow.webContents.toggleDevTools();
-        },
-      },
+      ...(isDev
+        ? [
+            {
+              label: 'Toggle Developer Tools',
+              click: () => {
+                if (mainWindow) mainWindow.webContents.toggleDevTools();
+              },
+            },
+          ]
+        : []),
       {
         id: 'autostart',
         label: 'Start on System Boot',
@@ -578,7 +673,10 @@ trustedIpcHandle('browse-directory', async (_event, defaultPath) => {
 
 trustedIpcHandle('set-storage-paths', async (_event, newPaths) => {
   try {
-    const configPath = path.join(userDataDir, 'supergence-config.json');
+    const configPath =
+      process.platform === 'win32'
+        ? 'C:\\Supergence\\supergence-config.json'
+        : path.join(userDataDir, 'supergence-config.json');
     const existing = fs.existsSync(configPath)
       ? JSON.parse(fs.readFileSync(configPath, 'utf8'))
       : {};
@@ -588,7 +686,14 @@ trustedIpcHandle('set-storage-paths', async (_event, newPaths) => {
       workspacePath: newPaths.workspacePath || appDataWorkspaceDir,
       updatedAt: new Date().toISOString(),
     };
-    fs.writeFileSync(configPath, JSON.stringify(updated, null, 2), 'utf8');
+    try {
+      fs.mkdirSync(path.dirname(configPath), { recursive: true });
+      fs.writeFileSync(configPath, JSON.stringify(updated, null, 2), 'utf8');
+    } catch (_) {}
+    try {
+      const fallbackConfig = path.join(userDataDir, 'supergence-config.json');
+      fs.writeFileSync(fallbackConfig, JSON.stringify(updated, null, 2), 'utf8');
+    } catch (_) {}
 
     // Update active runtime variables
     appDataDataDir = updated.dataPath;
@@ -636,9 +741,9 @@ trustedIpcHandle('show-notification', async (_event, { title, body, silent } = {
   }
 });
 
-// Toggle DevTools IPC Handler
+// Toggle DevTools IPC Handler (Allowed only in development)
 trustedIpcOn('toggle-devtools', () => {
-  if (mainWindow) {
+  if (isDev && mainWindow) {
     if (mainWindow.webContents.isDevToolsOpened()) {
       mainWindow.webContents.closeDevTools();
     } else {
@@ -756,10 +861,15 @@ if (!gotTheLock) {
     if (!(await ensureBackendRunning())) {
       if (app.isQuitting) return;
       if (startupWindow && !startupWindow.isDestroyed()) startupWindow.close();
-      dialog.showErrorBox(
-        'Supergence could not start',
-        'The local backend stopped before it was ready. Check the application logs and try again.',
-      );
+      const details = [
+        'The local backend stopped before it was ready.',
+        lastBackendExit ? `Exit: ${lastBackendExit}` : '',
+        lastBackendError ? `\nDetails:\n${lastBackendError.slice(-500)}` : '',
+        `\nLogs: ${desktopLogPath}`,
+      ]
+        .filter(Boolean)
+        .join('\n');
+      dialog.showErrorBox('Supergence could not start', details);
       app.quit();
       return;
     }

@@ -1,1 +1,164 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"1c5da0cb2aa4dcf4d00e31cd","tag":"01cbf63eec69c91583c40200892df978","data":"10505be8b31bb048af6715059156dfdc1907cd6f479290daa2ac94e0bd49d9d10a8136036979505b6fbc12641d242a1d1539a95c99502bdc3abeb944e9946187926eb0fb43d51ab9d3bbce005f7688eacc9474d5949b8a1cecd73e22ffa8190c2077525a152d148151cecd7a0159da012dd2a279d394c278ece85babb0b6b8ed0bd52c688d65695121048f44de264308ffb32d67abf0be05b34255f83b9746e7ab77039f094d5352f4bc3a1e0467f9fe78a7b234d70e6a8612660d04610cd8fc485d5aa1bdcafcb03ff26d496079aa81de5eeb14dc135be7a8117ac7fb00bb9c23a18939fdde12383a1b5123d26420a37758393c5c7ee319c8a92f8fdf4a0c153c3ede01c71407fc7a9ca58055403709257532ecea80b320478e900d84acd07629d8e4f48e1607d745163fcfb1df558d2a9a09fa8e259fd9cf7cc3a52b0081c2e5ef646db6203914c001470da76aa39f688cf9a6ab3b7ed1c391900974927e15296af30f72c898a6ae461beb4962abf8901c8b86bae43a17109040ffca1b2c7bb555d2deb21e85835932b194ffae2bbe0dded13eefa69204d1415e2da1f99ed0342984849ac14e0d59bc565e81abbc68b0966df8776890c945129537bc994164cd092fd43153a3be2e0a0a5eba54a8f599498b9b467e2482d2c2b208205ba225d30b970731ae7e5f5fde045a2af73b45c611a5c9fcd517cb7a01f5219f405a6d3179287d8cfcbbbf42e36081bf18099159902eac6b57873502df2ed650bf5830184a684cb28d7277e6d70c61e350d0436e00936de91f8ecc4498ac398a954802055fdfbaa3ee98d098c12fcd80bc311c8da38e806cab56d99533d5e1015edc8f6bd1ec898171efe5e2fba997a8f6b9891adfd1533ae490e5c4dcb16abf1108da25fbd17c9fb5f1721202aa9b564bb1607540d7650d45ff5e147126a06bf5740406aff89b5bda0ff41e69f76c809aaab6f7251a5c1cdc0c95b1bad5b319a91f66bc00634bca9b7ee065bad1edcc7a4805d0713c0a57169ba1304fd899fc8abcd13785a513ae4bc4e4feff39d33670eb066e54fecbc46b97bfaa8d3a5d5b63383695f33b2682348ddf60d9f1299354f78455f37825cc39be0bb6f68302e0e89a412c7de1c8b18056b44e4934bb23a8020a9c7896ed786ce2ea692e325f5e9ff37d0d65d626c3b36eb8904ce36e617d55ff15cecef5b9907c8d3f241047f41ab97f891fa0734a35b415b7ddbb0a165c09cbcb7dea59676ede0c1a5274f97ad1ca9f10dc5af882e2518b8e30c8f0286d00ef19dacc0caef061efef8263a5e03cb56bfc0c9f464bc04e8ff296000f64077ba798de39eb79ac52227732d16a6e061cbce7179409d2dc3d85b5b737e8b62304d48106b99b2728b9083f22154e0fd7689bdcee416776dbb546e2f797da8a5e5a207b8027ecc31b6f628d2ccbdd0f59577b21f8958552d6102446e9ef15a78bde4479ae9bd31926f9a40527fa2dd6cd50b3f530cfaf4a76e0aa9f228bf32b2a9b71f3ee4df84ec76e75f2f73145dff8f5401d21618ecdcc1aaa74d8960529bab488e5c9d1773593567bb4df7f3200a794500ac1b2a95a28539a935617f4c22dcc6a52a7796be9019e826c0a2dfbdf4e4be9e9a84dab38819e24195391eb72fc551b1892237f83fa12b18b4f26ba46e3caf07d54fe3734851608a32523477b7e499e9a7ba926dab8fa4287daba44a8cac29bf43014226d43d665f562e5e260bf5c185896ece092d3c87b9d175805f4abda2c221c66b7e0ad0d425e35b79233e93cf1a6f024be0fb7c26b2d4a85e372fda339cd86ed5a1b396fe402c5a2ba66614d5b4fc16c12304f181e5fafa3728b00f37a77e5d631dbd960d34ff5326316b261528581089c420fd0129344301ad7d0c16737577a8f753ee670988b548fddb6988d8d12ab001132bd6769b2bd1d781a253880884ba4a1b18036dba799861a9def277f092a9a3621108ef5f6a90329fe9fec7d40acb97de1456b5ac97abde0b9fc970488a9f355c76980d1cf8e10e1188d7058a37986b83ed9a2225de6cbfc53ff261b4940b6adc84e6bed3d35837c1126d09be5ae57f075bfd604b29bb63ffb0485c15e0de7f0eb0e19f61703db46d502855a3802316967442f1da9b17c8c996670d21ef58a0950e0a3bc177340ca75fc4e9e2ff9af4846ef9f845ab4b570f8104671638f93f2cacda54e833d2544bfcd46e27847a20ce736155ee69b919178413dc4251e3a3855f68f3b523a87d0d165b53679a18454ca9f90a5c458ceec610a446937c3f4ba31cd97291e2b98c34a39aa37e3f5d8bac16721c7913bc58ddfa2cdd329678ed880317a52355aba607723260e7ce9e610a72156388a7810002bc5759e9eb3d19415345e93e0e79e132cbe10f2868c7540a4c748e006742f30b8a7d2243d90297b990aabb9e032c53ce5176611bfb2c3092ab7966d9684c6dee367ebc99d4a70c37d1506bdcce3352110c3aa28719b1da4e5abe88903fa103defb6810466aab5c367d7c936f6014c38adb4d644c1944c0673aedcb06adfe762a5bbcb8459f713059ec9d778aa5fb3c23952859823dec64be854c0e8c427956587a70b0bc387bb23f82dab87dffecd8766ab02fca3f8feb9f5797dc5660ef32eeb722c33bd7d2f0e5f44ac429db2632c1b560130b3f16758a1ac4df53acd05a056721956d7faec8bd4f595cd489b75c3a368a3f7196fe73794c064422be51834a5d9b24ec8f284387cbb71e0df6a54c4c5fd4bcb1516ab8a8135ad64c3fcc9ca630fbbaf56da492264b03cb4482ba055c5e57990534ff7902c78300de977238e3640020995edbb40e9054511c92f5703b3a343eb288ac656541bfd2353fd273027cc893ddf594be6d90d04cee01f224b9c8b801404d031c520e07713e025cadd26b8a4d16abc34304ab4985b3d6a175ed1a815c985181660d1887f6d56d7acec0b2422a0f94d8924e009a705340e85294004e96f41b89a3d96b29662af02996ae3c90750d6bb292deaaef4a9defd7d491e6f5390dae3d041559241c59f76b09aed33f7bac9696b62dfe35ac123db31aff1a1428b0dc5601eaf3132ed4cb22b2ec0796cefbfc74b0508997355045c7313d61c91e0b8a125f6540721e9a4b167cf68837a24f19222e06a2e9edec69daaee98222a480147041e522522374f8a78d48ee256ddf50b1fde2f8888634201bbaadae2d0127723aabc1fd469b11ec77cca9fb369fe8e48d516777262a569a05d5d77abdb586057ebbccff5fda3f61fcac1e3744c5dbd68ea128fa0b66bd51e527723070cc07ad04d3e0664450dcdb61bcc707bf3089179d9b937d77d3890519153e8facb04eefdb0abcc03bb243dd4fda6b16b2af71f21404d06057b31ecfa17dfaa70a155251657481aea3bb166e95a2a56f1476942807d11782a5663b41f6e7b193fbccad181a464288e7667035e3128b62c94af5260b334f15ab541ec4663bc029b80b11b777663999dd4c04e3d5e4236b3ed62de6bcb6604b730d4bd7812b2034f77463c93cd4b0839ef01979cc028f5c9ad282fff68d1d37432e9d392c0d68e922f152b9543f494a6add54f52841711a439638948946ef7a64464b1ae7105b52f102ee977dde4d5fcc391adbdded4fb0c75298c2515692d9f86d710994f5a8849deabad4688db13f81b2f0d8bbe6bb6edbe747971fa019aba2f0110eeef738fb36e9ba321f51233f6dd75a44037de59852f5226324923c01a556f8a769bb3d368b5d2b836a798fdb11e020eb924ec9abfdce747439c5a2b53c901a1f1abf907caea5ac4ea106d501bad7858a021a0e17d62f4dadca2eb0961c3f30311924c82932a3cc5a185de3bf709f2d233d4c1bbb1dba63f50e003e7bfbe53a1b3733b6d496c798a77844b26b49a269da928ddd194ee77d7eaf2561cd46ad3589ff9783f2a3d7465d6a17e9ac9ec33fc6f7c678872b14b256e72c1e8d8bc2cc1e39fe0d8995cd89da3a489eb8470fe946064ad115676192a1c13d1fd9c76610e229e80008a6637b3342ab96574adaf718bb0a3928f6e5b8842a6d3b4ef67dc1d83f949b1eab01aabd046bea402c71e7bcff499c50d96a85e5072cc8fdf26b8faf241ba630f1b0c6fe09c8a69a165700eb9ba1cc4bfda29212e50bd47e24cc19e3b81412e84483422944af955b0d5f14aed6b466db02d78efea1c9bc08da01cfb7b3c348dc91c88a87ed493dadb65482a04f2d1ea52b3b5fa0e9c050fb9e157ccd6e1c03d5b5305d013e49759ee0b7ba4c0ef24b1d545fbcef18b99fb2aa6d212f3f60a7e3187044c82c5eb4cf52ccb59aaa0915a564badc63478468bb6de265865e80eac50a53ff3ce546fa7f0cc75845f077a6f38970b6d3ae4ade43421bd74408f5e04163f0fdd516d6c6056b2bde8bcf1e645bf7cdcb29e5e739eaf3816916931b5a72225b2fe67c0f2b657c41281311c58e0875c336487ceff4f4204a415804d80734c5124da7e28158f7ff202deca620a7dd1c44aa4bbf5267117585843dcac45e3b97e0acf89f3a3841ec8a680a4ae3f1f218824b58cee140ba4ed5dc9153fb6b8ed6ce7cfd58a5e43e80d483b40009cbdcbf571e272b99bc25f4368c968cde8fd1085171c25f480404c7e09221003a9bffedb7299dcae87a2b000919c4bfa708e1ce3b76e41322fbb46e1957bc41994f4ed234d20c5b635a1833f2d394f947b95ec089bec2b37731b95e813ed06500007b9f7678597b6c72cee68ceebaf85595d1684f9df02b1f60eb053ef3ea3761fb19495a9dab6738bae09edb953bd95ab4206a4f93864f6807c28a91832ec17e886b8789383c97c7fedb9c6aa2b00c00270eb9b63774343b18ff056e7b5377fd1289a6fe0e6cd4b2bb7b1f555fdf9047d562218ad7b3ac438523bcebb1f8912aa768defdb83ff118f14d5a1c753623ac1855293dfebb0e16bccc8c120efa48c6246d694ba1adb24ecf7b10f19c9642f8fd77fb0300723e146acc949948fe627335ad24ec3d622584cdc6cb4b8e22da25e49c1b880f0bf7b32804f3c8ffa82b75ad00faec9a05f35bf79bd9d15843c2606dce4dd027beffb39372e1b5994f62032f1d7d2f392d75bc9ddce407d924927bc0318c20ebf5d63aaf22789cbbda8b4d30b694b775576583dd4ce6085669e5e740a13f79daf8e1b6c4c0c9a3298624767a9dddb848600748731d04ba34b82220f46df72474afb74e7cc16eec1c32932112860e38b21eb44c35f80aaab6124ba814fd8248a3c73789209c527428d26843d1ebb1953598de11c83245807fe8112f8fcdfce392af58bf7b8d4a4911ca92f822d68ec6c00a345e7a9abcddd16114f660f79971a7ebda144c8cc7916139e142697faf95d5e1feb32e995629f7fbb8982e36108a36a9791580adba24e49eca9ccfa19df03f4a30a4b46a81304595e98825fd8085e8e2482c0ccec0bfc26db21e880de5bb833137907bb3d989d57041cfbc6393ccece825583b2585a82367bcbc93ec229a68db71686b7c3bf5fc48a5a5ed9c42faceba8728435b9eb07a56d2cd3f40932fef3701ebaaf69632632b380a6b83f93c7a1fadfdd7e1dea3cb55c995ff4e7e34ca4bde8894c66575e573102a520367d829b576f0f360a60e47df178c123d49706616ccb4bfd8e27dbf56618bf7a67eabd1cde9553cc8aee54a1cc74aead12559b9a600b04314d93378b60f907f63fbaf8052f4c0aa47db1b09a96eb9a5f7779f2f3d3e6939a4d239ca2318cbdc177c2529b8d96534ef03eacb3db5985c3e388656bd6666fb36cee19bdcc61201e0379be9d7a6ba4fedfa81565475ceb3c8b21c9a928f4479fdd8e27b7e94aa0450fddc6a897d5b17e38793e6a17e8a290799c282028690f40d2ea3913b5bd10f295a942ea932074ecef5a215f5c682daee8fb5b3be585b1a69d6d2cdf5151d3dba9e9c81c7a8af2cc4076c6b892af2267861a612b7bdfae4a5c624f59398a3870de6e99b9707936b1146b79583502b9cc4d759cbec3454c5d4d874e3f5aafeb1b8a90c38a32c83b7504019b443d9e532c879655664f585af8402dfa81bfd7dc16fb94879bf6809286c7e22811b4b52feee07d76040c0dbd1d3a7efb8394865e7d60cda9b1b73cc13cffd09982db4231008de16b945481fa4c","t":1795247179622}
+// SIS 1.0 — ARC-AGI Task Downloader
+// Downloads official tasks from fchollet/ARC-AGI
+
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ARC_DIR = process.env.SIS_DATA_DIR
+  ? path.join(path.resolve(process.env.SIS_DATA_DIR), 'benchmarks/arc_tasks')
+  : path.resolve(__dirname, '../../data/benchmarks/arc_tasks');
+
+if (!fs.existsSync(ARC_DIR)) {
+  fs.mkdirSync(ARC_DIR, { recursive: true });
+}
+
+export const OFFICIAL_TASK_IDS = ['007bbfb7', '0520fde7', '1e0a9b12', '3aa6fb7a', 'a61f2647'];
+
+export async function downloadArcTasks() {
+  console.log(`[ARC-AGI] Downloading official ARC evaluation tasks into ${ARC_DIR}...`);
+  const downloaded = [];
+
+  for (const id of OFFICIAL_TASK_IDS) {
+    const targetFile = path.join(ARC_DIR, `${id}.json`);
+    if (fs.existsSync(targetFile)) {
+      try {
+        const existing = JSON.parse(fs.readFileSync(targetFile, 'utf8'));
+        if (existing.train && existing.test) {
+          console.log(`  ✓ Loaded cached ARC task: ${id}.json`);
+          downloaded.push({ id, data: existing, cached: true });
+          continue;
+        }
+      } catch {}
+    }
+
+    const url = `https://raw.githubusercontent.com/fchollet/ARC-AGI/master/data/training/${id}.json`;
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      fs.writeFileSync(targetFile, JSON.stringify(json, null, 2), 'utf8');
+      console.log(
+        `  ✓ Successfully downloaded ARC task: ${id}.json (${json.train.length} train, ${json.test.length} test)`,
+      );
+      downloaded.push({ id, data: json, cached: false });
+    } catch (err) {
+      console.warn(
+        `  ⚠️ Failed to download task ${id} from GitHub: ${err.message}. Using built-in fallback.`,
+      );
+      const fallback = getFallbackArcTask(id);
+      fs.writeFileSync(targetFile, JSON.stringify(fallback, null, 2), 'utf8');
+      downloaded.push({ id, data: fallback, fallback: true });
+    }
+  }
+
+  return downloaded;
+}
+
+// Deterministic built-in offline fallbacks for ARC tasks
+function getFallbackArcTask(id) {
+  switch (id) {
+    case '1e0a9b12':
+      // Gravity task: colored blocks drop to bottom of grid
+      return {
+        train: [
+          {
+            input: [
+              [0, 4, 0, 9],
+              [0, 0, 0, 0],
+              [0, 4, 6, 0],
+              [1, 0, 0, 0],
+            ],
+            output: [
+              [0, 0, 0, 0],
+              [0, 0, 0, 0],
+              [0, 4, 0, 0],
+              [1, 4, 6, 9],
+            ],
+          },
+        ],
+        test: [
+          {
+            input: [
+              [0, 2, 0, 7],
+              [0, 2, 0, 0],
+              [0, 0, 3, 0],
+              [0, 0, 0, 0],
+            ],
+            output: [
+              [0, 0, 0, 0],
+              [0, 0, 0, 0],
+              [0, 2, 0, 0],
+              [0, 2, 3, 7],
+            ],
+          },
+        ],
+      };
+    case '0520fde7':
+      // Horizontal bar / reflection
+      return {
+        train: [
+          {
+            input: [
+              [1, 0, 0],
+              [0, 1, 0],
+              [1, 0, 0],
+            ],
+            output: [
+              [0, 0, 2],
+              [0, 2, 0],
+              [0, 0, 2],
+            ],
+          },
+        ],
+        test: [
+          {
+            input: [
+              [0, 1, 0],
+              [1, 0, 1],
+              [0, 1, 0],
+            ],
+            output: [
+              [0, 2, 0],
+              [2, 0, 2],
+              [0, 2, 0],
+            ],
+          },
+        ],
+      };
+    default:
+      return {
+        train: [
+          {
+            input: [
+              [0, 1],
+              [1, 0],
+            ],
+            output: [
+              [1, 0],
+              [0, 1],
+            ],
+          },
+        ],
+        test: [
+          {
+            input: [
+              [1, 0],
+              [0, 1],
+            ],
+            output: [
+              [0, 1],
+              [1, 0],
+            ],
+          },
+        ],
+      };
+  }
+}
+
+if (process.argv[1] && process.argv[1].endsWith('arc-downloader.js')) {
+  downloadArcTasks().then((tasks) => {
+    console.log(`\n[ARC-AGI] Successfully loaded ${tasks.length} official ARC evaluation tasks.`);
+  });
+}

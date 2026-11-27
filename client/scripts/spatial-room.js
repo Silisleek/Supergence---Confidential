@@ -941,5 +941,14 @@ function mount() {
   return { open: openRoom, close: closeRoom, toggle: () => (open ? closeRoom() : openRoom()) };
 }
 
-const room = mount();
-window.SupergenceRoom = room;
+let roomInstance = null;
+function getRoom() {
+  if (!roomInstance) roomInstance = mount();
+  return roomInstance;
+}
+
+window.SupergenceRoom = {
+  open: () => getRoom().open(),
+  close: () => roomInstance?.close(),
+  toggle: () => getRoom().toggle(),
+};

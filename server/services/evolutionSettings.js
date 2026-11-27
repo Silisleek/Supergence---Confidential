@@ -1,1 +1,199 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"073b926019b74f12ef580821","tag":"bd576331cbe3714aeb7b4daf973db110","data":"b4605a33853a9e309b3f136fa56420c5b64a1adedb6ead61849b32c7a88f218738dbbf9f76686f356fe570764daca505265bc053ddf41d7a6c1e9aaec4c66d6f0c6cfc253e611d70e0dee0e78b388ef166e4da9f3338c35ffcf87923312ef11700e8f2a6803db1d626873787d9f82d42b46e3704d2b123288fb58a77caa8476c085072615db7b4aa68abf199ecdf5742989d42eb171a41398e8017cf05f75df68aab6a61b800bfe91f104966b82a7d95102835806bb42b4b61ace09cf0c4e79904636a588e3d8005d7a8eaefc3b512951b4dac9d94cdbb24784ebf56e5bc23586a7ff73f20dd958b01687108cc1bc4d3063963c99ce3849c5a71932dd8b68d0ec8c768687a335f32b661c7435ed993f090027e8be6c8719cc5f248d61983d007c8e377806160ab204c6d394545ef3aa2a9c79d43b7fc71d049a0d15cf3eb305b73aa4766d7861c61ea194a8448fe9012e2753ea6e3f8def234fb5973975c9af82e8b9f323a3a89142f0eb6d06f3125b47d217b1536a6a42e70a41bdc0b91720d711ef189e02ce878c5ac593fc1010b496d150fcc63a000e6a22156ff634e2ec659a731a4e482d6adf89cc42fe21c3d3f85c9a4acaefbe5bbc87b6c4ff25b31b1dd01f53e82474c071761e254da9de4c4779a6e64f0eb92b47f259cf6388dbe095799a5019de916041f6635281f17b32f1d7c601f8816e8bf790efeafd23cd14ec6ced76a846fedc35345eb9d13371ed87661da888ddbcf0be712bdfe69d07cbcab8141e6528efa8f021ce080b02b796717d3dcde236cce44c323df62c67b0178751475e65ebae7e91b7758bbcdc8a83f92e7505a2701a1d23c5b940d42be43ece3f2ba471215752bfb7446f18e82c2445c57bba979fead0e4da7904eac0be0cbb313ddeb25d05888c7b2996f31ec970e3b02808429fdebfb4ff76c464d29d6964ab663e0226ca72299885f28b333ddc127345edb8e1e64713ee9fc09f227d33423146e5e258ed80521ac5b7cf7b18586cfe2b8178c117e7692f56be5e13b35e036a57a9b5039af698fc8ae155cefb5071dfbb396c5b2baf6f06058c4114182c75ca443f97ae9e47dfc4f76fe81beb0392bc9cde100ba81f193ae36a049d344f51e9bd94850618bab3a16dc971bade4b2f5603121a58dfa2ce9e93082f63dd903d2b3852fc93fd69d4c1c12009e8cc27e441eeec0ce1c65db26664629a1b75ebfcda5eb08f598247d1263b8b3e71a8679eab7a0e92c7ae7cecaea761f41b8656799566076342a2acbdf49451dfa613c40771eb3dc5d07589e78d0026a18fc1be9f430f03141b2cd5402802c352403aab248f9a23e2457f0fcbb2194ae2b0ee19eb6af065b2167765bd69e0ed384a82f455ebaddbbde843b4ced2f2c2841874777a5753392ca07389c7c6a9a125ee087380d410969aec5ad80d1c3eea25d25ca650e21b7286d18444996e1e52980d0a288c2ad18df76f55d22483fb1e2288baad784e91758f8d57ea661fbbe242aa11e5c60ce72f098d32821b2ef14e5f29fbace94aeea371f9f150a5abe04a37c8852d16b07fb9b69649beab86df8f0e9bf1aa0191ead6876286c4e4ea61eed0d8e0426d74547397b1dc002e8a127cdd24ce084010efebd3d7328a2842e9ed52f2eb176fd209f296a73750602d7571059e54982b5787537497f11ab2eb118746169ca551cccf80da6c2d6c0daaac8eeb50eeec3af10a9140c5ad3e1928d578cb2a7e1b89b7a056f46ed05b87fde3bff769bc705d7d9bad815402f746703eee98c3eb1f4355518ac98db0c05a4f215558f57fbc79c766eb78257bdace9d6504fdac61f14e9e66f468e2db6944a8d42a97ea8b22d776394061141e305372b1ba15449d01152f541a44020d642ada8fdd7ebb48bdadf2d321ba562ce46691731b9c3127d1c63a9e6051e03564713de44f5e17c1b1ef7fa9c8c1f3d1e652177de0adeefbdc3cba59a7e4a473773e0f37a790c45eeae4921c59bd12837f8f584ed3802f8e86e2a78d98a593bbcb3b183f414d9d2ab86e80dbbbd6531b76f5c80226b4f0686644e14659c1695d27dbaefec0050235a701a6294e5b648bb522dcebb3e6bcf16fa35d43207c9336dd6bc6105587b6152df6655c7432f18e36e75be10826a2e498c3477e789b7e60eac53a5b09329cf18e541f120ced92d6c53cb493551a7c70fc05ecdd7f39affb37cc15edac2cf30d66be8d12a641beac53940796d488bbec4a46cb2a21849da5582600afc390adebc7c03fac067fba3927734ab59fe94eb07b20fb1bc218d4de4fb798b74913cad431d31c22d1d20d374897db4e3500e5593c0691f767d9d49acd777ab23ae5cbcd5b590d8567faa611c0f242b2b122c4ae364db6109e60f0925d3295901b16d6404e0ed32fc0efdc484780257c347a386ca8821b7650e9d1a034c4b83d50c356eabfa2b3f87cf818726df5de8801fb6f56152dbbe052ff1e6fab21712ce426affcd90f91a5eb043c6e8b91af3508c930de645b569ab678e6c3d995c4d894b4578e91e899704c971c5b999ee170af8ae99a641832a1bae93ed7d1c585659f170a36eb519a972bccfb10af584757a35d915718e2aff396aea11e46c6eba8af8528cf8f4690f880c5a3917f46cb159622975f12504bac17736d26cdd8c70ba716978568293a0d378f1fa184caa5f2b8b823a916b493e73775b19f359d856dc11f1211024abcb205ca4f0a86ec474183eade9d810c9d2bc6ed109067e3caba2f720e2c7a13c224e56d7e94616628c0d004b05962513880b747dbf3fc4f4eb6496f14dbaf8421ecffe0c03c4145aa7ed248bdc4a39367aef13030d533561d931d71c18cc7f5cd0db730417d63953cc2bc5280cf7db74bba287c175a2d3c80db8afa2edbbb28d078cbebeb34f047856763cfa2fa1196c217094869d6c3fba309259eeb1e96d6af125668696f012ee47fd4cc7a0db3e73f58f03a868c518a6e617929a6e9cbb208fcc75db09cc7ae2113f1bd26f1e7e75fc2d0594b9c21ada74b057c4e401b348f3a2e4a8221e16e201829d3347817a85a0c58cde80025ad1509070654627db2fd2ff855a640c12c509c02dcf550a0b30e84fe3c642d322c201e229472876a876d6dd8d3d121bf9d28df20e1500c6feb9c62a11143a3ba1e72f264b0f6d1cb1add5fa3f1859fe1f22e0a5339b549b799f746a39033b04d9c58e633ccea29faa76b1aaf3c2a5e8d2c015c2b506bf93faa0273974fa2563f0a24a61dc94c5a57dc8a54e919e18903328cb9f0d963709147d2bd6162794c71f036e6c39b89a1dafa753526622226e2fd85b660e40912c02d52269f7e2db54f488bc4bca0dd69480279e03f16f01654dcb233fc164fe86224bf29d024b3f3d40a421357f16f98672ddc1aade0736004e3f7783c81b086db35e1c37eb98bfee78ad306d309ff6fdb9299c478f58304ae90527bd60029ac777fe38d68275144497731327639cc6497168dc5eadf3790d657ff03fa835d4cda6e304bf183eb61ec8dfdc3ef7255f5c85bcb5753948ce7226f6436c78f67a81eb5c3f769216fb1d14a8516e8214ab30428bf74ee5e50856669c2a82f848564d814c166ee9582495584179176ffe8a47146593aba98c466fec4195662cd1408ade963adc973b057ccbb0d42e385bf215f0bd4ba014fffbf792c9f8ce14aacb036c2802ebe9e8861cca2a806d88df843b75cac12dc2c27df2ff831fcf3443ef72a38d7e0449c5dfebfd3cf23bd266f84798355f842db628d4e25be55176e81a7726e867d28d2f515812d9016546a5467e291dba4ecbba46fdba7dabd114fcb1abcbc7456969223678799c53754cabdcf8db3e3d5210166e1d76494ef1a097f1df526bc1a8f325ef33313389ab64b03a7004fc0a14dd831ffb7aa55f22d142dc8cff52db48ff866d090aa107016a8cee08a6a42489a738cf416ac853775befa0a8792d0ee90f579a66f7be032468993095b310bbc9a3a134c00d9a123709f2e7ff4b7927876d91543b24c32b7534b613e0d1ba0a2477791fa8343d3892874321f3c02ccfd7b99b65c807b9cc08f85c53a9301b8b0ab6f72955081a8d41a4156c21cab0bec1e241109cc61079a596421a445c1705b1218f0ac14e280020f499912185a96d9c2591bc8f097b10b52f16d6ead50b3d01edef335f951bf1b5c898a0ca72bbb394ab2c3ed0e86ac3117d5035221f8d897be51d9b89d2649a6bbdad30feaa00bd8c712af79818f50e6517c279532e7716d96d6d08716b193dc0337723433a748dc4b640c536ec71ad838e8a9894c0f697b4247c61ac03a3b6fee6f5fa193f2df87d74d22aa00a13a5ab3568b38cdc8ead8f43960670288f6f7255abd91e3af81eb65cb10cd376563aa96c1eb2e06d83b0ca8c02ed0e6567cb1e80f964b666c54de9b77246c8d6fbd63e12a78fac022bd8311fb678eff323713198bca3a34d8c0e261f72ba4720812d36b1866087891fa20ebcf5cfad220a30f4f26e6fbb1a1802c75567f7d4315d7c0f0d7ed42e03dc0a6d759ec460ae3bc2b3a88c26f314ec05c35691b897dc3f064296029ab2082f824205437c77bf1233d97fe499fbccdb8e3cc84fe5910f8adafa3fe64b0ed94a7f7fb0c9dc50c4a379cdf0678986238ab8782cda71c2dc6be9c1da51bf8dc3b1bcb1fd305269cc70733f728753f5e06683be2032df21fc28c7d93e347afd6e43c6e30b6e1b216c367e6bf045604a880b62578115d08b0e9e10510e48c8ce166fc6f697215dd640c9d933ef1a5b42ef3bb58a928a9959cf07be8992bb902d031018d1fb24ac16bedbbc0fb8b1372a059f744bab2d08466fc9ccdf5d82e1304e5d7782d5574e45139992191f298d46f1460c0056980806c72062be28d62d791262df6aa048264ed364f4fbd532f6e278f8128efec5333687993d42465c8ccaa45b1d297498d07f544844d02fbcf5f8ef540b23a49dab33247ab1b8ab893cc4c260edf22621bd6d76307dfbcb83d29377a81c72da47726ea35a79417dd2fe8c44799e89af78231eb13188bd3075e92ede2510763dbaafac706dfc8463305225614c6cd14674d82c44a6048acaa0f7a66dfc8c9f165dcadd733972e9ee861d6d5510339b817682b996ad5dd677a56c935e4f786414b7656ec7ac75ba0a55261b951b2529d2c663279c2013fd305eed8bd0586b55d7fc260e7baf6756e34c09cb670171d59df35af352dda2be02979c3c4ee6dcc104dfe94ec802a3f487282dd4611a99d2f1a63cfbc6212ba820399a6c6955e1efa3db0a91adc256d6f8afea3355e4e58d40b5b9197fee0b0e80c86957a219157d268c4d12f22725f4f2537e6637104c47ca71e4b477a03a80336d972ee3220fc8890f15024aca3cd7cbcdb9fdf00b7a5e35adc8fc9bc7d868d979c9fe1669852daa2437e452ea1b98675dfc5dfd2693b618d3a883d9b598575b8f2329d3c9195d7d3e5fbe90dab29539ee30bb67a0bf2e754541056a0488d3b00737b3e9219449b83b808d30569387fa3b73284fb740bf7300a71c1fedc0bebb32f765ae98ba99e65454cef2689c82baaf354e8be193c6e46eaa817b703959e5fe753fff4c3f4bb4c77a8379a18cf06021e2e6ca0e1801dfb53d1efa584184ce985b9310512fcf86ccdf01604f9dca1207d0f1ec006fb237b44c02f84f31893d452a943b9536b9cef7d06c9e63ccea56cca35e429aea0789727d42d78309787e502f3d7924bfc5518c38893f03785d1dd0a1f21ca157eb237fd8c51822f1f1d43b255098fd04580a8ee62742f601134a756a2d03c3f0e5918b85fea4f7b507accf414375ea15aabe244bc61223205e10a382a8f4e7d46522df7bfaaf38c73c704dfe6ecedd975f3c7d0c721ca7ef7ae978203e194b84544e69e345f355dc99f601515f25d813fd99ac8a35c6201804adb9b1408f4c7c4460a9a7ed4ea893bcc157a0150b85cfc35b7289576db6488afd9dd188750cabf29d38260542b6b41957cf7c718157e2beca9f2d6218a221fb5b66a6eb5f04a2929837f18251333d18fffdea3d6bede6b9b50a4248187562e1a38fb76a149c601f4ed8600091fb99221fe1b62516ae4c6b7448dc8fbd8a8d2372810ab0126ac190c1ef2dcdf3e0f7d54dffa853cf11709e52203d2093aac75881e4e4f9e838ae71e2d817b7aaf2c1c010eead5b5954bb7c4b623a16f0c88dfbbee1722d8f638b9e38abb8ad1e9ba72502b01c485ed7d35e06d987a0784a7df52231041c2d510eab9c65732066c0fa2ad273b962534a855d117d9a522b434b98414f90ca6ba131ab8d516b8ee5e25163b18e7d677ac43798e5cb8ac68279506ec1026b60006b1b79c41445cff817089add2e4b7f7d4d287aaf3e38768b9cad48786e568bacdf2173c68d54811c8aeb495156035786fe9ec7dda03136b20c45a41c88e2029b17cc0297e50ecc55f184513c6bf538458c9b826f8510dbc96caaa3b64f3a134380ae7d847ca2a95c4fb7018da2b4c1e1fc7bf9d07da5b7e78272e6ee4f036299500ac314db77b5d698da22b6d9b7ed5165676fd50535273a8e84ca2257a1a370d0954feedd48c590ac3c32e954789e22d12abc13f87befcf0cb01b32a63ea694b2b4f0a8d66a4b9fca4709299f11c7617b499b623f9451f79ce65af349f00e5089ba18c559e782bfb192aada9e01f806b69cdb4133103d4aa31de42324dfb330ba3f40ef98b5b0452b09dae469d1e2ab08d47d46923aae8b02cd81118232bbe807443d3940848390d12f13fab67846e23fdd56b59c9ae5a19949deb91cbe51491a2e9a7b31f6a97b30d02ab8babe41362688838dc4780adc6630cca536aed2c60cafad115a176a5b5a2e1fda8af955966bfdfff64870c0ae8b7cbd00c2675bb5b697e4915ca2bacc6e10083efd97190534adef573092a55cf7c802adf27ad875a2360024622494d2633f224bea45ff8a71543e2f936c57cabf570189ba20256cd8747e24be6dff2422d470b921bd4c447680fc056fa1893d97ac994331d861dd3a1d2aa11a79a54ac3c68cd906a3d19a6b9d560ea130ef74df6f854e47a2ecb19181a98a3dab48669a9d245661bcbd354240d02f95b2ed57bf3063e96a85d246e5c0e8c8cca64a9c8dec3fc9ce883d3dd789144afcda1deaa6baa7d656ea6ac758b6f1a1e498bff86715c8e46b6bfc19ba15d6bcc5f8e3b4d6278b1196ebdc54b27837f00b52cc7ca4d838f9c3c12de3ace5ed53ed06c00958aff9a0e4741fde421ba516313dfea7e7978638ad1f4699a6cb1ce4dd909af96bff7fad58e6c9d4dee6190753d2cd8c73dc57bb5077dc8698ebc160d04c5e657cad0c4806b9d97c1ae935d45d846c98521d1f7f280788172a096a11ce05130fec50708288a6669f529d5fdab97e0fe445c9afbcf5a50d098eec1bd5a08cf3a500c7f1ea24e49d50dc83572ab93ab9ddb0d15f479cae8b4945f144543148cca9abdb70dc85e64c52d3289148b9a270bc67c8b2a2b6e33a833cedd6b3c0013663f700d062b2b161c78dce8f36bcbce18571e191a8137e176741404462efc2a7960d5bbe2d62547508719cbf746a1e2668b25d88d3efd882dd6ea23315d5fe3d5ae00401cf062509fd4e29da9de43ef2be47af87d40004f0dfcdd7603a206794f93351e036a6e84e86b50ce36b9f462cbb87e13a5ae6bb859c50ad5b112ca22c132232af2680e9920677375ee7cfcf71f9577f86f4086dc912708e423831373d961a803167c1443515c761feb7052637b3b426085b9212f955dbff4fd9b9e51be6e8a5edee64e03da121a4fa8bae1febc6f244e79a48b395c7f1b8f8ee3f68069a6f0d51312af95fd58931ac08cdc8b07ca6c84fdd53584ab8a04f7c893c08e0bc417146c4115e45fb8645678a7b2a7a703291f6517463eb2a06f5dd2c4fe7475b665eecc429d5ee2c091029cdc4c471447abbc090897d6e2f6e73ec2fb42d8fdcd722cb792060ab7c24e27cf7c138c10bf8bea483f3808641c724a2fda2e2c5a3773ebb8cc93154b4f06395829fc0edb32c8a76c2e551b37e3cbe97b0300cb183af3a866c5555aa17a8da48411d5b354a7009aab0ef857cedeae538db80b6e91540ea5fd3e93b6609cef53a50b0fb68420411974c030ea7715af07ea83ff3a895e5a18842e6c3d1c8764d43818039ff62f267f7b50b581e03330fbe11524192ddddf18397e4608b2dc70f873c8dd5d3e35e4a2a49d16669ee5aa443fe3e3086c573bfadb4a59d9ec4cfdd43f0824689055c8334ecea1198446adf9311e875924651fdfc00bbf4c7a68f0802e95bffd9bb01b47ccd5969a990b6b418ee6a5401c4e565d3f6febe2dd368f13f6488058fd7327d2bb44bcc9178f4f5727f9150201930d1c5b9f4627da209f4a2149225e13ae5c716bbd7b4cd2919d6cf9ac0646c78fabb8e2cd5022522c3194d8beabd065efb679bff047a8e5aa80c0611cee216fbcdb86920a75b89a5a41f257dc203f473302a843e48eef4cccb6c3f8fc5960c167a661c99ff1083b8db529b023f68c91b08efaadfb69449038cab0649cf240b850ebf2f01fd58a281acb3651f7a3167c2ba23de2914cc289ea1fb5d8a7b2448abb97979b0a8bbfde1603a8e6055debf6388462f7373108591bfca5b50a6832424458ffb2356fc8eb54e68dca66804ad6bfefeb617431593627d63ce36b39be81093356f5591446c8ebb2a163a67e44d29f31aebfa49c3a45624a63beab6b2dcea1861a5ae5a380723f66c6aaa78807182112adeebbf397f4dff2e3aaa2f5f6fc537d93dfc60536c6aa50f04d6ee4b9dba1a11b9b7d98d623044084118de16d420df349f81d802cede0a5be3c495b441a7d0c6539c38c46b7b09f0c7b4c28b51b26bd24196fd73c47d10b3e4777b9fe9b96bfe5332de353dcf603f5d9213daf44b8813a2098824f291eed426c30a9dd0e0810f9a4f1e02d986f5adfa911a1787e3254f9977681b8974c899852ba034bf5b0bf08e4a333e8aecc81c09b3fc74ec75158af96aaff2af63d1acfc62fee9f49808404a09453663c80506b6257dff365f11d06af23325b4709eff9fdfac6cc5b0efbea3dcb95d81ff86dab8c3dc1f43b48c1d1cac74fcf4281fbca704b51a088a8796f196330f5b4f97da55e095a78620d4f8abd03babd610c1d192acc1087eb8c0c6e81833632bc760c081bf519f3a32e9670544624fffc470e0cb229c0ffbba0d4b06c1b19828869a9fcd68cb9ff06923d44caf0b47da3de090edeb3bd850b4f780ca801884f4470721e00a160909f4dc1913dee71fc83757ce7898492651388f454c8d975838fa59c8a1301935cd299399d09793b97cfd7e491b68120fb06bab995a1c0be97eaea719acb580c2c7ddf0e74882aa1bb661f4c440805bc6dc48be852d00efae9e2e5fac89b1bf31a5d6c6463875678e2dacaea9a763e05884aa131399c2ec4e2159642bf255c772c30a3e0a69c8bfb0a36bb5d15fc3a4c2c74c6a93baa17cae51d34398ad7d22c60ec3be3ff9be2de58ca28ece157f17a611161c41afeb4d70ecfd5281ee83a41b9ad2880eb8f4144252e0cdf93d77a97555489e447f988ad62514641c105f19ea1c13f82f91ae6e844aa71286af45b76df722f119a70122111e55363c76ab47f12ff966c9061b0e4ebcce62db71db602633db2def6a71","t":1795247015110}
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { randomBytes, createCipheriv, createDecipheriv } from 'node:crypto';
+
+export const repoRoot = fileURLToPath(new URL('../../', import.meta.url));
+export class EvolutionSettings {
+  constructor(
+    directory = path.join(process.env.SIS_DATA_DIR || path.join(repoRoot, 'data'), 'evolution'),
+  ) {
+    this.directory = directory;
+    fs.mkdirSync(directory, { recursive: true });
+    this.file = path.join(directory, 'settings.json');
+    this.keyFile = path.join(directory, 'credentials.key');
+    this.value = {
+      proactive: true,
+      research: false,
+      adaptiveRole: true,
+      maxRepairAttempts: 3,
+      maxToolSteps: 24,
+      maxOutputTokens: 16384,
+      provider: { enabled: false, baseURL: '', model: '' },
+      composio: { userId: '', sessionId: '', toolkits: [] },
+    };
+    try {
+      this.value = { ...this.value, ...JSON.parse(fs.readFileSync(this.file, 'utf8')) };
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+  }
+  key() {
+    try {
+      return fs.readFileSync(this.keyFile);
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+      const key = randomBytes(32);
+      fs.writeFileSync(this.keyFile, key, { flag: 'wx', mode: 0o600 });
+      return key;
+    }
+  }
+  encrypt(text) {
+    if (!text) return '';
+    const iv = randomBytes(12);
+    const cipher = createCipheriv('aes-256-gcm', this.key(), iv);
+    return Buffer.concat([
+      iv,
+      cipher.update(text, 'utf8'),
+      cipher.final(),
+      cipher.getAuthTag(),
+    ]).toString('base64');
+  }
+  decrypt(value) {
+    if (!value) return '';
+    const data = Buffer.from(value, 'base64');
+    const decipher = createDecipheriv('aes-256-gcm', this.key(), data.subarray(0, 12));
+    decipher.setAuthTag(data.subarray(-16));
+    return Buffer.concat([decipher.update(data.subarray(12, -16)), decipher.final()]).toString(
+      'utf8',
+    );
+  }
+  public() {
+    const { secret: providerSecret, ...provider } = this.value.provider;
+    const { secret: composioSecret, ...composio } = this.value.composio;
+    return {
+      ...this.value,
+      provider: { ...provider, hasKey: Boolean(providerSecret) },
+      composio: { ...composio, hasKey: Boolean(composioSecret || process.env.COMPOSIO_API_KEY) },
+    };
+  }
+  update(patch) {
+    const next = structuredClone(this.value);
+    for (const [key, min, max] of [
+      ['maxToolSteps', 4, 64],
+      ['maxOutputTokens', 1024, 65536],
+    ]) {
+      if (patch[key] !== undefined) {
+        if (!Number.isInteger(patch[key]) || patch[key] < min || patch[key] > max)
+          throw new Error(`${key} must be an integer from ${min} to ${max}.`);
+        next[key] = patch[key];
+      }
+    }
+    for (const key of ['proactive', 'research', 'adaptiveRole'])
+      if (patch[key] !== undefined) {
+        if (typeof patch[key] !== 'boolean') throw new Error(`${key} must be boolean.`);
+        next[key] = patch[key];
+      }
+    if (patch.maxRepairAttempts !== undefined) {
+      if (
+        !Number.isInteger(patch.maxRepairAttempts) ||
+        patch.maxRepairAttempts < 1 ||
+        patch.maxRepairAttempts > 5
+      )
+        throw new Error('Repair limit must be 1–5.');
+      next.maxRepairAttempts = patch.maxRepairAttempts;
+    }
+    if (patch.provider) {
+      const p = patch.provider;
+      if (p.profileId !== undefined) {
+        if (
+          p.profileId !== '' &&
+          (typeof p.profileId !== 'string' || !/^[\w-]{1,100}$/.test(p.profileId))
+        )
+          throw new Error('Invalid provider profile ID.');
+        next.provider.profileId = p.profileId;
+      } else if (p.baseURL !== undefined || p.model !== undefined || p.apiKey !== undefined) {
+        delete next.provider.profileId;
+      }
+      if (p.baseURL !== undefined && p.baseURL !== '') {
+        const url = new URL(p.baseURL);
+        if (url.hostname === 'groq.com' || url.hostname.endsWith('.groq.com'))
+          throw new Error('Groq has been removed. Use the configured router or another provider.');
+        if (
+          !['http:', 'https:'].includes(url.protocol) ||
+          url.username ||
+          url.password ||
+          url.search ||
+          url.hash
+        )
+          throw new Error('Use a plain HTTP(S) provider endpoint.');
+        if (
+          url.protocol !== 'https:' &&
+          !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
+        )
+          throw new Error('Remote providers require HTTPS.');
+      }
+      for (const key of ['baseURL', 'model'])
+        if (p[key] !== undefined) {
+          if (typeof p[key] !== 'string' || p[key].length > 500)
+            throw new Error(`Invalid provider ${key}.`);
+          next.provider[key] = p[key].trim();
+        }
+      if (p.enabled !== undefined) {
+        if (typeof p.enabled !== 'boolean') throw new Error('Invalid provider toggle.');
+        next.provider.enabled = p.enabled;
+      }
+      if (p.apiKey !== undefined) {
+        if (typeof p.apiKey !== 'string' || p.apiKey.length > 4096)
+          throw new Error('Invalid API key.');
+        next.provider.secret = this.encrypt(p.apiKey);
+      }
+      if (
+        next.provider.enabled &&
+        (!next.provider.baseURL || !next.provider.model || !next.provider.secret)
+      )
+        throw new Error('An enabled provider needs endpoint, model, and key.');
+    }
+    if (patch.composio) {
+      const c = patch.composio;
+      for (const key of ['userId', 'sessionId'])
+        if (c[key] !== undefined) {
+          if (typeof c[key] !== 'string' || c[key].length > 180 || /[^\w@.:-]/.test(c[key]))
+            throw new Error(`Invalid Composio ${key}.`);
+          next.composio[key] = c[key];
+        }
+      if (c.toolkits !== undefined) {
+        if (
+          !Array.isArray(c.toolkits) ||
+          c.toolkits.length > 30 ||
+          c.toolkits.some((t) => typeof t !== 'string' || !/^[a-z0-9_]+$/.test(t))
+        )
+          throw new Error('Use up to 30 toolkit slugs.');
+        next.composio.toolkits = c.toolkits;
+      }
+      if (c.apiKey !== undefined) {
+        if (typeof c.apiKey !== 'string' || c.apiKey.length > 4096)
+          throw new Error('Invalid Composio key.');
+        next.composio.secret = this.encrypt(c.apiKey);
+      }
+    }
+    const tmpFile = `${this.file}.${process.pid}.${randomBytes(4).toString('hex')}.tmp`;
+    fs.writeFileSync(tmpFile, JSON.stringify(next, null, 2), { mode: 0o600 });
+    try {
+      fs.renameSync(tmpFile, this.file);
+    } catch (err) {
+      if (err?.code === 'EPERM' || err?.code === 'EBUSY') {
+        fs.copyFileSync(tmpFile, this.file);
+        try {
+          fs.unlinkSync(tmpFile);
+        } catch {}
+      } else {
+        try {
+          fs.unlinkSync(tmpFile);
+        } catch {}
+        throw err;
+      }
+    }
+    this.value = next;
+    return this.public();
+  }
+  provider() {
+    return this.value.provider.enabled
+      ? { ...this.value.provider, apiKey: this.decrypt(this.value.provider.secret) }
+      : null;
+  }
+  composioKey() {
+    return this.decrypt(this.value.composio.secret) || process.env.COMPOSIO_API_KEY || '';
+  }
+}
+export const evolutionSettings = new EvolutionSettings();

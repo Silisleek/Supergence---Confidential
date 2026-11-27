@@ -1,1 +1,99 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"c75439efad968e7cc5f52b41","tag":"c7874075b4482bc1bfcaaba39d746ab8","data":"aa2119462b6db2b481a0ce7fb51da875bfcdc818e833067b82feebd3388e323b4338bf6e50d294aa0acf6bc000ea32e59aff75cfdb4345a861b6e003a9bcc9803a33d806d7acb39397773ae668a72f68b8455108d94b50979cb26887f09a35f35cb94fe1faa2133ab7680fb9beda33e588d7a1231bec5938b2cb24c2a76d5be50ba0afbff863a1331ee40d9904699cc7e436cf05c3f402ffa46cde535e73a936ee6c3418af087b212a855f3f3101ca8ee6b952b5ea66657a5c709cce376added3696bfe97fd9f86be17bd24ee7bb32589a7a9a9ba1deb95b2ab97d54cde0d4338568bcf2c9562b826abd85430712e516ca87c1cda7fa1a33c95d37565349b143912793103748ed656500b325e614225b7cbe99100b1eea6266bed6aeac217117ce36e9a1408213326b36f9b1cc619543acba96edab3abc0b356e54b6d84e1098eced87a4a0eddb1b8754f2d2a5b7111fd4827dc807938e5abe6523ada036d307b54d14d474732fd665a1464164268430e2be5ca03e05fcf5f89aa07478de9df0027d54dfe6df20ae9fd58954e0d6c16efaaa6bbf85a20a32869280d878bfafa15e0a5d1d50ccbab8249cd8fa0eed7a2032c6bc25467ac195c5e1959bac0f79730f40e6b3a0edfa4d1acf68c1860405debed2a22cbde7761a298c6fb768a0977a9443e6ecfc8ce91fcb00d32ddd55a1414d1b476f8d0079be43821ec90ad2f811c94b0917df13e1830ed534889d76498fcef795ab4019dfa92565cdfa226fc5bee3ce3cb6b494ee5926b59c5ea76863e2091e2c7ade8f217de23a47a715c6d18ad82888e0e66917cb27c29aea8f916c0c904ec6a9b9b598aa5ca7469fd74f810b0707258ea0689ee04563297081aa5d65c5768b13af28a0072140db93053a00e09eeeff4e34ec173471bc65af7bff63c67c8d0d786e7d03f45d19d56e8f882283bf83f95c3357a73781ae08f3ca83c92fe41dbb44d376b05e7ca1bb01f021b6c1b10758dbe493e99512b5e289e228fdcb470611cbc4dbba0b489ee74ae30729751f12eaf64a2d506340b80ea20978815ef117d572b14e2601d616a55ee54eae888ac44fa8ee344f4193afae3d9e1209d2ff9f3a117cd2bba29b39a93485b3c9a90cbd012d8b4190fc7feff959ae7fb899a99db26a0e3e3faf514c2367db218f90eedbdaf52956b4249ffb6a07c159bb6493dca3b31cb0ca3e334635397d27f57806e48eecf4597ad2df62abe789dd468f71576240b29a331d35a75edeeb07232bbf17c75ff391f400f24948cf3a0eb11e0449bda8f7c638fb9c11373a2a4b86dc867ac7cad86db9e15a478b53b410542d0a2c28c70942b34720769fc69508c5d71db637800c770a8610d8fb329816585d4d20d4a2aa2842e4b87e2f6efc97505e23a1080c19b41e800a952ea65e84288ddfad951960acdb8c965820c5fb3b210f1969df2a5952276dca5581a82325cf393fbd9daa6263cd817f5fa3791084ed0627dd4f3c4c841557cdfc3e0c6135ce767c2199ae362faa8e980e94ea2b87c212597791c7f47a9ec0d27e6b74e219cd6dfc3ff17989e2bc9bf3c681a9bc82b8d1bea945571a97b74bf6a24d752d9c034892d55ebf37469acc9d36a72ac325117386f23fe7ef4f85c6b3c1240130efa367411d561e7329cf9d82f5a2799e32854c3567691e990325fec6943d8b47f02ad980224c8bc919f9af9bdb4fc6f6753615c6d8cf57be47f635d284fa52528d36316203274cdabe0b5e187d933f77cb8b5c397dc0d4b69c7eddc31dc3b5d5b9a2ed93970bebecd0f865db5d533672e103df83c025759a29e280a58997f149de51d342290a78e87e066ca6845492d4ba123c7c368b299bd25b5134376a75a3e0f8b36075d4cce62e61783a71df9c1c1bf8ba1848edfd9ee187c1076301ec999f36ca2ee33f831563b185a6c0dc76ec97ad0e824c539f75a96aecb10bbe8009566b1714e9720e4c237c0a4c2e3b229f93009d5918b4c33b37c8b67357fea7005b6627a0f79b9ee6df7aeaf06303f0b3d7627f3f9f07d7036b54f44d0ccb21b84d6ed41606510f49d2fbc1da3ba89cbf27b8a63ed77275929ecc81dfe733ae9e5476d756c7d3228449e5ca31abc926da0f2265f98f4d981f223b329990d21de9d5e8f3b045fee345c4321ce439a0d0ea9022e1cee9b7888e96e76708118f1f9167fa405912154ba33a9b21f8a7b84b0dbd3fd581ec7ad6857d6ad07f6918881bf1142af0fe8ec9e21f8f0d7b874cda2141d1e53c82b45e1d719ccf9cc1758bb3b726b52489e225d878f1265b05543cc8ed54a18642be3136e4e9197603c4420edf79d5b26f619fb86b0efb04e66768b268e1aea4caa65b2ab3ed144dcc170280429aee011dbd9dfb031cf8839f450d0012df73e1511b420ad03c01794eb9df61545dda3d00c2f29841de2e9abcdc40f6ec8a66adf54dbc5c96aa21918230572552af486563928b06609af384ff2748cbdccc7879c13a4d1ea3ca89365ba6f53c11843e49ee0881aacba14634a7fe921a2ac9bbaf1b0066ee60abe8da94179bb46e18227c8b1277a37e9172de372dc29a5acb106beeb51d0da1955e7a1e0734432e8fb35962359aa5cd91106439952d444489ceffe6a62d752465e940294171bc4c2c8c685fce93b8e2a1f50db1e559a1510094891b49e79b544572df44388c8609dc782337d5f08bf61739a64124f71ea5b5ecd43cf0b7ed423055f0acc891ba6dba2a523b0afe629f47713912df501304ee99143d6bd674e744d273d362422cf892720c5da2aa0592d986f448bb76228c220892cd20ee306805d7d8f4ad9a9f4d426aaeb0536174019c9105539793d66518759214151e772c1f3009c5a129a55be3994dc0f6e33361fb88a3df69cb06d70777aae20448bfd38eb88015aae78c7f17ceeea27523964f23972aabe5257c166a3e4af228a89fd0800460e0e19ee25940093180a5078de07edc08017090e8e0069bf043543b1bde61e0709497647f86e014b3cb93441f0b3c73578592620d35af7bd535e6f13dd23e3a86fa82f2babe0f44cfe68d10d320ecbdd3909c95c7614016745bdfe39a58e758822370585711b49905bbd52db65f8054a4836deaafe4606b3927081fae2b6613ff053710589ab89a461c0f80e25f819fb81a0afb239f7b57a9bfc8821c2b6d1bbc51508c87ec39975cd6fd7c62704bc71ae34ed539b4f9f03b9d1490e828b345e02fc1116a2ef3c1276039aa2dcf7495580bc05c4491e183f9cedf1e76171a23f4221f1c293d04761d79394caf63d7d7c87f6d9ed0b22426da989c093792604cb2284d5d1e1c3c1612e9e93702768f487f7af7495cb5b3a2791c8f629fad05cd5298dd870df7fe21251f4bedfd1b5437972b92f9ffb88167a9170c8c0dc629dbfff607f98fb8e0d3fecee7d744a211d47b92735a3e8c0afbbdf2f6baaa4c35761ef52d64e86f32ed13bf50363c1cf70d4447a54ff270b72900d690694b451a377e1b0446cfd0aa1e558cf888a7f141f6e553ab075a82e97f259afaf2c5c69703834fe49e96a1f4499f2ff7456e1d1925dcd12511c03cee81f377674b837bdaca8863d84e01a14ac64c6ab6ac78feeb391ee6380723de8437881a8b56b3958f5ce2b06f60a0c2b6a44877b258137d9246c9554974c694753f2ad1f41941344117b71c6b7b2cf982ea467db2c201cb86ef357c6eeac311fba79717c6a00f32ca4b4012754b6cd3d8c68f06a8dfd0a42726a7b3b9141a65cd7b65784ac11d49cad737d179445e4f62d0b2382dcc0b304f555586cd557722549fda9dc5e2f1f3c75a37d1882933f1db2da500afc98f7ca7505dcc8ce73bf38cdfc186424b805c4d312d6c2320e37e577391cbd358270ec67d3de4af7f39fba1bac7225af37c396379eb8882d39306a2bef53203b5866c1dca00c79eddc89aee7116497db16c307e6eaf1d8e060782b5f6e9eb4433389d7dc64b66cd833e720e81958eb626b7c851d7ee66e28815e4b934b560c1311827f5639587e53b09cbaa1cbca52cc0aed70f287e5c0ca52c491c5cb95b7814c27211c882296055d5f303860fb378aa1e445d5963d881793fe47b41478f4351afeea6885b58822b590824d26141a38a4650f2d6afe55f34060d36719a13b84b5f34102908bc4a5ec8b1fb9a5ef7f4b7e1eb335f5d7d2051fcd9de88fb5a3e63d6417070131139e12697a8f172a5e49a60b3e6e0fd7c3028284ae91dc8e78f29b71a4cb93bbea09950f055a78d09349b43a6104f97756f8012281a760e5b6fa29aeb33fe39d7972db248a2fe45408aaffd6227f55ad6760686c7ad887521c27109a4086bcd659b17305a8537eb7549a7386cd3e33bf88124f30b59153c6a9cbf02c37f2de51696ba3548d85cc453472131d90f64942f4e39c2d49643afb0c169229f62f5637909a35bb493ffa2f21899836b1cdc62e1ceca05e2eea86367542f34fa93156f6e8438036d6af322c1b394bf202a4d14b8661474f4ae913fa093b38ff8724698b40ae513d7bf7370097a278084a3ce28fa87256b5a9916fc39e7e65f39e4515466fd18f6ba5e034d0162e638fd9112c8f880e95a192cee94980c8083041b5696d7fe2a3273e0ed006cfb4c15395c71b05a397cd191a70b4107cc45b343381af08afae1e3c75db735139b79fbeebfb1f9d1d248cef7a1821057da8fee1ef94208a209974fda775cc6f005af2c44fcf92d1435c823903b2277fc6686f08d6cd4837e98adffea3b02c19892b2b1e5b670f1de9524fe9c0e734e264e20e7cb3c94576acd663494b49fe9b3e8cd9e6d550e71d72a7c8ac40fc96455616b7eb38864e21fda2747b2ae6e548b817870025e3dd9472a60aa23a253e108cd54590f060db28b2fc47c10fab03cb60a42611129dcb46e424e058dd1bb338bb079429db9fb5b9f8e9d7e2bfb32771f2f021f57ddce59676cac2bc23ed9c3aad1c0f01533592392676f68492033454c3830f5e5f735481530669db49ca915297bdb4618f0e666cff1d810012b3b427eb38e2be9b88e0bc0fbf79f9a19be63bf8d58847ef1f906eb6c3e569441e05241f1939790017e315e02bbd250d5c35a7688a5ef9c269f2adc45836beb3f1c938a8c5643ed97e8e6810d8769d8a6f802f96dddf29ad6fdda1e4f83a3c8dc4f0cae4b6432e3b5ef0e9af4d8abacb92eb3580fd9a58f3ea7c397a776ea53c328997af64c2ad77479655a21c8880e8abe1c5c958ed436bea45991bd32ae37","t":1795243961291}
+// SIS 1.0 — Domain Specialization & Multi-System Tools
+// Enables Supergence to spawn, switch, inspect, and train specialized SIS domains
+// (e.g., Robotics, Silicon/VLSI Chip Design, Frontier Systems Engineering).
+
+import systemManager from '../systems/manager.js';
+
+export const domainSystemTools = {
+  create_domain_system: {
+    name: 'create_domain_system',
+    description:
+      'Create a completely fresh, isolated SIS domain system specialized in a new frontier field (e.g., "Robotics & Kinematics", "VLSI Chip Design", "RISC-V Microarchitecture"). Provisions isolated workspace, episodic memory, and knowledge graph.',
+    parameters: {
+      name: {
+        type: 'string',
+        description: 'Name of the specialized system (e.g. "SIS-Silicon", "SIS-Robotics").',
+      },
+      field: {
+        type: 'string',
+        description:
+          'Domain or field of specialization (e.g. "Robotics & Control Systems", "Silicon EDA & Chip Design").',
+      },
+      trainingObjective: {
+        type: 'string',
+        description: 'Core objective or capabilities the system is aiming to master.',
+      },
+      description: {
+        type: 'string',
+        description: 'Detailed description of the domain focus.',
+      },
+    },
+    required: ['name', 'field'],
+    execute: (args) => systemManager.createSystem(args || {}),
+  },
+
+  switch_domain_system: {
+    name: 'switch_domain_system',
+    description:
+      'Switch the active Superintelligence focus to an existing specialized domain system (e.g., from General MK-10 to SIS-Silicon). Dynamically retargets workspace, short-term memory, knowledge graph, and learning pipelines.',
+    parameters: {
+      systemId: {
+        type: 'string',
+        description: 'Unique ID of the SIS system to switch to.',
+      },
+    },
+    required: ['systemId'],
+    execute: ({ systemId }) => systemManager.switchSystem(systemId),
+  },
+
+  list_domain_systems: {
+    name: 'list_domain_systems',
+    description:
+      'List all initialized specialized domain systems in Supergence, their active training levels, field objectives, and disk paths.',
+    parameters: {},
+    execute: () => ({
+      active: systemManager.getActiveSystem(),
+      systems: systemManager.listSystems(),
+    }),
+  },
+
+  train_domain_system: {
+    name: 'train_domain_system',
+    description:
+      'Execute an empirical training curriculum and self-improvement cycle on an SIS domain system (e.g. injecting kinematics curriculum or Verilog design guidelines, advancing training level).',
+    parameters: {
+      systemId: {
+        type: 'string',
+        description: 'The ID of the SIS system to train.',
+      },
+      topic: {
+        type: 'string',
+        description:
+          'Specific subject or task within the domain (e.g. "URDF Kinematics", "RISC-V ALU Design", "State Space Controllers").',
+      },
+      curriculum: {
+        type: 'string',
+        description: 'Knowledge, principles, formulas, invariants, or code patterns to inject.',
+      },
+      instructions: {
+        type: 'string',
+        description: 'Guidelines on how the system should apply this learning.',
+      },
+      triggerCycle: {
+        type: 'boolean',
+        description:
+          'Whether to trigger an autonomous empirical learning cycle immediately (default false).',
+      },
+    },
+    required: ['systemId', 'topic'],
+    execute: ({ systemId, ...args }) => systemManager.trainSystem(systemId, args),
+  },
+
+  get_active_domain_system: {
+    name: 'get_active_domain_system',
+    description:
+      'Get the currently active domain system, its current training level, field, and paths.',
+    parameters: {},
+    execute: () => systemManager.getActiveSystem(),
+  },
+};

@@ -1,1 +1,134 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"ea4dee6fcdd3497c371656e8","tag":"a46f60fac60c4a35881060bee8949ccb","data":"704b3dba7bed051fdcaf6e3892980e399909a0c7662d39ba5fb150c682ac8c1045cf72e7404a6878125d0064c5d794b479e2f60a4a75ba68c8366b447cee631bd769142c73edc29967db759468561e20703eee2de55286f8b8a5e23e400c67d55a734e68f87959f31916e0d4ffa56758b6c7ddeca1351d4792be8d266c5242d24a78f0232174ae98881be63fc4f9c8adab036a7455fccce79d8e3090cdf8d8e00283b280e2b6f6928511fdc3a7226f0a3623239a62fa5e57253a9f46cf080fcec32a6846e66eeea8599a9cd6b227f7553e3a6c1ccea02ade4f99dc091c95128b1c8feb50c10def8d1712a76bc7cf4f3f0e8bd41c831454123aaa9c7418f8d40bdf4a8fce85fee25570b0871a7e5216017833cb4bc90c2f0c29f007a27f260a960627eedc1983f49554a89ff7c34d0ddd99e8ebca3c2d7f4bc2d3ed41e285299b8167ce65edc73f6b635b383dffe4b7381d8867192fa163332ee7152f082f68757569085f784c95b0c4de71a92240132610ef01f5509f824d803ac5b23e1571b78ce390a65a36be5715c2764face82fbca69d53ee98534f0e9b3a40f4bd3b5c743759a526824d084153c0a24c4cb823527acb4a6ea13ac2e0b3ed1a07fb50b814ee0d72655a7cf7b536fbb6866ec8034302912a4004f0487907d05b31851d758adc47028b64f20bb5aa994bf9b90682b01c8414050a92ec059f049f60d40013926d3761b52606f5731983f1bee8c526e31610ddd3f843d8a5f90a7a795de4fcbbe9778b6c83eae6b26d1e62d44bd28fba9503c7ef086b3595bb71ecb068b8a51dbd6484726d63df7771015e22598a836bc48ecdde109b1c0e7add67a0399fe9578f3162ef724a12f34c7996bfe06412813e6f56a2c4298d22abedae8ffa2df11230ce18245436b3887cbc7e3d3125763469a73154155a06841cb80bafc47108f7b38a7af8a8c917e0157a2e34a12afa5b89cb814661d5ef43aabe558f1ea1c821ed53f13c6408f692063ba04e30a145060a18ca3d959ba6b3202f1dc7d792a8193294499252d3f0fac54270938375e0ae87aab954b28e153078072d9d2c3888b566ebef6c3fa7bf51abfc830499d0b966fae54952352266473a0d4a0b6c56bb5b0993127376c5971324823d063ba878b248e90a18e45f2b4f4084db742d9e06298e0749cb271b0bd90eba54755439f87b3da9ed2c659c269b9168410c9e2c5860e8c548dfefdaca194dd0ff040c6dad145414f1407b5473fb00f58cb609834f616031801ee1efd03914b016c82ddc90714fcb5c7863e546eac3eff57de341cf7284b76f370a4b42f04bd064e072509e9ae8e0f2fc3211b5ec94aff49da434a5bc0b804b103dcf8455cbde1a131a998d36c43d0aa77515bf922a6395c9d891f30ee1a9930dce1985e243d42ce2e9b9f13433dd38826bab3ce5f929fe0b7e0843350d66276537398c94d9d8ebdb3b860e3927a7b8505a231ff2ab8875eb0e0ff6ff0fcbaf4a7efb960cd9ad314faa6556ff598bdc880db7179afb8a90c4d55439de63affffae7c793c27f88c7ce18a4621da6bd07ba09fa8819da4617d295f40b418c768688b42e15d0c92888a6326000c7b00e776798e41a3d6e17695183ec466b75909c8cab28abf54cbb0c6da9abfe00e0c7238de82dde5aea325e9bd5bc5caa3d36541622d869fdf1cb2e30c1965f772bff3ca53475405b777d3d4b27294a3d917872fd5f9884f54befb2388735337e0d46a6d1d32e13e87dea44b1ce4cf09b0a7683234391e45fd4a63255c184b4d4210b0fb3948fd860a5ff2d49734263e2c300e8603fac311a9d9f7c5546f6fd50c96d6480605063fe7ef8751005c25bb522f937f30a4452dc6c899fe5bb9f12256cf68184ef3752343d45a90424e3bc02c95c02c58adff4fb05aaaf7dd8fc44dc392aec867044a74c00ebe486fb875b16aebf850edb3bd6ac76a6f6a750249ca094b9d6d4d9740c6e2b42b796d1b125cce66168d36dc523a2064e7e61759e7b5c8f02e8050c768d27fb2128aba61efd53a69f5cfe5b3e861a0493848a0918de81da8a71bad6b85b7f2d3bfd305a52522c7e6ac7c2ec6d5654443c70b54ec73198196f38dd0b74e4a463ea61e0cbf89780bb3b081c86b3f5107af6a9d4a67a1d1fab4c7ee099f2415834494e7538a73087c3dd6bb2acc45320f22cc6d6a11fc8b5f2c132784dd42b985e315248c7767e58fececd428e9ef0aec124fd207b87c5497481eb717a5905a2e46a7a1d8982cee8dffaf43e2ea3bd4f3cf0520406a749fe60215c105cc8494ddc4f62dbf565df7252188d12d2d1774700d87d233803b4cdfe3e95ea4c6df9ddbbf10e7bf73980d70e593ac44f92e8e51b50998a42da287aa3728b505c6ea4a269ebd3ce52a57fe7ead557a036f23a0727256d8b447dcc996d517b1967c32d2b8f8e97a376126fceb268933e8c77dd262bfafc21a683c19f54a4ca595379a992173ce159cede7ae329709af1a5497622af404ba40ef2a540036b7a630248f15fd0fbafbc08e6f381aa7c49b4ee150df7e7eacf7b0470f8bc8509fe90c3c235e1acbe67171730c9c3f11748d1b1abdb445a2fcac640be0ab29b45c3a2006de81f4eca0417f19aad19dbfd0ae86f50ab7d67876fd2c638fec168afe149d0e931d5aefaebc6010e8699aeccae158e309ed33b4d6d2942a8bb1d90b2a4370ce3d2b313049f1bf7532c912ac36ff410351c84cb013960479a721c278b6baf5e19790a5442aad9639963a9217ff7f080bc8d74676211ce7f38f4e8ab89176c793889d76459a93ab0154906e9b40e9805b86a0681c69af7e5193dd718d838182e155355092a2d2cefd3cc62c30ad1f96cc422c15d3fac28a34bd17ab8a927c9ae15a9ee8a95ae31eac08bf25f434379491d87c280ba46d4dba84b1a9e291f5d52399bd25238c2a325aa4eb032b4d4bfc7799962e07df86bc357e65c0490c9988ff17224a541c4fa0e830aefc9f20ef363d6a2caec4bc1ebdbd09f593bc71c26c2f13518effed6dd2594b818831abe27e3a694ae6f92eb96b87d800a42c9b4c954072e0f39560b6c1cf9107ff34a5e90dd8e31994f27d338de1458568a4ceaffe36b61fe991fbb884f80d183cf41759b4e34f34bc13fd04d44a8c958e530e93b1cee85d7ba736b074c620544cca989bf20bad84174b8b43f98ca6236e805d40f6b131cb55756e0fe04e06f08a9c15377f5c54fd0cbc9e7e4d19456539354c242ea2d3cc90b36e7c49bd710154433095ca63f7fdf340e645bfbdc2c1ba761da40c9ac2db6af3f9c85a2cdc19b0252491c0da71686f6d2e0ead058578ea3b75aeffc2af18ae9df568361c0240408ebb6ecf6b228d1f01b4f120353272c432d5c80f9797dcd81810e39e8e6044e74bb033fd1ee10b4fc50418bc785c1535e88d476291e044f75b9ee24bc984c77c9be4fc80f6d25d75d7cb3592aa3c4d04a3bf01173fbd5679e63b2004b0ad1403b24b522f73f2e8f9c1a4421aa244261d5bc6e9ccc641a6264cae2af40dc311b1f0b83688219e39916eb17fc59de70c580953e8af431479629f3fe1ed03dffeb92e08f9c83c8d2436712dfe867d8c6efa8847dfe4660e4d1011fe1c48a2c0faa9233ef6c38cd010058edcb5ead0ccad25d29261986af321940fed730af11b961decb01e7bd5158c806743a279f553cbe82d91d9004e04f36385bdf642b2f0eecd01bf327371bfd20d914a6efb75b08f47050742ba50883f46609031810444c098a1d15fbbf89944f613277a87e7438a191cc16834ea649c53b30d1e3ad56fed7f98b6f2039e45024459b9dc3698dbafd79fb1d6b02abe457819f8041be420868a28e92567fe53018fef569f193dfba6f4713909cfb9cd00dd8289bc813dde0d5e6c769a94488f225f33f942ed0cf3ea65129cd235fe835d307cc5596b47dc1c1d598dcc5fefa55dd8f043bf6880241e4614332655b686efcca3a40f75b28f19cf3e7fc21dc3e1114751edf3570f3a5dcc796666e9152a816cb9b1d40d95ac6e39ce9857a04cff9f5b73e122dea2da4dfd4d7011f47b9ff65804677fa926c945c9051304a99fecb55dfe188285f288fc623ad4f7ef12795bf1d6f6d463a8636147d18e61c1f693afce956f62ee98887ce076e90d2bcfb1503e2f89dd9492b11250300b2425969e93e43399b65c65e670f867ad7ae641458f9186dda1d1ac291b58ca906d31029e97f8532ffd9200c7ce1e4187fb67edff8e3cac70e2fa044c41a12b865bcc21c1fa85a82f3f09ef1e9e4d03c612d071cf025c08ca07b4f8ef21b3f208f922304bfff25088ba2c1614d38fc649d905a210d8ef5588bb365fc5fd0a4209947a567ffa0f444b5425818c315fc72982b63f7bb7e59a4cbe73a146c7f99509d1f70e5f889a1317e65d8579dee6b4c86e2efe13368aae90f62bdbf18e98d73707e3adedf8a865bb9a973883606c9501a9ae8daa1e6a884c55bc1878f552028a1cf772bb10997489922823491f84cfbb21f76896634e1bee17e1ffd15eb0f51030a90518d7ed07d47afbb2d0398c1d3a6d658983c888eadea27c4de58ebb35075aaeede02903766be61dd56e7ecd8140f08b4b415c0ef03cccc610d51564f79f4ce495e912a9746419d4ac422a668a40f39df5a99697328b2f1cd8f5a159d39f4612aa9cd0038d01b27b04d2726a8341cfcd757f17f14984d07ec07bd7d214f9c7ebd51167627bee58db73b27a73e0d60668e767a938cc9396960c2cdeb6ccc9599a303ce5bb03f33327fac4c39a5a2168683573a9c321b0aaee6aade88725e8d51898fe843ddcf3d9eca2cd6dd5d0665950d2ce2ef978e5d23e8db7cae949f6457663c9b3b1224cf655717c8425a14db1cbd96d6b94e416453bbd9c797d2aca80a96e22d979172955c6e4b5326b0fee16341967928d6d28d3b719f5c8edcb06c3085e1682ad0ff1d3641e606a6706d0be98c40a0c67762c0212e300e5cc3b371502506ea0fe8b7620af4e3c21314906bad9993cc5bbc2d821c1b44f71dc0a9e038dae618d6ba737f4352334917ce46def9cb59698a4d47167bcff89c6a381140f834ff4dd54f434c1f65c6fb2a47f85b3a615a45077456dc5c503401f44b7db13546c64b6a9b381b85c494a4bb869acd494a41bfad6fb4e91b108fd6340533b185a644016c9b8305a036a224b2cbbcb58fc49f3b1acefe6e045f5a2d2e6de33294e0ad35cf1a6035a1f189e0cfcbc4b6a9ae770d2e609eb6a65ef4c6da28fd1bb99887bbcf392eeb0fb02739989feb3d6dd1312377a268a3cea14feef0dbeb01e2324fb6d64dfa70434803a3ab329edbce23942e4548e4b2267215f68ffb3d6aff5dda4279a988c233e43e2ffeb6f55a12e94fcb024d5b842e3093bcd6e3eb5be4db5978c48e23ab73a6775ddb581f861581038f23e772dd2ef32fda6f622b808a79b0e1edc34a5133f8d23bcc669c8d64bf4226675dfb36fe7465c9cd0589df6d304b97afe38a689af5e7156c054f4f311cf0c100d87288fb5daabe18697f8f5dd1a99c4be6dc0aa00923fd9318c8c1c5a7a98813ec42f8a9d9a5e0839f1558516a25a3ae245993d00f2c56c485271f5fdfe5c9574a82ea58486f39e89418f9839b6b5ba3891f06b7c1df621d65af9899fdf653c143c9a76a2e49ce1d54d416670b8267e2d8eb2a8f00724149219b1c1b2f6e4cd4ff06a8885aaae8a3ff472d5f9a92f77beacfafebf5c1878e9aefb6dfa223b23ae4a10d36fe521e8e42a27378f1215d639e77c8d5e2e6a8376a7de56f990e53a713ba53a7d6bdcf864c231f33930f0c17af2844506d61ee0e082f017259c2352db554669b378f71f0fb11f6efcf3b4deacd67511cfc4dcbdbbb3d52bd1b1df870c73422cba1a474280293092c672faac7ff8661b47fe76b05dfcbac2fcb0e922da0d61487e5f4756a003071b41418cb6d1ece8b52d76ae96e25311d3920daabfd285071e80df15f60029c8de792c693646fad90eef836ce4beaf8d39e5cfb3b19cb0f73605abccf9e2b68d78a41d84527a87d6120f4ab740e948907a71f853481811f4b01cfbd283c565d22a3a8c9eb0cb2216db3339243127d0fef048fc110c32137d6025331ff6eef57708353b57e81b0239ee0c5f29ff1423a283a7d52b1cfba53a54be4331bf2a3e066535819365295af665df92409d6d45897bda9681adc55a7da69817897d43520ba1540462d06b1f90a9dc4ab9bccbf113565161608ee8e54af98ef58edf2c7453e7ff560aed55647ef4274b4fdcdbdacd0cc2713f8f035130fdca2819c8391b27520bd7596cb7631fa21cbd44fa010251445f87b113e84c7316cc47c4a778864fdf1d4c4e3aff67b3f543ed1045561c72fe9fd38f511d41c078a26fa0a5ab8eca8b554a99ea18aa121c70c80383d5209bbfc191752b13e303c8de6ab7a9f6ee6850391829fa4746446494864a85abe2ffb57f3484a0cbaae1b3126a5c7d67928582f0b49a92ed65bf5f3d9afd7c497518c2f9f7bf6b89c035f30a952c7d5496809e7c46855479ea5039811ac60c567b9d5bac15fe9d8a685a330053ec8c3a92abbee24ebc08698b57e52a7d7b57c6f535ac5fde5ac8fb59966bf7b665f205e612daefd5c2b6638a7a77ddfa0d79a5cde94a23cd51e0e799217ba0c270310498d94e1d92ccb5b65a4e4b07f915f8bb9938a4fb2ea2a06812bca398378e01e5cd06f1ae5d4a81ae85f55635816ee224ffe266c7b93d5b55ab16b4d63fde13451089a090e67d84efdcefce90bbe83660dbb527353a7735972e14a3b5cfdae6511b225f309b0b1e4020577182256d220aa8a33aa874fcf067d8d0c554baa9e19f39d70e5219e66631f97cc2d351c975951956078946b95c68959d5a0095db929ba3994e40c3b621d4cb44228c7403633eca8cf83e8be5f60505a475a78436ea027d6036526d45ea4267b31edcf20a5f4838799b25483f802220845b13ba2188eb19081a2be7fb1453c3182e8","t":1795243961313}
+// SIS 1.0 — Deterministic Reward Verifier
+// Implements the 4-tier Verifier Ladder specification from the Elite Coding Blueprint (§2.5).
+// GATES are multiplicative and non-negotiable (failing gate returns 0).
+// REWARDS are additive, bounded, and weighted toward what is hard to fake.
+
+export class RewardVerifier {
+  /**
+   * Evaluate code execution deterministically using exit codes, parsed tests, linters, types, and latency.
+   *
+   * @param {Object} params
+   * @param {number} [params.exitCode=0] - Process exit code (0 is success)
+   * @param {Object} [params.testSummary] - Simple test summary { total, passed, failed }
+   * @param {Object} [params.parsedTests] - Comprehensive test report { total, passed, failed, failToPassTotal, failToPassPassed, passToPassTotal, passToPassPassed }
+   * @param {number} [params.typeErrors=0] - Number of type errors (tsc --noEmit)
+   * @param {number} [params.lintErrors=0] - Number of lint errors
+   * @param {number} [params.linterErrors=0] - Alias for lintErrors
+   * @param {number} [params.mutationScore=1.0] - Ratio of mutants killed (0.0 to 1.0)
+   * @param {number} [params.durationMs=0] - Execution wall clock duration in milliseconds
+   * @param {number} [params.baselineMs=0] - Baseline execution duration for performance regression checking
+   * @param {number} [params.diffLines=0] - Lines changed in patch
+   * @param {boolean} [params.touchedTestFiles=false] - True if source patch modified test files
+   * @param {number} [params.memoryBytes=0] - Peak memory delta in bytes
+   * @returns {{ reward: number, status: string, scoreBreakdown: Object }}
+   */
+  static evaluate({
+    exitCode = 0,
+    testSummary = null,
+    parsedTests = null,
+    typeErrors = 0,
+    lintErrors = 0,
+    linterErrors = 0,
+    mutationScore = 1.0,
+    durationMs = 0,
+    baselineMs = 0,
+    diffLines = 0,
+    touchedTestFiles = false,
+    memoryBytes = 0,
+  } = {}) {
+    // Tier 1 Gate: Execution & Syntax Failure
+    if (exitCode !== 0) {
+      return { reward: 0.0, status: 'FAILED_EXECUTION', scoreBreakdown: { exitCode, durationMs } };
+    }
+
+    // Tier 2 Gate: Type Errors
+    if (typeErrors > 0) {
+      return { reward: 0.0, status: 'TYPE_ERRORS', scoreBreakdown: { typeErrors, durationMs } };
+    }
+
+    // Tier 3 Gate: Linter Errors
+    const totalLint = lintErrors || linterErrors || 0;
+    if (totalLint > 0) {
+      return {
+        reward: 0.0,
+        status: 'LINT_ERRORS',
+        scoreBreakdown: { lintErrors: totalLint, durationMs },
+      };
+    }
+
+    // Anti-Reward-Hacking Gate: Modifying test tree in source change
+    if (touchedTestFiles) {
+      return { reward: 0.0, status: 'TEST_TREE_MODIFIED', scoreBreakdown: { touchedTestFiles } };
+    }
+
+    // Adapt parsedTests or testSummary
+    const pt =
+      parsedTests ||
+      (testSummary
+        ? {
+            total: testSummary.total || 0,
+            passed: testSummary.passed || 0,
+            failed: testSummary.failed || 0,
+            failToPassTotal: testSummary.total || 0,
+            failToPassPassed: testSummary.passed || 0,
+            passToPassTotal: 1,
+            passToPassPassed: testSummary.failed === 0 && testSummary.passed > 0 ? 1 : 0,
+          }
+        : null);
+
+    // Hard Gate: A candidate that ran 0 tests scores ZERO, never unverified success
+    if (!pt || pt.total === 0) {
+      return { reward: 0.0, status: 'NO_TESTS_RUN', scoreBreakdown: { total: 0 } };
+    }
+
+    const f2p = pt.failToPassTotal > 0 ? pt.failToPassPassed / pt.failToPassTotal : 1.0;
+    const p2p = pt.passToPassTotal > 0 ? pt.passToPassPassed / pt.passToPassTotal : 1.0;
+
+    // Hard Gate: Incomplete bug resolution
+    if (f2p < 1.0) {
+      return {
+        reward: 0.0,
+        status: 'FAIL_TO_PASS_INCOMPLETE',
+        scoreBreakdown: { f2p, passed: pt.passed, total: pt.total },
+      };
+    }
+
+    // Hard Gate: Regression in existing tests
+    if (p2p < 1.0) {
+      return {
+        reward: 0.0,
+        status: 'REGRESSION',
+        scoreBreakdown: { p2p, passed: pt.passed, total: pt.total },
+      };
+    }
+
+    // Tier 4 Gate: Test strength & anti-vacuity layer
+    if (mutationScore < 0.6) {
+      return { reward: 0.0, status: 'WEAK_TESTS', scoreBreakdown: { mutationScore } };
+    }
+
+    // Performance is a regression reward with a 5% deadband
+    const ratio = baselineMs && baselineMs > 0 ? durationMs / baselineMs : 1.0;
+    const perf = ratio <= 1.05 ? 1.0 : Math.max(0, 1.0 - (ratio - 1.0));
+
+    // Weighted Deterministic Reward Formula
+    const calculatedReward = 0.7 * f2p + 0.15 * p2p + 0.1 * mutationScore + 0.05 * perf;
+    const finalReward = Number(Math.min(1.0, calculatedReward).toFixed(4));
+
+    return {
+      reward: finalReward,
+      status: 'VERIFIED_SUCCESS',
+      scoreBreakdown: {
+        f2p,
+        p2p,
+        mutationScore,
+        perf,
+        durationMs,
+        baselineMs,
+        memoryBytes,
+      },
+    };
+  }
+}
+
+export default RewardVerifier;

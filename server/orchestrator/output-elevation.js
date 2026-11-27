@@ -1,1 +1,139 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"f2f930d86f96d03408d3d476","tag":"5c4242c146defddcb8b704e192b3628e","data":"c42a2c643a6fa48e31017ab2d104a40dd8492da30237f40a8f59e71e1f68f7d2a20daaea88c3bf746d7090fcae6c31f361d9fbf379f5846231289323d14582be2e812005c0c650480971ac31e2df78ff6e2c89206561677d1b3fc505550cafc7ff54cd6659d4a118f3520f1bcdb92af13c8e74c111f0998c8a18f9046b9f944e57d357a6453c09634646da1ab1b4959a30a689edc581b13a28cf43338f1f9bddd888fae076c9b8aa519ae4e140dbd2f4b3c532ff0cbd6822e737b4e14b00c15a68d8b63a99f5e6131b63ac9ff6ab10141f63ded7f26e7edfefc91bc2331e53f47da0636e6872f5614e446e7fe75033fceccba60ab3c37ca1047e6ce4766d439618c290f2c7ca2d5fabb2fb1593a691732d0958aa2a0099b4c93a7ceeee96f1a7e414194a5e5c1fcc4b06348012ca759f2bc642185c66dd84553f249e96276dec61294f140c4c9a0a6667446847bd724c266a4acdfb35870eed4791c794c5bd5a194290fa7179c9b3aeb2f2df5f3a770f69717ec3bac6c106b391a47b85bdb666a67dd0f44b44bbf95093c0a2118aa04a33a75cc93aff2378c4a86053a30c05d837eef1a9861b798b47207928f13c5d413b31f703ece53aa45f2a6f6795347a5a21873f09dc9b3893dd215ee8fb4aab3f9cdd29b7ae293e982a72a65e383f908ac9f5a51cfc42b4a72c4e24b308c986b46d164d7342af3fe785606b9b123536fb18804564ed77430d4d07b1bdd7e2f3ea4a8b851885ccd9a4e2cc6c99a7c87f42380a3882434c7ff13791cf5ddec1f1b71be0deb433504978e08e068364ca82772bf3c8e0ec93668a793f961bf56c05500259b6d61003903b4536d890019167eceee528bfc12e167a642a8292fe28750307a7e79714bb4901d151dcc732138ae062d7d1f0a006cc8191122c45d18af7da928cc337ef7721e2f0913b439f341552546a9e1c3f995f3884f57480c3bc132c3304aa63e6bf60835fd0f7588215b0a2237e38517722c23c5444141f28efb443b97616908120d26eaeb83475255748d8685c7ffe735ab8e570bbb642792001b32a6cd291bd6744dcd7f358ace6227917fc255ca7faa0ef8be4b7ca02e62aaa8ca256827e5e56d9a19b86adddf6ced11d72f543356586dddbf57a8538779d0f9a80337513d0f5e77196501405e3f2920162a1d14aa7946be0459a8f94d07174aa0af68ca741201dee4aa8b160f2aa2fa3df1f7a7713c589950b4d2fc876e453d8dad9a3bfd7b6a53133c659e7597b51b65c717df0d99567577a4989cc39454fe5f0dd3c95817fff442fc6d765b875988c5816e58987be7923507e20743768b9a705ecb56a35478c7ab1424f625c4c8aa3547d3d5ecc05e6c1bf96df5b439ba5eea5597a77f6d1844730e416a83a46aeb0622896b84229b17c50a0cd012cf11caa1ce384499e363dc2c03e350ec493af366478626a44f337ebe445159724ab3011bfb3381797b24dc20294674bb76a58454811d84f7b417cc3256f23e92de1b6a18d030042fcad5f755b7072a78c5a9a9504374f3c120f4da2d870b2c6ffc5fa804d7320d53564ada3abca3b4d652ea1f31c053134b581b3cfc392882964b7aadfaa720b01d017d4a690c2d15f601d1771bded1a9afd269a54aff55766de7c303bc00b97f89a33abb988241a2f41148f589ceae735c95de48f4668e68214d20c6dbec2b1a000f58ce07c598e93288de5befa390bfd111247d806396d3b76352f5231e3d10d28b41cc6359ec2266e34644969d3e607a530e58bc7aabad8570ffadd3c6368308bd7f02a5a7522b624449b2b212a0f399e34a27526641152988f6b60958522a8156ba1b508266776c964013fb92ca03a6dfa06b8d9cb260e0e64878b4f3de63c7d590558881c56a0c7b0e12b897b0d682b59f249ad5f948ab6e718cc7502ea300913ebd426f85fd4ceb279b185996d5fd2e0cb4567396462a495a55556c20dfbb77b3b2f5f5435f6035513bbac0ffea76523ac1807fa2a0783cb735c67908e29688467be91b8b151cd3a55b3413b21fe78c898e5dd3c33276bf728ba3c5d2f4e4f392bacf207b467b16affd55fb03ff8bce2ab5ab114d1ed6c3c5d187fc48d32f0d3aacf5fa1d90515dbdef8c06a5751e263b8ea5ab651733dc17337f28149127dda675717650c8781c0f26d6299f2cd0eb9f92921987784c12c3a3ad7f8fb5cf64f9082e9f5179d56fc81836ae8c09a0aadbd918883197793e3451b2b2f8a5da16bea241d28c6463ad426fae6eb20063a962e0ee2aa97a22e4ff4f40dcfa591561512708b7a781fcad1d1b182bbc33638233e2ed8dadd8e14f200b8d4fbf463f55a90c83fdfd80fde4abcdc54973ab9c77b0a582c6901b73b29a99edbddeb4a776f12014c2efc0eaeb2eb043ea8845acc2850b7dc8ebebb71b8d05f806b52540f13ee7776d689b882daaaa6464084c70c7bc88e3794fcb182970a180891267695d38b4eb036405fb25254deeb7b5b0cc955a19777a8f90735076ac2517a75baa1ee3430c2f656f8f45ee199810bde6a986138db09afbddacbf1feaa0da48452fa7471e04c4cca953b04da3916eaefedfadc8b169fc17cb224859480068b92efa3743dcb5ab97f478ca0880d76f227b344affafbbebd24f83eebaf5ad31bf6a965848820387e411631b7b328b0797ef4153ee56c9b8e173bbc9e40e1988bd1038486a4827162b7c7588f37f50e264472afb64f9d28967813bbb06b62249195acf8f8b39fd61711eb73536eb6aab68bdaa31a789e1ffa6c1942d3cb39600024ca18521a42f4767ba6a8fd4d20ed3cdf43165db501a72bfb4335d33fd4f845f566a6ef1aa9eb1e042801098c439af53bf69a80e0f56be51f500e09a3b8a71a8af611c7183d5e3be8bbd6df1127d86e6b6cc8eb8f2ee14bdd5a0d3e7e9fe9bae2363df467bab5530e2ba037ae6fab6a81f0d5ac80c7ef827234fd6d2d3c18367dbac1724b04deecc4348e166e328a8c3ae8701b8b0ea19265997c492e31027202988dbcd448a59ccd2396170b395fae12814836277b17c5f81dd37f73317b2ffcd92a3740458c06d59a63c618288cae6336c8223d09bc2a02bfc2d49a779fa1c5d7c50a13e0e63a007af6e40c12558efe27c50fb44eaee65c3a7a43148921e14acb8479fd1a21ec0354a7f740abc0e8900ce60c80405577ca016181e1781922bfa1ecc4951085fcacb86051eed3d2a2e5ce96323a2430e10b0d8ed59691c7c653f7ef90909a84c544d3ed691177c45c815fa326444b9d02013619ebabcb99400a13a7774ca0f5b0e6d7a1c7b6aeb8717585a81c97d0e2f2ff9ecad9dc9fbce423c0e1947544b84c5ab3cedc46cff838bfcb21cb2987e29f2d754df1174fb3e89cf64cfa63a974b544136ae033378b6c89f9c8c44450944db4534b22e6b7a5bdb39f1d3ef2803593830c62cedd33b3d185aac1e0e420660ac4527d0b7e671691946e3cae53643e23690001cfc4d07f6fdd4c2068c1af86d798fd2230e1d5bb3ce8b7eceea18eb4bf170e06dcabad6938fb726b9f90c36e5c87903fd712fa3ad3095d771275668699e6bf2d65ff6de9186f82735a377e90faa36d347c2c2d286f0a02f1e16d1524220fac7292f34fc5f1d5984ae14150741a136666c1dc872709754d8d309f9fcca42c04987aa3e7641ce2cded60cc1b92b2ee692c5f4f5ad1591ae5556e5043680131b067de4abb5c32ce9fa6a801966c2e0c3354c10c3ea606647cb430b0ff945d7dc020b0548456ad8421f30a07b3cbd577f0526e639b5514c2d2a03a52a161619c2a2e574f454ee8acc79ea0b0d002de5897f233dd15b1ef7af909750391a2302fcc8e39b44ed49d3a8231f1a2b86f8373220805340f8a0257cfb3f2a9115c3464bc9a10c53d0ab47f48b083c2cb90444ffbb5d833d13a404db1a83b752513f79abf07999354c931547d95f3eb096daddb82072eb85f673f9a23c5e2fa26b22128dec2c3d6e721a806d9edc982bcfc212151920c6a7083664defd872158c65f41a941f887cfb95d6b47241e7c25968fac1aea6c4aa64b3ab35656db49d2f810bb9cc9b638e3578543c2aceb9ecbacf2d9d635bc8be1189bc7dc96942b605c0a1f6a3e9d30583a4fca8b2e425325a5d75e9aaf32b6a00875f09907fe5a2721dc7d531d2fbfeeaa9ad2de8d1df7a7b8a09b3c02989ffee0911b539e85eeed7de8e4b55edf3daa1d4456c6ed0b3e046cd0d4f8e45131132f48ea58067e6e460e1fc8335864cf270fc758200e45e44cca82abfb44fa8152353b8c3ed12d2da87fc9568aa94ff2a880c4e12cf50e1cbc1bf8c9ed15cb59354469d5f23a81bc0ecd32c17d4e0e64042b6b6af5f76e0b399f486296e461a9e9585a4e81b20b1afd8ffb94ab91fdeb40343a01b25435c967fab76dff8b0680e09f2c39160b953ff24298734cc06ef2a29fb7cc7fa065a8e551ea97e2dccec314ba944a52a8e4bc0cb1a243411ee72836fab008e6404dc80302c19e04428a665896c6bd2c528a06caa41d194c44699214060e78ad115c6a5d85f41405c307cab08c81ee7c1a82aed864f0da68717525d88f561854ba188277cd3e242785b6929eaf90da06f3d2384970c97ac2c735a4144973bedef8b2e841c3977956733441fda83d76f36d49b3908a9be07f57834326ad48c265cd9d0e32cb2debb2dc930ae10e08839bafbfa9b4b6fcfd98506757c73d3d527ca07a1a3036e5e885070418dda2f65a72c5dc584de2c910d27bd40cb520a68a3c53bf993bd419cc3adf993f3753dce6e273be774570616797feb1a3705d2370f1b7121030d05151019079268f918dfa096e89cb9981f447e085a5398058fd816446afc7c676d148ea6bc5fa8c03a49535e17e73fd4053b4d60abbd092a0520376d515962a8102a8088242e6849b5e8e6a150d9cb757767ddb79f2fbda868617d409f6a78bf2adce3b896e2804083d35401147c720c85a9185bd8a941fa86882a4b7003d940b4329371e53159dad2221479b3a473ec0902ad74304937cd3bcf2a22be82f7110d8a92ab0a637476151a6bf3f31fc1dd5132777bfc19f947030f377b6981782666128b3fa027d246823c429874da5f7432acf5ae7f174ee25aedf391aaa8b5e5087b785ebc91536a5e237bee40c3a1a8bd9f082438934c92aa5a274cf31f89909f444a9c91523a3ca4a2a111d8568409a4cee3563269d14f6e055da464221b8d6f907bd8dd0fd39d8fbb3e9d6ac6021b4012de4ad86d2842f5ace637ce2f1283d81d10cec08742d8121e4d36dcccabbde87bf2de7d7b50b602752841d9bde89d4bb7ea2a59ec6f7b4fae05eefcbeb2845c33aaf97fa4bd14afff172d5d231e537e173e994eca0d4e1ceaad710f1afc25a5c4d68a91c81a8c1bf9864729a95d1a96b10980fec3555f99e937169a78732cb4620582175dc1d3fc49a089b1fea82aed838dd504276095ee50cb88ea4b2438e04c6ec38226e642edbd1f8c8e237433a2b8db2b77c5be8d701fec229b2d1a800b331a546d72e981e1d82b93fa6544ad7dd3f70b4e22620cbecd7d217f67d594d4f647ca5b0763ca2e4f2e29ab4080cd39ce56f75493434aa6f8e4a0c565f914850ea42ce0cbeecb1d104ef943cc7725ea9ba695d68945b56433deca87c0f8fef1bd036c9e68bc431e0e07a27c501585865860181d47496dae8d7f0e4fd38ef8fceedbe918e594cc33fb349dd60b45cba206d0dce7d51e622226f2e8b3641aa88ad497a8b4ab9907de86997490fd4a600dc1d67663b50b845307c4cd4fd87a1746d0bda7a81be99b83fc52a834f273c5fcbadef6181301d0cf566e13ecde0f001ab95c53196051727faf5458b2ca727c17ae746ee7aa7ff55b1ae6ea68953bc66a570cb8ec8b61d98322d7e88463793d0f76886ecce2081b239b1c04ad98d6c95418580a2448b2021ed6cfff98c0a77fa5d6c9aa26ec79a30cd6dd0bf3a3f3b34de9360226db154a9ec558085829ac019d7934a3cfec250148c95595549e39","t":1795247048586}
+// SIS 1.0 — Output Elevation Engine
+// Pillar 15: Quality rubric evaluation and iterative autonomous output elevation
+
+import refinerEngine from './refiner-engine.js';
+import mathExpertEngine from './math-expert.js';
+
+export class OutputElevationEngine {
+  constructor() {
+    this.elevationStats = {
+      totalEvaluations: 0,
+      elevationsPerformed: 0,
+      averageQualityGain: 0.12,
+    };
+  }
+
+  /**
+   * Evaluate draft quality across 5 superintelligence rubrics
+   */
+  evaluateQuality(text = '', userGoal = '') {
+    if (!text || typeof text !== 'string') return { compositeScore: 0, dimensions: {} };
+
+    const clean = text.trim();
+    const dimensions = {
+      completeness: this._scoreCompleteness(clean),
+      rigor: this._scoreRigor(clean),
+      structure: this._scoreStructure(clean),
+      concision: this._scoreConcision(clean),
+      alignment: this._scoreAlignment(clean, userGoal),
+    };
+
+    const compositeScore = Number(
+      (
+        dimensions.completeness * 0.25 +
+        dimensions.rigor * 0.25 +
+        dimensions.structure * 0.2 +
+        dimensions.concision * 0.15 +
+        dimensions.alignment * 0.15
+      ).toFixed(2),
+    );
+
+    return {
+      compositeScore,
+      passed: compositeScore >= 0.9,
+      dimensions,
+    };
+  }
+
+  _scoreCompleteness(text) {
+    let score = 1.0;
+    if (/\/\/\s*TODO\b/i.test(text)) score -= 0.3;
+    if (/\b(?:lorem ipsum|placeholder|sample code here|fill in later)\b/i.test(text)) score -= 0.4;
+    const fences = (text.match(/```/g) || []).length;
+    if (fences % 2 !== 0) score -= 0.2;
+    return Math.max(0, Number(score.toFixed(2)));
+  }
+
+  _scoreRigor(text) {
+    let score = 0.85;
+    if (/\$\$[\s\S]*?\$\$|\$[^\$]+\$/g.test(text)) score += 0.1; // Rich KaTeX formulas
+    if (/```[a-z]+/i.test(text)) score += 0.05; // Explicit language fences
+    return Math.min(1.0, Number(score.toFixed(2)));
+  }
+
+  _scoreStructure(text) {
+    let score = 0.7;
+    if (/#{1,4}\s+/m.test(text)) score += 0.15; // Structured headings
+    if (/\|[\s\S]*?\|[\s\S]*?\|/m.test(text)) score += 0.1; // Markdown tables
+    if (/^[\*\-]\s+/m.test(text)) score += 0.05; // Bulleted lists
+    return Math.min(1.0, Number(score.toFixed(2)));
+  }
+
+  _scoreConcision(text) {
+    let score = 0.9;
+    if (/\b(?:as an ai|in order to|it is important to note that)\b/i.test(text)) score -= 0.15;
+    return Math.max(0.5, Number(score.toFixed(2)));
+  }
+
+  _scoreAlignment(text, goal) {
+    if (!goal) return 1.0;
+    const terms = goal
+      .toLowerCase()
+      .split(/\s+/)
+      .filter((w) => w.length > 3);
+    if (terms.length === 0) return 1.0;
+    const textLower = text.toLowerCase();
+    let hits = 0;
+    for (const t of terms) {
+      if (textLower.includes(t)) hits++;
+    }
+    return Number(Math.min(1.0, 0.5 + (hits / terms.length) * 0.5).toFixed(2));
+  }
+
+  /**
+   * Elevate output iteratively if quality threshold is not met
+   */
+  elevate(text, userGoal = '', options = {}) {
+    this.elevationStats.totalEvaluations++;
+    const initialEval = this.evaluateQuality(text, userGoal);
+
+    if (initialEval.passed && options.force !== true) {
+      return {
+        elevatedText: text,
+        qualityScore: initialEval.compositeScore,
+        elevated: false,
+        evaluations: initialEval,
+      };
+    }
+
+    // Perform elevation passes
+    const refined = refinerEngine.refine(text, {
+      passes: ['precision', 'logic', 'technical', 'presentation'],
+    });
+
+    let elevatedText = refined.refinedText;
+
+    // Validate and auto-balance KaTeX formulas
+    if (elevatedText.includes('$')) {
+      const katexFix = mathExpertEngine.validateKaTeX(elevatedText);
+      if (!katexFix.valid) {
+        elevatedText = katexFix.formatted;
+      }
+    }
+
+    const finalEval = this.evaluateQuality(elevatedText, userGoal);
+    this.elevationStats.elevationsPerformed++;
+
+    return {
+      originalScore: initialEval.compositeScore,
+      qualityScore: finalEval.compositeScore,
+      qualityGain: Number((finalEval.compositeScore - initialEval.compositeScore).toFixed(2)),
+      elevatedText,
+      elevated: true,
+      modifications: refined.modifications,
+    };
+  }
+}
+
+const outputElevationEngine = new OutputElevationEngine();
+export default outputElevationEngine;

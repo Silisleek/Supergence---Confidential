@@ -45,6 +45,8 @@
     "protect": "node scripts/protect-codebase.mjs --encrypt",
     "unprotect": "node scripts/protect-codebase.mjs --restore",
     "verify:vault": "node scripts/protect-codebase.mjs --verify",
+    "verify:closed": "node scripts/protect-codebase.mjs --verify-runtime",
+    "build:closed": "npm run build && npm run protect && npm run verify:vault && npm run verify:closed",
     "lint": "node scripts/lint.mjs",
     "format": "prettier --write client server electron scripts tests docs wiki demos *.md *.json *.js --ignore-unknown",
     "format:check": "prettier --check client server electron scripts tests docs wiki demos *.md *.json *.js --ignore-unknown",
@@ -115,25 +117,30 @@
       "output": "release"
     },
     "files": [
-      "client/**/*",
       "dist/**/*",
       "server/**/*",
       "electron/**/*",
       "scripts/anti-slop.js",
       "resources/**/*",
-      "package.json"
+      "package.json",
+      "!.source-vault-backup/**",
+      "!tests/**",
+      "!demos/**",
+      "!docs/**",
+      "!wiki/**",
+      "!scripts/protect-codebase.mjs",
+      "!**/*.map",
+      "!**/.env*"
     ],
     "extraResources": [
       "resources/**/*"
     ],
     "asar": true,
     "asarUnpack": [
+      "package.json",
       "server/**/*",
-      "scripts/anti-slop.js",
-      "**/node_modules/sharp/**/*",
-      "**/node_modules/@img/**/*",
-      "**/node_modules/esbuild/**/*",
-      "**/node_modules/@esbuild/**/*"
+      "node_modules/**/*",
+      "scripts/anti-slop.js"
     ],
     "win": {
       "icon": "resources/icon.ico",

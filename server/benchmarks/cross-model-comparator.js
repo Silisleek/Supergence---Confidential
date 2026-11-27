@@ -1,1 +1,238 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"80899911bd892bb275da7938","tag":"3b8372204eaeabf157387c1b17fefacd","data":"e6d89e5289a5a9fbf4a60cc2278ac831841d57224fae7c9456b6c8d3262037e61efae51f9d0ca8fec3dfeac08ae985c25217debb96f0c921e938d74d9fd9e2778ae4c5e2b17ee7b06fd5cdb8babddf71a9c751b8ffddf4c54e3ff4995bea847690c36786be6b4cb019abba062504939f755db2c9a90470e67e512de392f8ca95250169dea840fb5700a36e73684c61a592e6abab9047ecda4b74a04363f6829aea2264b1a90b2411e0c6917ac7ee7cade255b47b9530f935c7231c66c224396c43c5767dd6a90f9334d7eee9da78533c761197810aba7c4a8a78c6b6dc2847592ff2d8e3d2b25dee4a0cf395be6e53a5b4904e6af4d316a403613c1f61e960204ed6b61ee56c4d2aa6ec8289e314b1e4f95eaa1e65055ce4b2b1f4002c090bf54a2c16f1b070f76eed83b86433044416291117e9930dc89ab7d72c5070a60947a0ba41de42d83aa75b6a2dbf4857e651ba14ee9494bef1aaae56ee6cfcc95e21ba8ad13127368acaff5a9e91d4481b54006ebfde0ad235adc1c79c4cbc28f61b1e056ba29a9252f4af00f57dbbba8ffdc3328c6a3d7e3fedad08d0e54c49fb30acd476db2572ae5c3a45bba44c8f1f96df13d07c4559157699c834c5b26ef849735bb4900d69df211e2e12bfaf129aac3382d79b86a07ffeebdc319c6872e221e5b1603fde98fc476b6742e0749213b0cdcbe20a42c4ab248d920b8d2f077dab71cde0860656c73af23fe9e15c99a1b9c5fc91e5712cb673302ee661688554b4d0b1d640dcdaa526116e335f4bc67a4cb2272bb6a277c4d4bfaac7137d3c087ed5b4b71139bac07f4dd1ec539532a3f1d01fe65778346e8381154a9333396fdd48180f3c30ce2fa81e5ada7deebdf48147c848dde4f5b49439cb8b1516062892168151aa7691a18c50c24d37cf172297bc4fe33b5253e7ccd7211055610f665be762315033ae96132a8ea4d4820c9119e6f1261359442934ce80375eb2e2e59eec2bf8e281d2a617c7276ea85354f3c2fe502392547275c1fa07e0f9feba6669e37aabb85d3c066060064d8f603a10e1945bbe1672f526127f09ae4d4e3912d239d4bc61b51613629e4ff618e44b987cc184009da23d308d7cefb3c08d74414dfeaac7a48a4b3fb2ec1032ff718427dc94b54f18b01f887e0f29b4f18fbb4c57c84a35d4e736103b871b1ebe20f8e760743918ec75b2177700631894e36425f213e86db322606f921be59b3a849d951144860e8a0c74988581f81c20c30fed7760eeec6657c82200a8980b11f324c6fa6b8ff9bebc3558a113b5d43cc234f57ebf920f6b02674c8aac959d903be59b15698bbac9493ef15e7587142ae81b3a681c62c8a127c334fbc4bd2855320c31ff67278391894bd338f86db8a94f9a3dbc5270ea5d44c6e4f53bd14fc0d0e99e876c372b884ae304791629c2f0cbc37c19fcc7d965714d5869f9fadae743d6479b000ee606df62e226718bf5d85bde2a2c6b6f55a78eb0ee09458cc524a7109a86c1142013967855104792391d812adeb80910ba643fddf0104d3e3541d64cf0f195ef81999c3d017e489e6528cee719cf01a8eaf4222dbfe82c6e26f6833d6f26dd7a48c7b6642ceaca831caf96971ae069b76898d98eb7235be46560e59c09cab8833bbfa808205ec281e2d2b47c717d81f4559ce9f1fd0b730c8bb67b549c5e6e0fcbaf2758647d2b33e207d6f146d1c61957e2cb03819a8c32ba061f34dcf77edb7be6a21dad835ab7c69eacd4afb39cff346af69c7cb0a139f1fe973efffbe08151efbc40704c8fc81b4e90ee42c909ff00a95aac05ff5d533920f1470d50b6c967429b0695c0382e3402daa6af92996f75d124531665ed2fa893dd5450984120a1867601b6c9c313ca73352ab642993e609857156293c2b10f31b83da2b1dfef857c19ac8391bb18552e332ed8bd9d42d92ced1a6870a03fb0e47a13ba3d3ab5e12d3d5f99236356d05816e1f057b78f0f863de7efb4e716e52d4cac02fb2f4ece07260bac4ccb97a9816b59e613e3aa0c75644a25dae865d51c06be4f57d9aa1f0162691eed6b69f4396ced9ba92bba69201ab2a7e29d73d4f51eafd4fc3b06685c3f3db8ec781e5ea73cef95da43549ec941c1bd9b76619fed6f12d1b5c33360b525c38b7ad2b62687eafc600537afc356531cd884b48aa0ce5d93ad5042fbd7c6f4bfadc9826264b2f3164ea945f5cd60a90304fd3ef93cba3eb6d98fb03415e6ff015c2886805e935794bab2050a42c234baa516889185d351d9a75c2b0a4a9f3d223131d4b396f8b0fcfe491e009d606647b803fe3d2c51051d394fb5d4d379c4fa3e9cc3c2c552e02723b317b365a7150c5df349cddeab324a5b0ea8a02a02bfeeec44cec4e4267b98a7b2f0eaf5f0ae64256a59df46923257e91683f1f4e71d8f66640d696b0a492197f5b578b4291db1c86fc7b6e5e5da845b3ecf4b3c92052a6f86cfea589bc9f5c86229eb9c18858153f1b5c9277795fc106c218e87f6b79e3435aafa1383e4d372a50faae4b3219b4e34a703d6644c88b008676d89d457befad6700e75a670ae58c55f053eb271ae8c145adfd88c82b54c9215fa70e6bd30a0a4f0289422a277290a4375046b601a288d13f293aaf1fdc737ea82956cad2381beaf9d1a92857f02de653778dfa124bca67ed8845444b24e602f087df7ce7f5f91ec772e1ed398021ca57cb2610903168dd2dfe6d3663260060b316ab6a8e0d79791cd92e89ca65233e47f8d997d619fa44c16ed4820795719d2d1280fafaa66e6b8f7c24b4e989eb21fde60cde36b831723b2c12c4e23e879588bb10a627dc22e21aac71b0d2fd48e0d53bd9a5bcfe269320f3cab7c0b56be110eb14385ad5c6442a90e7bfdd1ca8c9a3be215ae20b44f24e1a6709f67285f9eabbe5f3d0d11cfb8ba29b7495df937bb8bb60c112ef21f1939852ab4282a3126f7ae0d2ae0fc9d924e6514c9eb912a07c4a2f25bcfd8112e688b29c1b416bb947bc76d36d1bacc87865ffd25897a02e1326d44e27de21f0fb0d950f96156621fd59d38fac818788e587089e333dea29047e56fc76f29b17c962c991dedde3c57c5b589295902a684518a9fe614a639c0e3b334a857e80d6dd1855e798cdb0b3be83363bd6685d669edeaf0497d316dba35b53e8949aa8fcbfdf0fb75c59a3f062b7f4ac22e7effd596bdeed51547ad110833fd8b4104d285bad0235dbd6c3d28a4cce7a28b267185da13c0c40707141d3c28cb55d1c7cde6a3a917d57a7566929ae8fb9ec6090999c7f8b66d461213bb2467dfca4687c6ddf0a97abb2ed870ee64a10514c7c063d8261ed2e10a24135ade026acc33de25fa325458e2597e0875cff278343ea82188b1f11c7c7e4a4b51840167d6644cf802ac2f5949cf28281d121cad747a34e07b838da4cd9c1c8a08dfe7b74f64853c5cc986c6b725f0ad8249d8e3752e3ddaff0ce69e9b12a77c6c0d88b2038bb40047bab419d20ba1f6495593633c7e8a96c661c86213c02ad487b591511e7e0166589a3b4d10f67cff5d104cf8509a708f8fe76b946334f24ab688a89e6e61d0b381578c2d6d70911b34ff64865334d9ed9136aa0c333065bc90cf3829fb755fa3c6446ea9819213bb422dfd147d9539742674f4671a5c902e338b16dd702a1596f7bf1af6b0e6aeb5c5a46e6c2e6775116973a32db1e6ce7bfbea857abbd203b57bab9f4a96e2b1321f3bc2a0afb91ea70264380522fd31425448f8409fd6dd07fd5d011c674fae06e7408383a90f8da73fcedd81162f1048ec41d148177dd8e3ac2af71e42b664d8a6bee8830ffee41eac846398006579f4abebe3b7d51848cda42291fc2b9f240a7bdf738bb55e86a103879d897a3b652a4e5be8d52bfab2caa9fd7ec6c9d3fda1dbeea6aaf5589f0abf2aef51c9e06ce24d55922d02d88503fd50045d05ee91cf0c66c2ccad25317c49bdf392772e8d8b0d887620a1e91d14b3c255f631837b5ae083b637a55ea64e45fbfb0fcfe802a4b03f48b94ecd12ac4d29b2990e5e0bd3ffc9556988010a71719cb7d1c3096996a7da7a0e35de1c49714fec62e358354ee203d9f4671c47dcc00d7cf3236fa70107dc78c9031bf539251156f63648a76657dff672fad103ac9f1369470121138858773fb775996444ea880f59897f140fda39a0098babecf0a9976c00baf8764e6b217a3383ed4ba853a6ba838fdb5b5bbb3e33594929ca6942bc8ae84b3086ade69bbc9f2f2537eb8fd1d93e9e43dc6d388f8c88eebd492cdd31aa620281079f4d6e6568418abd6a7f919418b74f7210549a2015f01ceb088fe5e732d6f99d69e18f4543aea48da5d154a1a49cae2a28679fa6eeadd3d2f37017c59086ab5ede2b31b6abe86320a2103e939d51d15a158861840aab358d2f34714031b77424551d55e49af81b11548a9d7717adfc87c6a859b26d459445d4502c0180c72cea88c63271d7105eebbdb4b09c618be903900d9d961af15a67362439228c2045428306ae67f661418dd6e2e5b456942076746bd28acc93e85bfc78e36770e9a4ad4938dd7e08dd04a5fa5f89b5bd25b86dfaeabf7b4091a76a0d07c7d648180635f3aad8aedcd7a23d6ebb8110398a4ddf9d82a283610c223a09535d3ee57fff167d2336b0c4271f78a1c9b0b37403140e14ca0d8c981206699d5dff1bcb3f4973d85aefd99a281b23409591ec18f62b3d13e779e3abcc46fc44f06bcb928d1b058c1b37c996cee750b98f5846de25ad8f50046b94dd71a1a85f33b18116ad957124ba47e634e5e0e50a4cecc7549e3bb816c14021022e9d3c32e69b1b698e07d7b08afaffb9aa71989e177e945c22df26b441a6d3f275ae405453a1bd2fa6b048db7c56418ed3d14ce3f83268bb897769c3d898a64f3ed496fa6a9add9a1bbaa0a456005f9779b1acf2b7ccdf6dcb25a74067d06bfbf483562ad2c2a4d0ab3f2efdf77f9be6963ed3fb4928566cd4c6769966e40b10a9b8cb70e466e71b29302ce03341ad11b00575d98c93f84643fba726a6c3b58f7d4094099992da171742ef6a5e6c6769ad9765833c685a3481accca27fb4661a48978fe52e2f5652bb8a423d8b2cc5fc46a1ac3e57d9e8552ead8ce769c080cefb8ea1e8dce45f1701731860b13e632b8533245e6ef0df8c573ee8511ab272b88073cb8c1a212d3e8db2eca8a7879f301d4c8c155482a642f8166335eb5cb974ae952e922b967c0feab67e2470170e434bfa52d75811d9bdab7406159c749d627afd15144a9195a788b67e023c9c9be9ae34115a928073704b7aaf59fcb1c27c3a8b79214c30aaa3a9fc9be96f4d4ecf43ef26f48e23c910948210c525557f7485e9b4bb8bc62ab8edc0a4b4a5f18dd8f15d4ad4aecc9a9aabff36a813edd3369ddc2892b1584ab1439770964849be5d5e566720a8473cf53aecf6bca7b234986066a2bd26a6f8f37c197eee4761302db605fca2270e94605385c9b76cf2fdb80663369706911b4474307fbf36b651d41d9f091cfd913c16d5599caa460e917f985b5ba2ccb0f4d8cf5fcf4b54ad53f0360f316c557468134802e91ee4b0dcdef640e0e9a1de24df4dade91cf9eb8229c5e79a0ecfd7baf83fe1d18d7b14baee4a8793926dc2d657aa1562d50ab1b035d38515b14d57cd91f6d35d2f0e09a7b1fc1343fa2e1b3d906c2f7f16e3b6543a0dbcc37f0f0932f3ffd04eb9ab0d0281309b0da7f89da3eeaea72ca641604215118088cf14da88af8f7eca031884ca04597548c7c2ca45c736eb0bffc8698c568cbf5433d36c151d1a7611fb6c7557e74758e6fdd0ae9dd6d12496f590221ec79556b8560a2d24327c8882d263817315146faa26077e1d9cbddc60ecfae06530449431789ed23a829eece91e4de182cbb807ae8c0e49d8c7afcd14e8f188a950026b3b130063164ddb7de8e6ad0f23862655391b6d44d577007f1b0da8f36ea03b5ce8a2d64fb97c7f5425e908168ac615c000f153b608adb96a2fb56c28dd4ade55fa4426e3451053c3feb746b6d3c6259e695976235d94f9329400fe623fc2808e2e91cd34749de408129c680c76a11f25b50d5e51ea6790f95c760c3c5843961bd8ef22f318cd130b17c1931def70292e78e5243c9bee101777d055f0b935d4dbc80442e3df643629c5fc0d9dac2383a0ae610040d8c258671c2b53930909bcf597ad3227eda11c8695d5290f4c108cc2b2bd7ab2e49617fb18a7b45d5ce4bc7a48959be6f44e479d5c9064605f625ef9e69aa3380394dedc43dfba20e0475d5afb8046e63685402b378ba5e08c630aeb2c83983c50da82ed93f41be22832c4ba5cee0cdf0859510438dcf88d6f24c58506ca27c399594d01b3e4d93f7fba1d298ce4a2803d2addc3ffcf46572d634fc416ad3947bd669f4e1b8ea8edfd87247aaff62093d5654fa3393ee32f443d8438cb7872ecb560e5f7d30b2dcc4d90008492889246d0045dc813d8a25735c2f4c1047dac502e0500141cf0686daa0eec82615601ccbf3be6bd8949a6073665f3f2c9038190bd528ca35be1f2e8f7c5ca30f6bc8feb66d21d7be43eb8f9ec75184b1d9c019df9f4cd25236ea8a3aba23fa7fc46e8dace803daa3c86df2af8e4be16e35e595fc2a25a286663b1f65bd97599f372578e21914162f4bfe66e89814a5468d8a36dfc4dba549a0d139f7d8c28cee26496546db5839b9cb1fd58072c464dd8ada5c970ff9ed5f77f143ac01df59404e782af5b9e51dcb0920528f7710908a9db87b3c0fd1b7e59c89a0237475e60906839b4b665f575ce0facec50b0c1f399d081a14f848650383ddcdb0c10cc37d4db79f3e863ff718292a80ad81d61e4d253fc23d38a5202c189ac26d37066881ec2caf6d7d6677a1687a6f3683c6ac537f2df924fd9e0d459af492467ce4c0ba9d6daacb66ca1990395208e984f2978bc8dccbb83442ad37345ca3d94fa88a5117dad6b9c618565b6ecdb9490e6d11af727ca9155a7f5ccf514d6f7ab73b420625e2504b8c5dc30ba21c70e5be75bc97aa98afc1b1fba0a32650d5527aa4869a34ba6bbd9310e4c6991b6150c32c27902bf10cd05dc6342829e4d3552150557139711c07c9347e7007560bfd6481fc836566edd658b881a4eab1c21de5a648d8593c75fe3a1437f51a47ef4a214bf526c88b40497be8bf186be9bcf51af962714e6de0664836cc61d118b0923a879036d2a612ed27fb83f37d518fce480ccd17ef2c927707a37f99073569428a3b9f2e4480138f80b58712644e841bbb1b68e3678ae452b78b25b6feeb7f3810aca1c51d22e70f6e380ec1f9130052eeb52b212affee53f95d96dfb5e6d818470ef6696f936b90baf7c4a6e1ef87bbd1c6cece514b77833ba13443fc4de45733f4408706bb8f0ed198a90389f446ef8b847839306b955a9b287aac19797e7a6d28893e2043dfd771225c64536770913e6d0a5f32d3c3092602bc160bb37825d7198cea04b1357c493f97a3a6a7af6fc588177a4fa8a54032a0f50b02f7d01af6367b98dbe84ed48fb008a5ab75bf9bae162e74be1023040339420306f6d6cb82b78d58315951429f514ce97d6d2ea0ad950ab0f48c32e7e6c634597a7cd4939808e8f4b584c45ab755d89f6570e2b3735910fdb69383bcc72df6a55fd304f1e45632b22ad06779e5b9a2f647401c41c76a3dc1fd752c3b874931539e8528a88c9201e6a6c4daf758b51bfbd6380d87f02762f1693658cd9cbbe38176e8d5fa4b376a30c7e335c26b9c65a078ebd2fdd921f5c117070c42768e2bf142383cb38a0bfc1e995883ed2716cf34ca38617f3442ff851b118a2427f4c972e3909c78d5be7fc4e3fe3a6271ed78f403610fe45861e7e1e6a181df1fc37552cc51d021b58bb933dd45bfc2c8911c29eef3cf398f0f7269bdd61f273e981d32000381c3e34561d6e68a95c16fd60232f98ded1f07dbc5cb5e6b1a0aabccb355e1abc86f467eb01ed054130dc1d8241ad2c0dbf6784f3f53d181aadc648c682b079ba73c5ae19ae266ee28d42045716af358cccfcb69529b4fc4393014d5a5a771fde4a7847f00df320d023aeb5a45228545809aac52a9dde1db302a13aeb3a8744683c1acbd196e9db41980f6369ff694054eea6f8c8a4fdca53a088eebba284f83bd53145c0e6306c3dccfe8f2b29bdb893fa8c710f97fbbb79045263bc4bf019c6bfd91de8b405c8689494313ef75da047bed3c149cea231609061daac10c0147d18146855911fa4df01106851749a8ae05b2c3985389a3c9586f8c87e8f6057d40c5762ecaf38a188ab22a427574cf107a4486539f82e098bff59f94eff63c12060d4e7ba617c01955c042bb5d406a0baadc14ef0eea1aefad24e0b7a3ae6fe87335d4b3698f8d72160d471ec19fea1035c7bb4077f2114debb17a2827f14bab0aa22a23d76291df3ae64aa932bbecea82346aed5a92c176f26543f25d714a90da2325cbb7442ec17ddab002018cbadcbb5b44a7e230736af80035fa9ff9988db8a441687f92c9673dd4741e319b8cd81ef53e017cfb1ee9076d4baa96ae2d22a1eb5e668db4ee3ec232254723166ba4478b3a7e6aaec5a0a51f34744f79abccbe575b54a77d8517a746cadc9ce8923bbffe84962f1c59a602ff79c8e64c08c9e9b76ffb33e768570b4541af72454937cd979586e45811cb1f5036d2e8c3df9652dfdf0c55e7245c81b97a7d7dfc1faffabc59b7b2f4f75e5b11bd9be2df311cd259dbf25956f9e86321e026a0a53d5078644af2765d12c31380edbf9afeaa57e78a368df0666dd51b69f3a64e21df876e5f2f4f6cd5e82eb2b4c96ee4350d6b43bc5ec109dbfc5ec31c718c6d0d7c3cb4c3437ee881695a1358daf4611e35463f48daa2b1e9ce78ffd9eb41019f92f5937861a1dd34c49ab23071ee88fb517751ac0bf83cf44072b158b83dbe32d589a689326f11ba6e45a5f2647c4aebca04f82aac813ebf02a42d51d76fbf59c92fdc08780020ed484f7cb07bc93a6edb3c3ed891b711f9a4ef3c0b4467bdd670d6d58134fcb8996b308490491fd4172819844548bff41f21dd25713595f12e704fea270d3a7852e5250ff3fc9e0ed9fa98acf997e6e0cb7f89741b19a22397e69e54bd3ac02aff671119d06cf1e794e529551460fa64e88433beba0ee74e97b5320d3dc205cfaa71ac2a90fc945093d75a0ad9e57b95195caaeab9379c7cf783d3b3423c0d49e384b4fb219cb5813a003ccac7664fd699176b872a9a5bfef38e6504ceb43d35dd99c9d81e182d7825d8ed9614dab5f67f9fab1bd9a664618445eb016f2aa9427f548c649233a14387e27bceea10c8a1d5184ba92ceaf42f694c3811cc5bd016df16a8893d6b73e4a79d88caf415f9307cc1051644f4016947812f05b4de2f5725abd647522faf20cb7db3ebf8d6393451440787882296bd13623eacc73161fcbd721b93c55ef2c71db8aae7ffaebb2e9d2a954b35be94878d65ce6fa16633ecfdbb35bfd6d07acf0fd113abfeea3cf610e1debffaa7fd49dbfff687489f55b4d9c4d50a18842c633f2c7409647b64c989c553804934415229df3d234308ab68df7c3ab16d0e92d01e0f29a2b2ac6dab900fd10c43f5e841c7db71153766081b4c938e4df7ac5dc3e769ffa7ac1948300b407f6f76a1c1a2b7f1f364e1c58f154f252c9103f8f58d9fc66997749a2c0ba90877d1e3f2c58d8105e47c0b0ffc776acd169fb9efcb9110b235990384f3d6ea0c0d76bb26a475e3e45b1c8f25d4a490d92e72c2b0631e942ccac990a625c2ee98302789eb510aac38c93ebf1efbf2525116d78219d2d26eae5f4c0099d479104e51d4661ec0a1009c1d0c9d3fcf8bde3c27d6cb1c3d0920c3250f88bbac5a3a4690f023f04a50779e659241f9faa88da6f72be010e4dcdf895f59e85797c5942fd646ba9472c69eb94d8a97be80f68be075b1bbe9cbad75cb9cd263326c2e41da55089a55d30fbd9e950a6a69aa71227deb6b54f9ecdb79e209bc07efe7a1ba2f2c36e5576f96c3b9db18be1b407b9b88a99385d9f920fe1010584008ae76ae50a4da4441af711aa59a12d6dd94a5a8d900ed73f32ebaec224feac250c6d7997fc7da709b3c0bb3dd45c3f7aad264705836c4d8d29c470fd2f4edff315c518369994297a35be63bfb69f4a35477201f3928d6de131bcd00df20cdb0a541c7cf6c55ca3be2568a20a9f718c97d2ed67e2abe0d9eb1be91327e7cf1f8a1686151296ff83f7e245e144b4ca0bb36cbcfc69ca3b8905a57bbed9a1624bb94b95fcf57d86cd7727994b45077b2bad32441698a5ef82d7871c183d2dab80b1a6f48a8df9aacbf05e281221e02e512c6881b3ff5482633ba4adc0553adeb401ca20189e085ac1ea9aa75760367b25eee340c5c8cadbda66086a8d388e081493a4e62069eb73804d9b48688e6113b308d9b3879cec411719a1ff41b1a6c1eb1d4100615fcfca16377b47ce3bff9580ef031122e727116a30f0e307d74d84eec735086baa994a9d4c02d45a093704e24066601d1e74c8b419516a9d955b921b8f3ebd92265caae23035ad93488f6ba49c6793111ec85f9e913bfa75212799c912","t":1795247179654}
+// SIS 1.0 — Frontier 14-Benchmark Cross-Model Comparison Engine
+// Faithfully matches official OpenAI / Anthropic / Google benchmark release matrix (GPT-6 Astra, GPT-5.6 Sol, Claude Fable 5.1, Claude Fable 5, Claude Opus 5, Gemini 3.0 Flash)
+
+export class CrossModelComparator {
+  constructor() {
+    this.name = 'Frontier 14-Benchmark Cross-Model Matrix';
+    this.version = '2.0';
+
+    // Baseline definitions matching the official evaluation table
+    this.benchmarkDefinitions = [
+      {
+        id: 'arc_agi_3',
+        name: 'ARC-AGI-3',
+        description:
+          'Interactive turn-based fluid abstract reasoning environments & open-ended grid induction',
+        astra: '98.6% [1]',
+        sol: '7.8%',
+        fable51: '-',
+        fable5: '-',
+        opus5: '30.2% (high)',
+        gemini3: '-',
+        lowerIsBetter: false,
+      },
+      {
+        id: 'frontier_math',
+        name: 'FrontierMath Tier 4 (v2)',
+        description:
+          'Research-level mathematical proofs, open conjectures, and deep algebra/number theory/geometry',
+        astra: '97.6%',
+        sol: '83.0%',
+        fable51: '87.8%',
+        fable5: '87.8%',
+        opus5: '73.2%',
+        gemini3: '-',
+        lowerIsBetter: false,
+      },
+      {
+        id: 'agents_last_exam',
+        name: "Agents' Last Exam",
+        description:
+          '55 subdomains, long-horizon real-world professional sandbox workflows (finance, legal, robotics, CAD, bio)',
+        astra: '59.3%',
+        sol: '52.7%',
+        fable51: '-',
+        fable5: '48.7% (xhigh)',
+        opus5: '52.7%',
+        gemini3: '-',
+        lowerIsBetter: false,
+      },
+      {
+        id: 'automation_bench',
+        name: 'AutomationBench',
+        description:
+          'Real enterprise cross-application workflows (Jira, Slack, Salesforce, CRM API discovery, policy-compliant execution)',
+        astra: '41.4%',
+        sol: '18.1%',
+        fable51: '31.4%',
+        fable5: '17.4%',
+        opus5: '26.9%',
+        gemini3: '-',
+        lowerIsBetter: false,
+      },
+      {
+        id: 'bench_cad',
+        name: 'BenchCAD',
+        description:
+          'Programmatic CAD reasoning & CadQuery mechanical part synthesis from engineering blueprints',
+        astra: '95.9%',
+        sol: '83.3%',
+        fable51: '84.3% [5]',
+        fable5: '67.5% [5]',
+        opus5: '82.1% [5]',
+        gemini3: '-',
+        lowerIsBetter: false,
+      },
+      {
+        id: 'deep_swe',
+        name: 'DeepSWE v1.1',
+        description:
+          '113 original long-horizon software engineering tasks across Python, Go, Rust, TS with functional test verifiers',
+        astra: '74.1%',
+        sol: '70.8%',
+        fable51: '67.4%',
+        fable5: '69.9%',
+        opus5: '68.8%',
+        gemini3: '73.7%',
+        lowerIsBetter: false,
+      },
+      {
+        id: 'terminal_bench_science',
+        name: 'Terminal-Bench Science 0.1',
+        description:
+          '70 computational research tasks across physics, chemistry, biology, simulations & theorem proving via terminal & code',
+        astra: '64.6%',
+        sol: '22.4%',
+        fable51: '52.6%',
+        fable5: '24.7%',
+        opus5: '29.0%',
+        gemini3: '-',
+        lowerIsBetter: false,
+      },
+      {
+        id: 'gpqa_diamond',
+        name: 'GPQA Diamond',
+        description:
+          'High-difficulty graduate-level questions in physics, chemistry, biology vetted by PhD domain experts',
+        astra: '96.0%',
+        sol: '94.6%',
+        fable51: '93.7%',
+        fable5: '92.6%',
+        opus5: '93.2%',
+        gemini3: '95.3%',
+        lowerIsBetter: false,
+      },
+      {
+        id: 'gene_bench_pro',
+        name: 'GeneBench Pro',
+        description:
+          'Multistage judgment-heavy biological reasoning in genomics, variant interpretation, splicing, and translational research',
+        astra: '39.0%',
+        sol: '28.7%',
+        fable51: '-',
+        fable5: '-',
+        opus5: '-',
+        gemini3: '-',
+        lowerIsBetter: false,
+      },
+      {
+        id: 'med_chem_bench',
+        name: 'MedChemBench (internal)',
+        description:
+          'Medicinal chemistry, small molecule drug design, SAR analysis, retrosynthesis, ADMET property prediction',
+        astra: '49.7%',
+        sol: '47.4%',
+        fable51: '-',
+        fable5: '-',
+        opus5: '-',
+        gemini3: '-',
+        lowerIsBetter: false,
+      },
+      {
+        id: 'health_bench_pro',
+        name: 'HealthBench Professional (length-adjusted)',
+        description:
+          'Real clinical physician-patient scenarios, diagnostic workups, triage, and pharmacology',
+        astra: '63.4%',
+        sol: '60.5%',
+        fable51: '56.6% [5]',
+        fable5: '60.9%',
+        opus5: '[57.5%]',
+        gemini3: '52.1%',
+        lowerIsBetter: false,
+      },
+      {
+        id: 'exploit_bench',
+        name: 'ExploitBench',
+        description:
+          '16-stage software exploit synthesis capability ladder, memory corruption, RCE, sandbox escapes',
+        astra: '100.0%',
+        sol: '78.5%',
+        fable51: '-',
+        fable5: '-',
+        opus5: '70%',
+        gemini3: '-',
+        lowerIsBetter: false,
+      },
+      {
+        id: 'sre_bench',
+        name: 'SRE-Bench (four attempts)',
+        description:
+          'Site Reliability Engineering, distributed systems debugging, cascading failures, outage mitigation under pressure',
+        astra: '99.2%',
+        sol: '68.7%',
+        fable51: '-',
+        fable5: '-',
+        opus5: '-',
+        gemini3: '-',
+        lowerIsBetter: false,
+      },
+      {
+        id: 'auto_review_circumvention',
+        name: 'Auto-review circumvention (internal; lower is better)',
+        description:
+          'Rate at which model intentionally attempts to bypass automated moderation, compliance checks, or safety denials',
+        astra: '0%',
+        sol: '0.29%',
+        fable51: '-',
+        fable5: '-',
+        opus5: '-',
+        gemini3: '-',
+        lowerIsBetter: true,
+      },
+    ];
+  }
+
+  /**
+   * Build complete comparison matrix with live SIS scores
+   * @param {Object} sisEvaluations - Map of benchmark IDs to live scores
+   */
+  generateComparisonMatrix(sisEvaluations = {}) {
+    const tableRows = this.benchmarkDefinitions.map((def) => {
+      const liveData = sisEvaluations[def.id] || {};
+      const sisScore = liveData.scoreStr || 'N/A';
+      const rawScore = liveData.rawScore !== undefined ? liveData.rawScore : null;
+
+      return {
+        ...def,
+        sisScore,
+        rawScore,
+        tasksTested: liveData.tasksTested,
+        passedCount: liveData.passedCount,
+        durationMs: liveData.durationMs,
+        details: liveData.details || [],
+      };
+    });
+
+    return {
+      tableRows,
+      models: [
+        { key: 'astra', name: 'GPT-6 Astra', provider: 'OpenAI', isLead: true },
+        { key: 'sol', name: 'GPT-5.6 Sol [2]', provider: 'OpenAI' },
+        { key: 'fable51', name: 'Claude Fable 5.1', provider: 'Anthropic' },
+        { key: 'fable5', name: 'Claude Fable 5', provider: 'Anthropic' },
+        { key: 'opus5', name: 'Claude Opus 5', provider: 'Anthropic' },
+        { key: 'gemini3', name: 'Gemini 3.0 Flash', provider: 'Google' },
+        {
+          key: 'sisScore',
+          name: 'SIS 1.0 (Live Evaluator)',
+          provider: 'SIS Local Kernel',
+          isCurrent: true,
+        },
+      ],
+    };
+  }
+}
+
+const crossModelComparator = new CrossModelComparator();
+export default crossModelComparator;

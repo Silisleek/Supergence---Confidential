@@ -1,1 +1,14 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"d58ec7d408aa38e6e839e4f7","tag":"4d53293e970a296ff2dc37080f74d03c","data":"431511fcfe39e9ecd700c6e9291dbd45cc13472c1bb5c85a4421f14c462a416e4071b3a892499e785db4083e9b0cf5d4aaf98b7b78f027d20197cd142197ae4d0bdded27b08e7a09d6472171be3b9d9eaf22e9916e0f529cc1df0b0b5b3ba743ba4e8565243e11373ac7455ef5faff477c6a3375c1a1d1a733e66d73b942bdc482d749f762095e8dbf3c5b711e4dc02c238533838b688da2d7fcbc0617f45ff93938bb2de6e095f7c0f81191dfdbf49c6ba02258862132847a501b465491bb8a86dccb8e9f8e3f31f8e2c950fedb7b197275c5b9c31fa38cab9c95c1515eaa6384887abce1e689d8289dd2d1bdf3bd4b84de27c3059f71879838c960fea475f22f08fce6068367296a9723f34c3a51e7632bbf5a083a146051b94c17c7ab6398ff75dfb81c1f337d7e3fbb7677c4bd823a3a08fd0865daae756fe2c04668dc28e1ad78a050573f5e18c14a2e816a8629b31f5105bbc6cf7984b60195e6ecfca47eb297fec46585a1dcb308f4486376c3c682203289250d569a471692860cbd66a5d47d4a86d3a51a15e6e7a0239fdace02e1047f87e52bdf24ddf7dbeac37975ded8e72c0319b15c7ca48ae50f8474223c49a1943951a9b5343bd882f4ceaec2ba8bc04a0d75a5b7951b2ee76281938dfb0f110705f7b27f14a92429ea4b72acd697c2b9f116ded3a7db33463faa012ef5b10334cac3da65488af20b07340e709e966aaf8cc34fef7a1ac97d6bde97997d482c64d685db207400c6fc5cfdf442","t":1795247048416}
+import { randomUUID } from 'node:crypto';
+import { mkdir, rename, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { workerData } from 'node:worker_threads';
+
+const { profilePath, profile } = workerData;
+const tempPath = `${profilePath}.${randomUUID()}.tmp`;
+await mkdir(path.dirname(profilePath), { recursive: true });
+try {
+  await writeFile(tempPath, JSON.stringify(profile, null, 2), { encoding: 'utf8', flag: 'wx' });
+  await rename(tempPath, profilePath);
+} finally {
+  await rm(tempPath, { force: true });
+}

@@ -30,11 +30,9 @@ export function deriveVaultKey() {
   return cachedKey;
 }
 
-const MAGIC_PREFIX = '{"__supergence_enc__":true';
-
 export function isEncryptedPayload(text) {
   if (typeof text !== 'string' || text.length < 40) return false;
-  return text.trimStart().startsWith(MAGIC_PREFIX);
+  return text.startsWith('{"__supergence_enc__":true') || text.includes('"__supergence_enc__":true');
 }
 
 export function encryptModule(sourceCode) {

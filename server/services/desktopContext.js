@@ -1,1 +1,60 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"4b763cfea23782644488a1c5","tag":"831cf2231bc7c48c24c3799d2ad408e4","data":"9731763efa444ebcd79c7667a6caa0338fe9c823e37fb0de263cf89086857e21d607fa6c8ae923b4ac844979d367375cd70276008c1b43e62292ea2f0e5ad25689791445eaab1edc2cbb2fc45580fec24859bf838b0af6e11cfad85172ba89a10ed61b0bfa31dea31db6828bddce50ed0ff63ac5ed3eb7c802df7362550be9b48458bc596a7b53bf57a6e6b9beec0cb61ebb6abf7d263eea398f9784e00063925879faeb50569e4bbc70c672000452ecba6c82018cdcbdcd2f399d75e9b3bc479c6d8c949c2698b04229d7866c265fb1150ef6a66a9c00676c329f135e4c59ecde8c3d62d8428f6d2ac0e9123078f22c8f50720619aa4b57b51e0e0b87c6b50c0de0c13cf720ac0bb045277d1152849b240c7603dd9265e8e953da0b24a7d2b44d8b64b0bc7c1cdcecd3b3f2d26b51c1048e290aa93cc286864d3b447a8dd577ae227f6ae324ffaa5c15cb5b87a7db88d39b709cef894ce2aad7a99f450b5ecb721ca0d342ace98a7fc1edea312994e03e2b7d30008787e7e9e90f363b774e09862310918aad093c948b9369df8c1060a6123a958470aac5350f53de2181d7a8fe94637daec3304fabadeb13e749b110d2f9ee2d73d2d07b3da424a7fb2173fd54fcd24770f1453961ffaa2b554cb6df1aa85c30df27a3b67640bf8376d2c5ab24b2d4bc00c8387b60e7db88bc722a608bdfc92db0fedb2ca1c4e2eb4039e2ca98184973ce6e9e406145dc089c0cb531e48449e81cb62ef420868009ef39338ac65a23bfef6d2081d63228046b4229b69eea63ec28f8e0b260180b629ace3a0233c4d868c0493228149f74ac70bcb92e7f0f7a5265f2d7bb2be9ee57d9fbbafd284f9bfb1dd8ebb7c5655b86f9148080f0b1d58073878b861aba7ebdcce615372c47e7153bb4db0b2e22718c43f793560aaf022292bb212490cefc6aa505e9014254016b0dd95b316f1ce418f8c1eedc30168074a5a73f48466e783721e630c9e97a6979673509a6f6d06d8720bd59421a863b1ca198520735ad36763d4009e675a7aaf981d8bf504609ffe6381d912093a294aa7e169350fe9d5d8f0bc8ea54c02c2db7b64ac9cc734c3eb9bae56f932401c2562a824b32e5f0ef2784dea764e5ae5805e13f67d3e2c745fffde9ca20220c56c3cf94f58eb41e91d4efb8cf54fd90c622a8f76a528a90dada1296eb2aefc8c62d68a5777e7da2200d7c0a985b43228af5db0adc71d253e9084beabfc74f39d13b764c165e509ce2e67ebe8bf439b6a6eae4764c0f54dc400dd02f006219069a51c32085f4c66f40562960f1b251497d317716842ec3d3b0198ce4045b6b417bfbcc4b1d2cdcb90a7fcfd242e7151e7b0db62416869fc3d12c1a1270b28da9f3d63c05caed4dcdacd695674687fb789748ec25f2a60bc4cce28f5df1e1cc52947980d2ad497dcf26df6886788206023b59d32f05b1d25eb5ee06ae4f39e75f720311e982e23458149f7954785618e16d6e378962774a8ca8d2a80adffcc5eb5c77c3d0f76ae9d190d6c3a6dbc2ce7b431f274ef8a33d206d3ac355b1f5f54ea364c4540e3e7a583694d0d36e82ca69067862cc2bc86ed58c8daa3bfe3a22abd4fb7a019ba55fed9b742f6901de1d747dbf425d5629be7781ff39ae2215308b03281beff0d8433a38b06fb33078ff1c8cdab4ca9aab944474d9ca68bb669f2903f1237e71977d64e2b7df7857e729a66f702c4cfa471bd556d0e5dcdcecca8f58c57598560736d1caf237a5eedf5dd85a625eea44ecdb2a37126896829f8fe92c06a491d531d46d26d3c94c0d5970c3c0e52a326f0666f5f4582b30c069f0c1e0820bc9d4e9b95c3588e9918ed29e99fbc30b585911334548a1942098ea848854b0feab98451339355f0a65ee731b8bb572869e321a9a433f5162f0711c71656340d41b9b469c5a525aa40d366a68c4c08f7c4e9d2d11f9ddc5e9a7623b9037aa28d7cd6b75a8ef3a0de49b45cbafc2ba19e2827b90903bbf3755b104e162f70fba03493b7df4f822fad9741c96c7678ceea5424dceb8c0ec8bcd01ddfa7f1af05ae7140774b432adb448c8a088353c50967275b3b03a05f754679a32b6ed0e9bd7a476a06917ded04d58bf97278d687b82c310ce48d36b9457149ebe37a18df18abf85bf32de5919adb84b50ba2099283281c8a4df37094957d0b9b2b93c7d6e4a857eb2f9949b8cb31f8ba256227dff2d644a5c34333e9d6b498d1c1809a46d40a0a92c5a2f5876c3504ee8824f2c4c014b4824d4215fd1a098111a53661870e69a8c4671ded9986883fca6d6c06e1b53b6e62d5d534f8b317d4541433510d1b381b2af8c9363d62b17fc9c45586d941d1dcaf925497c5e265779bc1734484881b20487b1e95750b18d55dc399dc1be6b0770278d569ce96a9deceab0f077e52890d21b22938063886444f36266bccaa803eb2ccb8b05b57ad6045a739b1fe1aa8cd1540a43559d1d00df752e4ed9486e5d535f56f58663d17f884ad1ea166dfb290cb964881c2b7192a5c106c8ceb72b946a5b2b8f06f1832369e623beb9b580cdb8f00cd43870e830a098b01c7d28001418eca893f63898fbd470e58eb843d0c1e4d5bb4fd1f768306e6149d9e078f20c752aca91c3367a80131dadb26c61fff71a35463aff1b4df883f75f9f88a5e92f3e37a46496fe371a17ea7cc31e7feca823b45303430a1b3ae872ab68e15e0eaff23d24027a70f31f77382b7b86698a59fe86f46619560fb923b0e886474697a582126621b5f54822509016072b2b0bdb38dc407e3805ca462c10cd54314bef8e97a22f895380fc7d4c632205f853a9e611166a4ed81ec5ba773e68da60d508a1a71e9ad1cbcd73729487e562efb9cc44958e383dde45026e63ad0247138b6ae94c14b9b672d38d525248a82d18595d6cc10115f55b4f182d6a93d6e2cfeafe9be517ee6230e21f60cdd014a314ec74d9747f7e53f68a69ed3ae7e1544910d15c5eb775d741559a95cdefe2ceae5c32441d8e721acbea249d1914b8bec24f05f81df504d54894f9595fe43d24f6d0fe2eae03a407fc718fcc14b5f9da84d6875b77fc1a4d2c31272bf62bfe907c6ed9578ae663ec3f66bfdd457405f17bb7cad62754d8a9b0dca607d619","t":1795247015096}
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+const execute = promisify(execFile);
+const script = fileURLToPath(new URL('./desktop-context.ps1', import.meta.url));
+async function powershell(action, extra = []) {
+  const { stdout } = await execute(
+    'powershell.exe',
+    ['-NoProfile', '-NonInteractive', '-File', script, '-Action', action, ...extra],
+    { windowsHide: true, timeout: 20000, maxBuffer: 128000 },
+  );
+  return JSON.parse(stdout.trim());
+}
+export async function desktopFolders(workspace) {
+  let known = {};
+  if (process.platform === 'win32') {
+    try {
+      known = await powershell('folders');
+    } catch {
+      /* Missing redirected folders remain unavailable. */
+    }
+  }
+  return {
+    workspace,
+    desktop: known.desktop || path.join(os.homedir(), 'Desktop'),
+    documents: known.documents || path.join(os.homedir(), 'Documents'),
+    downloads: known.downloads || path.join(os.homedir(), 'Downloads'),
+  };
+}
+export async function foregroundActivity() {
+  if (process.platform !== 'win32')
+    return { available: false, reason: 'Foreground context is unavailable on this platform.' };
+  try {
+    return { available: true, ...(await powershell('activity')) };
+  } catch (error) {
+    return { available: false, reason: error.message.slice(0, 200) };
+  }
+}
+export async function notifyDesktop({ title, body }) {
+  if (process.platform !== 'win32')
+    return {
+      submitted: false,
+      channel: 'in-app',
+      reason: 'Native server notifications are unavailable on this platform.',
+    };
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'supergence-notification-'));
+  const payload = path.join(directory, 'message.json');
+  try {
+    await fs.writeFile(payload, JSON.stringify({ title: String(title), body: String(body) }));
+    return await powershell('notify', ['-MessagePath', payload]);
+  } catch (error) {
+    return { submitted: false, channel: 'in-app', reason: error.message.slice(0, 200) };
+  } finally {
+    await fs.rm(payload, { force: true });
+    await fs.rmdir(directory);
+  }
+}

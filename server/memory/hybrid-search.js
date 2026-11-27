@@ -1,1 +1,362 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"cb20e59b1d95e22c37000d7c","tag":"d7765d238e6fe752e3ee880b952d87ca","data":"3db6dca5dfc504ef7ef656294fa305fc9c68d3e4f6bf67710bc7ad7d09ce889a9e28081f7733fc407d8586bf2bc0512f69b7d86f479055aa0d337f524c1516b9f1afb4e5b4c6df920b02ad347d594a65228f3591f2431bf9d9a2a608323a064eeff9639597be2bf618ec0a7fe60072da69e9ad0bd6b0dd245f8a5b88e3a265e6faa16cfe761bd00b252af3c2da83dec67218fa70c6b26c2a0a0caeab2611597b6ca9ec2e3984eaf077521b54a2a786b0ac851f18092eae1a65ad35ba214d7ffd29f7e6d963d87d3f1b0d36428dda8d1fe7cf9120ac725a4cc0830ba9d0eee1d129ebba20c7b27d655189288a5a96011b537ef87624e32a67e44d04c60e265a36a3820bf4180db03f11f3fa89d5c1cee97601ad01d9a6b3c4805fd2fb23064e6172fc8813818cb09d2decfa650dbcc8333d183b3d837888045622c9063425e822879bc450e6a967f920e187a78e35298a62f32366ed4e6e87a6509939bcb99ad24a6a090090b3e6837ee66c6f50468a94be379b2c4c9ad2f52e831f2e4792915258bfdd8b823f61a2708174f8ef9614fa5639e820f2fdf038dbd127d438f398eeb78f0a944898b9049b09fe8b377addfe1888d6162ae95a94f9d43a17433515b3665534d3864c7d163e5bd97d2edbe8f9aa827cf26996f4a81991457c494a7b7867076f7eb96cd3c57e0d0c54064a54b5b900e8e51dd5643f08ccdf027fb3bf631189acf540390c1b2b4cf3a2809eaa612234153ab0f607f463e20d2aaf804f9dd74ed35da27c88dbd24f82dbcb9bf06f6a716820befbdef3735d7f1147058724a3059fe4ca2da36c1976b49754f3a55bcab381945ca11b5ade152f91714d3c7bb074fd6f2df05e3e061057e2a5b25ca4a77182c608333d79c57e00a09c1b61c15506a71ae028387af6d40877bcba182363529f82803a27c258e1644103759547bbf0582d68ece90b02a5add46a9b4739057b8022c5826953b15dbb461eb860a853d0099ef32c16ab8fc2819e651f64c820378220f0b6c660f595ca46d0600586d4da23adade88e3cab993dd72bb0aa5e08895012f5cbe41678376089fe72a660d2d76e2b63ceb98b98c8243e4e07c15c6433db592d20cbfefa054703075c96eb0e54608d8e351d90cfbf6c9b7a36371018d54e2ec85a5fff3ddb6c033c6c7ae7a0ee3327577cd659f27d3ade908272b27eed728e783d604979a196eab7ca055bc83c2ce6ac7b4a3a646e1469b2553202ce5121dea724136725e5dcedb14ccd6f3039a26720cc68982d54e0523609250e94efe460c5c3d72f4dea4614b2de400780fd32bba0a05c9454e0d92e50573c35b9e9bb7aa59203d594acbcb029ebca06a5e77772ed78394d4b15597bbcf1f496b20612f48d08513eae628759f66f56c5df46076f37bdd3560efdb0e15f98e755c7cfcc599f17f0aca6ab7154355a03bc70fa85c59e4bb7a10b67a7a48b2e19a52fe4959905c807b828b761946eb2d7b45a232ebc8d59c8e738e62d2a9593ac8eb13f9eb6990b45cdcb1235150d6fc28221affac8fe13e2872fac6029aa666263965be6cc685d20672dd1b4d45a1f0fd3e42f783ef55e33dea81d53fa35adbe3b229b8409f064a4441400eabdcb2488d2a28a92704ffa8265b7f9829d6e3cce1f06caeb76425e930632d3879a5af783328b16272308717775231b7fcc5094f259f62df5c3a83de31644843f69b7ab6ae5246ae13cf9235d61e593a60887971c0d2505ba07c10f34dc20b3d81e32413a9f4cb0fe36dc7a688f5a135314d0409a74a0cfecd30293c7a4c6b5620b027a695a13196ef0d0b074fd7e48736c5ecd4552a189130290468ea79881399acebcb0ff1821fcb04a31d09db1a8980c83e56987eaf2d607366146a10b1763d1d573a34d73ec1aa58167c758686a2f97a7360c6eb8340bed533a0d96a7b3e9028c3256ae0d12d2313c9bddb2aa64f1ef38414e50ee445b3769db6244f507ad617eace34e553c1d1553cd36a77b9f804a54370b3b626be895a268008e9db065831b4584d250a50902e84e8cb06f7aa73ca01b14662724902321a22b1d4fe1379e09c0f9946a8839c98b466e706eeeb9f9ebc927a37c4df90c5e21ec11c58b467cecdbf5e2e764f1fa72a43b5411ac3bd56533c073199b82a35d7f7b3d5c3674132f9c6c1cab6889c5d087221641992b58d43395e1ea8dd734a3754ab889dccb971368620ef148f073d4179a79a9e51b5ebc3c0c906b4ae497b792e38e4da2a8f63aff0f6873ab5f0a1c4ca86c99f36ce3c619d92e872076adf3ebce4ff9edaf30756110f4e0fdb662baac635305485f2eade635c9d85a2cf2fa9d8fcc3a3955df0e9768b6c83de3c9a0890d556d5898ab2e9d9368bd49975cd7d5823ee1bf67d784ad404ed0507014ed1e0f6bc4658670a50a4c9dbb1d10329376f2b4e3017e7e05ad3821c461fcc8190de690ff413a420d28bdfc0475e1578aae62547cc75cb22f1b6ce0887b5c4374f58976b6493b96811abf0b34ed2165624ffe750b0843670c3b5cdabb45e59971d463c38eb809918a2cf14f2a2049b514a4bbf38bddf98f7cf5b5847d40eb2288b292f3844a13452a50bddb6cfe1facad882db740e9f1d27da4eddcf8d949cc24459327b8d334e56e5a13bcb2adc5fa2f78911b102af6bfd9587252cd555ff915265b0ca72772fa7a81a9ab746aa76c912f055707f7c7ef8e4fe4f61e15202229334cede2cdcdbe17f529bd16dd6f75405dd3bb46809ab566a525a9ddad2163255003d43253a648c6b9f013843b4fc04bcc65202c37cf3209c998dd9b283c75f7e3bc92210020f7045f3a95dd3705a085ac5455e5ebbb4dc399a40c12d2d0a916c91e6137ea436af0fc60c00e2168a2d5f6b0454be1c95163a1a2e7e6a0ea24ec53767014ade202be15fbbc60bfb72592f570191ee119a04f845e5da706dd7d0ca6a9ed764419b2f10d050eb32f0775e3d71b6e8875dcd562646970a0790cf41ea358eedaf989bbe5500730390dce207f1f6902e7f69a15cbc138ecc5a7dad400aecf37b83b862d8a5b1e388a034ff67f67bf0b9d03c90ce4a3f91d95d1489daf98e41bd319cbdfa6b369fafb600de88efc29627b3f950b962acff2faca0e1107936520cf852cb69f1f156b7ced00ea77014a686fab1290dd397a4e93c129100b851a731624bdfcbaa6adb0d88c1a17e33a1f7ab299b29aa5741043b63dc3f0ae872a9e8dcbb2ac43af9b18affa1a260e710ef772c1f1bf0b07a636153b4d7a401a9e9bff040bff498de2dc09c48d08d933b1569f05c88919857635bd732f70ad6047b3bc38232c08fad7f7443c6a58da843072ca49d7cbfa7c649ea450f2e39c32860251325ac9741eedcf7f5dddfc89b43f739f1329beb36d9a73eaf802da50745c1d15fd58fbfb049423634923c1b6e1c217b8397b3e7182b15c73f485292f12b3fc09b476556f78ea0f83f89ec35772c27df0ffe85fdc88ddea5dbae632e5356a95a01fbcb14cd823958900a537f7ee7607104d08ef118c06154da0c70fa0b5dd2340161d216611cdd6f502a1f8c82a0fe4cb1dc7c51fb71ca9549110550a98f671819f794b110f17a3150477a0a5fb846b28ad8e8be784517f0ec8009a96309c87ac0a95935e23819713ead0cf2faae9f21b2e69fd63a385bbe7af43bdfde202bf59226bfd7f3284a0a43e59579fd26bcff84a13b2588a087a08da9612ea1394c8c53297e7d7df79a9fec427dd5ff95e7e7a704d3e0dc61ca572fc282e09aa79b1b594b21184dcaa4a072f816cb5df0c455ea80a67ffc9a14c1a0450f3325f03d65ed7073b7f1e55f1290a200d31b0ccb99e61cfd79854efe6555f96aff82edbfc9b4bd437f33699911f81e377f630db16df11b4cdf57ec8e0517319a00e355dbdc27fd1e9d84baf3f67246597ee60338affc8a8c84bfb93fead9e126a4659be7a61fa476bd58515f0c3be62e90b07bf47fe5b63d6608e53b523062a1e394fd7583d7b31e098aa52f64e9025fefdd956dbaba9b73fe5c07a5360d16a81ff25fe151f9414c7f5a1abeec4945a0b88377a253b29fbc825a87bba044d80c8493bb0b3270627f2a78a7c2dadf131a8a75d930957dd6a746db2ae00c93c79ba352dd9166a5c78e97317e2eaee10df8a3fd1dbc17875ed4ce2329a5c64ca58c7a7141049727416081c88a5d0a433f65b6552d57ee8f76022f57614439626982fca13dd89a71808f871809424240ad9d68e6f4f7d9eb7fa4a27cd4060f3bdbf006a1bd09af553a7bf047e766ddc9387e8edf49c447d18bae4040cd454e4a665c55a5902ed80a4bcdd629b540124d75fada2220a6ffa532e72bad6e88a7ba8dd664c526037554807c5eab6b95a511549f14ef2e47c2f0ba78a158cf38344919efe5fffbf61e87adff8bd46ed31fd0144f608aebd5af0c62bd58878e08fee72220a2ee0e0ab6c4258f774ffab0d97bd9baee490127846b43cb5f931a76aa0ce4a03217f1ff8f397977d307ff5a9875a706127e9bcb1f719406fa1d152e17c41f66703be254c4a1e8e4fed27daed85d180b3eb7dbd42225649a54279ac6043497bc3910713cb324b3a466ee976b9af8ddd72f1808cb544c909b54c0f045728e4f07508ae3da6670f2f1cd78b98a5bbe08c81cc0f5da5ef0c614b29a94c738bff93e8076987f858520fe5886805ff934205f82cdeb571cef6a2c79e3333c95b36d84d50c690017215ba07ee75db0d0df9f233188c4062c201c7bfa90fc9601498664929ea8d4c251c7b0cdd94a58b15522af8807fd2404770a67893ad63a133ead8afe98868ec43c47f94667278c9f084bafdb04f1b4eae64b1c4ae22bfcc6b2dc91ffddde26e736d4988ee08b5688dd3a6d78828279d65d7025a6ff659b32aff0b3eee80e8a408661fd85ef7cbbf0f923b385f3de421b37c1b3de87eb0b92e7b7a13ebb47ec0f445d79532bf17bc73aebefa6c29cd4bfb27bd9daf422097176b3dc3565bb75815d05c477a9007389d356ab770417af33de73a0e31913bb1300fb653337ce62ef3cbc6fc5a22c74a711a21461d28f43ae7ac1e90cc6b448c01de22619bd92aaa659278d485ca17271e04017a8302f77662112c43b40704ecff7d285bc4fd7469bd6b974fb070110d7e4f9ccf0135b3331cb79cb9776059c6d08798a8266d5e490864f59a5fb314b4de40d0fa5b3282222775d7794970e39400e464db39d7eb08fdea95a954587d07fed2705237ca7b67fb17768b674436e6c46a70a2c50a708c2abfab66d9ec3200347a2aca61331ff441de55991288f466155413db0586028b27c2c4139f54a140af9796c934447c6732b51c1f5a20bf53818a035ab6ebeb78becad854c48f9e757a1194429179e6295572b28c515d7523fe56a3fce5eaa2a100837e2bf300a9c677480d4701ec38384699967d526fd95572f7cd8e33460b910e1670339b4a7ec4dc3bcf88c6285c250773ad941411ab1377032b28e56e7ac4fb3e47aad0b7a76886eb109cc3ac3baba68fd691675284909b537ac803a0164501eb2e04b21f877a73aeb5ea4268ab94e080d35d6990624e4ff3acdf61ee2427d4951c63c63cde7946801200bddaf295ba99920121583666682870e0b9ee8c668a5c5f14f826aac99dc4954c3489fc310ad42a57a22b1d0c04a9ccc424fe6de932bc559fe9660dfc74defd2e6f391b2153db8eb8e4b510cad2314d0dcb1dd3177a1fc24a712bee32d448dd627c169ff87bb6f48eeb5fb625c5937dd7776d99fd317ea47becbcb01a4144a47571fdf1d790a8a05a327f2564d64e49a3ea0aefeedcd588c7570ab1814a7f413710998d439b22a86611fe43e791c7c22110967f57cd4be2e8818a56242fd99d776f21f945b288cb653dcd4086b5d240550751f22d75f0b57bb36cf9fd2aa65cdd5867b5d02061f5bb636ac5a177cd5a3ca1beddd9f1fc800fefc32cfe0c9f5b9161a5ac0e50c7bdd5abe1e23a4e06bc5c125ebd9ae5fe2ba259bd845275eef8a47f848d1d3cc57077a6658cb26a7f7380b1ebf69c23750f515aab00a570c8a81c738bc0311e15d06ca37c83fb08832f445af5e4d9c4f9816bade6322df9eb9d9fab35ff7151abc0fd9b9d624e1a7c53a6b81145c7260c0b896a5059169b63840dacaca2cbda56f3f128723150bfe55d5eeded61ddf918f9f10558cdf0e4aa2a8c842399ad8dc2fb002c51f5f04febd454abaa3de57689e0244f7af8949c50bc70747b469d2bc97b38712128899bbf0f119b827ec65be279be02b7a86a9124f55f89731305e74b6695e0c58615d8cd6be9cc220d13dae7c81c8dd674893fd994f60b070ff292d2feeef088495066ef3977af55dfcb9f93e52b9e3c9c9b1a23e6d690a742fe94ce790f1a17e4816b9c9dbd29f2484bd01fda4bc8a1fb9bce41f19bc3a54b78c8c111b1cbb6f9f05f1a0367f286a0a1fed8fe838d27f2460b1efced870eea3da739f572e143671e176464a25a68328cdb37e7b4f004410a00dca2794b7831e877187e1373df104be7e8e49af3fef6a4d21717057ec730f538c535e2c2da5fdeafc0aa5592a41e3f732fa6f81424f9d0fb9d3068e3831f698b5ead9904a1f8703b4bcad70a02eb107a631a2375c2f92a0d8f302c27abf17dc64de04c2fa7ba63bc6d48b4422d9206ce94ef8864fd7e245ccf27590a37b34659782b8335d0068828be8ae6bd11175c1e6e5aef9eddf1d0410c03bc347aed8ff1b8f2636598a95aad350f7db54945c37bd1ab19d202abb51bcf94a4cba5ea7c5a6a86077285903fa7b1d617df782ee7766c87753a10c10169d9639f285f683809ea498bd364ae8d15daeb77996afb78e9976c65e73592b628ce58b6fabb0312696aaf1ecb41a7512248dbb4495297ef7a6005d93366f67443dd7e4577e40827f8d09fedde9194ef76064d05beaa043415fe394c68223d091049933725ff0d939ceb28348d4fb9bdbac0ea974f5af63891baa012120356bec92e9f48afd739b8f6722796ccd51061f490f1a4f2e55b4f574cb96b87ffec6ecf3d681cd7cf93572ce04d02a8610dc7d847fa7bc551bf3f272a5f09cb6c9a16ce08e9d98b3a5af09dd0ec03fff454394ff15b831c760afbb339342aba7f64e12c04eed0be5dfa198dbcd03c2987327640791d8d27aab63d6960c493dd8a7d6f9b52a6dc19a6c59f01a16f324242093969f96bc07da0ab982472dd53a783f30cb2dc72f86feafdb3d6f1ad622a89ce305ce15de88e602b36d8408bbf7b09bb05820c5adaad119f8ed4fdab17e8a17ecd4215fcc86498253cfb0b3f70972be38ff41a492d63613a18bd3c00564e97208eed70e1dfdb5199ee1703371b0cc80b20066d26f5c534babed7e4ad935c210a78c12b22e31a2fbc8ccd6a32713cc1c93597218d8db04c01c0b29b684effe701e94dbc87480d7d2d26403794c4b08db1636cdbdfc5d03f1aa2ab49a21f56771bed7e92d84895184f3379d36efe44997d3fcebcc60d5a4c826a9b9736f2e361217b6593be7fc8ab9ffeabaeee681ae6db10247f46e6a5e9f4ab9cea975bafcd53a49e0fba4f86d7f833152627c14af2ce0e4c80831f50a2124f8dac468b9859c387643190a1b5be3ee9165f01967c042928a1e137d231cd01f6da2fd2ec5b8dc1aeab52214f8928be748f99728f84e8484b1e9e5b1a26b16310a4c3bba84dd1bbc66b30520fe6e9e0d9bd70d8653c9cc157fa9916a247916841bb0091a0fa74aad0beed80737b45b361e9d01206a4c6829df72e076ad8938b6acd9b7cc1c16d04736d00607744e3bdd01164f61b373780f68719cc4d47ceebbf67061133f9dd01ec266a8af05d02b1626ef44b9ed044921b28aefa942151a4df3f30d0bf5e31c4273e69e1692cd00c057814ad18f9974f037d62f2dcec84b93304b209082a5d3d77951e50ca0eedbfeb54be018045198cad2364ecb302506739c482424ca9086a6d97eacee2c2016840c78c056c6dea8552b0a91137aade0fa60ed0c69eb9291e57f14efe73c8d7c8fe3f34c9e330963b86442adece14c7dc9113c0d9c5428a3dbe2bf534456a88085c55016dfef23164a134d5e2a1ff02f71973138585ebcaf2bb4952c56052fac9273c8d566ed827e38cdc7d03bba30d152dffa3e9e0941f208a75ffc7924737dd86e79c5a3fe69feaa6bcd46f81e93ac2d4394e652fd7d5642300391c3956a9e2564d69870fa28447314ae333e6e9130170702be990aa1332adb18ae97046328f1e88be7206dcab47fe3629b8dc77cdb822b8e79dcc2f22d5da997cd196260d2e477b0c4667d124a05d02dcf136e342a3f66026dd0ca9ec1fbec998414447a8b3f2b20669807ccbe67479a373f3c95ba5a8e8e98a4810b85ea164f05f05658bb07c2c4dfb9ffeb51e579cc91db393f521e6ff9be2a5b664c28d924744c916428d77f757acdc55e0faf2a99a7779e51fb8ad56fe7dc0e179e797dec562c4c563051cab41950bfc55e42bd1835d9bffa7cd6de43905a9c2d534ba44a73871f16d0e04794756ea3144f66b98c5fc2ef0c586eb17a8034b228bd60497fc3a8d2e77e18c01369d86df824f794407c0f5eff2b9909e87b1952d2b8875f61c2992497593a3d0259d98a2b2b8f5e2f79c05bf96a68cb9bca398b53760ca0ca470b20f3cce32b2099c68835ece51e1ab00cd8ca44394b1e14b057b25a2d53feb0898599eef27a1a2556517edf8d1377a69868bf1963e75f7326b3233f5a30870d99911eccebf942f3d2d19af223f43e23a3272a187083a9b2aee58e614dc1ec9ef3656715169ebf59b4ef0d06892c5b30133ae640350367085d58f3ae1df329047c6dd936a9816aa55a7ad51a98c6ce2aa24ae0ef39933c1d65c3a2128eeb51b9d058681f4da848c23feff68f38d37ca78ac06fd26a3028980eda0e8b386f252c4546cd3721bd669a2a92c10271d94e632ab9183e70ae8ec03e37889ff4098fe44419b5ea92c5800d0df615d486b3004a64f5597139328eacc9db6be1a04fdf25e25b3322fa1864d96bdbe6df517019b825e6fc35ced294c6bcf5bd16b2840961efc590e20d86c19f9e1ab0b17b6395af1d1c0d3a5bb117aaa95c27693be806fe7f1071d2f35a53d58259db721cecfe2e9d32c45bd37d3f037802fb4b9b4ea0bdb257abeb8617a41fae30769d48736e072d4fdd2178e99a935570a076c1603e813d91494064bd924cf7619d1488d9eea72076698ac044835a9a31a2ae5d22e953993708ba6f89171ec25782121cc3add9fa236eaf57f2ca86f874439510c19fc8e54c7c0b3cb42249223fb107488b17aa77847ea236383778ee17c9e15cc3774c8010ff443020a5e222f2933e3bf3ad3d0e27cfb6e15c4d86c425abc2702e2ef0583c5b7d416172575ea23646a34e164df4f01eb95eb82c2c8386a2637b1ff518d53a8cdc78a1c078749d35e9f7a454974daaaf9e8f9b4bf082e16d0be84333f484325784d901f069461a04622ec156533fd382e241cb0c680bf0cfebac356e50991826e2f25ac5d51fdfdd858893a4390fbce32a37f05cea7dc909af674e655b68d9cff1e98fc202b96d692159609e3f22d213a87d358be62f08dea5f7100bea7c07bfee1df137f731257aa6f1c729f81093187c4fe6e69c06366307506d48b31790ff7144e743ca1a1745a345b44f9910e2b2a75c2223a7118c99129af454dcdabe1920acd678ce48a4d1ff12d85df3b61b10c778497bb8bb3f697097ec2309e5b29da99fbdf84c51c05ae3e4b5d73cd66bfceb6bf0d4c9e78941e862bc15f2d4c36e5990753a858739cd361aceead1bbc385397ff22773b28ce9cf12ddffe57788f52c8b5f39d07cdba6a92babb0e612826ce20ec4c5b9774b45627aea64bd70767b40b22213d122ed334f34af1e27ef54246316a9d4dde3beafe395b4dd09812946ae8f332ab87613e0e0833f12042650d727635c8fda3a4dc94d2705336c127152276aee29f106fa01b5401a8124ff188c3f7c2be63075c5c09cf5a397040e8d5f95b39e4ac18b57070605b5ab4bbed79b71bf492f6da592d0d98fcd5ae60844b414f864c41479bf1f7a8290be969b3eab59640f408b2835d6f86841143482d0d2ea197d083f67b5754938770edc59c13ff6fa0bd2d53aa8a14d0c35aa94e226da3f9f7e93f87cccf1669cae32a138c1865a4cfa855e19b0a134cf2c6ade065dac48fd1e6224baefb3ae0afc1674b8b2aa3f89c8c695e55bd73fb98d03a770eff776780d0bad4ea2baba785f9c2bbeacde6afc450e88f2d685a2ab053e2b6cf0af779911e87f533e6ef5f82f450f2ac31ba243aba6dc02b09b3cbf1729560c42160385d5a2b1bb09f42d869176926f98e17a036e9307cdad52727a9bfbec5b6a618529987372f50fb0924a21cc219d9873a57265f4839d627a1ca13bf7257abfe6341a18a13914feae2593a8197dc00d401a5b7a1900be4974112c69b1f486c9cd2a9e36745ee0d3aa83ad8fc367d77f7168d587abd406c239067135951c073b370fa18f55c408e21b1bca6cb75877a869f833f1761192b188702135097373f35e37d20f58951dd8955882c20341b285cc2aa0fdf0b9c433e13e20433a210a020799e1390e574777a87e13c38424d1acff11476cb08360764e77fb3d99dbcac8ffade1fbb7787d1dc775a32ca2dad23ec07b54b1fe2115379bdd200737916952145bbb90c971622f9315e837515c010ed07826f605d948fa92aa2b8d2d9921783eef58e92343c1a5df13f5f7c2a0e1b1a3c293c2e3dd100f5fcaa52013287ae944869b4015b94f0d9965aeab72a015ecfc5d9ad5ce81bf63d6aef162aa75635f2b3044729d1e2fdf3b5508c16a615c6792e76e66b9a7c3b17dec8dc27aa1ae1c4eb6666a1ba91f2e6af518e23c75114a62939b4ea92067bd3b9b70ba7006672108f599e838863a595ae53937f6514b23dc157f7e735dad6cecf1817a96ffdabcd65fc76366e782bde2f588920cbf893c1e898af789b121da94f4a554d326584cce44f826049a632b4f6d594a434a3a2d166838ab3517c0f122661c7cb71599050b444882e109b01a546ac1421f0ee06676734ba33261c00b4f8c8f141f74095d784db768b8157b22787098815e0730301f17aa5d654087ffe1a8b606b64b908eb0eeaf31b6a7f384bdd8af0b360d30e7a2d1d3843dac69a507883c7b3e0e33cb603e857c282793e95242e9b2ab96d5920874e8bdf5b0e99490de37f9bc2caede1ad67b6a8f2155d188a4a72970dd30b2d1fdd32ae55d9f572ec425d9ac32955271f8c278e37b2bc2327a7f0a4b05933edac6984debabf08d1f300482f54d4fd3614497c1da32b0ef8d8958fcbf5d176587a0985c323fd2af59899be71bd87356488eb27b466c5ef69b6f523c217397f874b87eb6735127b394adbe08339eed7fca3781e07c09523085ab0b78139c6b31ff6486924ca6aec6108e64a354c4257f4a7e5c1bb6a509cbabd88273d508ecf68d00bf38f8e7f5202b57b08ad58ae3aadece04cb7e7424fa8f1f08e937408aecf321862473ce49b5ee45b15ad0439c81acf18bfab220f5e5b68ce611c95c9572e84a7f1e6163e2e861b8b1f1057e252f3a3282f21aa66a6fa29db40460219266305c7c64ae15c95d9a3ef8b3991170e84a40bbb300d64772023a8f930e5b2980f94fb287a0b49ac6c18a410bc9e63fedb61c258f9bc479206c21d46bfc31ca522caa175e6e0a5295da9f690bb7a7b121e882de77a3957bd456df6ee3668ebb747b826cb474aadd3a24f81aef4160533c285e9b0884a61b703f4b89a5131415d553d3984ba000da8c46e53264997a9c3b5e7056edc6ebd562df7f94b26fd7c90b16f5cc6f8f24f76aaa73b3b79863eb32f2fdef212304f920dbc983028d9d7ac8e3508f9d4766b532a93815348a5545b8656f8a2e29634560a0616e6e5d3cefa1c070b182971cc18890691ff081fb673eebd3d06b92f031fabaaf1d0627119e7c0cd7d87faa17b4e39ab8fa4b9d26ad6e0a7454a8a82e00b60026d24dab92fdc89f6877fdf0381ffc0c8f7dbd5c73d8b605daf5e90e757bcebbaf7e08f98b4985f52e53a27eff78ba565b1ec1a5779be4648ee5323c85521993f0bc47d74c96d5b6fba9e0baefb1a51cafc3ab11b87f4c70b58f89bceeac2f88cbc11946fe9738a9e1dc3b87843d21a6acb91fd6faa08498076239e443e5c2df6d56822c161d08d71e62447f437f70ebc643fc32d123ed4dc3f246895cd33ff7bd437b8fae30d61c4e5b3d44acff86160b23e4dc0520c8f3aa7dda9972d971aa3116bc593e8be5abad2b4f22a7fb5c6e9d899f5152ef5f3a46388836b53b84dbb95ebd7e8283cb85fe73d763fd330434a7adc86bae86563da3942d185bb4cf12006f8f90b7c20002419ce46ed3d78143a848ed82051dd9865eebef7345bc2a0e46443531a6a7d4774531779399ca97c243ba6d46676f0fe38479bb7a3321c9f7517de9f2b5128dd76b8534107e17330e3a5ff57104bc879c050f2f9a79e6862aec0f33ba6e38592164084587c314ee89eae8bb78d5fb73339e4e5d4107d7b89956d38c75906e0fcd14598e61ae28b5c5cf1890f855db0b0548445bdf1ed07138438fa69f238a932e734979bb41b36683cabb05c8c3eff4f6ea3a7ebee0e7700cd4a4241801dd1c132a559c6791107d49885d9f7eb4076f17bb36a32ea2f7d7893f8be048d50fde17ab6f213b7fad536b84e668cdf734d00fa54b98458be59b06e91426cb0a17ca4caffa1bd2c0bd51867dba023825867bba5e8972ca1279657643de3db306d5f17f7085bc75df660ba0b06af97ad2d3ed5aedba8fb35bf0a046aa6a8785ad265615d9380ba33c3b61b0af256a5614afb7cce1859dfde15e43407858f12f015c20f1877c98f798cb12898267de6849abd6df6b864f6c34ea113318dc27838bd4f66f0e3f8c22d252df604d04faa1a091e4f4ef7695619f7f00e592e703529dcbfa01cccb8734890842d1818d36c32894bf178273e2e074bb1a48157d48c015505a04be51a254225cfcc6d743a655288db0c54865abba15977c15761b4f1da68e3968bac5790666d359c54a8f2100307882fbe0e57b1179953bf68f58dd5bba05a93fcdbd859835cfe49494411b99c179059e74f7fe8724708047006c70f576bb67ce7a66efcee3be5b4ea37197cbfc9bfb0ba21e833d21d7d22ed0b70ac181916ef333b4e4dbee6556fd11b2785eeb0c8e29a85bd7ef84418ae6813ff82baca1f748be73e4c3176d52117fd8422ac956b02ba4b8f03657cdabb1fcc90699865c9be6a7a493c8fa675723165082bead43149c9a152519f1bd3d9aa326511d24eb4f0a851fd2cdbc605fc7745f4f1b9024ac49f0d6f635483d0dfb15eff656c71fbcf661c7189042cecdaf84a9982530314d66547a37c0e6b71423644e462aec134220455c916594d58a4d06af79fdbb6e5ac64a471fe97565c7f84de7f2e53287d533e794d7bfccfd8ab56abd0cf3584454d858026fd3e1cd6e2cda0dcbd32be5e9faf1baf836f3489427dc5c764cb61842950f22d94ea8499ae1dcb41e5dc4d189540614c8fccecfe03c171c8f5f83074af88e08a68a4d9fcc6f14d30c8416825116756ed1e39196ad59a57c593f7b2c082f175c8f7963da87bb73e0857d6c46389001b9c35ca7af1ddffc0a54b05bb0fddac5f8a5209dbbc921c9960d4c0cec351c4274730b3163c25878eba8fc57fc437c0e6ef20fd2a3398c7ebcdedb304fa8c0b376a2b4a09914e5422ef45d9bae18faf339eefbcda9aedc9dcbf49169394434b08c1d0236afd0b675f9d934dc1839795e07216075ade48ab8cdec5ccaad72593e395a3f844f39d3118e87a9dde9bc0f40eb3855bf674778cdaf303708cf37d2fcefd778965f6e9eba596993580b6ba213f780c75673fb8522cdf43d40ffb57756566b6324dd12169137c6a1573527db4bf9f62753c63c3417b5fb95b2adbbe1e33f7b7c9cfe052688270c12c3a9bb304b00aeb4f66bb6f0ebf692f51f7b1093048e3761126d786cc17a27731a20e61ec131270eb1a27c4d986d25aae747459bf62ebe1962332f90f5c7a630d6003f525ec105bd56481d929474159327061e4e8ac8b2e19c1b89b51a5b1c32335caac4d0e7d5401ed01bd3cf04a189fdfaee26b7b7510e88da68d3b087cdce56ab55a3837c300467471280df6b235e7390c4c5fe7aa5566476fa8d7d2c67c95b7d10a045aaebde7e0d1169284dbeb4bda350a453ef15dca9149c7e60cb5a5ef7ff611325c46ab089ee8c69d29d836ae4d26c8d199d66165885eff16edab26c11d1e815a27894462583e8b5dbfcabdf8483cc050fe3e1c6bf65747c0847f9b22261406991fc0c1f575df2ce8fddad66f5771eacaaa524ac2b0d76ed99aab5b6db0a725adcd112c4d9232cf7775b21bff22b15ad0cdf0c2a4371cbb05778ee16aba735788362193d7dc3976885f08ad7288968e9fb49632b96cd5a935eabea62de0e357531a4f69567f9cdc69ce4a80a90e545823341f06e8594bbec30390cb4a18ab72b97f2103ac0cb59923afb66f1e050aa7eda3dd9ea5eccab37f52dc7e13c418f585069ebbd7aacdac06811614bc156c42be07f9a1effe040df61515ce9eab34ad88bbc47eca64c57a458e1a7f2ef4c3610dea56453a00ece461c7d3aa276c80e148e8c7d60e3b490f5e62323b588a8c8f65c692bbff15fa23edde99d99d346cb91000ecbee75f12040ee573bd54315df9e4379cd07f64d158cdad9827f328b5385c3c0a7375c8d1c32b2e4f7b95726df7858c1ae41ab18fd8707d2f63afef816c9e35220e198c77fa2ec96f9686e6a269eadb0ad2876b4bd0b5ea1669bccf85d851bb7a1478985d4c90f7225b6b095ecd7dca303674e00c893460b3b1d359296951b2a6e5880601f4f56f59518aa5f12d1c43617063c4d57e4e11e85f02a8beed4ace513ef0e8517ed1030a44de32037b69aa70032df03fb8a5887a457f032cf2fde004d21a402e3704f69cfd784b56a9a3ce56b6fd9476f3bd3e6181998598144e1813fb8bd8f796d20d689ab4f7ee9052fcbb5140bfe117e3a038fe4386940f84e80151083d5e5fee6bf72ee7a30dac4c588181eb1d2065901683cf3fc6794b690e6ab009fcf474b332475160a45189771c334caca04c51dd118dabe02fcbf5539afdfe2f4a1528570621a2b3eda05ef438c8df7922135eee66dcd2980a529d6cc9ba9f2f0bbd29f1ea438aef7db7dacde3a272d244ebc0dbf99e","t":1795247048435}
+// SIS 1.0 — Cognitive Hybrid Search Engine (Vector Embeddings + BM25 + Reciprocal Rank Fusion)
+// Provides zero-external-dependency, high-speed on-device semantic and lexical search.
+
+export class HybridSearchEngine {
+  constructor(options = {}) {
+    this.k1 = options.k1 ?? 1.5; // BM25 term frequency saturation
+    this.b = options.b ?? 0.75; // BM25 document length normalization
+    this.rrfK = options.rrfK ?? 60; // Reciprocal Rank Fusion constant
+
+    // Document index: id -> { doc, text, tokens, vector, length }
+    this.documents = new Map();
+    // Inverted index: term -> Set of docIds
+    this.invertedIndex = new Map();
+    // Document frequency: term -> count of docs containing term
+    this.docFrequency = new Map();
+    // Total tokens across all documents for O(1) avgDocLength
+    this.totalTokens = 0;
+    // Average document length in tokens
+    this.avgDocLength = 0;
+    // Total document count
+    this.totalDocs = 0;
+
+    // Vocabulary for dense vector space
+    this.vocab = new Map(); // term -> index
+    this.idfVector = [];
+    this.isDirty = false;
+  }
+
+  /**
+   * Tokenize text into words and subword character n-grams for semantic richness
+   */
+  tokenize(text) {
+    if (!text) return [];
+    // Cap text to avoid freeze on large AST or code blobs
+    const boundedText = String(text).slice(0, 3000);
+    const clean = boundedText.toLowerCase().replace(/[^a-z0-9_\-\s]/g, ' ');
+    const words = clean.split(/\s+/).filter((w) => w.length > 1 && w.length <= 30);
+    const tokens = [];
+
+    for (const w of words) {
+      tokens.push(w);
+      // Generate 3-gram character tokens for subword semantic matching (bounded)
+      if (w.length >= 4 && w.length <= 15) {
+        for (let i = 0; i <= Math.min(w.length - 3, 3); i++) {
+          tokens.push(`##${w.slice(i, i + 3)}`);
+        }
+      }
+    }
+    return tokens;
+  }
+
+  /**
+   * Add or update a document in the index
+   * @param {string} id Unique document ID
+   * @param {string} text Searchable text content
+   * @param {object} payload Original object/metadata
+   */
+  indexDocument(id, text, payload = {}) {
+    const tokens = this.tokenize(text);
+    if (tokens.length === 0) return;
+
+    // Remove old document if already present
+    if (this.documents.has(id)) {
+      this.removeDocument(id);
+    }
+
+    const docEntry = {
+      id,
+      text: String(text),
+      tokens,
+      payload,
+      length: tokens.length,
+      tf: new Map(),
+      vector: null,
+    };
+
+    // Calculate term frequencies
+    for (const t of tokens) {
+      docEntry.tf.set(t, (docEntry.tf.get(t) || 0) + 1);
+    }
+
+    // Update inverted index and document frequencies
+    for (const t of docEntry.tf.keys()) {
+      if (!this.invertedIndex.has(t)) {
+        this.invertedIndex.set(t, new Set());
+      }
+      this.invertedIndex.get(t).add(id);
+      this.docFrequency.set(t, (this.docFrequency.get(t) || 0) + 1);
+    }
+
+    this.documents.set(id, docEntry);
+    this.totalDocs = this.documents.size;
+    this.totalTokens += docEntry.length;
+    this.avgDocLength = this.totalDocs > 0 ? this.totalTokens / this.totalDocs : 0;
+    this.isDirty = true;
+  }
+
+  /**
+   * Remove a document from the index
+   */
+  removeDocument(id) {
+    const docEntry = this.documents.get(id);
+    if (!docEntry) return false;
+
+    for (const t of docEntry.tf.keys()) {
+      const set = this.invertedIndex.get(t);
+      if (set) {
+        set.delete(id);
+        if (set.size === 0) this.invertedIndex.delete(t);
+      }
+      const df = (this.docFrequency.get(t) || 1) - 1;
+      if (df <= 0) {
+        this.docFrequency.delete(t);
+      } else {
+        this.docFrequency.set(t, df);
+      }
+    }
+
+    this.documents.delete(id);
+    this.totalDocs = this.documents.size;
+    this.totalTokens = Math.max(0, this.totalTokens - docEntry.length);
+    this.avgDocLength = this.totalDocs > 0 ? this.totalTokens / this.totalDocs : 0;
+    this.isDirty = true;
+    return true;
+  }
+
+  _updateAvgDocLength() {
+    this.avgDocLength = this.totalDocs > 0 ? this.totalTokens / this.totalDocs : 0;
+  }
+
+  /**
+   * Recompute vocabulary and document vectors when dirty
+   */
+  _ensureVectors() {
+    if (!this.isDirty) return;
+
+    // Select top vocabulary terms (terms appearing in at least 1 document)
+    this.vocab.clear();
+    let idx = 0;
+    for (const [term, df] of this.docFrequency.entries()) {
+      this.vocab.set(term, idx++);
+    }
+
+    const vocabSize = this.vocab.size;
+    this.idfVector = new Float32Array(vocabSize);
+
+    // Compute IDF values
+    for (const [term, termIdx] of this.vocab.entries()) {
+      const df = this.docFrequency.get(term) || 0;
+      // Standard smoothed IDF
+      this.idfVector[termIdx] = Math.log(1 + (this.totalDocs - df + 0.5) / (df + 0.5));
+    }
+
+    // Build normalized TF-IDF vector for each document
+    for (const doc of this.documents.values()) {
+      const vec = new Float32Array(vocabSize);
+      let normSq = 0;
+
+      for (const [term, count] of doc.tf.entries()) {
+        const vIdx = this.vocab.get(term);
+        if (vIdx !== undefined) {
+          // Log-scaled TF * IDF
+          const tfVal = Math.log(1 + count);
+          const weight = tfVal * this.idfVector[vIdx];
+          vec[vIdx] = weight;
+          normSq += weight * weight;
+        }
+      }
+
+      // Normalize vector
+      if (normSq > 0) {
+        const norm = Math.sqrt(normSq);
+        for (let i = 0; i < vocabSize; i++) {
+          if (vec[i] !== 0) vec[i] /= norm;
+        }
+      }
+
+      doc.vector = vec;
+    }
+
+    this.isDirty = false;
+  }
+
+  /**
+   * Compute dense embedding vector for a query
+   */
+  _embedQuery(queryTokens) {
+    this._ensureVectors();
+    const vocabSize = this.vocab.size;
+    const vec = new Float32Array(vocabSize);
+    let normSq = 0;
+
+    const qTf = new Map();
+    for (const t of queryTokens) {
+      qTf.set(t, (qTf.get(t) || 0) + 1);
+    }
+
+    for (const [term, count] of qTf.entries()) {
+      const vIdx = this.vocab.get(term);
+      if (vIdx !== undefined) {
+        const tfVal = Math.log(1 + count);
+        const weight = tfVal * this.idfVector[vIdx];
+        vec[vIdx] = weight;
+        normSq += weight * weight;
+      }
+    }
+
+    if (normSq > 0) {
+      const norm = Math.sqrt(normSq);
+      for (let i = 0; i < vocabSize; i++) {
+        if (vec[i] !== 0) vec[i] /= norm;
+      }
+    }
+
+    return vec;
+  }
+
+  /**
+   * Compute BM25 scores for all matching documents
+   */
+  _scoreBM25(queryTokens) {
+    const scores = new Map();
+    const queryTermCounts = new Map();
+    for (const t of queryTokens) {
+      queryTermCounts.set(t, (queryTermCounts.get(t) || 0) + 1);
+    }
+
+    for (const [term, qf] of queryTermCounts.entries()) {
+      const matchingDocs = this.invertedIndex.get(term);
+      if (!matchingDocs) continue;
+
+      const df = matchingDocs.size;
+      const idf = Math.log(1 + (this.totalDocs - df + 0.5) / (df + 0.5));
+
+      for (const docId of matchingDocs) {
+        const doc = this.documents.get(docId);
+        if (!doc) continue;
+
+        const tf = doc.tf.get(term) || 0;
+        const denom =
+          tf + this.k1 * (1 - this.b + this.b * (doc.length / (this.avgDocLength || 1)));
+        const score = idf * ((tf * (this.k1 + 1)) / (denom || 1));
+
+        scores.set(docId, (scores.get(docId) || 0) + score);
+      }
+    }
+
+    return scores;
+  }
+
+  /**
+   * Compute Vector Cosine Similarity scores for all documents
+   */
+  _scoreVector(queryVector) {
+    this._ensureVectors();
+    const scores = new Map();
+    const vocabSize = this.vocab.size;
+
+    // Find non-zero indices of query vector for sparse-dense dot product
+    const nonZero = [];
+    for (let i = 0; i < vocabSize; i++) {
+      if (queryVector[i] !== 0) nonZero.push(i);
+    }
+
+    if (nonZero.length === 0) return scores;
+
+    for (const [docId, doc] of this.documents.entries()) {
+      if (!doc.vector) continue;
+      let dot = 0;
+      for (const idx of nonZero) {
+        dot += queryVector[idx] * doc.vector[idx];
+      }
+      if (dot > 0.01) {
+        scores.set(docId, dot);
+      }
+    }
+
+    return scores;
+  }
+
+  /**
+   * Perform Hybrid Search combining Dense Vector + BM25 using Reciprocal Rank Fusion (RRF)
+   * @param {string} query Search query
+   * @param {number} limit Number of results to return
+   * @returns {Array} Ranked search results with scores and original payloads
+   */
+  search(query, limit = 10) {
+    if (!query || this.totalDocs === 0) return [];
+    const queryTokens = this.tokenize(query);
+    if (queryTokens.length === 0) return [];
+
+    // 1. BM25 Lexical Ranking
+    const bm25Scores = this._scoreBM25(queryTokens);
+    const sortedBM25 = [...bm25Scores.entries()].sort((a, b) => b[1] - a[1]);
+
+    // 2. Vector Semantic Cosine Ranking
+    const queryVector = this._embedQuery(queryTokens);
+    const vectorScores = this._scoreVector(queryVector);
+    const sortedVector = [...vectorScores.entries()].sort((a, b) => b[1] - a[1]);
+
+    // 3. Reciprocal Rank Fusion (RRF)
+    const rrfScores = new Map();
+
+    sortedBM25.forEach(([docId], rank) => {
+      const score = 1 / (this.rrfK + rank + 1);
+      rrfScores.set(docId, (rrfScores.get(docId) || 0) + score);
+    });
+
+    sortedVector.forEach(([docId], rank) => {
+      const score = 1 / (this.rrfK + rank + 1);
+      rrfScores.set(docId, (rrfScores.get(docId) || 0) + score);
+    });
+
+    // Sort by final combined RRF score
+    const finalRanked = [...rrfScores.entries()].sort((a, b) => b[1] - a[1]).slice(0, limit);
+
+    return finalRanked.map(([docId, score]) => {
+      const doc = this.documents.get(docId);
+      return {
+        id: docId,
+        score: Number(score.toFixed(4)),
+        bm25Score: Number((bm25Scores.get(docId) || 0).toFixed(3)),
+        vectorScore: Number((vectorScores.get(docId) || 0).toFixed(3)),
+        text: doc.text,
+        payload: doc.payload,
+      };
+    });
+  }
+
+  /**
+   * Calculate semantic cosine similarity between two text snippets
+   */
+  semanticSimilarity(textA, textB) {
+    const tokensA = this.tokenize(textA);
+    const tokensB = this.tokenize(textB);
+    if (tokensA.length === 0 || tokensB.length === 0) return 0;
+
+    const setA = new Set(tokensA);
+    const setB = new Set(tokensB);
+    const allTerms = new Set([...tokensA, ...tokensB]);
+
+    // Fast cosine on term counts
+    let dot = 0;
+    let normA = 0;
+    let normB = 0;
+
+    for (const t of allTerms) {
+      const cA = tokensA.filter((x) => x === t).length;
+      const cB = tokensB.filter((x) => x === t).length;
+      dot += cA * cB;
+      normA += cA * cA;
+      normB += cB * cB;
+    }
+
+    if (normA === 0 || normB === 0) return 0;
+    return Number((dot / (Math.sqrt(normA) * Math.sqrt(normB))).toFixed(4));
+  }
+}
+
+// Export singleton instance
+const hybridSearch = new HybridSearchEngine();
+export default hybridSearch;

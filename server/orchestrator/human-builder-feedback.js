@@ -1,1 +1,304 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"30384ede09f37f8695345f99","tag":"f5903e17a7b5550dd97a00d4c63f9a12","data":"d10f04a5861b12a7882510ba74e0d4ca7bc4d59d2e078a92776f60355c0d9bbfa6bf39ce89215255faa42974416c70597d4a908be24a4e8ac4800f1e176ef44c21bc4310d61abf12fe82484cc88817eb27fbb2bb6af3eac17b3ff4d7b36be2616f0a2b26f4341391d7f41079b1525dfbc91164ed7d6daaf9f8903941006b85ebc3406cf236627ac5f0da444b9c5177403b5fa015fb82f71ac326c0491a32191a1c3202c92c63b5ff36c2c4540bf3ec36ab780a2cb3f93f384b2051d9132a8522c0a16adaa4d86b526a1e2b786ed6cbb0f4b8e59f314535cf2ebb164c019a19a047336d278118d934d8190b132742beece471f719f4432008cda0089143413e3075a2a0fda2aaa91b78965165c7793c81f342a1bd5bb2803bcb9c6405c60f177dd9da1e515a0b8592846b93ea8de8863971703f1357599eb5bd1c136637e3ac8e73d398772c53c4ed823b4e0f9d541ae1b30c3b27c1d388e1bf9fef9157b5921b2795a71f10bc788f530155834af8904e1400cd2d7fa74e3b90a8dd3b9867a50f5552d85d82a4e5e8dfbac03f18deaad37ee8128dabfe2063953bc612664782475c6f1f1c1478887c23540a9e6e94a272ed7e9fd964ebb9d175b7cfb068ac9da30e44b2c1f87be7915755c33e1bfae5d00218df1e0683e79d5f3138e8fa65d39fbc0dc8c3c88d624dd2c83832b778510cf38594e7dc79cacee547dc8d220cd801a66518c995e3c4d0b8cca1ffd6a6539f482c3f4e19ffcb44c3b5ba3957888e2b9658e02384d5334ea205e027bf2c77919968854d7f56e92d1b495d556babe0aafd444dff0015a42fb4a25f187fb7e0db9194b35bf3b03993f07fb47eb5510f2222bd1182e65688dd229508a089fcaf9af7402c0e8fff227e169fcffa810fd44ec724e32c1252dd1baad17b1b98bae381d203c79bab4786e66a409c3ee48c623b93dfd3f4ada1a94a033e34ddedbf9f9e6423a7ecad9496cab7de32e549a50d7af42f1f70dc981fc59865747683e69c03a181702ad804903de105bef2dfed8735fc157e14b57004c62a013f8e9ac017ba0d1648424bfccb07140ca33d6092a567cf2b1a0a27adcb95a3a71fc347bd8db22519a14b74a816e261706aacd01f7559c044d934b00f2111c27ea9299134b76dd5a327edcfed79d60638316a528e59b935e764346758d8a17c5a748de7b26cffe8c74ec7194300f1a4a976686956d627924111107a3909aba13a404b987d7d55061aed1eec3ee7a208ed249f60066afc360d816330142b96f171e1d12ae9ba745901e3071a6d26bcc2ae39272b1190ecd41024027189de4249a90f0bae67bc3383acdc8044e9a9c4304edf7ae4166221592006dc0fc0a92cf41abf6f3eef4f5c7fbc639bf959d7f6d5807990f5d29ce989b98902a53013931adaf37ef3ce6cc8861c7ba868eb7d2be21730a594d563844d7ba549040b7b5acf22318c15d09a27947e19731047a2a9aeebc2a950885d6b80247af89a849ffe4975bd8633326551b1afb8dc8add959c4888b08954a388cdfedb85ca6f36dfd976da9794291bbe4627143f92f877573ed9ae4c7b480030a198425105fc6ba793a292bfa48045ece88d3350f965c1843b63fd86bee1f06073faad9942ce700cc8dd6e9a3fca5b1daebf2b202c36f66197a4c47263c334e8ad26caa7cba5827c7c30fd579e699512aa51363eff9e78534707dd2b9d61756193a4c701e5f6d6a87f283e9c05c93a4ddcc49fab98e9b77ef734df65710a8331afec79cd9ca34d0d74a51dca7730577e1ffdeb2959e6d1f889ce1d714ac2da1f444567a25ec748c61a1d91b8eeccaecf23534f12b68658fb8cc693729f6328833c98601144cc5b39c05b725a1f61feed8bfd69f277206719f2e6f1e7c889d64b148ebbba979448b10c6e198c0972b71c62f3ad8718d66a9bced6b207691e407887f72aa5c1c7c1ca83ecb880650ee2b5668d251748cd6f6423daccc07755dd9d4d82cf74a39e7c56c97d082e41bc4640a225f1965bc2ff7aa6de52bc3dda21f2ad3776a166efbeaa638eeacf6194686ba7047d60439c91182a2c394e6450ed378cd49487d6f84fa2286e15a3d39977e0c0e4d3fd8f143d907be85ab210679fae478077d3d57c70544546c2ae945336b8c76d692b86136ea3b229e6acca8fa4b96b25c83cd3e9dac711bb38d40a2bc48b6dd640586dc82f033e990c1a49b30c06861821ce17311f5c447892979ed751f6e9ec7f06aba407788e0a361263cbac7b8444cba4809b0af7482009d385aec35295c08c24a803100c04e81852f29b4ed2bd6c7d190887312e49193c5f5404fa2a84a2216de6538ef8913a054947ef501e4f7880fdadbf4d98c24dbfe2e20ffd5be403e74da50f4eda394defdecd1aaaa60a896ce07d16c3527d292bacd81643b16757ac60b44467433664b0dd9cb1303324cb4ee63f587ed0617fb09cddd16c77b367adf68efe33c3bce5ecbd713dfe74b9d47d846d25b9886eece8cef18955a2aa510c24932999c300816eb22d188b4f1610eaab7c24b1413ae2c7233e1d28c635998aa4b031b7e41074013e22dd81d424cba7a1bef1d2385592c583c0e8e2edbaba164a6fd131b365db1fcdf9144b3cb40659cf302a5e4cb042cd950e3b7e832d35d202c75b233c259ee2f25df9d54e9828fd9b0219529bcebb27d8b944b9aca3014769b2db1ed9b87e03f9fe731ff84c14750f27a69c934c0117339d14432f5460fb59d07b5e0ee3a2d298a78ab9771c86669ab8ab7e7ef79d8b57c7f7448154b830c90d5212002d8f88daa2f8ee2e604ac71f121bdf75a42d112d3d581b3bc38ed94a32bd80c8f41ec1f28a2d77b94e924c69cc4f62478f1055d4dd22ca4217bb2b9317f173cb86cf5dd6e44a7574ff88491deaa5501f11ef697a2fcde649fd6453f2cd3cd086a7578aafa16f7966dccdc96e8206361a78651bba9e1bc684153973fbe9283ba9a4235baf32740df72a70abbeaf6cbf2ed45370a7da9a19a8d6187417fbd4fb945d80b0d569047cf16514be46fbb99b40adca6505bb473a6ed1df103f8251476352743298ff40c5b81b31b277a34f65c11497881ffeb88f60b32e08c57b0b8abe5297db9c15c8ae068394f9c1c2e71016f1022d59c3bf7a95678d8d4ae4daf4a2079ee46824eb2e69391db52fa763e2c04d9595f04ca87f53b092ecaa4825ee9afc1ac78e9172a2794bfa358308ee5cdbc4e68f98896d07e9279fb445c61b662bcf224e663ee0243129480e39fb2f7165cc8f539a1f9e5039eb7b4a91ba1ddf0575d8163c1ddeeb04f09eaa49d7103090874a5cdfd803814eb51a3b94465d18541ff119784c787197c6a8bb91fc806a5de710d90429087baecebc373cdbd732e5777718af141ab8dbdcf7c9c6793cb71cc91408e0ed04901f8bf8d0a12a55ccd34b1f1b7bb4ff2acc61bed52bcdcf9139af2237f0a6f1aba44a11c3b0f9246c347d46319e594889253f47adc12fe61643e817a6b2d4708c12ef578df54ca24e21816e0699276f0e70ec2ddab3f31f9d1693007851cf03dae478236c89fee1ce2773a2eab9098000f8fee20320ecfb46c79d73e4fb7ef7e7af8f95bb6b717bf961a3934f80d3f2e4b8b1d5ca3f74d4a0b1f0b8a8bacaf477320cba8ffd542a8e899db6eca29c8fdaad13e5259c6d6abc05145a474c2b4844e78d0ccc2589297d7195477c6bb05c87b4cb36b977ef3ae3eecea919c5b4590fbe33bf8461b86516318104e4f285d4272f297456afc75130b4d9bc44623a4a58d04a9a1d267bb171d3f3f3726a9e90f432492604ff56589a933d174bb25d3f161bc69067c70b56803395c71d81385418d345cc895b3838db120f0150e6d9264ddb8aa17a12efa0a0f0050070d721bb733df86bc3177cc9d26e775dc5a477b9c55586ddc965f71f9dd5f1ff3e89941c3bb111101b855f03ddde91a1436a57e4d2ebabc8f725c154d413086135e522790236048a5183c94fa55c3648223ed3e1f0e6d293789804a6e94c3c8b47ba8882ee224c0223552c7e21528b418a966656514ba7dd5b9b95ca5e1d72ff20516b6608059e59ff5a92f5ec37efc75a85fec4b838e08a275eabe3f241bdefc3059c93d960c137f472985dc6d30f5c2df1afe31d8a8f7a0a5a990ca4c17bc65a1d6855c241b30338e93151fce99f459cf249ea21612e3a39354af8cba1505e50ab379c2c66a921d10e7b60b7fc53fd4beda2cfcfbdf15e2cb45f6017111794dfbd75597690e9c64d980d753c6eacd8584e60110668029f799fc70d9b5f3779e3a8a64b65d25748ff9048af063df738eef5187b8aa600857d9f66767939e785b470c5307e6f654e05d7365b7e1b3d8f34fc4a954f49155c08a69a55d04678e3cee20f72dd03d8893751c44cf9ac229a77b42da53be158e87c92a233560adaa5aa1c8b3c649454383862636d6de6c0913c2556d0c619896a9fdf8948ec623d6bd3d0703419dbc1224d2752c8adad3cc69ac6cbb44583b75f84ecd7b6ec34e1b60c55a1513abfa36adf78334bf52a145e40b1143920166205f0c496e0af9d4a3e7825f2606cad4fe2f51c88966e104d7a9a87f2737b400ff605c1850686aee0c1b525dc81cf75bb4a0af30511378c83fac499da7dae7fb4785b32e07f65af13c004045b317b3add3e00fdb6f80af87a5a438227cff3b0f50f17706ee898d3892a22729422aae62606f070924e34d9785e1543a12bad6dbcf9ead034acfe12ab81bf828f768898addd5ed9d14e7597fb5a2162dfc207134996c6a5e1e655ef17ac45e5a61691ac410f8163f14bf83940aa6e74e38b0353d645e5e149767ad294410f3f09b99dc080dffbff91a666e0b922572364166b8a4b276d8f3c13b5f62a8adde05eee8c2941482fc787c44fa1e7b5f240e856583245fb58cf1e13ae3118c99b634c4683b3c6aa90e16038559d637cb1dc7b7aed01be2b4c81771c2fb572474216c2e2c335c96c1d07fe16c9f2b98f3a3386d0ea1b12c04d4580a0d1f65b39435b9b98c6633fff1451d376159555c35c439cabc4d5934d9aedc49c2e91e5172f7cc4ad67a1ab99c455d3e5ece090dc1b4da0761e7051c5fc141998d6e015f7523c5bfa24448d67b49b9da8c0206d870ac4639f686a4070d0587dcf01a036ffe411c383c1a19e91308fe343a3c92ca6d04d32ad7b381cea836c4d940d25bf2a28f921f550b0b36332d81212a83676c3a1c3d4e83a9b8c73514e1b408f2545f697941ed5596d95400366260798e539b43a1ea7a31be03862665e7a39fddadc1a42df63774a89f32ff541054addb30deb20a7b9366285f88db2aa64fc8a44008f657004351fb8be97934fd9a3123e86a6932865d0b196ba8560fbb1ffd1405b1fbbc766936365459fe3a9ef64ed031d2372a097f1e9f91950fb1ac3d41b66792b2f157deeeebd179d3267e2e8d856a6f080c213f656a24af6ebfbf86b2f9791b95c6a919c0ddc7344f26f2f7184ba5fec5d0184a823030b0f45ef9562fbcf866055158ae0788fb6865fbaccc9f61535a0885cc96d65e9b10b3ea45f18b6d95e188a387b3f5202c582c3b8e5c5e57dd01988d6a8fd48b12f52a9c9500d68df2abce315270dbf97dac34fc7dd1053b200bc18628886fbac7041fcadbb3b4a885e29c18dff6285cf40863e6d4a33a005c083d71941ef2d04434c0295d85d1240f0b523984ba8ffe860da4d342ba22c4511a91078c0a50f870b00c350c3f441ce73b0e9d85c421bd59556943498edb587a0b9726ffe42013f2fe245ae6f8255277b9d220160a5ed796d2c5a511d3f235fcde139109c8500f6f7542d25f62d9fd407c2a4ad657be5874c6dd3663190fd969517b7e072ee93184dad173e092cc1ca4ff1f379901e6a42df5ac36124c0db87e7b8cb07f85855477a345315b561cf060d461cf2168ba9f96ca81e49e168a51705f15b6e692aeca40286302468cf4a51aa14330ec03babf66ca386a3c7ff33ee22e587d3510ea7b24dbc4d8e617bad4024cf5f6b44542ffc56e56f8bca739a7bfaa714395f38d6afccda60859a24609ed2f43970ac42532a370f0e0ed16ace90aa1be4589f777ba2ae3ef1ee43fb3bf8aa45f004282bffc8939d494f832fbcd0a32b3b0f6d6bed785c6f2b6b7c97d1226852be7e416fdb41c32811324525ec4c975ca2d34eb3bf66570d600bd2f2d11372deb01af1dedc66ffea6c81adf8f906ec5f15aeacd381b7d73d2501f3942a3b64744dc801433ea52e0002bf81b5f6c4fa275b6419fc0e70019b80661cb6a5b0bbfda403b5e7181806658636b7598cf189d2431e9e197f42768611e427502c87bb6e1aaaea4c23913a0e0c0e98ff19a3455d4ab01880a2992eee920cb3fc36fae8f50cab2c0c676af139885a3537b4fd632834537e194035adbd67f05446d4733058ce771d0bb0c89f8e2baeddfb51cdc382d11b76e279691e840e2194831643eb2666788f4a6cae9585bb03ff699a64f3b80d4040d6c8aab5e152ee551a2a396457b260a40fef78fd03a49f21e9f4d4d19e3e071e847e088d4f72dc601b71290dcc4ef38eb2b7515240bee5582ae5b0166a17eebbbcd38858de588c844179c856069fbc5233a0cac58562285691bb6562ed997f936e986f71cf96e9d58d472a0401b21ff7dcf961430340c999ab28bca47dc1deaea25cb00d1907b29cbcd8620277ceeb49129907fda7915a0bf71f86974974d01c6d12cfed3c224b078d778183fa2a95d3cc001600695d2d06ea145b2a629005c282bab670653e0b363662cde379eb0aab8a1ff1f301ac3e9b5aebe4edc8170e093363a9928056292bd172eed88de9a8b5ebc1d06e40410e09360b98943d1ab67685fe00f0f108bc008a95e6b2968bd6a57185cba3b6fe150523fe65f667e8e39aa4842c96044bb359c291824476ddffdee187f71d22114ec696412a23c0dd9a722b26c7811315dd02f437fa66ace73c56eddd8de66e812479ad0e192d82e88c6329f4b4ac53db4aab33712e45099404d6a7b7c841800484bb403a8b6c92abde6370122c23d79f3b569c7ca38fa80186d523436defa7428bac70420acee730b30949fd47e50e3ec689964d988c78af9e8304b7d210900e33aa2f94e1d02c51ff4cb8c60b835287017b363cdcaadc441d688fe6957a68cdc591da30aca249ef5c666b1838029dadb00c9b09c3be9f9b7053924c0b61327b3294824556e6e56040693daf208404dd23a3e8b6600604bb2124743ce3fab746fe6505dc2f005d1929969d3438021c0d88bdc279ac9469d224f6aaf00c051ef4429c39e1b79a01f66f93194ff788fc2149adb38d71893d72d54eb7bfce2527920a4d89bea5027dc2c7cba767dec66f3d4bf2e11549819bfd32812c0b538c5894f5b31c6ce972aee5ce76dad196aa8f71be37a4e2778a5649cbdf095c0576af7d19576d9d3cb31e1c77ba7433444466d7f6320ca6d2c108aa31150ec16b8985b110eb50c23cf4f9ebb95123a86c47a868201aa4f454844175161050fa8befae72ca1663e8adbc7eddb9c8e57e1b46ec10b442ed4971dc5b6f3c97468798cecc5aeab2c933d2f8bff39f9a4fccdb83aed8f892fe9f87f7756cc274e14226a469d407e6134abc5d4d29e183183339ded978ae687eec1545f1cc465a50e5b1ab71204e041c9ce96523ea7000517f4766fc1be7ec6e755820875eed041a7a8892248cc62a12a575ff8eb1db982e218531a813777e24a3e140110fd5fd3abc431c21e7d71956b501ed424b75f13bea664d0eaa022db11cd1170fb452ddcbb5b38ddf3cdcf455bde43b352ffe9777e221d9532dbdc738000ff309ba0b91cd39326dc04c4239137ba984d76f74225246cf7a97a3f6837f9169b9cb6128d6083532ccd26ea4a547ef09ac58994bbef36c9ba729c758a90807b978313cf7e2a8385d12d1defd16eceec1bdb4afcc6060d681cb5af0ea3914f167200fa3d7138967bc9c71c9f449ac756ac0d5fc609ecd4c2369d0ae53e2c40f9fc10b0d393d90100c85b75741cb704fb22aea3a94b38ce57231e1a69f9e5b5aa8070601a0b0029cb83c0fc24f7e204e66716639107b3618ecae288afc782c8f348c48deb533390cc6f42c179fad2ff3043dd5450c5fd3c401512c4d44dc6395167530991a574e2c75b47b54ddfe3e1aad77dd6520b3143ef4b93c6625e5527b7471031f3e546df02048c2f9f2c9663bff68ce1aa35d1adee52a61b4f7841a2703b9e29fa02f2a277f61880d5a07090ad1f577b1b77999d847d23565c5cba8dfcda8e7e20cd8271313bb3f532985cbd42c41a7938a94fc2b1eb9b3b789528230ca200c6e52ec853bd93fa68dff1ae3db4eb18a73e4da82046fe4395901dd97474235c5f9adefdc659f1433e18b39e59db960f433fb14e677203ff88ff4f04e48b41b604db76fbace30ab76ef2e82bec8f343e6a7ccebf651a6871acef4dea69078cad513e67762252cbcb48d27fa9297c115e6a6e8c0d53c7963a87ab962b257fa9607530fbe43d41bdbc3c5d04fcb311a140fc347c75e90256ac052d507c66ad64224efa7eacc82e1cbb046f6a58700c7b136047d8624b92739564c717b5efb367072ad8ac362c25f8c2707b21504ce110262edb098480959e64ff783f55d9ba6f4cce3341d3ef5de404a5874d8fb831cffa814b9cea913a7e4a2ef5292862c0336eb25405bcb1e8734446a2c7546411e4e35a6cc6b8e48aeeef29180eeb937bab2f2a8e414728ca36c516431ec94237154070026522f1914297378265ca1c9891d85981515feab18857e681984e63c36ef1cad3116fbe84fbed53071367406ba51380fe9ad22e04eff0ebbfd08f221870d5be466048601c2ee494b475bafd85b51bc66782473c225af0ae6bcdf249d8738fcc26306c09a46df91ce1b192e9648eae346c8b1737d7457031cca254eb119b99fc23e82fd554a25074598a456b770c46478ba286c5fa48aec29c949e82d65e13bb6797cecbe9f5007e40c9910197746967bd3daf5566f25faa442577cd201d6afbdb2d6d2cb2f7c5cee84a3df335b2a250042b1b3a171b87dd8676afc7de011a848e1ade5002600940b2df4e1e80ae63aeabd8db17d15aa062c39a623a9399776695b05e79d62d193c3fa92977efcfe92351d546cf85faafe371a3b2194678649b94abfe1ab4e8472bb81c25354b9ab8df2d2331290bf5aecb36615a0d2595984f79c94ea7a1f84db85ebdb70e4542d3d6c75968afe6ff0f1b3ce17b0f6ad9d287ae45dcfd1afed6145ef3566e32587976222555975f5d2ec8c3f36a9a246027a52a5ac51014554e30e6e029d2266ece7c308437910921c70f990e9bab755d0c76bd96d3d401b6d5d87e9d80ff09bc94bb7acd2bd2d91d033ca411532724b27b8d6bcc7ed8c18e93578caa0f418c5248cba1f85a0db4bc1561027125ada80649e5fe7027467a5380cb897096231faafb07fe50e15a3c03e3f1eee72272174e15ff5f99a655fa28d411451cc6ebbf25cb7a643ca474ee39eae695cb34473d9d3ddf8776606219fdd32eba49f6c2e139a7edc8435341ba8da05e549dfab5285e54815697795a4be11812502c53b2eb935f2227849e1f3d15590179c531b75e92e562c844d4a15f3308731ab44c4fe6b667e5f10954d9270914793dd00641f109cddec995e954c4abefda9e4f4f0c0a69b96e92cfb970d9d31fc5973485760c9bf8f008fa942bcf5f27fbae78a07efed30a5f0eb47df4139191d0b500e5046ba47a7067bf60d482182ba0da017793452336817f02fbb4438edccbb726972745ca3df553d2d984b6b28a8ffdebde688b10bb6fce2910dc32ac342737e85973c82ebbb50443b409dc9671a01d667c07d4a7d1f5bcac4d6bf7295c9e1f7ee41009ec18340277be6ae22e4adb311f747a14c00633b32758110ebc82734102db91b03040c260860fdd1a253b0f3b70044972bb2491aeb9bf585455cd8136b70b7d3a5562d7bcf5e9e41687b11aec0c0ddce8c3358c03021267ae6ef7575e8509532638aa49ec1a4a4da1a88a808ed13780714ecb8c354120c07a5ddc968adb64913b85ce98a17bcb435c204a19185ccf0302f9cb5c38a547988ac8001e829d6b9380053ca5a892bb0fed486bc004ca3792fcbb78c8efbeac1cb948b0a8ab9b0acd4ca1be4285c293375eaf0fbdd46867307d7e896e56f782fc32fd0aab4c561cb3cec8d9281738e0057375f2dce3d10844e4305854e2e9ac1b2a9a2e99ecd6c91bad785f1bd9aec1f5c762bc1a0559b31f135c87629818c2991e169b5f1014227ad04143947a2eb16742dd68384c60acb6c9fc8cdb5fb8d6b0463adab6a77932a7d1c105ccfb839c2325eb38d5352ed30c30d6f8cd1e0480a6fb026ee8213782b694a2927984a18ecf6978a3ad2f1e5ae7990abda0c95fe205c6682ff755137c4bb1c8a05383408d4efa4083bd77a55438715940576a84c4b4a0152c01433a8cef1792ec1b7efbb65d43f81ed6ab76318a0f998424a5faf0004d2c043873e69237350c7ca026df9be264ec197b232edc42c524d0968c5cd42dcc1763b5b011c16ca99a98071a584f29c34c6a8fd4f1cd7935869e0a3865db0e4f46f79282b1be6e2dace732e3db2605a3c860ae0c70ac562a8a4b26fe8550818ee45385948b2b06bfab34a86c135fc605d01c545607c7574194a794531134590971d1f4249215a02211511a74457845526bd7be3245904dfe0e3c2bc21603debeca99c73a459d82abc81865151941e5c25d934475bf2abca19a6b505eb0297eb25a8b4292307c5facd258d11639748748248ffc8311f1571b3b0b0d1e8f2eddffe1d0701d84f1e6f39d03ee3356efa2074bd9df22c3c4300d54939b20a0016b207909d6a65f07f733efe5dfb0ab0a83e18215eceebf084407ccf95f08d07cf54ee6d3d16dca4b5a85722f85266856e654c2297438318ef7d7aeb75257001dbdd078e38719dd9eba141cc37f1ccf7f741d35a4229872e4e37d6ad24b86ce07b33f57d06a9c1d2e01516e7066afa4f504f167ce64b66b1b50994d18de8351b37cb68b4d33ab28fb1be4d11d81fc8d6a6a128422c94eaa73b0ff2305962f26ddb8bc9b031afeb54be24783fcb66d6332bee9897beab10b0e981c43f82cf560efead5467cda1ecb82a19e89d4c9baddcc1006d67d6c236825f8160ebdf4d39552c047c7a98bc8d223411c27e959e953d5fc825ec22521c628d418eb2f2d6c9fbb28d1a8b6673bb4685825acfdda802f91d64569f20d711c539319989307167888781880789235eef42c49b9210a66a9aebc04ffa1a536774a1b87cba965961b2a1897633e27a4b52d24eb1ecad0619c1d5f2bb226fa49e1c1a80dceb60d80bf378ffa465ef3100ae53969bea8324fe9ee4b0dc3dc59deb2ca8264aa054e895f6ac8de4d760273d20ae7c17b8c32d00351cd0b2bcdcd19f92d8fb9a2002cb1bd42899c78d01b14d43fe5f110078b71f3c52c2e73cd8853075d452ca115c67f60b9d33967629eab666465b433099f5c082ffb6e42fb7c3dc649592d14c497569278fdf01afee50eda4c71bb76ecab0214e7e103a7ee17177714e3cd6b9a8b79668b35eccc41f13340e1a13cdbecbd2d3c49afc505350f816015420f8d6241ba7eddd6b83ec67402b3ce5bf7d701f0c8a56e40e2407363e824e5ed569e0137280e22f255ed6e506f07277b51b81616689207532f937f67411575f24487edb6cf9b23c575e2711b8daca90ce418ffa6aded07a904c7b342b0b6b50d5958e549dcbcd1a12cfe9691d1c9b85b7adcbc8840fba41e21efd88a74b396d15da3778515a1fb5c5b576e824611e8b89cdae4e064e66a54baaee256f199221d06d6f4c241321ea3b55756e3ac9044cf0d454f35a5c08c33d4cf9be79540cdbfd46b253372ff77f28950803951129d1d4e1ebbd5090be8c20ee82787a4887991bb4a917bf0b1df2f6470ee664d7bcff3f9c29d90787ad07f1db4db32a596232dbf69a5a2f5dfe204f4e9f8cb4b917bdbb028e89d45a97a91736015299d2cfff08bfcbc04f7aa8be7d7fa5376ab56bdcedd9cf0c91fd82ab36c5f18152ce028ac02b8f9eb0c573d4fd0816ab0972bf2c44da5f8f716828ab1dccb49892b756874add7822aa9a357d2542da8307eec2fa461a16f854c18e9c1c00092d8c418463db853db3ca54c28e030bf0cdf6b4a46eee353d0380fc1c25026302872660bc35084b4175e538c4547a64974329cf05b402a36b2b62bffc8ae794bc0615e18589c8a7298ef8e8cfd328cdcca6509a394be9fd5fc8a4bbb04dd12369ff9814f5f871da4ed9893ed453428ae40e02f2cc4fd6b852bde4261ffd3d56483f08194eed6dabcb74e4229e05c6bb09f73d412972c7a243a995c4254bc618864e34309a24f5fa67d125d47b5dba6fa1ae5645909e705e1a346fe4e5bfcbad384ee2d1fe4a79d9382b3291345ff58f865982acfc6e2f2cb8349a048c2a5bbd7f09ab4dc71fdb56aff964aa40a101273a4aad8941fd1200c2fc1eaae65b7624af04568fc8d6f2bf080a1bdbde7035a3d3956235e3be2de4140f383563fccf358db8438d15b4d1d8634c25ac4e207742191da72cbaee74f266fd89f67d6ca40f2097abc861aa094b8311a1f3025d461bac78133df7024a7d2cc774a011d49b70f23535a7ebe059a6bd6b365bf9b0d4dc1bf072040b9d6e1bc78d97c7022f04c14e88a7d807251e833a8f0af11183fa731d8cd341b184dab0e918c20bd67153996c5ee273c8073ef0144f6f092458a317c1064a5d3418a3dc7cc69979aa4f100a07daec3cd4b72d1f811e23ed34bf351fb1f93f324a47b4c2ed3d4f06504f674aaa2ecfc67df69b45f7e9679623fc1a5463877318d5d8f71aea994458f6fa2c32ea8cdb1078f5f611184b365023f3fa17e881963df8b37b93726be7f7fd58e564a5378334821fbf3471c3c9bbfc06ef5faff0f60b5c1fce10caf29946d86b6c57f884f55ed5cd81285e5d01c8d080f4ebff087b59525521506bbaf4d6bbd82a7382d0f5db9ea111969d2d461500327ffb05cad9f4308a5344a252f991c719011747e35e9655a080b8f5efd8fca4f97c9f0a866bc1d7e40a0e91e3f6ec1f80783cea88f02ec4255aa6f3f292af2145c367a435e84d5e0e343cd1b378848081854b3609d13527204213c191442972f80d7f0d0c959156f4a479bb2368e02c4f64e26402c89a3685c5e901adae7f61cf4be33ecc101af8d1bd8a24e6d252a8847a8cd638176d59f2d50bc90888f2b942d002211d02b35cc50bd0f2add6fd58933d4b52847559723a2cb2ad89f45dfde4f1b610f727efd68c24e52714c35479bccb660d3393bcc08ff34d59d472f1030f7055f063628b76bfedc43cf99af1047ac11059a16ec57793fc36de7a6c3f096ea3a4f693ce8ff5aa3af0364837c35cc317959cdcf1b551e2667b122ee9dc20c5cfd736254a387d8693d2a6e58f57942ba20b2c85db7ed12a7b904a4cfe2299a9a9840994682a9a88ef7d10f069475719c8cadeea72d5de6389fabb4b5750d34dc26d2cda996823ac05ec02dd45db1612705883acbf01fc558db2eefe610cebe10ad132694c12caf8940fdae11d57c98ad2cf561a425a8b08008dca8ad5d8b5b72ab330cbead7f3a024b6d07ce641752a39b85bc643b43fc5f4b282f3cb76b65fe84a4d5468c2f408fb97cd86455e890f7656807d38c29fbeacd25cb9c1688c7d47164a59cf62b632cf4767e1ecafccfde7fdcc6f7e3fc4","t":1795247048542}
+// SIS 1.0 — Human Builder & Closed-Loop Feedback Engine
+// Models human physical/digital craftsmanship & motor planning:
+// 1. Internal Forward Models (Wolpert, Miall): Mental visual simulation before action
+// 2. Closed-Loop Perceptual-Motor Feedback:
+//    Intention -> Motor Action -> Visual Observation -> Discrepancy Computation -> Iterative Correction
+// 3. Craftsmanship Standards: Tactile responsiveness, visual harmony, error tolerance
+
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { EventEmitter } from 'events';
+import humanVisionObserver from './human-vision-observer.js';
+import neuromodulators from './neuromodulators.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const WORKSPACE_DIR = process.env.SIS_WORKSPACE_DIR
+  ? path.resolve(process.env.SIS_WORKSPACE_DIR)
+  : path.join(__dirname, '../../workspace');
+
+class HumanBuilderFeedback extends EventEmitter {
+  constructor() {
+    super();
+    this.stats = {
+      totalBuilds: 0,
+      forwardSimulations: 0,
+      discrepancyChecks: 0,
+      selfCorrectionsApplied: 0,
+      avgVisualFidelity: 0.94,
+      lastBuildTime: null,
+    };
+
+    this.activeBuildCycles = [];
+    this.maxCycleHistory = 20;
+  }
+
+  /**
+   * 1. Visuo-Spatial Forward Model: Mentally simulates the visual outcome before code execution
+   * @param {Object} blueprint - Intended architectural specification
+   * @returns {Object} Simulated expectation and expected friction points
+   */
+  simulateForwardModel(blueprint) {
+    this.stats.forwardSimulations++;
+    const { title, domains = [], targetType = 'interactive-canvas', controls = [] } = blueprint;
+
+    const expectedFriction = [];
+    let estimatedFidelity = 0.9;
+
+    // Check potential friction points
+    if (controls.length === 0) {
+      expectedFriction.push(
+        'Lacks interactive tactile controls — risk of static unengaging layout.',
+      );
+      estimatedFidelity -= 0.15;
+    }
+    if (!domains || domains.length < 2) {
+      expectedFriction.push('Single-domain design — lacks conceptual depth.');
+      estimatedFidelity -= 0.1;
+    }
+
+    const forwardPrediction = {
+      title,
+      targetType,
+      expectedVisualElements: [
+        'Dynamic Canvas Viewport',
+        'Telemetry HUD',
+        'Control Sliders',
+        'Theory Overlay',
+      ],
+      estimatedFidelity: +Math.max(0.5, estimatedFidelity).toFixed(2),
+      estimatedAffordanceCount: controls && controls.length > 0 ? controls.length : 3,
+      mentalImage: {
+        layout: 'Tactical Cyber HUD with dynamic interactive viewport and affordance dock',
+        focalElement: 'Interactive Viewport Core',
+      },
+      expectedFriction,
+      timestamp: Date.now(),
+    };
+
+    return forwardPrediction;
+  }
+
+  /**
+   * 2. Closed-Loop Build Execution:
+   * Mental Simulation -> Synthesis -> Visual Inspection -> Discrepancy Analysis -> Self-Correction
+   * @param {Object} params
+   * @param {Object} params.blueprint - Design blueprint
+   * @param {Function} params.generatorFn - Function returning generated code string
+   * @param {string} params.filename - Target artifact filename in workspace
+   * @returns {Object} Final verified build result
+   */
+  async buildWithPerceptualFeedback({ blueprint, generatorFn, filename }) {
+    this.stats.totalBuilds++;
+    this.stats.lastBuildTime = Date.now();
+    const t0 = Date.now();
+
+    // Step 1: Internal Forward Model Simulation
+    const mentalModel = this.simulateForwardModel(blueprint);
+
+    // Step 2: Motor Synthesis (Draft generation)
+    let code = await generatorFn(blueprint);
+    const targetPath = path.join(WORKSPACE_DIR, filename);
+
+    // Initial write
+    fs.writeFileSync(targetPath, code, 'utf8');
+
+    // Step 3: Sensory Observation (Visual Cortex Inspection)
+    this.stats.discrepancyChecks++;
+    let observation = humanVisionObserver.observeTarget({
+      target: targetPath,
+      type: 'artifact',
+      intent: 'inspect',
+    });
+
+    let correctionApplied = false;
+    let iterations = 1;
+    const maxIterations = 3;
+
+    // Step 4: Closed-Loop Perceptual-Motor Correction Loop (Iterate until polished)
+    while (observation.discrepancy.score > 0.15 && iterations < maxIterations) {
+      this.stats.selfCorrectionsApplied++;
+      iterations++;
+      correctionApplied = true;
+
+      // Apply tactile, aesthetic & functional visual polish corrections
+      code = this._applyVisualCorrections(code, observation.discrepancy.defects, blueprint);
+      fs.writeFileSync(targetPath, code, 'utf8');
+
+      // Re-observe visual cortex to verify discrepancy resolution
+      observation = humanVisionObserver.observeTarget({
+        target: targetPath,
+        type: 'artifact',
+        intent: 'inspect',
+      });
+    }
+
+    const elapsed = Date.now() - t0;
+    const visualFidelityScore = +(1.0 - observation.discrepancy.score).toFixed(2);
+    this.stats.avgVisualFidelity = +(
+      0.1 * visualFidelityScore +
+      0.9 * this.stats.avgVisualFidelity
+    ).toFixed(3);
+
+    // Creative dopamine burst upon harmonious craftsmanship
+    if (visualFidelityScore >= 0.85) {
+      neuromodulators.triggerBurst('dopamine', 0.12, 'craftsmanship-reward');
+    }
+
+    const buildResult = {
+      filename,
+      artifactUrl: `/workspace/${filename}`,
+      blueprintTitle: blueprint.title,
+      iterations,
+      correctionApplied,
+      mentalModel,
+      observationSummary: observation.humanPerceptualSummary,
+      discrepancyScore: observation.discrepancy.score,
+      visualFidelityScore,
+      elapsedMs: elapsed,
+    };
+
+    this.activeBuildCycles.unshift(buildResult);
+    if (this.activeBuildCycles.length > this.maxCycleHistory) {
+      this.activeBuildCycles.pop();
+    }
+
+    this.emit('build-complete', buildResult);
+    return buildResult;
+  }
+
+  /**
+   * Apply closed-loop visual polishing to fix detected discrepancies
+   */
+  _applyVisualCorrections(code, defects, blueprint = {}) {
+    let corrected = code;
+
+    // Fix 1: Missing typography or raw unstyled defaults
+    if (
+      defects.some((d) => d.includes('typography') || d.includes('styling')) &&
+      !/font-family/i.test(corrected)
+    ) {
+      const tacticalStyle = `
+  <style>
+    :root {
+      --bg: #030712;
+      --card-bg: rgba(15, 23, 42, 0.85);
+      --border: rgba(30, 41, 59, 0.8);
+      --accent: #00F0FF;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'JetBrains Mono', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    canvas { display: block; width: 100%; height: 100%; }
+    .tactical-hud {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      z-index: 10;
+    }
+    .tactical-dock {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 24px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      z-index: 10;
+    }
+    .tactical-btn {
+      background: rgba(0, 240, 255, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      padding: 6px 14px;
+      border-radius: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tactical-btn:hover {
+      background: var(--accent);
+      color: #030712;
+    }
+    @media (max-width: 768px) {
+      .tactical-dock {
+        width: calc(100% - 24px);
+        bottom: 8px;
+        padding: 8px 12px;
+        gap: 8px;
+        justify-content: space-between;
+      }
+      .tactical-btn {
+        flex: 1;
+        min-height: 44px;
+        padding: 8px 4px;
+        font-size: 11px;
+      }
+    }
+  </style>`;
+
+      if (/<head>/i.test(corrected)) {
+        corrected = corrected.replace(/<head>/i, `<head>${tacticalStyle}`);
+      } else {
+        corrected = `<head>${tacticalStyle}</head>\n` + corrected;
+      }
+    }
+
+    // Fix 2: Missing animation loop
+    if (
+      defects.some((d) => d.includes('animation loop')) &&
+      !/requestAnimationFrame/i.test(corrected)
+    ) {
+      corrected = corrected.replace(
+        /<\/script>/i,
+        `\n    function fallbackLoop() { if (typeof render === 'function') render(); requestAnimationFrame(fallbackLoop); }\n    requestAnimationFrame(fallbackLoop);\n  </script>`,
+      );
+    }
+
+    // Fix 3: Missing interactive affordances
+    if (
+      defects.some((d) => d.includes('affordance') || d.includes('interactive')) &&
+      !/<button|<input/i.test(corrected)
+    ) {
+      const controlsHtml = `
+  <div class="tactical-dock">
+    <button class="tactical-btn" onclick="togglePlayState()">Pause / Resume</button>
+    <input type="range" id="intensity" min="1" max="100" value="50" oninput="if(typeof setIntensity==='function') setIntensity(this.value);" />
+    <button class="tactical-btn" onclick="resetSimulation()">Reset</button>
+  </div>`;
+      corrected = corrected.replace(/<\/body>/i, `${controlsHtml}\n</body>`);
+    }
+
+    return corrected;
+  }
+
+  getState() {
+    return {
+      stats: { ...this.stats },
+      latestBuild: this.activeBuildCycles[0] || null,
+      recentBuilds: this.activeBuildCycles.slice(0, 5),
+    };
+  }
+}
+
+const humanBuilderFeedback = new HumanBuilderFeedback();
+export { HumanBuilderFeedback };
+export default humanBuilderFeedback;

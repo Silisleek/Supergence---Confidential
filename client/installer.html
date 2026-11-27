@@ -9,8 +9,21 @@
     />
     <title>SUPERGENCE — Installer &amp; Setup Guide</title>
     <link rel="icon" type="image/png" href="/images/supergence-logo.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#050608" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Supergence" />
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
     <link rel="stylesheet" href="/styles/sleek-fonts.css" />
     <link rel="stylesheet" href="/styles/supergence-tokens.css" />
+    <script src="/scripts/anti-inspect.js"></script>
     <style>
       :root {
         --sg-void: #050608;
@@ -789,6 +802,16 @@
             >
               Universal CLI
             </button>
+            <button
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-pwa"
+              id="tab-pwa"
+              onclick="switchTab('pwa')"
+            >
+              Browser App (PWA)
+            </button>
           </div>
         </div>
 
@@ -843,7 +866,7 @@
                 class="copy-btn"
                 onclick="
                   copyCode(
-                    'irm https://raw.githubusercontent.com/supergence/SIS1.0/main/scripts/install.ps1 | iex',
+                    'irm https://silisleek.com/supergence/install.ps1 | iex',
                     this,
                   )
                 "
@@ -852,7 +875,7 @@
               </button>
             </div>
             <div class="code-line">
-              irm https://raw.githubusercontent.com/supergence/SIS1.0/main/scripts/install.ps1 | iex
+              irm https://silisleek.com/supergence/install.ps1 | iex
             </div>
           </div>
 
@@ -930,7 +953,7 @@
                 class="copy-btn"
                 onclick="
                   copyCode(
-                    'curl -fsSL https://raw.githubusercontent.com/supergence/SIS1.0/main/scripts/install.sh | bash',
+                    'curl -fsSL https://silisleek.com/supergence/install.sh | bash',
                     this,
                   )
                 "
@@ -939,7 +962,7 @@
               </button>
             </div>
             <div class="code-line">
-              curl -fsSL https://raw.githubusercontent.com/supergence/SIS1.0/main/scripts/install.sh | bash
+              curl -fsSL https://silisleek.com/supergence/install.sh | bash
             </div>
           </div>
 
@@ -1021,7 +1044,7 @@
                 class="copy-btn"
                 onclick="
                   copyCode(
-                    'curl -fsSL https://raw.githubusercontent.com/supergence/SIS1.0/main/scripts/install.sh | bash',
+                    'curl -fsSL https://silisleek.com/supergence/install.sh | bash',
                     this,
                   )
                 "
@@ -1030,7 +1053,7 @@
               </button>
             </div>
             <div class="code-line">
-              curl -fsSL https://raw.githubusercontent.com/supergence/SIS1.0/main/scripts/install.sh | bash
+              curl -fsSL https://silisleek.com/supergence/install.sh | bash
             </div>
           </div>
 
@@ -1070,21 +1093,21 @@
           <div class="snippet-box">
             <div class="snippet-header">
               <span class="snippet-title">Windows (PowerShell)</span>
-              <button class="copy-btn" onclick="copyCode('irm https://silisleek.com/install.ps1 | iex', this)">
+              <button class="copy-btn" onclick="copyCode('irm https://silisleek.com/supergence/install.ps1 | iex', this)">
                 <span>Copy</span>
               </button>
             </div>
-            <div class="code-line">irm https://silisleek.com/install.ps1 | iex</div>
+            <div class="code-line">irm https://silisleek.com/supergence/install.ps1 | iex</div>
           </div>
 
           <div class="snippet-box">
             <div class="snippet-header">
               <span class="snippet-title">macOS &amp; Linux (Terminal)</span>
-              <button class="copy-btn" onclick="copyCode('curl -fsSL https://silisleek.com/install.sh | bash', this)">
+              <button class="copy-btn" onclick="copyCode('curl -fsSL https://silisleek.com/supergence/install.sh | bash', this)">
                 <span>Copy</span>
               </button>
             </div>
-            <div class="code-line">curl -fsSL https://silisleek.com/install.sh | bash</div>
+            <div class="code-line">curl -fsSL https://silisleek.com/supergence/install.sh | bash</div>
           </div>
 
           <div class="snippet-box">
@@ -1114,6 +1137,71 @@
               <div class="step-num">DIAGNOSTICS</div>
               <div class="step-text">
                 Run <code>supergence doctor</code> to perform full local database and model health audits.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PWA / Browser App Tab Panel ================= -->
+        <div
+          id="panel-pwa"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-pwa"
+        >
+          <div class="cards-grid">
+            <div class="download-card">
+              <div>
+                <span class="card-tag tag-primary">Instant Setup</span>
+                <h3>Direct Browser App (PWA)</h3>
+                <p>
+                  Install Supergence directly from your browser. Runs in its own dedicated, native desktop window with hardware acceleration, keyboard shortcuts, and full offline caching.
+                </p>
+                <div class="card-meta">
+                  <span>Method: <strong>Browser Address Bar</strong></span>
+                  <span>Browsers: <strong>Chrome, Edge, Brave, Safari</strong></span>
+                </div>
+              </div>
+              <button id="pwa-install-trigger" class="btn-rich-primary" type="button" style="display: none; cursor: pointer; border: none;">
+                <span>Install Supergence App</span>
+              </button>
+            </div>
+
+            <div class="download-card">
+              <div>
+                <span class="card-tag">Zero Downloads</span>
+                <h3>Standalone Web Experience</h3>
+                <p>
+                  Use Supergence without installing anything. Open the workspace in any modern browser tab and enjoy complete sovereign AI capabilities.
+                </p>
+                <div class="card-meta">
+                  <span>Origin: <strong>Local / Sovereign</strong></span>
+                  <span>Requirements: <strong>Modern Browser</strong></span>
+                </div>
+              </div>
+              <a href="/" class="btn-secondary">
+                <span>Open Workspace</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="instructions-flow">
+            <div class="step-item">
+              <div class="step-num">STEP 1</div>
+              <div class="step-text">
+                Look at the <strong>right side of your browser's address bar</strong> (omnibox). You will see an <strong>Install Supergence</strong> icon (a computer monitor icon with a down arrow in Chrome, or an App install icon in Edge/Brave).
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">STEP 2</div>
+              <div class="step-text">
+                Click the <strong>Install</strong> button on the address bar. A confirmation prompt will appear.
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">STEP 3</div>
+              <div class="step-text">
+                Click <strong>Install</strong> in the dialog. Supergence immediately launches in an isolated, borderless native application window with its own taskbar/dock icon and offline support!
               </div>
             </div>
           </div>
@@ -1285,6 +1373,26 @@
           }, 2000);
         }
       }
+
+      // PWA Install Prompt Hook
+      let deferredPwaPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPwaPrompt = e;
+        const trigger = document.getElementById('pwa-install-trigger');
+        if (trigger) {
+          trigger.style.display = 'inline-flex';
+          trigger.onclick = async () => {
+            if (!deferredPwaPrompt) return;
+            deferredPwaPrompt.prompt();
+            const choice = await deferredPwaPrompt.userChoice;
+            if (choice.outcome === 'accepted') {
+              trigger.style.display = 'none';
+            }
+            deferredPwaPrompt = null;
+          };
+        }
+      });
 
       // Auto-detect OS on load
       window.addEventListener('DOMContentLoaded', () => {

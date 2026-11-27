@@ -1,1 +1,40 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"1f65317830f12afbe75f1bce","tag":"d3cbba856eb273e54bba0e33109cfb57","data":"5909937a2010713f43d4d0b57dccf877b502819e03a8d8d1315019d51797841af5629b40b5f214a58b38a157af0fd959182ee16cb506f11a48613ade6db869204dbc37acf8b747eaa23cadcc24730f41a287e7d9357fc895cd9e12152adaa72fa3ec111e63221a1768a5e205890c9bc90e9d74839c083e6f502efcc1392d0440791bc6257b2177fd5444fef72b778094204356814f0286a23c7f34d89020dbba474c8245ae093f280cb8b6a7384d9b5e3a2088555e93f95e7ece057a40429149f399514cd1faa025b2eefc28a4e136ae2048ec2d01674b9c5fc6be3ebe66fe04b3d7755bc79f1cc2f16a9a5c818ba4c6fbb9e649bb3774fc8e51e03b0b4610933c2ebd017f18bd4d4b28996c8a4391a23e8a07959a94fabf875f33c06fe01182e3ca868ae64a9a308cf35ca6fcc12677de93af47fd63fae5092ef0b7681f1865205dc6b840420e6aa66b7db2778dfcda67bd912c437c504f8a80008972ba19330e4eb5128327a4e1fb97dfce350993a7cdfc8efb080bcde61fd52d87aac9107d2365e5f4fd14ba76003671c10c5575ec95e4d842be7f92e71012704470d4769a0bd9ec891a0a8f5d39324c0d2ecc7ab2b424806a1d809dc062ae006378aa6873acf6c652c109dc4df39290ad377bc5aa69c19b97c1806aa496d12253ba151990274b1b1d6c7b27120e944042e175cd478b66ba87e74a6353ef41b1d6a3ed03f3bd44d051945208cdf0a2e61cf6e1ea8ab55379d0ce212981b018d678cc8ee84e534a17bf3bcf6af7e90cab7326ab4804948b30f184d916bf11388e639a2cf85d70fe0d628d5bad8ae689c5d841a6c46dbc3a6445c2fdc99cf73d77636c5c8585bb6d4811d493c8666855935236dcafe4da68737420ae36a3e491e3bce3a8d22021cfd9ff276696e471d48305c481b376f56e52f96dfa3708b7c0761ebac5980465c8572aa7f6168f5b762212ea0b02f5ca5eb7c179275144951e53d321cb468cdcaf457ee37e1306ee6272c871a66fd6f2a3a2be0d105fa6689db9deaef11a430bdd194182b24cae0dd29275f42c13a992f267d02e206b2c69a5be87c27ab1e611a209a5818482e44c48410f32e0a1f80686e319f499b8aea40882a206e327965c103f6bd03f84724bf1fb8501abf97f2a4cfb737b3f5d4c139f8be90e18272bff9a5951c479e3205475ad1e6da30d345b8119c481c30374643a60a137423b8f2da9066933b65f333064deedb936d9fa65979c93f1b09e3e63d913d1d97f14a1a3126b9be37b4f684f34ab2d7e5a6c0763fe22d3779e68a191a7fc59a44678f7f71b23a11ea9796c3bd54efc4434aa39d5301387b74d14d00326324450e36dd401199261690d568b8591655b69d51c27cf23bb8357a28737dce74469f55f3d528485143c11884f306cc6cfe22f423af788acff58b575af0526816c6736376d39c008788512d9f1018f38fe765cc8cfca7c41aa076b87568583972d4bf2eb357dd3ecdb9bb093b8641df7dd6f7feed1f562c8c6e8a41698f0a2f223191d2aa15b6012235f9299e352cf4c2411c1fe95d1536fbcb669a8ac8e132a6935637a61a9a6a21e62d3f26147b50b9e72aa408ec0f1ef4fad881b1c5735db7caa3bfa4b218bb050f45926ba0ce6e43453985a1fcd279a1f4bea0f642fd844db35b3e6b0dba307113a0dcfc6d41080b4dd6cb91f8bab4c88a47f0a7b2657b16e0b2b0add5466545b3b29051aac29fff6c819355564c37e5d21e6d6b2c48252a10a56ebd599e7393ef59c8c5264dd8941cddbfa2161ab57dd51c83052d8a2800728c4d9808fdd3252ae29812f75f5e63de2a35c6d99fa4b409207ecc3ab61f9090f3595e65ce4304b2a3a3f928ea8964cce868011623fad939909e73f56844f4fd2429819227f7f49afc60dc1328580bf16f34a608e5dde8d0ac0be0c1eabe5afe77789bbe3a50d1353e6bf3248b9f6a4bd14c1d9d3aa215c4692278f84a313ffa9f16b12fec0d2fc1a6c4f917a77ab566a48c074829bbe869ba927221e7853e3fe03c8c7ea6d8ca3b74fd815d242d1d3096cea54d1a0c31a7e75765b46f0c755455baafdcf65442e1739055357fddb5559992ab0441e14e88e178b9574a08dfe56c5345e2bcfddbf64620126577a828988165a7444fae26dc866f49db8d34194b4323a697bbb45b30c160541ecbf67791dd5ec3693e35e6b5aa5c6ccbdd63ae11249b57ff5022611327d6736074868bf216b6b3f4c6a1c58d92c3baa897488be5d68ba95f30b6b1ef22823","t":1795247015229}
+export function responseDiagnostics({ response, query, audit, refine, evaluate, review, detect }) {
+  const failures = [];
+  const attempt = (name, work) => {
+    try {
+      return work();
+    } catch {
+      failures.push(`${name} unavailable`);
+      return null;
+    }
+  };
+  attempt('Draft audit', () => audit(response, query));
+  attempt('Formatting review', () => refine(response));
+  const quality = attempt('Quality heuristic', () => evaluate(response, query));
+  attempt('Inner review', () => review(response, query));
+  const mistakes = attempt('Issue detection', () => detect(response));
+  const score = quality?.compositeScore;
+  const validScore =
+    typeof score === 'number' && Number.isFinite(score) && score >= 0 && score <= 1;
+  return {
+    id: 'step-verification-audit',
+    subsystem: 'Response diagnostics',
+    icon: '🔬',
+    title: 'Response formatting and heuristic review',
+    status: failures.length || !validScore ? 'UNAVAILABLE' : 'COMPLETED',
+    details: [
+      'Original model response retained. These diagnostics do not establish correctness.',
+      validScore
+        ? `Formatting heuristic: ${(score * 100).toFixed(0)}% (not task success or accuracy)`
+        : 'Formatting heuristic: Unavailable',
+      Array.isArray(mistakes?.mistakes)
+        ? `Heuristic issues flagged: ${mistakes.mistakes.length}; correctness requires task-specific checks`
+        : 'Heuristic issue detection: Unavailable',
+      ...failures,
+    ],
+  };
+}
+
+export function generatedArtifactEvidence() {
+  return { verified: false, badge: 'Generated 3D artifact · review pending' };
+}

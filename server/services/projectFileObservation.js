@@ -1,1 +1,56 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"4c2bac5eca8e557cbc840d97","tag":"ce6507f903ccda4d4781ddc73950189b","data":"6ac98d71fd8c2f96cad8e75f5a3c7de412c95e12946363fb6af0726190c11410317f4ee3680066d6be0cb7f088804c314281e279dfdb14705758ad73a3175452bcf6609df602acb7ef05459dd96817b6008e42c9edbfa6929beac58c8804263064a9577a79ebce8db319a6313c728329c01ac45bfb09f701038331fb7cc77baf8f393850a714b3e98e53b2c6c0d96254d1e9e34ebfd3b0972e0f2bb09fa4853a164d2823c8aab06e92d7c81ddef9aacf44d3bb04b89216112918f26fa02e50d57398ea4f05b2460b4c047845677f385373bc25b82346d92aa0153dd4a3d302f334ef2d04d879b3f513fce664b2cd81d1717035b7e913baf5acd52f1d7053c15a0e7a5169c03036349eb1f3c26c0390233a80bf6413ed4701c478b3923956dcfd1b9c6031b73ed33bbeb7e2a236a1e50a11370b6891331e6c27c4ee9e39e45e8fae3920681db4a9a82f0f5859a9d9e19ae6d675b8e2a659420e176ddc0991adc96ea04d8931c6c8ce8dcc5e326270123be15b7c21780a766af1b88a57ee62775db4fe489ab66e704b9b62ef5fb66ca9d139c3594fa6f2724c5e61df903e04db2f2d520e6fe4a877eb72c672b0fc0651e213c721bdee59b81eae88a8d1cbbdd92a59b1c69afba115679cea6faef720a6a6c86fb0c143ce8085b24d1fda7e84bea9317a733cdad763564d38bac8b6a605c258791d00be5ced2f286f13a5d09e0e454c135adaaef9c710d5888ba8ea7f28071908c1c4fd25fbda0dc92425976699f6b13934825f86dbc0581c0c72a0440b449e636dab75705fab9262c8bcc82479defa1ad18c56fc39992a2194f7495f6e7c45e032e172dbfbcfed0a64cea80aea48e8ff9920d4d644349525a43af3e83b31db610489a402d92926ce415112c50af90170d267683f102d30cfd8f2c4e9e06693fe6ec3750a9a6e2a55bfb4c4cdf4b221356c3c1b194664df9aa0517706894e9745a0ce58f50a49d885ccbd5fb76e88d4d8b5721bd0f518225836a52f544aaa1f9f27c27184c8796e80c753467e6870fab93baf923dc73442ac279e214245b73a85a29024c99c89e2b07b3ea71e953d649315b21745ca0bf54a3666c6343178f66e15da7e3564cf7e3e1333ac403bc65d44fca678c1559f2f65167c80408ba0a95b643460b109ac5462a6c66be3b0d6cc6c99a0819400304961548f6f6471df608651db4e0431e61338b1893e836ea9dbbbf7136a3645befd0e1f27d26ed6d2c6029fe1e222bb20d360c01fdf1ab97376237a44add690dca3d051e1aeee285ac2a0d2f3f7f89418f924267b2d8c4fc79b341cf553d09cd06a8eb5fe7b7a05f71fc78edceeb0214574483a7266076f716503817e1c2fcbff6b2814028f89d5df025e6cf59ef39f0d79e05ebd0a64d19a9e6527f4f275b833d08ddcaa3f8749eabdff36d942d84a4156f2f396045fa3a9b5316543e3393a6dab443f875c268f977fce1af386a64b92cfb12da89b04efbf5744bcb9e821b0386014e5208d01f6b38b356dcfba96fd6d9fb6f045659791953d59207b08c82d531150a451be36a8f56efe375827be459bd61dfa04b5131c252ad3c9a72fa2ea7f59a29c81502775c009071f9f9bd0471aef0066b6ec26938fe29a3d3c1fc72624dd73a6548e996d55aebbd3e69654a7ed76390ec6fa4784cfed42aebee98410d47533702363b773c44b838a001f1c10358897793664b43e3a406f903e4f5a52d730a670e19c7aea526c5dd5368b756f47bc2195bce2858472b08013ed09abf80d7ec06b8a7a9909ea30d4e079676dbd1d3bbd7bdfef8926c81dfa26b2048fdbd8707c3de46a65d23019104c627143eb4d935102336f519168468a965993ed70a0cbaa8c5f4d24e51c2860001415e9551adca9082dd0760bb3e0a7bb5094d4e4f53d53b000857fad8327066b1842edcee22c5223469a1120814f41ae9340ce87824c242176e53e172360dbafd30a6cfa2af4c10254307b720a8b22a2ce1c7a8517c52f305887c980b78b0439f14474207ba6ca70b14100148080ac53d6dfb9a81d04933ef00e4b7796cb84770ae47ec60f667a3e2a5cadb0b5a3d9f95a8e314dfd7e64bb296cf39677a8f7bccc7d7fe872e89ff6f341b832e71c5f46cb9ef45e18f54c1b3688d209b28e43b88d57dacf3fd02cf99373babb9e2b45bdfed8e7f832ee251ec4a92f96d2ac4291801b24ac714eff42a09a726e28f828135bfad29b7626b8b5757dd73746317adc39362d0f613900fb9d4c7b08df42ab894916d340a515e2a68486b7af297ecfcb9ba7e8f46d044971a67d942f292a54fa9ab706ec8e68f57f2944fb29cb644e25c2505e486f9ad63f64819e500f7fd053f5c07ccd31ad0f94fd4124161c3db1a4d020879008ac83f288104d32fef44cb95e4eb8bddc0012873b20c257adef420a6d33f9a1d164dc8651af9533c6e10ed819466693fb79dfe25fafeb13e85831804b3da60af5ebfbc690db0f52be4021fdd410771d36458eb13afa1928b07f1218794510b590eb146b9a17dd645e98d8a00fd7b7ef03b0981968fd014cfcf56010e55433c4c914f814a9795ae1ffc69f2ed5e1cb1ac39171a30c2a83644ff0dfe4941e249f7649325d2147b81a8752c048d6e85257a27071ed46e0ccc356f15595b87027ed04783b77be3ea9e22f3f780ccd33139e4b440347d1fe775adb89b8c5f8ce8ed13a14f651423a9ef3c890bddec1170ff2687ffe33c9d27c92c168246c3193614cf7a041b3b2b104f405ff5de93bf853d47e71a73dadf8592f6eb8713972dbef73574226c1f24d7ae952924491f7e911db251a6f12ce986b93f9bdea70535571fcb763dbfc0a9724630cb5114f7f311d030c094805bd2b53fd150b0a11b5af15641babe260149f66afb20f8f46ef3428f0c3ed53c33f4bb745bc9c288483f7629f719566691ddf073da22d4dd45b8be32512228c8eeba00f0119b07b6a6e31a870c4f323e7183cea0212e54d1a5b2faf68db74354ddb17b5e4e3061f83b22cad03e4de9bea5b427addc186343cf9eb2963636ee297ca935563cbf5df25f16585b7b3b2cc8797aa7e","t":1795247015205}
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { parse } from 'acorn';
+import { load } from 'cheerio';
+import { sourceInterface } from './sourceInterface.js';
+
+// Observe saved interfaces without executing user code or generating a project.
+// Real-path confinement also rejects links to files outside the workspace.
+export function projectFileObservation(root, filepath, { includeSource = false } = {}) {
+  if (!/\.(?:[cm]?js|html?)$/i.test(filepath)) return null;
+  try {
+    const realRoot = fs.realpathSync(root);
+    const file = fs.realpathSync(path.resolve(realRoot, filepath));
+    const relative = path.relative(realRoot, file);
+    if (relative.startsWith('..') || path.isAbsolute(relative))
+      throw new Error('Saved source path is outside the active workspace.');
+    const stat = fs.statSync(file);
+    if (!stat.isFile() || stat.size > 262144) return { unavailable: 'Not a bounded source file.' };
+    const source = fs.readFileSync(file, 'utf8');
+    const observation = {
+      sha256: createHash('sha256').update(source).digest('hex'),
+      bytes: stat.size,
+      scope: 'Current saved file; interface and syntax only, no runtime verification.',
+    };
+    if (includeSource && source.length <= 32000) observation.source = source;
+    if (/\.html?$/i.test(file)) {
+      const $ = load(source);
+      observation.interface = {
+        kind: 'html',
+        ids: $('[id]')
+          .map((_index, element) => $(element).attr('id'))
+          .get(),
+        scripts: $('script[src]')
+          .map((_index, element) => $(element).attr('src'))
+          .get(),
+      };
+    } else {
+      try {
+        parse(source, { ecmaVersion: 'latest', sourceType: 'module' });
+        observation.syntax = { status: 'passed' };
+        observation.interface = sourceInterface(source);
+      } catch (error) {
+        observation.syntax = {
+          status: 'failed',
+          message: error.message,
+          line: error.loc?.line,
+          column: error.loc?.column,
+        };
+      }
+    }
+    return observation;
+  } catch (error) {
+    return { unavailable: error.code || error.message };
+  }
+}

@@ -1,1 +1,306 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"b6d568387d5876a8c7c77f75","tag":"2bb10d1cb16a812c06c7f20d1f23c49a","data":"c635d8f0296d6d3ff6a8776015f6bcebd4908530d271db38e466cd5b89925f262e8942b283439df4663da6fc5eb00b9220980c051b8b7823a3c9187f67f6867d9355885486205d02bb944ead1df52ed9387d62c21aff8c30871e135913b7f7d44c1772913c3b6f1d1236cb3bf8f781a08e085190c84ff515a14696a4c98b1d83ef758337175ef14fbe1a6be28b8bd91b244f3f5c5fd8e653fda395922146405f6edf67ba04aa86103f32fe0e2904416e1255a7d219fdcf88f186a1a6915a70495cb4c2f7a7248bf642d57b3e7c5b5045c1605a1a400e9dcad3118bc642bc73f3747fab76125dcd63e9d8a73e05ccb64ae7b4b53ba36139300cd04f27e4bfbe1b6ddcaec56850b576f88e4b954c2492ec9050902feae26d15f4beb4fe9964c186788cb1bc9d9e0f75684d554407c43f615136d528797d1d10fb713292ca33235279d18d0f35fd2206bdcc3b51261dbead189ee0eed972c04e907a3a8b417974709315630ecab249624f0cf8e64227fbcb3ed1a1e10ee89d980d6e7d293dd17f2cc73c98b69d7f3ead5807ec0e73bb6e9abdbc7cae7d7a8aa6abb04774ed8fb529a32d6c7fbeeec6abeb5ca6b97ac8fc17e0a54807c26b9ee495f775315d18527b63e8d542c9bdc41570b788767c557e3c435d554599edd9de2ee28f24d308c531ea8088754930b0c0ff77cd0b7a8f0bbdaf7f6edaaf8ceee454a63eb51163e4197eef16870fed0818f58526bf516b38d12fc5e6fd117e02e1061f095a7ef8aed9c111185c0f37938498dd182164683bda1420f750f10ea7e9546d010a55fe1583d7685ee06816c879a8d9375627c83c3006874e734d3bcae7d29254d04218764d9d50bcf625a15832571071e56f8bc746d662fedae66860b0f742117b5f91203544f2d66db95089548fb40c813c6849d2c89f3fbb224582384c4ce64a2ee92a261b10a76c56aa5d5cfe5764a30ec083e1be51a373b5ca865d9f3b165f330fe90b69a09cc0786544602f968deada051d9ec9e6b1621a582e8b3937de3dce936c9d7af2aacf8851fc4538c6de319a42c9e04e438ea7c5b8f5c47a65c783fe92c1e17eb34b602da5a09cee8216d7713c10fddb9fa9060a7144811cce86cf2f63f13848a76b0754452aa459ef1b3e4e8eeddf054265a5a21ba30efd2ef6b20d51da2106cd7cf6200bf8db120f2677b26f9685e9410a4924640c2b51e9e14ce93b143ebe88fa5347438b942545f81f6f7ad854f297cdcbce5aacaebfc3c9b858723503ff201db9ec118a28deac24ecab51205f13003359bf08fad417a1f87a8d5453d9a31182aa59b553f80d4fe47652955a5ff25d626c051bfb0a81f7f364717ceea8fa90192a7c9b754b11b033d7b133be7eaea0173b6a7a3fd41a09bf2b91e24d4176e463e871e1677b2ffacd7e014774591d516b15ccd7cbe5613a31fb92ace39254499bd97394daf97124bed1466bb58e4ebb83e204cc31f087c767e2205442d48c4c0fe859ebc585219d6a83fc6fd29732fc5164f291ce46300ddc934aad24164510b4d5dca8c651afe1db220db7d7d776a7310cc189021dd002302cc73897061cd18fa6de8aaeeeaa6dcc39af76b46e409408adedfbc94e82acac0f9f87ef6dfb9fd79a4c0d8f9e2f0ce7d9415ad4f8a8139c749deb692e32d4ca857f49bad47853ed7de34f0581a6d2bf6a60a5a6fadab348a57aa24b00fbbdb9215e461047a0440f35b3a1bbbcd01140eb810510c021c4303514e9e234858e8c67fe916017ecbf73ea3638d58bdab66857dbe9b6db4b0e942ad21c6bdf504c4eb090616fef76a5e443b198b2a5d10f8d9f9b69363b9b814d0c2988f764dc933c3d66c3ed0ef18cf341db5f20e17be1724750f9919d9c828a70331d16868397df79b0f3219f8fd487f70d59b83ec802454b42467b9f02616fca9f474fab4fca20268c26c8e6991f8f5d8b8e5b7a06bee119043bb0cd87d72562f77dc442d34c243f578ec009a27bcba62f3dbf449bf898cbad07fc9afb00a56e844c17948df018c185b1bffb25b9808fbad89b98a6b367b18da386d5372fc9e761b28fea7fb69a1877ddd559f5c4b588eb412a7226ccd357ddb8e9d99dd8b7f8163f5334c43804b6ecf4906ca7c06b068f27466a6473e4e79932eaeb97735d3dd3fe5d814a0171825d8120e620504d79517586f9371e9aa6d78628d9667ebb359cddf02af87f29da6dad4eb7eea91356fdcc5f2a97f53171854577b43a77e59920584c1b5121e056cc1bada30b3bc471a37946b4b9112c0e0b98f7ad4b21e8a284aec10597002c3a769f976060d076128fd555183e61c1fade577b3cde91e35108f2bfa25b41139f0eaf25114229f8f63506ef61473d715fafcbd2701664a56deefd5687c3002fa060970693e10eca059fe7d76cfb771276e8da46f84556741513383d0cefc73810ba223f9de0d52f220e9f6e5f41a8487841139f4754ca75197eae9e88048f4ab4bfded8b9bf7c567236bbad438132286b7bcce3ca75e601c7df91571848307f798c4dd9bcef72533b1aa814ec910a4a625b6788eb9285c85937afad457bddae8e474d841926568bd9f400e1de894d84ad1f7815ae691d4821099a4bdbeee3a1530ed079df67e104a4eb6c57f98e4685d96befd09723d6ea47915eb0b0d239a77a2cea3cbbeb51c33ba1a37738f7ae125a010e3f236b753cbec63d09f6194b56067bd087710df8520e3d0d6d39bb54844b7eb24109db10acbdc1c70ad19062c0ad7ff8629b0f0e0dff7976ecf9b131476844d9d6d123fcea6bde17eff6ec9ed3b7ccf812366a8c516ed4698e038fa2bfbcea0d3601932b2405f3625a44ee6d38fc3e01f3767178736eba544f50f96a63c5da5fe396537bb92a8d0c47f2bf14ee445e46f604207056156fa0265601d06c226ab24dcdc7acb16857a599fc6f149a0246f8ab20075e957899147849e2545bfd367ce3dac49bad72c7e7a16e0ad5586d6639d25b91c420c2272cd2d68eb006c233758d1c699a7fdcbb5f7e6c89f6c9c4f17ca8e44b210ae42acd3d170222e4b6561bb88769ba5f1e2d87f1c14062fef9c26d9b1cdb1ac71bac0199208915d8ce9118de0e433ddc3d6f155c50796881ec1f8138fb0679cc2c9e3bc1e883222ea5a454c11aec0a401da30bee0138ab71b838ed3327869fb4500ba1bc0c36e1841208518ba10a9331b8b7195550d6c658a574a405f450dfb958aa5270dc2bc93a78c37a7c52e016d65c05ad800f13f942f3e5cc01296e17bd9ee5a013e2a64c47d7103264a29c3d66eb6eaaad2220d0864c8f83a4c6548694e3888e0590a94c1e4ad80ef3b9eb78ddbc00a4f15f0ed2ae3758f76636a5203bab327ef671f057a4700b6c7a50ae753d4ea9aa141ea5b4f7ce07e4555f98f7aa3c9336faefe231d912e482c4f6893efd839e363acd95c85eabc8d6f5cb1139adce46b9770eee3064369b9f6e2d2fcb2be104bad3723601bd8f5f3b8c623e4ce586f3989875fcfbf2cd6a2b5be35ad49e3fc323d3e2bc6a0a0d7f59680a57764de1291e033cff2548389d730eed26af9db5dfd2ce8e7ea43dd308f7a701dd3c224d8d815ae06584a2c0b513edff1005eda44c56b36fd0c1bc24d9b84f482a93216c06fff8de7bfc2eb370872bd252b76aa9f15a3f2bc68a4a82abdad5928ce95c9b154be6ecb0495211aa4ab0774d3edf22a36cb34e65882861bfacc421e015f2d0ac040705eda8367cb3196dd3917ece68f96d92f101ef6ac573a2e27ca07e244d1e302c09ff091917f27d0be98f5a72455dc7dba8799124acea76498778e16cda65dab9507576c4fcad349192930077cd6102717277bb0d7a77e02def11db5f674651309edcabf877491caf190909f7f9da1ae144af254ac15327ea1160aa6d509bb36af6f92dace6ba731a36ba5146d8d2c18004bc67e0bb1f37e6e424f55aa0eb2bfe742ab4f871a73b459131a5281f1354d2e621f4332c326c926ecee0407a6113f42ca28c6b178e8f622c393ec2e7dee1a4fd135ccd5f9671e1458be8a782c90b141c94e647ce6c4b1c2f5f08e38fba12f65cd02d1d487c67d5d12cbdb1cd36a7f6640b5c4e7081f4e97f15cce2f4a5a161deb9d910a762e2a34146a25af6dc5d9e598234367a41a9b5aacfa36ce42909b32806c7d9da3e80a2b1ae512b2df79a517b7d8b436bdd921710b3b7c4b8e375b183ef6a333783e51c8b67e6b97302b25d72913ff9263218fb0deb844ec8eb5365fecefeda973b095bc288458aacaaa26481f69969bcf3763ab2e426123fea46116766f353dbe24e33f5b21d822d40c683c9eae246446ae4d75513a78f0edc7b2bbeb6b79c1e5dc1771b461b16164a22b696cf7207d491d4395f6454975ccfa1f18da7a389c68dc08eec6554ea3c26cc95256368072f1d66e29279b5b2c012a69d4360db243e31ba37d813f31d3f84adf28cef2018a23f77e41fbdd666eea57711b31e45b3d3dafdc7fd13c87f870dc36d91fdfc9cc9dd235b24a7f105df71ed27acd5bff2902e7b25a674ec0b183cd046147b6536bd18f959c7c83f228369ea0a5e2686226373479e35e328689f6f651c72170fe8a8c01d12bfc1cfc3d137f9510df13baef4f5afba98947654fcfe9f2fa8e2260ab6309334893d530d3cc5efebbb8a2a953b55d5aa88c6633639368410b8094a723d940fa975f78e5e29c692cf634ce1b550daae2c7e50d39fb6f4efd2f330a34f0c798b1ecc909bfd3ebabd6a7cc20851daa8230c9be83312a93ffabbd784977a9147aaa2d593ea724831e31d72de939102c9678ea3c52a73bb1144818d940d85a30d7efcd1af166cd6c773dfee50d6f494b52e5b8fe166f0c997834e2f5ded800ebf03e35a33f2054265ab1a7cf051cdd3ea6ee565e4e1de6727d4af0e0009b8d90bce663da39402b15cb3d651e822f2acf1f008dd410ca23f27129de778918f96d7ff906c1a21566fbae670d7b7bc4aaa95a067d4ec57fdd5ddd8c274ba5fb98932c0ae3f4c6e824354f979f38f3267d7f27858667520a2dcefb2293dd80127ce6960d5ec0d1e6735676403a3c564aef602750befd5c1c4d740950060701915a9b2b14cef21d032500b22bb9c10e6cf591f041f9a13d8c3d151a10b592a7ca92f8283a21f72619c281f23e0a99f7e19b71f8ba233ea244da30342dca8d2782200111b00c896d38d7ff1347fbe8ea72be21db27a14f6d34422a7fcb19fa7327141f5db9b70966851936326b06ebf77d06eab1f893e92270f6d3792bb0a8eadbd0a3a0dc4c643f4e2030532a6932f4932ae6bb3a4908a1142888f092ac6373dfb8035643ccca8da95a7ae89a93fd43ee63d1cbd85ef8dd023783a7d30227fd9bb674ae08b2e96942d114ac0817c2abe6c4025d0e7f2097b2bdf16ae5fdf3d4f8eb6f2bf59c959ba097b52513f41a620f34a51cfc905c86de1bd05d6dbb8cd8d94ee612785007d9f73af17be2ef4f6feb0d1c09d62fb002dc8bee8e06b0bcbc61bcbea0abdd80fb14adcdc96df4bed5fcecc50a3f882d65ee5d036f3108a211155d6331a71c3d0d8dbc012a6d8119f1c8dd1bc4e3fc1df09b7414e924b0d8738b8a449494ef63e5a52fcd72fb7ccf810dd89cfd8d16ca79d7688e77a86da6657413ebea8392923782a95bbcdf90da24e1a6327d9c5187570277c8bbc611435b8e488a83fc4ac376595d79f1fb8fb68dc73f47cf873b1a462f5d21cd5409eb5f56a899941e9894389114be57ebf2a9e538e66bf9b0c4bf693e1522f131c3519d84e51a0d9bcaf5b6a37ec81ae226270e0d7eb05044e0df446ace80beadefe2505b43bd9871c6671611240c086db7ff27281598477ba3bb823d8fafeca8b3ae3f434d6e38072ed1716035dd30c069523e8f5ce6c61fbb94dc18f99508553f1b331bf806d0fd506cd1479b80d7f0104c7e53e7d10b935ae29ce4e7e66b06322bedd15161aae1d50ac7097683c7785f6cb634fbfcc04b88acad1c4c71ab9b4ab979e751bac1b48dd1fd6dd57cc2e21d795a13d486111ba2b7b0a5e21e45c9b54afd01487da8c35c2f48c29fcd1569c5d4f2a39fd04b0501d7bb8c704492fe0fce13422d3606bde9fdecca10368e5675acffb49fc43a6821a45984abc11ae9bd948bf266cba5dda86e3f97c91185ff5fa73643ce8c20466767bc45c8b859cda114f2ccbfea96c9eb4c84b7e655268dc36e1bfeb5aeef485f76fc9e4325b4d58daabc07d544f80b1cc5fac7d39f047d3546bf32a120b35c4d16d8dfad2caeca121b97a89609db58c9d83d6b252a73458be492b9ed9c8e1acc4071f7b300f5ae295196a1d6fafe131ab2827d94ce6e668553d6c13ce9ddd569a0c88698637a83b0927947f2a4c5c75dcc3cf27c0c0e579d2553dd5671b11669ff4767f559240a6368c695085c73c89f766e5c43f237b2590e5fac4fac5714e2ee4f6ed281eb4a7ceae172455094db72d5bc5432b22f2d1afc3b27f468319e3375def3d9bf8309c09de487213ee42bda396dad7ae5edcf3af30ad6192a806671883bc2395b993835a63e5e5c7a54421545aabcce4451a89a36d32542c45ed50c1ff7776b751ffeb5355ec70482b450c990b543311b329cfc6e70e4d0147f999ff4e25793a46e7da921a5daaa39db3be553a2cec10182ba21d1133c8e24bc0f81bb45cc5c9ebe6e40cc44d9c76aca72d9a6b4142705f5364f5bd4d3c26401406c04988ae7a932a62720fb4f79c139c627f16039e47a44ec00d135ddc4e154bfda95c31e4f853dac2eb759b1073975b1b35945c7928268783977b6f2c3da99b8b6204b571d6bd4b836c338d98cfe1d1ff7093f823f58b5fc88cc0ceb100e41a99b136ae8aef582d5533f687e7c3047022d95d3e500b74b2304b3c31ca816b4ddb1d6adce03a8978c7d2461ed5fa4d207d2c9117bb92a8aaf45023c64c8e224dc9d648fb040a4eef92b0493a3552c36e9a2233df4fbac212fec291d7fdb2467ff9259ebb7cc5e137245e52e2849d37c70415b64359d6bc56d2d9f72707600593bb57c356c57b4683427c4bdbb22ac502d83a05e4efc8a62f601107d65fe6f0e64c9031ce721191870060961625c1b2e836a1d1da7bbf7d234ea8bdc64bda190ae8fe64897abffaaa8b03ba29a588ce093a407f7a63fb57be4f4f3592449e8bf02d7ddebb9cb4c48c800ad82785adc7880225a00ded67646800be76e416a01a4bcaae9313a4ac192c85a9153a6cf9a2edc4478e25935199b497f840bbd231d39b419da12c79e444236adb03790d0c66f22b8229a0fe9477ab209c1225eca406559eed057ca4f51daf9987800e2858ecf3479f35539ae08d5551d3bf3df1d12103afc9360f2ece130a99b17280477b98acf60a739daaf527fb9e36d6a6b3d2eb2de9c4852d4540fc2411e0018916c89e7e7fde7eb45e609b4c141c5d2c26337bba2499363134b8fd883065bb780b5f5e8c802c67c5c058413a799d31be20773cd1b7cdaa953f70253c381f48ac40207983d4dc1737cd30325d90fb420854b1990c67d9a6f751ec46d9b59c3f21fa620d69166e8e5f216bc3029b07fbb563c9aeced382b6c5362da8068188f5d0397db3b888719f3f20976360bad6014309ed792b1742125a8c1e23492b6f190e7decaadd8da764245539e44ccfc82d2c5538f6f5c22d06a3a85f84b4a2b7a5b9a2e0b4db63bf9ed8c2b0aa6d0389d9cbcc657b2854c7feef934520ea8aa81fc93c4bb3e9ca56428aeb2a28e6457705d4fcd35b5affe5bbac5ce046d4aa23bc5172853e60f4d80fd6bf2ae11ca49138dff6789cdd73493a0a04cd73358f92850eb7c70c50b2084787a4dcc652b8f2111fe1d87d9a80aee71f2ede3698b9464fbd674c55eec612b25e8ac8e962ab3be6bd8017b773f26a0c1ab3f431e74c1026b74484d76e8d5a7d06d7ef0c39b2d299fdccef1066de9919648f7b910f02edd3021b33a27ab508bc8a7c8ba581aaf44e63aed743e9d466aa9170ff78752b081340da92d310b87f15038ee5c4d746615abb96a39796f63d7b9156f818193d4dda5dd2a5bbaec24fcb412dcc03cfcef945322a0be79adf9624b3056621a0d80907b94e47deef122a9276d0177fe8f993b6f462cfaef6ffb375811e7685b31cf4b674146aca514afae0e5f795d46aebdc6d4cdd533a6e97294d45224b123cb0c5b4eefdfd658645d8165af82bedc071de958bafee3a28a4b653c8f6265b7c4d10acce876a3194ceff9a807e24a9c0cf8baf915ef7365affd15d8a9e07b748dd96d0960a9a146c130d09a6cb138d48557910ea85c66639d42257e8a712d50e0b5223683ac32f88f0abbf8d280c344e588ee44d634f1530778741b19162144e14733c6bd03363b6540e90c51dafaca44625723c1778a586fccc164e9b446ae9ed5cabc3a66d1fc04d3f8ce50ca81b80fb3f27eaeadc4a67340fc8909960269ac33709bf45641581d62165a25ef6352ae21be33faa2ea9c7c1fb658a719b1435de948c7a29e29f358d359675932b10e9187210aab1f8acc72fb5092f86da658b8c6f23a89e2dc4cf9c47d9ddb4e9e7aeaa7b43cfe8b9ba0e735b1b9207afd245e766f0eacfdfa28512881e4a680f442e211d51e40fab18a245056b46a0f70f589535ad9242494e1ed4f53c4c20bfde78b9ccd68bef2e6201281574fa10f4f3022660472791a9f0cee4485798ffb2558801e325ff049d9e01ac311745f982459c2c761a3ec3a483eabb9add70ed778514a82f7be4a883667370ed487a7a13d2ad46cf89daa0b09f24b7bdaa32640cefe89adf84bc68fe68478e93f50e57d504d0c06949bd81da7a83aa20bd223463d0b52c3e64b629252b390b66e321112b6ddc776d763113dfd5df3cf1a23030b070fd7e00e9997c0b3ca1730241486358a7d83768fb2b4235987d83a3b5434d89aea7628ffe3b29457c4d9bdc412f0075d5e88516f28de3aa8f0581752603aa7700299b48a6884dc6f9aa759c238dd6885f7d3b21486f6bc3b5539c117e691c3f1d975f36eb07e7116f0ea8bf3be8b1794c8f18608c7554bcd3d780c79fd5a9bd2d3b094c09dc0d91cd998eb4bbec151fd032f99c4dae08afc4f0f675719954a41810391fb5f1b9bdd159651bb1c55dad55917ff60992d4dbf2c89d64bd86a1a17cf1f6ba1a96005acda3fc9e7aae9ea4fe1f4e7ac11a85b65b0262226d1b942134127211883e1b90e4439c679128dc6148fc6e465440751fb4e201d61aeaeb241a697e763e52180882d4638ac359967f5e60c23c06ed85487ac33400ba0ef7a0bdb8c9795bcf37ac5ac1d95f5810799ba986d1b14d81beb713f19cd88a6b7d88911dee0e7cb60e223503efb10c099074470e010fe9268074f2d174d8efd76d24b76ef5f311e27ba92fb3561ed479c478a40152624892db59fe848066c44250b3e9be2618784b875f05eeb0fcde3325fa52c23e71332927b1a5cd42dfea0d6e6380f6c3831c60fed610c14c79a8d8e526b4132c1bddb950e129165e835f830099b7ac1ae1ccff25bd041e9d67c211863274dcdfddb20f8f4c99218508df7684495f25df0c03dcd80b1328c77c7c8413ac0e80d17f2f53446f217482277574c64a342132c0b69305006f86a3ad7430d77a0f1864333e0d12b2bcd978c0c6fba1d7e934cb3a30b986419d9cbd66ef0ba9c1a66b91596f9f40a76640687b5592479b78f217f1df8de50ef9924be686266c4cda435ee9a75403708235a36f63179bb80fad4fb40b5e67776b84cfce039e7e3914aaf7c90ebfda5490494b93ba9e4c80bdb2db60dbda02b6238a0b5e99615c9124ff50f23f24f45f7d996c7f4a38c68ddec5f7a956b68c2b1bd5db6b6b67716931a54234388c780b3ba13260799b8f4b4b3133666579602f01ca7dc4a0ad0591a6119c316463544c53316e42ce670f603d8809dcc871c130d8ff82691310214abb22e5952292e7636b2a1740e657389db5ea2a12e3700fc36da4777277a246b4bc370c9c08a11d0b5f6d5116d798fddbeb318e4a25a29e87bbbeaa8b688fa71b505111ff9af160ef196d72d9cefbf919f2ea32c33ac080436f84d272777a5fee34cfd1e9482280b702db8ee2f8bd2d3e960ed501a5619cff79493f1ffc3be6bef9a0a8fda392c7cb18fbca12dfde4acc840f2c99ab51328a25b847b7c6a1a96839564a8b32de247476aad42e1d438a55fb13ec7d1e33322c9e73c643451c4b52607b26b3bcabaa905f7dffedf196611ba701f4ab2d43aad563eaf6c6e863a15baf7054f6930398100598aaa296edc4241e6f655a944d1d2d3c32788e3583ed488b9cb69f2c8ed4f6c82f5acec52614945d5522e93a4777883db1b9bfaf8430289fc5b2c10adabb4f9150e4481f5da4138430f9cdaa855a8ad76614de7f871fa8d0431a21c2e4eaa0be52765876b0c1e121bdbcfff242f1cd9c74cac897751972879b1060f675f50e82d6e78c9cbc9bb113894e7d0a77dac36213244b1b4a0446eafa145b494168389a6e500a9288257133b6f3f7b9d8ba65cb00ed33f508891de60348032dad4378211705fc1e2314000895bc6eb17f73104947a70270325e8efe3a2a32f5b0370d993f05a79e22052d3528d1bb41f1bfe6fde2eed551509e38d3c3c16c351f2616ac967ec591d2eeb4c8a50b0287aec9b5d2fc6e99fd312ad2b1c012508c641925431025a03491dba3194352e333a2276502f888e39cb7f748ba064590923f10833776cb02ce59aedcd918b2e6daab7fe95c062623b01668f5d12ef4a6433a600df0ec54f615033917152a07efc233a0db7d4ae9620c05f50c2fbcb07c4cc24e45fd2fa57268589189cf672dc240804e1cf5fbe5606f9019a72477342b8925af1cd60d7b4c8e43506179d9befafab4e5d7daa711db4f81581016dbd5c6f5f1576a1ba189fecc24727768c6237f29df197b10abd54562cf00aa225cb92da31bbe8c525485fedc9bedf45d70e2e34f4a5b7ee9a7db757fb6de85ec85988ca347812931503ebb8142e8bc4fe7a34853c7f4c933fad1cd1daf3b69a5c906a1f02fe81a045a0fe377862fd09f7e841c857afc15a7e5946e3b7b2bdf202b4f11ca502892832342b631eb7ab44c1e5ff847ec4e695537084e2d07bd1f1a6ad374314829726d97ced13a66d8cc2631b03a5b9633cbc422383cda6cb37e03d4f8b3e81f3a6b9c12abc43ce6224af0fea7e37821f0c81b70e3c8576d3081f028c0d22fa93540861ff4b9828169df3a7cfbe920257b6e166d3695e45a6bd93c74c7f2b15725581a87c47f0c52542101f6f14e265c35df3de17dc4c255ef90869eb989caba96d648e0d170a5d8b76d9ff0e1572dd32dec69be985ba7a01fd6898bfde320006fb41c729a7080c46be83bc512713d0253e98233ce5c4af949af43c493739188ed9d5d79f1c30f62239e60897d67f77e3acf65da4a7b482d8fd8eb644362e36b22634c4a64a85ee1767d983ce7bc7d0d5a2363681f8f27a77fe83c8243d7298ae725d480b925ec5758156ce8506851653fd4bb61b76c84e09c0eaa103099c708679f2f013b7d35726ad7f4f4aa39f050c63455ce291c6274a2a834e74bdec29b9f4f401baf89d2e91309c9a4ab69bdbc7b314233ea1f357f8ccc4644432fc46874eaafafec225d6944915b9027c63b9241f29b6e2ac3d0ab9f7597dd5f2d48b547fab1a0a97d7d478b50e8fa05fd310ca7976ba99ab702f081ce10fb6efacf584ac6ffa843907595fbb86be2e5c19a3e27e51aad9b13e9bd4c86fcc045c0fa603db0f32c29ade266f084c3f0b97c275ba662be1a7b304a23da0c311b5103df0016103b3719083bc25f61c6d87187ee64376117a3e36eb8f08662d2f720e42734d57ea1814cd0249569d308b193dfb6fa3f9941901205c1e6591d312818117f050df8d4f0d3e046bae6cada131cb56228550a5d26fdf446e670de64e17ee7eee4ac07c746b212100a8b81ba808741c564cfcbee87f14fcfe19ed7f2ef5eef2e998f2a3fb41dd1fd42fde1ee3322aedae50cf5cd54c1b995c6142fb4bd6ad04e585602bc18169eb8e0069e71dd2e00532258e003f33757834347738df124f5e893e1c96641e7c43c2a66442d8dcac3da2cdab96d0cbd0d1e2945de21830c6c3411f48a8d27317a39c6214c3ce87aca1f137ba6dee664b5adbfc1a1164a1a5d7dc0f659edc852ce5b5d89ce9b2240266fe29f9a8be952afbc580b59429e172651e24056ab15394f771481f69bebbcaf57e4c06dbed5b1bb83fe398b89785ca6a780fdab96b2bfc24e37e18d766725d2beca370999a5a69733c4ee4b8f2da7bc9ffe2e59a4325237d6c378c54716db3d4c8edb8c0827ff0c2d911e66bc4ca314872c5ca3f52e0023264eeb68610652c762063feea677b5b4b78249831813917ed55dd9e2f64f87690a2f17aa2a8fc43efb6b8229c21bc82c207f501747bfc2a596314b4e2776da2d452373f8e3550f1eb3dd0e85c6fb8ef58d7efb742072b5519ed3eba915dd00a9e507eeccfd42ac03efeabbc99d20a971afb955d5ae2d0309601651a480e6e07e21e832b2400748625db646d965dcdec9e5bce44bc7c846acfe733f270b71abc9dafab83bc4109c8e7b4a0037e57db111e51da7a2a79d0c783acd15212a15bfb32dca97a11c8c01550f80a2c77d6f3723db82a0924a7cfa7164c512d13ba01f2c13297eac60aac54578f792561c699ce35a85fbd4277c3adb9b4d7636017f683e8e87eec452d369a73f033284dd9082548e2d952a48199cef666c0a4ff53c1af6d1f58cb942abb084a7bcba8329aa95c75a0a12893271d0b60ab1a95c4f6e2bab3532803057e1ad1465903a4b02b81987139dc10efc15d52940929ec23fb85b4b216312f14486b44c7a3d41c0c397fbd0b83c782071fb1f280eb29de8f5ed18230b982ee8cfd4f7a7de837b906a21c328f84181ffd8583ab40b9ec4d4678f8c5dd545ac9df30107cd11db156ce2be24d11acdf60926f17cca904a46ea58a1bdd3dcd80240427402b0a14a215182cc29b768f21177341034ebf04569f835756975022e80e75b65c2fc655eb46867a4e2682ff022f1aefa67ecb95549ff685e32a08e04633fec0633228b888d47604a8cace857c7008c3394c9b5fc24a4f0d2a66a42e2c05c2637535379594ad663b18ddc77d164089fcf0ec5f98ddd7216ee8f25668a404b686dfe9c72c612c0a1192a2a3d243c45928283965cd5b21a46d76c5723febc","t":1795247405781}
+// SIS 1.0 — Routing Optimizer
+// Learns which AI parts produce the best outcomes for different task types
+// and dynamically adjusts routing weights to prefer the most effective parts
+
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import patternLibrary from './anti-patterns.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const OPT_PATH = process.env.SIS_DATA_DIR
+  ? path.join(path.resolve(process.env.SIS_DATA_DIR), 'improvement/optimizer.json')
+  : path.join(__dirname, '../../data/improvement/optimizer.json');
+
+class RoutingOptimizer {
+  constructor() {
+    // Per-part performance tracking: { partName: { successes, failures, avgScore, domains } }
+    this.partMetrics = {};
+    // Per-domain best parts: { domain: [partName, ...] }
+    this.domainBestParts = {};
+    // Dynamic routing overrides: { queryPattern: [partName, ...] }
+    this.routingOverrides = {};
+    // Global routing adjustments
+    this.adjustments = {
+      confidenceBoost: {}, // { partName: boostAmount }
+      confidencePenalty: {}, // { partName: penaltyAmount }
+      alwaysInclude: [], // parts that should always run
+      neverInclude: [], // parts that should be deprioritized
+    };
+    this.stats = {
+      totalRoutings: 0,
+      optimizationsApplied: 0,
+      lastOptimizationAt: null,
+    };
+    this._load();
+  }
+
+  _load() {
+    try {
+      if (fs.existsSync(OPT_PATH)) {
+        const data = JSON.parse(fs.readFileSync(OPT_PATH, 'utf8'));
+        this.partMetrics = data.partMetrics || {};
+        this.domainBestParts = data.domainBestParts || {};
+        this.routingOverrides = data.routingOverrides || {};
+        this.adjustments = { ...this.adjustments, ...data.adjustments };
+        this.stats = { ...this.stats, ...data.stats };
+      }
+    } catch {}
+  }
+
+  _save() {
+    try {
+      const dir = path.dirname(OPT_PATH);
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(
+        OPT_PATH,
+        JSON.stringify(
+          {
+            partMetrics: this.partMetrics,
+            domainBestParts: this.domainBestParts,
+            routingOverrides: this.routingOverrides,
+            adjustments: this.adjustments,
+            stats: this.stats,
+          },
+          null,
+          2,
+        ),
+      );
+    } catch {}
+  }
+
+  /**
+   * Record the outcome of a routing decision
+   */
+  recordOutcome(partsUsed, qualityScore, domain = 'general') {
+    this.stats.totalRoutings++;
+
+    for (const partName of partsUsed) {
+      if (!this.partMetrics[partName]) {
+        this.partMetrics[partName] = {
+          successes: 0,
+          failures: 0,
+          totalScore: 0,
+          avgScore: 0.85,
+          domains: {},
+          lastUpdated: Date.now(),
+        };
+      }
+
+      const m = this.partMetrics[partName];
+      if (qualityScore >= 0.8) {
+        m.successes++;
+      } else {
+        m.failures++;
+      }
+      m.totalScore += qualityScore;
+      m.avgScore = m.totalScore / (m.successes + m.failures);
+      m.lastUpdated = Date.now();
+
+      // Track per-domain performance
+      if (!m.domains[domain]) m.domains[domain] = { count: 0, avgScore: 0 };
+      const d = m.domains[domain];
+      d.avgScore = (d.avgScore * d.count + qualityScore) / (d.count + 1);
+      d.count++;
+    }
+
+    this._optimize();
+    this._save();
+  }
+
+  /**
+   * Run optimization: analyze metrics and compute routing adjustments
+   */
+  _optimize() {
+    const now = Date.now();
+    // Only optimize every 5 minutes
+    if (this.stats.lastOptimizationAt && now - this.stats.lastOptimizationAt < 5 * 60 * 1000) {
+      return;
+    }
+
+    console.log('[Optimizer] Running optimization cycle...');
+    this.stats.lastOptimizationAt = now;
+    this.stats.optimizationsApplied++;
+
+    // 1. Identify best/worst parts
+    const sorted = Object.entries(this.partMetrics || {})
+      .filter(([_, m]) => m && ((m.successes || 0) + (m.failures || 0) >= 3)) // need minimum data
+      .sort((a, b) => (b[1]?.avgScore ?? 0) - (a[1]?.avgScore ?? 0));
+
+    // 2. Compute confidence boosts/penalties
+    this.adjustments.confidenceBoost = {};
+    this.adjustments.confidencePenalty = {};
+
+    for (const [name, metrics] of sorted) {
+      if (!metrics) continue;
+      const performance = metrics.avgScore ?? 0.85;
+      const sampleSize = (metrics.successes || 0) + (metrics.failures || 0);
+
+      if (sampleSize >= 5) {
+        if (performance >= 0.9) {
+          this.adjustments.confidenceBoost[name] = Math.min(0.3, (performance - 0.8) * 1.5);
+        } else if (performance < 0.6) {
+          this.adjustments.confidencePenalty[name] = Math.min(0.4, (0.7 - performance) * 2);
+        }
+      }
+    }
+
+    // 3. Update domain best-parts mapping
+    const domains = {};
+    for (const [name, metrics] of Object.entries(this.partMetrics || {})) {
+      if (!metrics || !metrics.domains) continue;
+      for (const [domain, d] of Object.entries(metrics.domains)) {
+        if (d && d.count >= 2) {
+          if (!domains[domain]) domains[domain] = [];
+          domains[domain].push({ name, score: d.avgScore ?? 0.85, count: d.count });
+        }
+      }
+    }
+
+    this.domainBestParts = {};
+    for (const [domain, parts] of Object.entries(domains)) {
+      this.domainBestParts[domain] = parts
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 5)
+        .map((p) => p.name);
+    }
+
+    // 4. Prune old metrics (keep last 30 days of data)
+    const thirtyDaysAgo = now - 30 * 24 * 60 * 60 * 1000;
+    for (const [name, m] of Object.entries(this.partMetrics)) {
+      if (m.lastUpdated < thirtyDaysAgo && (m.successes + m.failers || 0) < 5) {
+        delete this.partMetrics[name];
+      }
+    }
+
+    console.log(
+      `[Optimizer] Optimization complete. Boosted: ${Object.keys(this.adjustments.confidenceBoost).length}, Penalized: ${Object.keys(this.adjustments.confidencePenalty).length}`,
+    );
+  }
+
+  /**
+   * Get routing adjustments for a specific query
+   */
+  getAdjustments(query = '') {
+    const adjustments = { ...this.adjustments };
+
+    // Check for query-specific overrides
+    for (const [pattern, parts] of Object.entries(this.routingOverrides)) {
+      if (query.toLowerCase().includes(pattern.toLowerCase())) {
+        adjustments.alwaysInclude = [...new Set([...adjustments.alwaysInclude, ...parts])];
+      }
+    }
+
+    return adjustments;
+  }
+
+  /**
+   * Get the best parts for a domain
+   */
+  getBestPartsForDomain(domain) {
+    return this.domainBestParts[domain] || [];
+  }
+
+  /**
+   * Record that a user specifically praised or blamed a part's contribution
+   */
+  recordPartFeedback(partName, positive, domain = 'general') {
+    if (!this.partMetrics[partName]) {
+      this.partMetrics[partName] = {
+        successes: 0,
+        failures: 0,
+        totalScore: 0,
+        avgScore: 0.85,
+        domains: {},
+        lastUpdated: Date.now(),
+      };
+    }
+
+    const m = this.partMetrics[partName];
+    const score = positive ? 0.95 : 0.3;
+
+    if (positive) m.successes++;
+    else m.failures++;
+    m.totalScore += score;
+    m.avgScore = m.totalScore / (m.successes + m.failures);
+    m.lastUpdated = Date.now();
+
+    if (!m.domains[domain]) m.domains[domain] = { count: 0, avgScore: 0 };
+    const d = m.domains[domain];
+    d.avgScore = (d.avgScore * d.count + score) / (d.count + 1);
+    d.count++;
+
+    this._optimize();
+    this._save();
+  }
+
+  /**
+   * Format optimizer data for AI context injection
+   */
+  formatForPrompt(domain = '', maxChars = 800) {
+    let output = '';
+
+    // Domain-specific best parts
+    if (domain && this.domainBestParts[domain]) {
+      const best = this.domainBestParts[domain].slice(0, 3);
+      output += `## Best parts for "${domain}" (learned from past results):\n`;
+      output += `Prioritize: ${best.join(', ')}\n\n`;
+    }
+
+    // Confidence adjustments
+    const boosted = Object.entries(this.adjustments.confidenceBoost)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3);
+    const penalized = Object.entries(this.adjustments.confidencePenalty)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3);
+
+    if (boosted.length > 0) {
+      output += `### High-performing parts:\n`;
+      for (const [name, boost] of boosted) {
+        const m = this.partMetrics[name];
+        if (m && typeof m.avgScore === 'number') {
+          output += `- ${name}: avg score ${m.avgScore.toFixed(2)} (+${(boost * 100).toFixed(0)}% boost)\n`;
+        }
+      }
+    }
+
+    if (penalized.length > 0) {
+      output += `### Under-performing parts (use with caution):\n`;
+      for (const [name, penalty] of penalized) {
+        const m = this.partMetrics[name];
+        if (m && typeof m.avgScore === 'number') {
+          output += `- ${name}: avg score ${m.avgScore.toFixed(2)} (${(penalty * 100).toFixed(0)}% penalty)\n`;
+        }
+      }
+    }
+
+    return output.slice(0, maxChars);
+  }
+
+  /**
+   * Get stats for UI
+   */
+  getStats() {
+    const partRankings = Object.entries(this.partMetrics)
+      .map(([name, m]) => ({
+        name,
+        avgScore: m.avgScore,
+        totalRuns: m.successes + m.failures,
+        successRate: m.successes + m.failures > 0 ? m.successes / (m.successes + m.failures) : 0,
+      }))
+      .sort((a, b) => b.avgScore - a.avgScore)
+      .slice(0, 10);
+
+    return {
+      ...this.stats,
+      partRankings,
+      domainCount: Object.keys(this.domainBestParts).length,
+      boostedParts: Object.keys(this.adjustments.confidenceBoost).length,
+      penalizedParts: Object.keys(this.adjustments.confidencePenalty).length,
+    };
+  }
+}
+
+const optimizer = new RoutingOptimizer();
+export default optimizer;

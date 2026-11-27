@@ -1,1 +1,208 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"975bc9e305b252f49e890243","tag":"321125b692c83c1d5db540104f3d968d","data":"a636198d4310d56e49f5d5948723758a09a186ae0e005a070c1124afc5ad247640577ade83cb0f05cc26d97131a8401444dd5d2f8c442d52c61be86857236113fc607cec103d3f4edb26fc44744e9f3e2c386bc89fb9fce8f2b7dab5ed970bda78b8548a3d528575915d2f0b11605caa52b048d28e8155c88417c468dc38d07c84d817e75596237bc419186bfde73ad7d295f0f5d9312731939be116eb58da91554ec774cafb55d60e2678b621cad26be50b101fbc12a6fa95c58a44c444fa455a54c1e28b97e828c26c99645d9af0f08ff94301beda617380da4de305c2be80758180d62259347426822fbd12f974416c7c6305352b0c829016490ac2843cbf2fe98635b6f6d5ee15df15a0e3d3b0a1fec000bad1217687feff9fd3be43cf746571fee80e211cde1571b5599240f1c5c909bfd9bf3d15ebbbafbacc0fc973cb91c11eb5c3f6c6ebf72b4fee400d968c688fa3a53f0c5c3d16a23cd925465deb58968baf4acce5af5077f6ddea6ed5e40bceeca306704617373c576a38da8ae6e0c5e66c19428fe792af40c8bc9754198233741474578a49120a1105204210776d075184b941c0416d1b436ade331a155bfaaa3da3b2a2a306cc80ff640a71da05eb46825fa21934739cddb205876101e07267548c8a361ce4d81309a0b4b36ec8bc28dbc70596b90d06859a1082daa823c0e5ab1fa967c43bb296e9c51535c7295de54e73a14a334f8049ad9b5f8aa8a72be1eae45bf241ff6b57c83b1d3e1ea8433c5542be20a0918522616282566425290a69f060e76e7fe09362a37ba206cacd5cdee24e9896b46a2bfd95e7076202ad05cc230eb9cae0560cca7629174ed347ebf5f7a1f83bd6d362e2d4f30ecb6c3aa05db01500ef4049efb36c3a235cf5ff21ba2674d85f8218b260f2f73ea77e596b4140825b052716f244c7e869a5faa88449d74f1f2bc5665dc1ec419188641b67e58a11a0bde7dba2e4b159fa934ae99ed28b3f49fa9a149ba861a320b10ed6e6d3d2d2320b02c1be6265de33fddd9071ca1cffbc1ed44b99c59886727196c33e6ca37bbaad23b42f57c5cf7453f5b4a38f536a21748ed2e9646ff78665b57c8aec97c2d80ccff12cff985637992aeb49bcf0ee29dc17c37a6ce065b9c2bf230d13e882cab3d220d429dce0d7fb7f1d278985a777b75f795e48c0f5e3251c31feed3822f418be70bdc58a832798c248dcb439b7e6247a0daf5b83dcc4af668a196655f322c87370f0ed21e200628b823bdd7790817588f31f9e6d8032fa9a3fbcb10b555369ae2a8bbcf1894c53052a56f96efa0540a462c36a6780570f3d0da943151d6e7fc51682c584ea634b72785af63e7f2a14e58565cd037bcf4b0a40462673ad7c785253f8190f4e4b7ca4ba935ccfb8a7e28cdd97bb89a933d74f787b517e74edc8f3ffb2e598c75c34b4981fecef0c67ea4d18bdbf87132836d71afddbe39021958f5720d81746a666ba5222f4c4c895160eeaf766cc47dc09e0c46ea873814d4ea23ea9acace49361b6da972d329a80446d998d75893d270d29aeef4fb14bbae2ef7228645716e15d8f9282b800d18ee65b73a8c42292e4c18d754fe66d27ec7e4d78fce5427e29c4b58fc1e01d73054f6020c784d65d9c96e11f8e9c093c98c8fddd295603661eb750aea79615454323c801c2c9d5561b57e42b43ffde44052cae4caf26a77cb4b385e531e324ee8015a5a6659f96591a6ac502e4beadc4daf871dc01c1c01602e3f789c27a0af9192c5ebbb38da1843d9b07af98ca8412e227c5ea0ece60fc1eb77b5e745c878ba056495986da5efade42b2c2624f9b26da4fb7fa51e2dd8f69c13638e4ae3c66a10e75c27ff2583169258d43e60404925a1bc9b96e51567d40fdba4f90a95aa8e6f3d9e74874c8f9d220486a08a6e30d0f190bea7d9f9b069a0c0af184b1ed80d8d9588ca56469d7d321f02311e35fc79227317bf531b950b74347395a9cd4ff391228ca7a398c4a702652126b8b158ee8215caa1404da9e0aa4452d01bc8c8ad87e8d01e17d8d45775ddbcb7aa670868f264d81602d4437c8ae3231cfcaafec43c752cd8c13372cbdfe606be459e9e35c5e74129276ec576544a22e2f517238f226ded829763cf0e6c464fe5844d8607426081a8d9288dd000b5273091dca3398064bcae50df2e6a9fbf6a8ad4db7e53acb6973cba63e1830809ffdf0791ca1aefadde19b334bb458b42ac382ca43c12803f7a570ffe3b99965d28209f0be102b2ce651e564f3e909ccb1152163e1ff1ea9d4345b13d36144590f10ce724cae749cebfe85a320ebbef186ccb81f0d9591ad6971b5dfddd4a883eb50e571fb82c8a9da8dc2e92b9c5d7592cd1e27180f5e1fc8a9ff98e7693bb6cff9dd6f18d05928b41fe36e3116ab82d9409f66b38d28c6d9efb6184c694168bc52c4a8896ed9ee752592891911801313cf98a7843ce0f2106efdabc8396c94ea622d291f635aeb292368095cf77d96a70872c51ccee9627b20889650f640680a37310a1b751571d3ece43de4ea96b41616913ad251575ebac5b3b41b1db76d0305907a329809570eba2bff73c51ae36ab26518e8b7109f64c8c09a73c8c842388d032a4f84086a8df5b93687be9fcf0d93cc916f0536d58677981534d9ed5483fba88be274ce37e3c2e7b505c240fddaa68752e9d45203063facdd203791b8e43c4eaceb6bfe014ef279c62880d3fc2e025b409fd94a94e941bbd71691a2fc5a967baafab2ef283f4695a431959423cd96ff6ee42727d5b8788aa1c230ef83ca71ccd00d0f62578db8111c76db33cdf273a8bf6568d1db057fe00bc935fb016d540a982e63970110b560a40497c3c560c567cc43e7cb94f261cd0ac9de7cda98d91e9e2f9b4c8709b5b749376cb9ca11674f7741c47a9f50f3e3d356b3624cfba817af2b19827000996b84998ef4bbbefc10c87c1ab51833fbf0245442d24e5918934adde700c456624cf51e53cad3c008d2431237897255a64e14d573bfc1af25bb4321f87a3140f57e11be2d20499b7926c415d09bbdf13452582fd2b8ba70495980ad26ed90f45584a09d69f6bdd01ee9ebd9bed869eef42ae4f52fd7401841ecdc6e5d658540ff88631174dea1216ed4331ed5be25f1e2d1e5bd0b4fcc314293232c88aaa66fbcd7a09bcd033bc076507e53140f0f16b309d4913bb946479a380b27e31bbcefc753c61a6824b64fc716c7d0373d10b52f4dfb10dd9f4674a301363983c3147a7e3fd333b2fee760b1428488ac5b17ecee544ebc518f3cf047c6ce8b39d73803f91aa65fdcec3430eab3256c84a6351ac69387b5e15f2bae0b90e92bbd89821feecef4ee7940c2c7dabcbb8cc30bffc44fe24e9023e1c00720b8c93d5f582a9d0ba96dadd7c26e0a39ca40bb6c1aaf8d4cf4e61086e32dfbea434eb2b88bd5547e334df6ad4211d98907f91458c99b75ab28854f4a096358738b06e935d44c321f287bba93c2e5ea79f7f91e82130fb6a179cc1b737775d77964ab42773b944c011ef326565795e04548f5effabda281fdc48b1aa1fa95050e525c2d409bb30ae72081b7f27d31f7fb00dfe7143786847edbb582caae859ad85459d180eb9b83575451af99fd42adb927658200774e15974908287be2678eb65f0de299c663d9ccc81e6c136f34d883f44b62f0e301cbdc2c12eef4ff8eabc76f412f93db1631cb1ee12ccf60677dcb06fcc9f2ccdf5d5bbe89991a38f89ff4a0ec76da966aa33c297d5f3653005c34e1e18c2487856c6191ffb37e40f92592c15ace11e50bdb6d7adc79580a51f380e7a592f7dd8f0dea30755e3ec1079eb160d243edafbbf6744181a746f4d39757c9348164e12a4f94d5555f5f2dfeed0230583906ed9f27d09da1a35c51082fe89e501366a007555b049f1c85e2a1f9ae582cce461364df53fb4d25e4c00a21038101069ff1b44146cd328f6accd8b5094dd7b0d6dec088fe6e88a4604e87666724bd9339161b8be9ea93e4c7f67028d342900f6203bd12c47b12dd52eb228385aa34612480dec601901e5ad215bd9a9dd83ab508d76026fdc3365822ee094a7b19a3f832ff530021fe6c966c7a6b7c6b69a141ce12231a12d6f743338aac376ef9a54b11b622dd01ea64d0cc9a89a660419cfaa46ba0050b674783d0fbff71e8228a3400b7a0c1d39271b6a944504b860e9c2c2ddae65f91994e5dd349e131697a824225c1e5a48001b5159721fceedf8031279d36481f8bf88eb8a356e8929df032f50fe1243dd6b57618bbbc8915c574bf52faf20a3980aa41934a92ca419f0f0d70fc44597ea287b2a39b0a7ab5e382a9e36c7b1639174815ef2c134fdf09f4be23894ee46f86897e922524f7e1f54c21816c539db265c58afb4138b6c9c602bb01995413dd8de9693dcf75ff745b8ff988e2e3fe39f0536c71354f152544fc1979083a5da8b2e1c987ee74150cc976bbb3945cd75ce4668af253201cb2a74febc8b30f41642b01ec3a63199a9ca74c5b0ff8c067efd18cc4cb13b0fab4dc16c1d7448deda48881b2dec508f375258f02d387da4c043bd2ea7270e9774dd9b32122343eda8949e77dd2a271a8c59d957c1c9f4dcecbe7f9f0becf22dbbfdc31129ddb8aa461ea003f930ae224e7c74fc8215261d6976ae13a3f79243f8e6d8ee2730eda6f7361650d71ce398d55569067baec32435e4252f5c3ba98ad77abe222e66e494c065a65ba314995e699739a279e428873dec7c4e70c80b3ceca7f58fe2d123ae8a479c07e3c8489f750414200eb2cac11aaa444e45756445f75697bec48f592256a7f2443fe6178e9bdd894d8137a146aed71176fa7b97ba393b25ee9b365f37e0f0395e444698c193c14fbd8137bb01e2f2d7b9e0cd2d400a481edafe11a887c4fbd8c14b38e8f1ebcc9bf2f422f3ab0e0364d4e5a819d1427f6a631669fc62fabfc88e9ca273f27775978b390b0af6881a63d43114f803ac4ddc282af946ca0b6e0e07944676f3f2e423c003fdcad604596110f01b423735be29f2fdf4c9fe918aaf94a7efd7c53e7ca5ce335b57fbcb25182c3d2e495872223a0c4072ca55909ae1ad1056a2cca91a2566a8495d06b94c1e314ebf188cb5e3ee8692113a1d6641eff7199c9dc62f6b06e815b98b457db2b04f602c125016d88d64ca3295fecb023209d4bc0229a94c0df131fb3e9f206cd5d42c6393f6391ae62aa62c06eab9a5df5742b11bca5a53495f1f7da5550377b595dc8b2ec27aef28588b039828f5f854b05a1db35fad7f98900e1e075906ae235775ec8bec4e4c50f1ab7c1c4698dd228c353b91b0df26755b6fa08eab50516dc78e0de9cfe9018e91508f1872fd78c50fbf6724c4a15d164c712903097e58e86ad26f069131778b818603c221d50bf725e30119f4b165441c1030ab98fb7ce5c201ec6350b38d5d3a362b09715fa3ced24b476cefd867806816d488bcf7a13e7ca8fc7fddc66d20d49531fa80419e0675272ce130e64dda81a67f0e47628907a1c3873409d5addc552474843dcf440d0926257ca7b56142b8c169f554fef1af4339d65a2ff332cd80ba19bfd78b7da5690cabe2aacaaed94660061d8b51bccc3dd145d829a505070fb525ebc99840936c7a74eea8c72b5d405b5fa0c87fca5d9bfa6eef4cc67e60e4997c50576c3a3fcb217927214a0ca9a4ad667da1761bba40da7973421f77576478e55e8eeec90584bb0d8b439def734d99ec4ae0084790c5b5b86e33d4cadc515c981c4bfc8804089b9693514cf7f56cd19bd23b0776bc7fb2a15ee6b48f9d5c02821c7612da7f6f4cb078bd74f6096cde343c6cfc73ca836fc63ad78f36160a28cc7595b73eef766d3e44757994f80db1773907d01c0c875473842eda53aa0de9d7ef735de77d6cbba04b067c1bbc9b980dcc41820b00fa62ba5ed58895e7dd83f291b4f3c28d5931e27abe6da74e6b98926ba0ef02b8fc6e28e47c41beecaa86b96a6831e30832bbe8f025d7697bd2eb8f1aa82fb386dcc4c7f271ab657250d446d1fc472e050d7325a8dd68a8b0afe907d0d0ee8670a8b02628645b14afda44a22b75087422364d0ed98e0349b3b3b11534bf9b3131db89c1d7ccaef7020dcc0b7de1e62110bfdf8b712cdd369779ad4e09b569a1953d9069462f0135b182f04b50501bc5aab96eb2a968ea8fccbedc1ba4a5f13e6f8b500eebf89ee22eaae8c6a90761dff6c1531e43857f2679edfc70dc1af81692bace4763844b930d517bbb2ed0600b5e6306d17cd33573c4c91b0cf1e2e7fb942a15ab1521a4951f3bd4e0d07317162c9cf083e55612082958eea1ec39d366777ca71d0e1e9226bbec7fa7dc94e527b0c87c3024d36ab5cc1ccdbd0c94c24d6433cc9a3593f7d58b4cc260ce230508f95cfafdbeb3d2b53ced2d7619cb7b9fa3fe41802c90bfd7bb0130133903b0d13bfd984eca91c21dd868b4a079e53a04d404e6b86957763fbec15fb22ffa6a0c9944bbbb87fd043560fe015b31bd59ea537dca0fac17926467c00a74de4a5237fa43adf1bd3211cfbbb56012bdcad7452b5f1d33da307aeb9e398e00484cc90c23901756e10f853b03ed79dadf0652bf946c1db3a82db96dd64956ea5a73d8d364a925e0391ac93ee9d37425d6a6174c4ead32f3a88806ffaab07b7bfa907fd06b07c265ad08f2ea7095bfc01edb1193440e294145ebb73862a70b95565f39118b6d6a73663663c14d802664bd3e566816af6ebbcc23a82cac6d77d6f3c39526e5b92d2ff8a23ce9c0717d5a516245335dbb10814c17616bf626c85b04d9cc89d63ac63e572898a2abf6df8758714f6335e916982938ad00a1f3eea1a414f390e04ce6328a37ccaa851b8a77e1e9d0bddc960195fef0c498d0d53bb120d956c0c2ce7147f0b7f0f0363a4fb95907cc4d2c90183157bcb7b950c3f5a4ff55848d5b763c358b3108736035d65e86f7d705a5d6fc10e9ebc41704ea157eb0f826d7671b4cff007a9e3c84ffa1b5cee022beb489e93ff42f01fdcdb6bdbcb2d1962c133b30df8d98cd5728e779b46060ac91ec73523a99788eb617a063809e6fbd8b006342214bd7af5bd85ba37c6ba8f4741fb528ad73bf104491c4d142a73805e3750133228d1967f6fa3deb8eb57434411f04f6812d9dbc6a8a6f55705b4f13b7e18c8faa47762c5ffda7460ff88004c760ec1a3b92c8f0c0f91a4384a3acf6eb44351b9c80fd926625eb91197e628a5230195b3a667ea8e704d18ec950e92c0465f27d60b6e1ee0a314e798b13dd7aaae77bc46ce6a7c160b7ab752075d3e3552d75ace8068cf650fc6980428a1ce530cbe1d5ced3b7468abff866dcd9176c017cf33a8fd656d8f30173c299f0189a456db7749cc8a34296e2b2474e88ec3501aae0252192ee709395c2b6c6a9b49e268ff1bd0db0c843c3152efddcb930653c865746c94dd2200e9413fe2ec812e5a7197052ef2b05c9030f00b374ffe933daaf2834934e886a42b0209e37abe50b1934116b2a7439296aaa133e7e6d3fb98debf7d9bc7f8da8cec910e4d6e4011994051731d3b76d8416ea4bd4489d2ec50be03d4e33deeed91b0c13701696c13f5b7c8d58b4e030e8865a2df3811d96305ddf482a43381f1a1c37361cdf58d128f7f915fd529ae6a8b0f97c6c584c4bf9633440f0401a44c2149ce5f1fcf680b2481631cf1e12147fa72b33741dc8789928bc8cd8de3ff792904080f21de2d27324cda14797dbaff5f4360d60fe1f1df127a890f7a62d9e5e2d16d9a770d9acbc09b508acf3a8ee14198ff84f17fddae0e190f90d5583c107bfb65af8cf5ff030fb5ab0dea711d7b3b8da3ffc427c38347cb3ab299352c8453b60071328fa7af924186bff1d25adef19d1eb02289a00ae2fd6eca0fe64624c18a738712f2ae5804a3039f9ccdadce7960ab8b73fca553730875b3722ab54b18c25484bcccfd6619fe9014dac8434ee73aa31fc1165b923bbd989a557563422f0206df3271eef8032cb35c96a6d11459783224496873a497e1b63035d693085612ceaf5764342c5235217208a81ecc3700b1fdeb0420c0a5c70c7f623eabd769dd9eeaa135331860093f7a5401c0afcfc9359b2a994052d5a4090332d61938004f5fc8b234e133393ef61ad171e504599b22a997d077012cdd91346988c64c1069d2fec4ed0ebd5971b88ddb9004cfd4502c497fc39f4b6d37f49df27986ef14110050549e61b1917ce478e54576f926ddcdf6c2fa89b25dd9b9325a0afac3b973f4f9ea1ed92e82c322f7ba192bc510d41587ea733247ef0057ba383ed01b35957f2ae07914e5c00061882778f87edb7be80409fd3c170aaf5d229d311c4faf5bc16ba886cc1a53fc2df0f39f8f75012118f0b79d7e20fdd8ec9906050ce2ef306f489550edc1aee7a19c83364c7b81414c0241b623cb908e0c40f925178e25ccf6514cf90ed189fdc7c74e30db1e18988a8b600f3dead5f6a270f8a451031af009f591c3c5ea1231d8a75b90118383446dcf8934e046e10755c3c7c77b3de5eeddf056a1fc5c9394791e034afe825947c6ed8ae87435d917109342b7a977f9aa4de1f81295b30487df685aae08db52c03a7313fe1c17cd7722ffd90ccb1c225b099adbf361c26e82eb6aa06a419db3115149976602d7f623985af9644b948d06c08f871d3547f428e0a46d7d0f0c737304a100464638a46f2d79d9e7ef766c59888c7cc8e6723085eb35bd7e80580580ee767da775011e95b3e0bc24df21395eda1c58e5385a40f3003ef687a1dd51f937396e0dc61648d73c412360e13d93d7e6d9c0720ca19a23809cc8b00e505e8f004f9f640a3082e8fc565381287ae47cbc8e79a0d77c0168bec794cab5896814ae89c414d7ca7b8fb70146b670a408bbcfe1e9c8687fe3422499fedb49f72f1fd915fa5e43eb290f5de297cbbb601660fc6c1ea9d797e684312b75b877adbe5bc134202a7dea5b9df3190ee88c4b42cb3c197e96608c4d60f8b7ea6a5aa536494eab8b6ad604fa7cd530b9fc95cdcfb21dd23701e962d01987cd08f3cb9eaa7d5cc364aa5fe5864c1f861d41c1099308d85b6be7392c2ca69fe1a44f5bf345b7da36bc9a8d886d45a32bc19c29c18e2457c37fe830cafa02a252ff3fa80bca8872c5abe6157b3cac965f3abf7e4fa00b7d9e0a5651c97e77fe3d07e07cc0dd5e8bd9c9a83e93b7ad1e97748b54a348e95e317d2252b454e21be7d74860462124790f0926a8a0dcf22a2e31e5476d65bfc8d92381848752679a8e541b25a6c5a8b2949b9ecfb5f9dfea45227d5ad837da5fdbc896b59a82a6b2f40db1535abf64f8e70518afd36caf1c929b736c7863b8d886165f2f3bb9648a97b7c4efcda99adf13b11d3c5ecbc2a6678041943621856c065c74908aa2282d6310f12adf492fca66470382310235df153589c9098b4340048fec205000207e210b93fdfbde411bfc3fd2531141af82fff05ba974780d44eacdd5ce20c588fa2dcfa201d8782a27b59e120930e367b26d9a3f6e536a4704af78f256245b320dcd0294712a4db80e53f12761e0659a354a91272446f36356e461475a1ab80f655d9ab3089d62728a379c3335e5b7bbc46713cf98a31dc48893810a5f0724d1c62352bead0c0fbfc43c0351492fdb0873d02784b1fba99e14d551a1d50f1ba3772c8f7f8d6ab607c6354633f90d39b1c8c6b1f04095cfbdc35807cc825b1dbe0ac7c0535b83744c62e4c90acf6c9105f15eea7eb0268962ec44f2fde2da6fb557a0b3bd9f1621275ee72d05533391d5b5211358b5842eef81546099a8687e5c2349c99dd51bcfa77e7f1ac79e170053f7539f177e57edd899a7e910d2498976868ab6ae42a8f983965953c726ea6c596da8bdb1b07658c7f08fc5c8294b5831f5cd6c2f5b9b2157752b235382bf4b942be2e1beda0b1b31d66d9bcbc5cb6c793df45723e0cb110ba685e0651a38ae1a64bf2d7b06106c54f94c0922b4f9955a222689fee4a281080f3d0770c109a5d136dbe444d40bcd65f6f67ee9f8b379c61a39966a496817b1f1247a7d7516d9209b7be39a3b7186b4de72d8e7960fd59b8bf1a834722ae7135ef96026c6d0a7ba85f2f8b20fbd548f445a9e67437640984dc3217ea5baab0417a2cee7af2d69ec4b6c2a6291829ba3fc799b2a8b76ab2c0100994a843e08a2dd85ca8c20b1e2027e5ee1169114028af3e3dd584a6bfdbb1b2475d3426299801458c8abc6c9e4fdcb49d94b18e2e23655aa851f626f4ed39b0273d51396a1c8f16c61c5fc025bf118c211486adc946d0b3b34bbee8445b37090dde9b1e9223a891ae6db9152f71c35cce103e1941382599c725fb0045c5352bebe543de981093b929c9877d24a818fd37cdfb26335794e9818fe3b44f4b53111976c91067bfd04a7b15c35d02832015fde7fa960358c0c6ef7f0234310f944d9f28597845f70429cbe29215edc6a1994ba7cda42c6a42a7dadd8129fdfe905aeae920beafb9508ca1122d28b6750f2d5f3327cbb502d840540ec2973f3fb151137beed39c29faef8b288f0fa2d8659b00a681b2c7d7280a0f8db504eefa9bf3370d00b87beb5a13e1bb55cb5fbb29bc656a069604f4dbc93723d296dd1a39b2444afe716b2bae839e1878c9eac00930a300c20903c1c5e4125da0f6d8f561ff96983251691488050fcd0111249a01a961bc3bd8aeb0a640a6dd905f3613c56d12bacbe1a76c38924374b3489c1fd722b8010adfab4d508b5145ae0fb8b3ea60db1aef1d77aa2164c37ff76cc0fd18d63bab4e3df36cc4ac57b2333665212076e64e81deaa5448b295f7bf9d497968e8c1d20238554e309c0158bb7ec80cdce50595888784de22d70b17cbc24d4aca5ac88d948eafc02efa5e8c76c99f985912fa58e44ec84c0c6c9ac25f01cbb4f7d0c06149c4ff980fb02922e9370a902cf3a34f49620d4d5c6b8c26f52ae82d64ccb261282b49e56fd4687c1ee0b13f340deaff854d63e6103d74163299aa4e202897e59d96b70f899923fb4ca41e378d987df57cdbadb8b43fa7f72bbcbbf0e86964088f21a050b593baa488a5f4a326fc0925098372a47b0441733246461d5f8495fbb8e88c551c8357b4cc338f72a0a8d67816961443ea3c89bedfe7d6ab8b6d06f97b0a2b0b426e16f313ac5a221b4c22d7c8b86f2ea2b26bbe23c22c4026ebd8d0ad84916248483485f666444d4a1c8e88ad55ba9cc77301098c3a8ce6ed31b7ed79be7271df707549ae0401d8a73a9f809bca0a1fadfd675c27e7f29598d42555c6032731cd00bb9349afcf493fe22662207d94d74c02671d21fa99833283ed6659b1d5fa7bd97d4ae777d1ab5031cf64f99c51340c7a1c0c4c7bd29041e0de78db6489167a56fc764569e593540bf2b95807aa6e8868b954332c10a63c6fbafe543ffe24c9476de80a6df2acf4299c8761544db8c527edc643d9d25619538307c7b3afca59c3adbe20b8c2ba23407979e406f36eb8af252592c12c4e538982893583d82a5d63fa8d75b2277d8b267cb4dd3a517e46e99299f415cdb1940ab847795c346c1f1c5627267ecd7f019073a98f49be6e4ca1376eafaabc14dbd1dd6545e0766d51b148f44bbda9a8f9a824c5b16be3c119b4d4ce347474d72ae286d5c5d6beb0d521d79742637cd3580d45305c20087f4c9ee2bc583bb58c15430e78ec7548ac6c77f45516b83744adf9d4f1f921bcaa92b77c5e722dd1bd2fa17fdf6c7002814ad4f2c7b8ee520c8055181716a8c23a799f7f433059af43f381f7fb8f7af3632b5174ccfe2a444c5f72071435251499b3699ccf14d2571a9d50c85838780e28bfe8eca54f528718be352859b9f278711c95ec6d2d4365e2dff7aaf9d66645920bbdffaf1f7abec083d8ffbb97011b4dd57e84b443e1574897e890600e5a1a01b7e169bd68c324ec2b87715cce8cbf4c432caff62f2fe12d60ef6ae9f6b1306cd9501fdab2700958590fc3d530431f1927b599763e81c8d1a66b7f04d864e3393389181d81d286f217501e8d9cc2af8edd90fe9dad12c02c304ec3b63a8306666bd4e23e26793abf29391755b993616e2f7645d25713d039289008122639bed679fc28bd42ec1149bff21e3e79df6f232ca3c1617850da9e2e27e6cfecb1f35f62f5a54ee4b1fb2f496653c7192955f46c169ff6543e21490cc027f4888e2197e1df3ffcc78a68f4f26904d8f00c12e2e44f4cff8958fff6c7c2f3ebc1f3a8c93714b9cce0a9a458257f9e9c8aa30992b8d6b27a322e9cabcbae9411e09e48b9f3f42846a8baf8ad631da76a5546a05273511d654fa69a7e85fb3512abbf46bb201e0422b358726ae1c98a66c685f6116b8cb21e746768592c142679f183e8837d639dcc7d4090ffa17995898ae9a037133288ebfd108c77aaba93e9305ca3cc2f1410bfa78539733f25e23fbd60f3740547598163bdbb1c084c02e04545acc3b13c51fcad419d0c33f9c0cbdeab99a26d6b12951138195d769f840490c03d7f94b20b9cec4df5ad9969fee16c8e37fadc4a3449efb32d018d6eaa5a89316c2f34753f023d7b9f91b9987f12f22f6b61af49d9340414b82e4a6b40428fba2ff373d5ccb90c96e3135f8d360d8147b4eee9ab4c059816aa473533284a4962ba13b9a01310e9b333a27abb63451ad84fb400e32d2187a7baa659cde4d43811fbf99b22a1e22df78fd643dbd4bd911c59ab09a63ead8c8f4f3f8c6fb02129d7c9ad38e678a1e612d5fb8e2800c4fe70f513e5097cd54a5891cca6aedbc0299caa8cc35e302c016e5d40b46995acdf98c626cc824a41b1bd1ac811558d67e44b25d1f278b0e37c31486eac89af7309df2ae3c0e7ca91d248a7ed7e34fb32bd3ef7d00d89b97572bd517b42830be104de60cb8c7bdd3f7b6a5bee8b26a4f9779dd3215cc7f6fddcc46f8bba39c8ca7ea08bda9bb341919ec549d5f0e4fd52e6866bda1f56da9c8e5355ba92fec5d839049fe365b72331674fb79fd6f0af7cc8d15aee1f341f60d3c62a1895d42c702cabeef839f1989de51fb3efeef66f4410d79cfafd5d4384eeaad24a7c04ba386553813da5d878af3a219c31ff17ab7bca9fc2dd14b3dbd6e14a6e6108616a94be75537a3c17754949c5e7590799b3864cdd2299c4fedbb26576c2ca1f181259f2842a9ba5ceb48170796b3d7f35f3c1474d45713ad2d5c61f9a941fbf6dfbf642f3fb511a56a2967b05f6df6f479327771bcb978e75e774ef994bcb69ed1fb1daa3ed76223b14867c07fead22d13bf95eb17726e48a06751ecd62b3ac2101fd3545bda2567cc77fc1bd8bf53e46d0d4f7d494c885e8a31b00f9456995729d14cc8835124e45976486e73c6ff6139cba1eb217eb1148b9d06724d6d10425292810559f5a54b100b439fb9ad5c48147247a0be785f0aa58dad36099d90512b49341597e4bc43ac3f7148aab6d39d65e47d78e8ddd73b0d5aff3e2a76afb268d64394346fb60edd5788262132968b770c787b79b1","t":1795247015209}
+const changesSource =
+  /^(?:write_file|create_file|edit_file|write_local_file|generate_browser_project|generate_browser_app|repair_browser_app)$/;
+const discovery =
+  /^(?:get_creation_workspace|read_file|list_files|list_local_directory|read_local_file|search_files|grep_search|file_stat|run_command)$/;
+const isAcceptanceCommand = (command = '') => {
+  if (/\bnpm(?:\.cmd)?\s+(?:run\s+)?(?:test|verify|review|acceptance)\b/i.test(command))
+    return true;
+  return [...command.matchAll(/\bnode(?:\.exe)?\s+("[^"]+"|'[^']+'|[^\s&|]+)/gi)].some((match) => {
+    const filename = match[1]
+      .replace(/^["']|["']$/g, '')
+      .split(/[\\/]/)
+      .at(-1);
+    return /^(?:test|verify|review|acceptance)(?=[-_.]|$).*\.[cm]?js$/i.test(filename);
+  });
+};
+
+export function isProjectBuild(query) {
+  const text = String(query || '');
+  if (/\b(?:explain|plan|prompt|review) only\b/i.test(text)) return false;
+  // A constraint on one surface must not cancel a separate implementation task.
+  const actionText = text.replace(
+    /\b(?:do not|don['’]t|never)\s+(?:build|create|write|edit|fix|repair|modify|implement|develop)\b[^,;.!\n]*(?:[,;.!\n]|$)/gi,
+    ' ',
+  );
+  return (
+    /\b(?:build|create|implement|develop|make|fix|repair|optimi[sz]e|improve|refine|finish|complete)\b/i.test(
+      actionText,
+    ) && /\b(?:city|game|website|application|app|project|simulation|scene)\b/i.test(actionText)
+  );
+}
+
+export function projectProgress(query, calls = [], available = new Set()) {
+  if (!isProjectBuild(query)) {
+    // Also prevent inspection loops on complex non-project debugging/refactoring tasks
+    const recent = calls.slice(-8);
+    const repeatedMap = new Map();
+    let consecutiveReads = 0;
+    for (let i = calls.length - 1; i >= 0; i--) {
+      const c = calls[i];
+      if (!discovery.test(c.tool)) break;
+      consecutiveReads++;
+    }
+    for (const c of recent) {
+      if (c.tool !== 'read_file') continue;
+      const key = JSON.stringify([c.args?.filepath || c.args?.path, c.args?.start_line, c.args?.end_line]);
+      repeatedMap.set(key, (repeatedMap.get(key) || 0) + 1);
+    }
+    const looped = [...repeatedMap.values()].some((count) => count >= 3);
+    if (looped || consecutiveReads >= 8) {
+      return {
+        toolChoice: 'auto',
+        instruction:
+          'You have performed multiple read/inspection calls without taking the next implementation or verification step. Stop rereading unchanged lines; apply your targeted edit (edit_file/write_file), run the relevant verification command (run_command), or synthesize your grounded conclusion now.',
+      };
+    }
+    return { toolChoice: 'auto', instruction: '' };
+  }
+  const succeeded = calls.filter(
+    (c) =>
+      c.status === 'RESOLVED' &&
+      !c.output?.error &&
+      c.output?.success !== false &&
+      (!Number.isFinite(c.output?.exitCode) || c.output.exitCode === 0),
+  );
+  const changed = succeeded.filter((c) => changesSource.test(c.tool));
+  const diagnostic = (c) =>
+    /(?:^|[\\/])tools[\\/](?:probe[^\\/]*|inspect[^\\/]*|list[^\\/]*|fix-verify[^\\/]*)$/i.test(
+      c.args?.filepath || c.args?.path || '',
+    );
+  const lastProductChange = succeeded.findLastIndex(
+    (c) => changesSource.test(c.tool) && !diagnostic(c),
+  );
+  const repairObservations =
+    lastProductChange < 0
+      ? []
+      : succeeded.slice(lastProductChange + 1).filter((c) => discovery.test(c.tool));
+  const repairInspections = repairObservations.length;
+  const repeatedReads = new Map();
+  for (const call of repairObservations) {
+    if (call.tool === 'run_command') continue;
+    const key = JSON.stringify([
+      call.tool,
+      call.args?.filepath || call.args?.path,
+      call.args?.start_line,
+      call.args?.end_line,
+    ]);
+    repeatedReads.set(key, (repeatedReads.get(key) || 0) + 1);
+  }
+  const inspectionLoop = [...repeatedReads.values()].some((count) => count >= 3);
+  const acceptance = [...calls]
+    .reverse()
+    .find(
+      (c) =>
+        ['RESOLVED', 'FAILED'].includes(c.status) &&
+        ((c.tool === 'run_command' && isAcceptanceCommand(c.args?.command)) ||
+          /^verify_/.test(c.tool)),
+    );
+  const acceptanceFailed =
+    acceptance &&
+    (acceptance.status === 'FAILED' ||
+      acceptance.output?.error ||
+      acceptance.output?.success === false ||
+      acceptance.output?.passed === false ||
+      (Number.isFinite(acceptance.output?.exitCode) && acceptance.output.exitCode !== 0));
+  const built = succeeded.some(
+    (c) =>
+      c.tool === 'run_command' &&
+      /\b(?:npm\s+(?:run\s+)?(?:build|test|export)|node\s+\S*(?:build|test|export)\.[cm]?js)\b/i.test(
+        c.args?.command || '',
+      ),
+  );
+  const setup = succeeded.filter((c) => discovery.test(c.tool));
+  const lastChange = succeeded.findLastIndex((c) => changesSource.test(c.tool));
+  const inspectionsSinceChange =
+    lastChange < 0
+      ? 0
+      : succeeded.slice(lastChange + 1).filter((c) => discovery.test(c.tool)).length;
+  const project = [...succeeded].reverse().find((c) => c.tool === 'create_workspace_project')
+    ?.output?.directory;
+  const stalled = changed.length > 0 && inspectionsSinceChange >= 4;
+  const mustWrite =
+    !built &&
+    available.has('write_file') &&
+    ((changed.length === 0 && setup.length >= 3) || stalled);
+  const repairTool = available.has('repair_browser_app')
+    ? 'repair_browser_app'
+    : available.has('edit_file')
+      ? 'edit_file'
+      : available.has('write_file')
+        ? 'write_file'
+        : null;
+  const mustRepair =
+    built && acceptanceFailed && repairInspections >= 8 && inspectionLoop && repairTool;
+  return {
+    toolChoice: mustRepair
+      ? { type: 'function', function: { name: repairTool } }
+      : mustWrite
+        ? { type: 'function', function: { name: 'write_file' } }
+        : 'auto',
+    instruction: mustRepair
+      ? `The latest actual acceptance check failed after compilation. There have been ${repairInspections} successful inspection actions since the last implementation change, including repeated reads of unchanged ranges. Make one bounded implementation repair now through ${repairTool}, using the saved source/interfaces and actual failure output. ${repairTool === 'repair_browser_app' ? 'Supply the actual workspace filename, relevant bounded line ranges and observed failure requirements; its dedicated compiler reads those exact current ranges and validates patches atomically.' : ''} Preserve working functionality. Additional probe scripts and repeated file reads do not repair the product. Then rebuild and rerun the failing acceptance check; compilation alone is not verification.`
+      : mustWrite
+        ? `${stalled ? `There have been ${inspectionsSinceChange} successful inspection actions since the last saved source change, without a successful build. Use the observed source interfaces and results to implement the next missing module now; do not spend another step rereading the same code or writing inspection scripts.` : `Setup discovery has already returned ${setup.length} successful observations, but no implementation file has been written through a source tool.`} ${project ? `Use the existing project directory ${project}.` : 'Use the project path established by the existing tool observations.'} Stop rechecking versions, executables and dependency directories. Write one complete bounded source module or concrete module/data contract now using write_file, then continue implementing. Keep each module small enough to finish in one tool call. Do not put implementation drafts or internal planning in the chat. A plan, code fence or empty project scaffold is not a completed build.`
+        : 'Continue the authorized project through actual file tools, execution and verification. Keep implementation in project files and user-facing commentary brief.',
+  };
+}
+import { sourceInterface } from './sourceInterface.js';
+import { projectFileObservation } from './projectFileObservation.js';
+
+export function projectCheckpoint(calls = [], workspaceRoot = null) {
+  const files = new Map();
+  for (const call of calls) {
+    if (call.status !== 'RESOLVED' || call.output?.error || call.output?.success === false)
+      continue;
+    const filepath = call.output?.path || call.args?.filepath || call.args?.path;
+    if (!filepath || !changesSource.test(call.tool)) continue;
+    const content = call.args?.content;
+    // A later edit supersedes an earlier full-source observation. Never retain
+    // signatures that may have been removed or renamed by that edit.
+    files.delete(filepath);
+    files.set(filepath, {
+      filepath,
+      lastAction: call.tool,
+      bytes: call.output?.size,
+      interface: typeof content === 'string' ? sourceInterface(content) : null,
+    });
+  }
+  if (!files.size) return '';
+  const recent = [...files.values()].slice(-16);
+  let latestSource = null;
+  if (workspaceRoot)
+    for (const file of recent) {
+      const observed = projectFileObservation(workspaceRoot, file.filepath, {
+        includeSource: file === recent.at(-1),
+      });
+      if (observed) {
+        const { interface: currentInterface, source, ...metadata } = observed;
+        if (source) latestSource = { filepath: file.filepath, sha256: observed.sha256, source };
+        file.observedFile = metadata;
+        // Current observations supersede earlier write arguments, especially edits.
+        file.interface = currentInterface || null;
+      }
+    }
+  const evidence = [];
+  let remaining = 14000;
+  for (const file of recent.reverse()) {
+    const item = JSON.stringify(file);
+    if (item.length > remaining) {
+      evidence.unshift({ ...file, interface: null });
+      continue;
+    }
+    remaining -= item.length;
+    evidence.unshift(file);
+  }
+  const execution = calls
+    .filter((c) => c.tool === 'run_command')
+    .slice(-3)
+    .map((c) => ({
+      command: c.args?.command,
+      cwd: c.args?.cwd,
+      status: c.status,
+      exitCode: c.output?.exitCode,
+      error: c.output?.error,
+      stdout: c.output?.stdout?.slice(-1600),
+      stderr: c.output?.stderr?.slice(-1600),
+    }));
+  return `Saved project checkpoint from actual tool records. Files below were written, not necessarily built or verified. observedFile, when present, is a fresh confined read of the saved source and its real syntax/interface. Use actual HTML ids and exported APIs; do not guess alternate method names. Repair reported syntax failures. latestSource retains the most recent bounded file in full to avoid rereading work just written. Other source bodies are omitted, not replaced. Preserve paths and continue implementation instead of restarting setup.\n${JSON.stringify({ files: evidence, latestSource, recentExecution: execution })}`;
+}

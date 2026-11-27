@@ -1,1 +1,98 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"1f1151d80a707af6ccab748f","tag":"fd34d95c9418f82b1d0ddbb9fa309232","data":"c31b0bf01fdb5eee79f02e93e4feaf4399f4a5c0052351d59d2d556fc287e51d1147c9eb89974be18e8772e45b3e7b6f3dc1ccb684f9aed121e457f6dbb9de52757b2da4573eb9f2a95d86483a6349e3c40a3ce4e2c0f0bab066f8f9eca7b0eb6c62a9bfb06259b9394ab50cf1cfdffe4b3321cd661734291eb48bcd2e1e4f8e5ffa8fbcbdff2e7307a0777994030537da17805b751a9c28fdc2b135ddc8ef18496cd2e2885659d4e938c486901f01a212934494ffd24793af99eb41c986931ce90129773a0ee96dce0eceee73d9454332b70c763056c38de06b288c06de7617a3445b79bea396ec0eb1f5fc6bbb864cae1ee753faf9a87199e14277834de8aecba748fb852582b907a20fe384100ecca9d3311c5c53a871b5220c6cb33115a3b5cc20ab52506cc94839b47983283064f21d879a815859d8ef9cdd6a25e270c41992f0defdd7ca84007ce9070ca84dac833c61d4d5f75b31dba214c94c26503e88dae88903e4a5fc4c0c123d0b8be31a16dedd2307138413eb8f790f02ef6eb60ddff4a6b63f39a9fd6fbcd0e6c35600e902044a1c68ac0cfe08fb9a2f9fcfcfd29c45788cdbadf1218d85c59a357ccd495eb8ca93f958281a402848b51615ba86f8c9afceb02cdbe2b024e2dc924de38132546dacef1fdd89e76e2dea6b5a60f79b18068fb088827ec9ef230b3d8ed50aa6bfc48ec155be432e1aa288aae7f70ee9f3d6ac99ca8767ab29b103389e14ebeeae5ba5d0d03a3f0ed84eaf859b3f728c8e2b31dc9cc6a1f8f7bba11c6eb5cb25661e7276b7b21b385ba20ffd74deb91b51befa7b0353282888c002265af297effcbf6363ecdd9f8e604a7a2007518c1a796d93258e19eb8e9a69d2d73a9e162c1f327768d711c5a9fb13ce5333e7172a0ed99427a73ca41ff780f57099f2d2ce394736e09b43dcd5f67ae8c9df39c3a6f9b262126ad007b39f2262131285afb2e70af88f3cd51f45516f6346dcc9e0de9918276f098eb687b53ee8efe11fe750daa435ca64ddb1129007c1ab4ce15e51288ffb3adaaead9a583014313be9c34d0df23a528679dbfa3c026be84da96a32f3d7d9bfd749cea0f2b15acbbbf8a94eedbf7ab26405082aad2ed44b4ce25199ef9c1ee88d3891c63646c2eebeac391423266214ec271a73cb41025e0865ac2d0691d37697948aca83d5ff070c759d3d67ded9ea244a6d8e458775ef5a74f9b73b91f10e8ddf4c9609f6672f6d34cf1ebeae6450bcb0eb165b247927a548939c11dba91d4104e43f1e93d391380ffcbf433dc79a7345fd8d2497308ae1765e8eb172f92d46bacf86da47882f7d27cc0f1926f42ea72891e2a7d6e29cd9f3988b8348e31bcdcd2ae18ba2ad62fc3ca68f5359123cf0d80e270909e13e7d5cdd6df4ad39dd1de4bf6e073507b7ed605343cd5496cfd95800e776ae3277a566241b4ef5f0fa1d0d3cd95aee092ca4cd42178f458d60d6877d5a3c48f57846d17cee4adcf09c040eee92618abe0fb7db6ce04c92decb012ea742cac01f7e17b13bd3a5ba0d939f60f6204f875cd09c8cb948ea08e7cede9e84816ddf6f2a028a49664153be1720f5e7810851599083981706c890b2fcead0089e5b1128f38a8a9b7a6969208969ba8675585a6d0e484a8201e9edfa3ac9c8e9b8c1e600a6b0d24954ca558ac964e4acb204faeb471efc1aa56431b5ccd61a02ab02f749d800563a8a8f7301c7877696ffa4797d0583fe3010ecc899ea71b6365d8566d998f6f3104b3ab8a4fc054ca241770d0902da168ae76c9c55a6bd94becc1d87182053141fbed42e570fd321f05de4edc6313be182df84d8b3cef822f127ceba066ab8cd4ad196c9de340d69f4f6448495eea066bef82d6396273b8a6746e5408ba407e7551a183322e657eec1fce6ad7142e96ce88ba78149069020c72f3951e83c54227173861224e370aaa011346cdd443e83d54cee7cb51f21c825b07d5f3978959011400ac45888055f0232329f0e9467d4f609479403b89e64e9ce124ea33ef3a7f1d0c21b54df874fbdbf8425529ae7ac1992e428de8bf5aad1cd09987570f4a010a6c6dcdd364999757a67d095a02f8f9310c69f9981509ca63985d0127b0bbc3d2006276bb2166688f2f6e6e0da1d770b648fe7736a93bbe807c59fc4e6ea2a93f767582122716f1a62e563a16499ef9ab097bc54d26bd9ae00444357dc000d0fec8ecbadd5813324f2dd7e29b91e359e927e81ab378b5659f0500bba17bfd9943750a2d8a4b47e836ee43e27990ccc16f1d830b611b787b9e09a792862bedf5eeaf39105b59af2b7b65f54c9801c14b9c5b96bc86afccdcd366a24f48599ab7012e83bf5402fd45ec7837157428292e20a3808ff356bb4352070b4809b7f4f73a3967e0e933d785f592bd73d3489c19e70317dfcb51c5c746707835b34219d27f885c0cbb730f3d5249da87ab1d6d4d9ce709e754396afe701d9ca4a85f4f9f9b4fae1d47680f1dfbcde3bb71f454d164ae8537d92ad8389bc7d823b4d838e33e9c00b29f0958b186d80cf4fbbf08bf4e3ada20258be6b74d95bad0873e3adce378cec649696e6fe899702726ec0e674dc14a52c09af5ec595f04ef48645e5706d986e0dc555b1778c4a2c1aafbec825e7d5a3fb0cd9eb5b75ae9ee21fc6cd5e8c914761454ceb53dc664f714673b1451a2c96d8f9c7eabee8f1c0073ae28bc658594f0c0736961e13733413a63ad86569f64ad8099e4f9633d07de662ea4ccad2b46814f6bb8315017afa456b88dd50284039f4be7843d9f7a9e654caf689020794bc2e3500bac7b2ba7be51f7e4f9c4f9c42035b66a6c564de5b4529ba73b74a585112c50e206e4a4acde41ca9fd30cafc6da0dbf5874996f100855a83354823183f9cba6d85cabb01676d862f1ea8f456b35c63c86dec851dbdd0f57a72fafd8d305f601057cfce35af7a483ea201edf60494b010b660d1ab2eb909a962ab3ef3861344fb7af5575dfcb23058e22176ea7291fff35fec40f4ad17c8479e98bdbf7fedb90584891bc83089a39c6a9c14a776eb4c5b1074aed107547096b1b41543e4097e60bb0385de3a69ebbb975163fd385d49144d6da0d7f83e717df45040de69c629b71cb29159f30a3928bc5b214fd0b9347187be75da29d7856cebfaa2f1f680ad9f755c0561394349fb10b523602a9698c875443e475604f548c850518056b3ffb91d60f94a0ce6cd47d54f64dfb5b7775a3cb56c578805d4ffc8587912f2f88dfc717a113ff5689ab002e9dfa143778787de598473d79c13de32b71f3aa3cf663545a8f2bedf16ea80a8ad472361dc3f999c7a82001b91b6f27238457afdeb77368665761ab688d10a61de35e42d9ccd5588af1f558b746dc74593ca3a5fb31004f67f44b8ea807e64a6c8396a53ee2422d7dca1ede8dd7306cae0480d7fdb4471c1d7e173326af2b79a9a32320533a1243d951113042a14d54ff48a542790e721550ff3b699ac32032efbcafb945254d7971f3e7f1fc0d2ea7951ee8b4b150cba6106f264b6ef80de3f97f70e5eaac321b7c081a1c5a34349f1aa4c3a425fbaa4c81ed26e9dcae4863f0a87491087e1a07ae8a58028edfab627910e6d5ec3a564dbb5ddc215917f9c111c76d419796738d70dee0d8025a3ac701cdbdfb7f1f54e72ff128a564f20951b151e1db65671877a59a62b2c4356efca3acc793bff84969ffb9a96af3ae5ee2cb5e5b9709bc0e71342d9e3df438b321cd1aaff037421d45d453944b1ac70a436de98c8324a226c502dd7b912055a2a9b2c742325bbcb8658bf7a03ae86a58508c71b858db45be45ad53032e27fe4b84ab23016c0681ded3317cc52ce51262099b7e373dfd3920e6a75094cb3eec679b7874656fc272c2f735b2e79c6159bb0a3bd4339fdfd6d0ef4bdca65e16cacfae563c756fe71fbb01ebdf372a62729c4a59183aaa40b489601a83cf65f9dfee6eed8421114393d4d9e48baa0af20a75e203800e4d8a6dd8b84dfe9bec0df901d71fc48507bf0e7c8f6a049cf8e829b1e5cd5adc0f0bc1904cb8d94fa48a129ebe6924566efc7cdae0660297bbfaf0629d26ea20244724460433e0a50428dfa7c7e21debc6ff50a12d525c3565c45cf4a6bf17458c9c8385bfac4616a53b8199d112148064af59645ab1f19a9f0f75aa6e81011244f8fadcbc487191bc7834cf66a6b975dfecc210f643c341e1e5436deec6a63ed2ed1b110d044cc9466539b813410e47b9b1facdb3d2cdf0fa6943b69735dabb08ca6e0e150979921003fecdbf88e3ebea8b26fd5071ff56fec30544d016ea56554362727aca28f3606b2ffc41fe12f8449814db71b6eb2ac3696f9d130b27d5d4f05ecbdccfc3104ef0f1ea204e42852858cd1b3f516dc318bc977f7761d304af3d599402beae1dcd559ad61fe36572fe5bf6eab01b9102a56e315fa31f631cbe9eff6374abeec2867d7436acf1c3b727368c498de37e430f256625db4beb0a911dd32c5c36d9cd4bfa9bdb231236716680113b68c87a83775e3998e1532dee670509a80dfcc350aae9691a4e90ccf371b7788e4accd87b21a02ad994bd616e4eb5bf08a192eb292e87d01479ef79982c5b3115cf0f35bd84102942dc90625789ec4580ac7c92c4219cfd3ecd59d523e1752130e9eabbe325df20c25c7475e01e1383bdc485659d66fcf7e3f535fd21acfe968c7dc555d70817a139e143da9092d9197c2128fcf71ea6c143192edc10c98089b155b8f58e054d04dbe1f1b4e550511b7b3e89f5ac732a97121e034b1ad61fa0cc18cc9cb08bd7e9fdd35eb5d1f2ad0c6681aa7097758567e2340612b6345260534c429b2112d67743f19835310ebeeab1172e4e3dd19d917714a1885b8","t":1795247048636}
+// SIS 1.0 — Thalamocortical Sensory Relay & Predictive Coding Engine
+// Models the Thalamus and Thalamic Reticular Nucleus (TRN):
+// Sensory gating, predictive coding, prediction error computation,
+// and routing between cerebellar automated reflexes (System 1) and
+// conscious prefrontal deliberation (System 2).
+
+import { EventEmitter } from 'events';
+import neuromodulators from './neuromodulators.js';
+import neuralOscillations from './neural-oscillations.js';
+
+class ThalamocorticalRelay extends EventEmitter {
+  constructor() {
+    super();
+    this.stats = {
+      gatedSignals: 0,
+      system1Routes: 0,
+      system2Routes: 0,
+      avgPredictionError: 0.25,
+      lastSalienceScore: 0.5,
+    };
+    this.trnInhibition = 0.5; // Thalamic Reticular Nucleus inhibitory gate level (0.0 to 1.0)
+  }
+
+  /**
+   * Filter and route an incoming user message using predictive coding
+   * @param {string} userMessage - Raw user input
+   * @param {Array} predictions - Anticipatory predictions from POSSAP
+   * @returns {Object} { route: 'system1' | 'system2', predictionError, salience }
+   */
+  processSensoryInput(userMessage, predictions = []) {
+    this.stats.gatedSignals++;
+    const clean = String(userMessage || '')
+      .trim()
+      .toLowerCase();
+
+    // 1. Calculate bottom-up sensory salience
+    const wordCount = clean.split(/\s+/).length;
+    const isUrgent = /(urgent|asap|critical|error|crash|broken|fail|alert)/i.test(clean);
+    const isQuestion = /(\?|what|how|why|where|who|explain|show|build|create|fix)/i.test(clean);
+
+    let salience = 0.3;
+    if (wordCount > 15) salience += 0.25;
+    if (isUrgent) salience += 0.35;
+    if (isQuestion) salience += 0.2;
+    salience = Math.min(1.0, salience);
+    this.stats.lastSalienceScore = +salience.toFixed(3);
+
+    // 2. Compute Prediction Error against top-down POSSAP expectations
+    let bestMatchScore = 0.0;
+    if (Array.isArray(predictions) && predictions.length > 0) {
+      for (const pred of predictions) {
+        const text = String(pred.prediction || pred.text || '').toLowerCase();
+        if (text && clean.includes(text.slice(0, 20))) {
+          bestMatchScore = Math.max(bestMatchScore, pred.confidence || 0.6);
+        }
+      }
+    }
+
+    // Prediction Error = 1.0 - expected familiarity
+    const predictionError = +(1.0 - bestMatchScore).toFixed(3);
+    this.stats.avgPredictionError = +(
+      0.2 * predictionError +
+      0.8 * this.stats.avgPredictionError
+    ).toFixed(3);
+
+    // 3. Neuromodulatory response based on salience & surprise
+    if (predictionError > 0.6 || isUrgent) {
+      neuromodulators.onHighSalience(salience);
+      neuralOscillations.setCognitiveMode('active-deliberation');
+    }
+
+    // 4. Decision: Route to System 1 (Cerebellar Fast-Path) vs System 2 (Conscious Cortex)
+    // Low word count, low salience, and predictable -> Candidate for System 1
+    const candidateForSystem1 = wordCount <= 6 && salience < 0.6 && !isUrgent;
+
+    const route = candidateForSystem1 ? 'system1' : 'system2';
+    if (route === 'system1') this.stats.system1Routes++;
+    else this.stats.system2Routes++;
+
+    return {
+      route,
+      salience,
+      predictionError,
+      trnGate: this.trnInhibition,
+    };
+  }
+
+  getState() {
+    return {
+      trnInhibition: this.trnInhibition,
+      stats: { ...this.stats },
+    };
+  }
+}
+
+const thalamocortical = new ThalamocorticalRelay();
+export { ThalamocorticalRelay };
+export default thalamocortical;

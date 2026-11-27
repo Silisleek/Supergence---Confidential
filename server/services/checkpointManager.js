@@ -1,1 +1,195 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"9481f05b334c89fa044630c1","tag":"950364d590e871ed245b65fbce8ad469","data":"1274d18dc0382750aa613c626b56e384a5fbc0f9b64c65114ba4b3a2baf50e0a0171adb7b82c33f5a6116ebddaaeab2fb7652ace13da562696318dc99be8d6e64c4d85e77f752d0195cc8e7a88ecc88550f63ba7139e3deeede0cd1a80a699c52294c581a615d4247304a0ea84a865aefeb912f6197a6142b56ee70738de47ad301e8359a46aac998c4a376882847c258c2feecaef6b966bb53e4da13ffa8e2459063697492d4e1840bf3d61d02bfda95a0f5cc81a99c509cafc49ce09d9056dbc1b8379ae1b07f409e84841019c28ad25a1a6d3f281643efd8b5b1179b3112a399fb55281ff0b98800a59c3af2c80a3bbae36a693762474933f10f90dc54719454a403d964acc40dd8959035479d5c12e875ffbd56b4c87873543461d2a67678aa81e49552ad00593c1349233ab3754632186e310369e781d61cd270c1a81be5c8427cadd32070d99e3d6dd5b713c1f8c0cff423d37b5e0de7b0883ba166ba674fd3a01d768b9824d40d45e6933cf34dc65e75b4bf2c0fc9687fd82416fb5510e13991daee417f441c00a27904f4ea26f7202feaa2efbacae1838b5569ea698c0666e5228bebc381b7915f2cd0b8cd2a335571a9aee85b0392c10772c0075230a0f8849ec1a9ea77f0c83f599d3a32b937227b918142f8b67e7e461b383c543faf4278de721be310c5cb7b664a26eaaa6f8c84e89ddcb3a694a2d2ed2f4e1b0eafc997bf4aca8f5b24d01292eb458347e119e08e3b8a093ae50b2ebde6eebe026490bab51663d64555a1c501387575965a7ec275d4f80825068212489a3b8e60d31e1dbd55890b99bf558da5d4e2004e6ab0c062b0b4639cda4001c5bd05455099770ec31867728b018b0770c471326a663f0f0844014407f3d3ce4bab7d6332672ee23f1b8d8eb3dd9b84e4fa71c7fecb0990d4d6f09d3323833a6bc94355b0deb968f83dab85a191f1a27b630fbe494bbb775da3e69428f948b3f286acf06dba77d9c7772df5ea0c55de1dcce46d0e27081fdc3b36fcf8286b5ba019703a4a2744c3cc92a1c56ff46a5da97cb14fdc6c70b52608e35598d1747bf490b565f6532ff5e2bdf8d21b8dc49b8b5975128d35553f70799878470b74d4650de47d7dd16de4135c1b26d42979d803898c92e7cf7e5f0361a81a5c0b91f1431094ed85b77926cfbb584e9cced17533584fc725900b96614d931b6b48e3be6832af3887fc36849d3db42773b84ad418cc4f5953b33b243c56e6a080a92c208cca180490fed22f6d845ba0ec38893d0d5c41909ac39ed387a618acd47fa414501020c817e153f7934985f45350e91fb87d4d1530438c038ca265554dd8540b0ce3fbdc0da018b97edde569698eb34e3092622a84285edd4b16b8fa90db2d81c55989757eab5f7f0bc0da675443c2d5198afaa734d94529e36c267ff97bf47c060c0d6d8917acffc8ccace9ec4b9cc6be35efac307c63ebb8e45ceb446d049a5970f46f9e8fc28cce3665ad9dbee445086b99ce5d4280251a5e89419f351b834bddf2ee769a410c6b0bcdb7600733e1b0f78e7baca5fb8f3fc7acaa4fc5ff76c7c31322df8ccff16644a3f0a2907e5a193c53d110648bb4ecd5021ebba65dbb00cf7920e0cfd30343da978221b46369fa3e834e602512365593e89be16d5f7b8b070c19381c59b0ef0d70ff26a07f4a052228898c641d01dd7b32521497245bade16580c77daa87cb30f6bbb2cc31c0282db190c69158e8dab76a12b38af3da1e7cb3e530b78141313e85ca934bb5458046b6853c8a302768a1713c0a7e7a485bc9fffd49ca073d22e4c6b0dd5f76e8c0651853ee42417e1570b6a490f10ee97e18aafc46001aadb82303bebd96b0c446ae2b75c6dbd82d230b4bde17beb5d141c099e5a411e2bb33b9be3cbc72e772a84e05a5534bb5c2007c8fef1efb78124ea32d30d17245480d7a40c118f57926dbb5d65d3beda0c70e1663784ed378dbc22a529336c00522c1f823a6ffca7476bc5a0c4a630eea2e6006a99ce6ec8041c5d788ff53d96057b481071b7e5906b33cf4c658b687085422a4cc9633abdd491db78434af9034ee0c25c9e8095e6e1de6ead7a64801eccaeafa9d8b784a169da994529f886e54cc4028f4ddf423af9824517741a769d6cf8497ad8e82aa874014569699833e92d2a36b5a337c7175fda68c82511020503bc5cbd19134935ceaf9c595de743927f9ee5b4de7cd0cc8dcbe01430326e03cc1cbfeadaa07ae25d4bbfc354e90c32534534c1f5c5e3484ec6338b0d8f5aa82717217b3d6376b9b09ab522ce51824882372a7afcf21364a517c33f03dab41a8e009f3254ee18138503ba67e6998d60fec7103a06e3223fd70dbe49ff09845536bae37ae321236932eb165e942c9004db05ed566eadcd6a40e8637bcaa7548f2240ae64a20b9daece5ab49ce95a010a8633867b8d0ecb01531a7774fdad7132f5cb7bd8f9f07e1c42f057bc645c9abf9f8456a90d859716773405d1d16e767be787e0f3fbe7310161609065d174e8c9bdccbc13cbf88e5d76cbadfb7a28e88e9503ae31f6df054f50e950ce9465c3bde041e8b75fe615557bba5db047d0c66eff98ad38c32cc1e5bde7aed08d2d1f731dcd4d0439f70bccb27d7cb2a2fac5b4aaa5a4f9c6672c80876356309113494da2f02b39b71a795dd1cc57813be3c9c43bb81f05b39da71561f56a9a27e0101fe91f9a488915e8f3d541f406acb611cf506c8dfb3acc2a707760dc33e2897ab7d58da4f6642f046f090e633a8831339dca1062bd1c5b9a384abc22fd1335f262551461d5fe8988c76c5d1f110b5032f16e5a8873d68850c75ec82fb549025d7ab5d55c99b40d330f94f16bf99f509027c4eff15a8e55a4c52a6d8f56e9780b8a6d30f5af73433d05bbce7ad7eb5277e9fb6b2a83114fa87d50e422b6690fbd25c931b58ad4a171b2166c54d532924fe604171decd936dae295b747ab71a0240278ec619ecad3ae185944bcadb6f8af2134e3d0ee1b4290c7fa43ad60f0bff5cce80628911f4333b6f90b2557e3110c85ece26acbfd2a5fd062e818dcf47ab98e4c1287c9c2cddd9d4316565b143f2b18225bd021e9745f66f87a114f148385092d62be825f0ae5be7e575ace005432ba837b056f8ecfb20ff418be175c511c4d4a3b9e200ab5e39fcadab43cddb0c4f2aaf02f954f77d13ac6f81c4b42bb19135378296d4efeb7a361097f2ead095defbddf0b590188bc43ae91599b2248f4042735d8b638fdf572d7ef83b2c327e520d9fbade2730efe226aea9ea1bb6dea4320991f6906fcb55bfbc5c6f59d0a4578d688ca4ed6b526818fb64f58f7a10542cebe9cc51e7bb0f56b70a6cae9fdc44a9ea9db9c1413b5dd78030bbb77e283de4ba1a961148ed2fc02cfb6277ad0556f04e9b9c279b4e040e1618145216dec319859ef2a462b9b6ee38cb053daed10f83256ba2c08707c9efa9a80b72726f2cd772ecda609732a2e812edba573a75d8e94493794c3826ed3b7bb2aa1b0654b8332839caef885c40e874f70f482e4c6cc122ba2864dbdba9475a2f4b2d5a483cc51e32237cce51b5431c608106ac4cbbf9ebc325cb5ca9cdaab5b75b90f2c745ba4e77b8cd5b2dc6b7bb1275a72a6d740890544fbce5002a80aaaa85ef6d1069cf83bd9db670d504c25b979bddc7c2b793c477539b56a1e67873c18ebbdd85a3dea54ce24347fc847766a67db3570a8fe5b5fdbd7e40e3ac1c5ce853410c66aa69d3147f21f399b6bedb424019b595fd8150d4eb7b9b654c36d985e71ecaefdee262b2d1eb72ab130f7128c7566816b49cde2e54548de0d7e7b5b17c01da6292bbfc534569a11c8673e02a618b27144d9ffc74749c5ebad2f2c5aacb5a9d289305ae185556c715031235f3d34054d759f781e794b1da0f3c0994123ca205028ee76531696b39649d2d70be5c0970903c0b2bcea1602232893cd14d900594c5b7c02483c2ba95cbc1bb1fa354f6a628d26ea4d16693b1f94e38db7436a752b5327562b4fbb937146baf6b339f40c0fdda084d146d2cc90792efd34137609c7a054a0ca3c8be8010c0da1880ace9caf3e38eb95ed40a86d667b34067bc579362796390e23a8c4f0512ff7e1209de297c3e5309f9ee72ba8c6dba0e6890832c034bb0cfd0dcdfe94da29f46b08426a4ef1b8952c00d03bf99e64979cfef35674181a0a8d976af3984200a3a95f55170662d2e2ede71d148aa9458632c153b62a686bb1ad83815a6954985fd93526c872041433347e51638afefc6e5398027201a838e1f9c86c49c5d8dd69a1108202afa5d4757efc3ebc1e3022f9de11d9f21579c72e8327ba615293ded2713aaf64561261ac84abb05120cc8714c89c2cd227d1feda23716d57318a8b25fa021d8e9d154bed4c031fbed0ad94ef135fc3e7cb603f82c0515411acfd1c81a27d96e2fbc6b333e5f7ca7a0bd60885ceb267bec83ec27a6635329ff9e35ad4855c8b63b1084d6bb455c1d5df5441b460688de577dc5c97b190bdd6439fcfd366caede4e6ba15d82e07d9df5654ced538fb4bea27fef694f68e9270b17085470a0b88137a09ed7c9ea5db8d30600ca99b9f72c55c226c9eb22f46bf79dbf1bc444cdde0c9ec026a69423b90dcc16b14fe48d6e3761a7b462e1878bc6b8f423b7e95a69c61aecbad9be7e78f9c750256ac08db0c82845c5ded0454ac07e4577dbe6ef2b86bf9c57ffd82dc3345dd36a72e940e352bbee8be21d8bf540d5098ff00fd655047422c1ccb7b1547a0690138c7070e17df905f98844d4f38a3590ea74d40c6bd31770737891eccc8fd143c8a0d50838535beaa854fbb873771c98c990b2a42ccb0ed973d2f7e3218f372c662cd3b688fb2185acc3e2fd635f417253247f44eb11ebca1f6cf0914e9416857b1a8cbb4ea48caf3eb4e7c0582dc38955786d81921f0f28f3400ce59a162e8bdccf5bef12621274b5747ffb6ea7dd8f7c164efaf4c11dfc5274eeceeb6a38bfe551115184461181ccca2fae06cfe99b4bc604c919cb360e358fdacf65a7de9ea626d3e77d35a4388792738683a667fbede8c5a7613f931c20c173baa229ea6120a53ef538c817d83cbae47bdd83e4415129882dfca0bd32a2b300250644a9fa993ce9bfcfacc96b8d7b5b6096bce58ee815e7a5606f20d05cd33b20f6db2cd8d6322251544e8969b47dfcbd134518035173ffd3cc9248303fc77e6cd78943bee318a9796d7905937f30f7b3db1b1f88c0d91228b1f029db25bf4a4085ee0e92a57c55af483691f9af65c8266c1f02850a664f13e596d8e06dffa85d03ee5661f923d9d3277d3689b48707dfa8dee7902df52df6ea220e16bce51cf90d8e87d68d4747f82072bb6ffdcf03e6ffe34bd67d8695b617210889cef17dedc9e33875e0314d7b700ae005419bcf23ca0511c3394f674bb6c56bd3562209775e0bb4d5d6319cedcb2de8e26825e41287924f8f64c195cde75614cc0b128c856c4364098a325ffb5f4378b524b89cf98d550487d6530fcf3f711629c243541e12363653527af4e428fc8f553c6d7d690aaac3f4523c03402fc9e32bcac6a1ce1f2c94140eae5702c022a8372dc1a0e6d53a30632be9d82ed5462194ddc8125ed6b5325bd712e0bf9f4e61a28236b7a919d6ee4fa1fd05c9a404909ca30d82662c61f689435384928a104c1055281ed4d4f76e5e0c155482a49a42dd6dd8960776f7c541e97b5189fc05055cbf73a1271b7921353af3fd555e87efa29c99fe48bc92f341a36be590c87179fe2fd1be33e7ec9e0508743bae1638432391564851a6b5f9ed0aa9b6be4de30287ccf4af5fe9a6ba53e5e433a8382cf5aa2316fcef651cb3d56f3937edff4a097e997e1d25f11bf9ffbe3c9cfa6c7f6668afa4ece941dac00c31a9ae5bcd29342817bf2758aebff972526596f1526425ed250857636a73fb241af6e3b47cdee1272cff86519880194bc40cc87115f9b0412b6a38e1b752eae8da4e455970f70bace4bc144f7627547a8e6d570d3ee7b1dc00f6850293f61b22ef25fe94f579cffa2626589adc96ada060f2ddadf8eafaa5e7ca70e84a1d27ab802084b8b6160839e8c2f21838af3f9e4125ed53a7c1c692515d61d0ac71598bff5886efd05b081ceeefdd8bc6cd4616b4c114558b3e0ffa9580a58d0d2640a7b8b3979b9da0bd2b0debce651f51bda22dbdbc42208b81e31af09b6d4944e8204348baf3ad5e21764ecb0176789520e3f1d6e803c996558d421567d38ecd3d0444e1ff3194ccd23374ec563b4d0c8ca34bb3be5d261696e8ad1efb9f80d7015b8e7e7d4e827b71a61b5995fd4a91ed600cc093d68b13003541c0946dd2ff4aafa5468a2c98f60ded4b2d2a0460df6968fd0eafa6e301d8e8a86297604890920b03ce245a2a5629d2a6dfe7a8d9238d196841a2bf5161a7e6ff6d2ef7634063384b72305dbc710b0419c2bf0f4d7787057c6381789e50c128517d8678a9784328ba2573ae8d59a3162aee56bde23071efec4cc88983e8be323735af731a303fff4d8829ab1d2a4ba5b3ac34d6abe20af3ce832b6672cb56ed54c8e88a3d717191bb8f1b75d9443f6f6b45817af79b96a87dcf6fb9633e5d146b72311ee34d05af4c37c7e1649e06dfd6ab0368924a86bcec6447e532e5838f724cbeea493279febe8d449cd5120e778f259c9bc7592212b8ee5598b0cc9e9e9f314e746d42c0cef7f284e82f90d44474480989ce59853f348bcdcb66b4348e25143b7e8b2cbd87dc8dc9230383a3225d260868b6c461bd1e0c29449ec9bb5519c1814b257383b561def1bf4bfa6afeea09ccca41ddbf9f23c42c98f489233eb6d39f6ed5592c7832cc48f7f4801845b86782400f1f2fa657b008406c27a3d89b9c4b978569530968fe7d35b727f9dacd8167504b9967fecb16d8b148bc3479e7448915658aa6fb9d652b8fcefab7987d073b97ac4c1e875c297982f43836a9edd9e8fe70a30177bad36ddea81b95d22083ca4664181fb164a15bbe32886e1c4f40d39d28b6bec19b0d46ab360ecb2675df6375767a0e3d35f75164a448dda670b397cc1c0c1b60d6789f0dfb051b7aa36fbeb0d17f6c92c06f7f2455fb62d0df7fd7ac5e4df54be2d1870fdc1b9b6546cf3d2fd5c2db72281411a7dd59e82a50d360e08166cbae3a372ead0fa6e21aec565aee7b62f60b8cc0e40ab6e5d2d364133f75bff448da45a6299ad379615060a20d0effbe3d416b86f9f4d9a061b6ee71586cebf975fa1d736361b008ff2fd2d4fdd59914dcc9f0a735c23e1161263eff4d2f0214a896ec7c61f0f5b624c3a4b180e146bc20788983ac85a6e2f5a4ed6440b97f98c95031c8f48cc13bf091a511fddc32dde28aac2adca0368a2875a7edf5c7733e4a67fb830e3fcaae58ff3f86d9e974aa71b40d50d2f696a9480ddc51120249bb7837eb694fec0dfb67f4897510d990c277f313a6a807504ca29ae2e4deb1ae030c3407695843030fcdb095ca8fe8b0768f0ce342176d67231286c1d0cdae5531de821f0d4c509e9c12e0076ede35e5c2f03592cadc5d26ec123b4d35e88883cebaa50cd37b13c57f6127fa4336017d41ac191b8c4f3a9f0f95a600f830f0beae053c1f930e9ea0bb0e16ed0aae3d7d8842bea996eaea96b8bd3ba5fd80851e401bd9a83f4309bad7113f3ca41e85b888f88c05e1f8f3fc8863f731ea1f48809ad565f05e91f5b7b52f6db55eca2382f83e77b3d230e8e7d6cb7ac3022c95c57c5b75281659defc8f5def7e7e810fb946fab5406cbceeac8f59d1faf56357583378c6468c7be5f8f387728fb2d4eefb4e55628f7451e2eef2d155cb5bcf136573192bedc44ebd01feb374d1a2a69405708c8934a844cf6fbf2c26cc99743e9752eb2d8067171e0e972d95c9f68de73fe908700ca673f3cda11b67d2247df9ff5a48497b9a8ef5dd7097cd960d6079d44107569d232c8ac2fd96f70e0cdd2a3e9b11cea342b045d3fdc39f49ae78c06afcd52d07407dc6b74ffdac1980ed4b79c220bd442a76c2fb004a8755af8b7b1d8215f969262ffc1b8f93396f0bf1776952b568705a6834f908a2755a626b0ce9cb8111fc1fa07378bfc7faa998e9ffe10a5ae41ed421bcde27fc105a9892458fde3f18a475ad7caab98530cffbd4db8165d6ea428c639b9816ac2f7a9f2b1c0063bcb0aa8c7c5183bd52d23c23e76c65ca13c258fdf2fc1af87a05cc0d2426777de2c803e34311662de4f170145f41cf3530a06d1c93041c1d3751c642e6e7d38073249966ec1e168dfab754e9838cdc36af2d0d37b25cc999206b0d00b8deb6e090de37b57584db1dc3d41dee29bcc2b4be2537b79d63592a2f66c778ceee307388257758dc79508d3f7a13af56e4dff095973e497eb13d3530f9e368a673e38cfd37f6d65e0ce9fbe84313ae8a1e8090afa949eae492ec4e28c23350dcaf5a6b9ff7152cbfedf4dfc50d61c93f70ed1904ae955d7170b9bf2457b615f855c972d5210914f744cb1504fd837edd9841ad715e0fbdb02752ab419f3979bdae765ca3535437515336fed025d5d9b067093fd6cd49de2cc8ebcdfee08deafcba619fcf6b01e18f352e9ab4e258ef8d82aa63933d10c0a90ad967d006d3dd1b0fcfca4a68a5b506f71b3aca42d21f0754add1a3f4b8ea88c8eb3ba3288e34d86900ec48146b3fe369b97dc1744ea3a8a7b8757bed308c4dc878d582c7a3567b357151597fc1945f9994b4aee9264b1172378d99dd7a0bd55cc4e20e9c557e254f23fc36afdd37bc3a0e1073979b8a24bfa1608f01ae2107e3aab5c5b1215484c24632c67ede0961e2df0703c6506d0b651db1d2dbcdcc2a27d7bf7b5381f745d130f01d74d1f692de2d56d7a05413d7610541b908e2aad8d184f2f108562732f80","t":1795247015008}
+// SIS 1.0 — Supergence Secure Forms & Human Checkpoint Manager
+// Powers:
+// 1. Grok Bot & ChatGPT Dots style interactive Secure Forms for sensitive gates
+// 2. High-risk OS, terminal, file, or credential operations require explicit human authorization
+// 3. Real-time WebSocket modal trigger and non-blocking promise resolution
+
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import brain from '../orchestrator/brain.js';
+import enterpriseVault from '../security/vault.js';
+import enterpriseAuditTrail from '../security/audit-trail.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, '../../');
+const DATA_DIR = process.env.SIS_DATA_DIR
+  ? path.resolve(process.env.SIS_DATA_DIR)
+  : path.join(ROOT_DIR, 'data');
+const CHECKPOINTS_FILE = path.join(DATA_DIR, 'supergence-checkpoints.json');
+
+export class CheckpointManager {
+  constructor() {
+    this.checkpoints = new Map();
+    this.resolvers = new Map();
+    this._ensureDataDir();
+    this._loadCheckpoints();
+  }
+
+  _ensureDataDir() {
+    try {
+      if (!fs.existsSync(DATA_DIR)) {
+        fs.mkdirSync(DATA_DIR, { recursive: true });
+      }
+    } catch (e) {
+      console.warn('[CheckpointManager] Data dir notice:', e.message);
+    }
+  }
+
+  _loadCheckpoints() {
+    try {
+      if (fs.existsSync(CHECKPOINTS_FILE)) {
+        const list = enterpriseVault.secureReadJson(CHECKPOINTS_FILE);
+        if (Array.isArray(list)) {
+          for (const chk of list) {
+            // If server restarted, mark old pending checkpoints as EXPIRED
+            if (chk.status === 'PENDING') chk.status = 'EXPIRED';
+            this.checkpoints.set(chk.id, chk);
+          }
+        }
+      }
+    } catch (e) {
+      console.warn('[CheckpointManager] Notice loading checkpoints:', e.message);
+    }
+  }
+
+  _saveCheckpoints() {
+    try {
+      const list = Array.from(this.checkpoints.values()).slice(-50);
+      enterpriseVault.secureWriteJson(CHECKPOINTS_FILE, list, {
+        encrypt: false,
+        context: 'SIS_CHECKPOINTS_LEDGER',
+        classification: 'INTERNAL // HUMAN AUTHORIZATION GATES',
+      });
+    } catch (e) {
+      console.warn('[CheckpointManager] Notice saving checkpoints:', e.message);
+    }
+  }
+
+  getAllCheckpoints() {
+    return Array.from(this.checkpoints.values()).sort((a, b) => b.createdAt - a.createdAt);
+  }
+
+  getPendingCheckpoints() {
+    return Array.from(this.checkpoints.values()).filter((c) => c.status === 'PENDING');
+  }
+
+  getCheckpoint(id) {
+    return this.checkpoints.get(id) || null;
+  }
+
+  // ─── Create a Secure Form / Human Checkpoint ───
+  createCheckpoint({
+    title,
+    description,
+    riskLevel = 'HIGH', // 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL'
+    agentId = 'agent-supergence',
+    agentName = 'Chief of Staff',
+    requiredFields = [], // [{ name: 'token', label: 'Auth Token', type: 'password', required: true }]
+    actions = ['APPROVE', 'REJECT'],
+    timeoutSeconds = 120,
+  }) {
+    const id = 'chk-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+
+    const checkpoint = {
+      id,
+      title: title || 'Human Authorization Checkpoint Required',
+      description:
+        description || 'Supergence requires your verification before executing this action.',
+      riskLevel,
+      agentId,
+      agentName,
+      requiredFields,
+      actions,
+      timeoutSeconds,
+      status: 'PENDING',
+      createdAt: Date.now(),
+      expiresAt: Date.now() + timeoutSeconds * 1000,
+    };
+
+    this.checkpoints.set(id, checkpoint);
+    this._saveCheckpoints();
+
+    try {
+      enterpriseAuditTrail.recordEvent({
+        eventType: 'SECURITY_CHECKPOINT_CREATED',
+        actor: agentName || 'SupergenceAgent',
+        action: 'HUMAN_GATE_TRIGGERED',
+        details: { id, title: checkpoint.title, riskLevel },
+      });
+    } catch (_) {}
+
+    console.log(
+      `[CheckpointManager] 🛡️ Secure Form Triggered: "${checkpoint.title}" [${id}] - Risk: ${riskLevel}`,
+    );
+
+    brain.broadcast('supergence-checkpoint-created', {
+      checkpoint,
+      timestamp: new Date().toISOString(),
+    });
+
+    return checkpoint;
+  }
+
+  // ─── Promise-based Checkpoint Waiter ───
+  waitForCheckpoint(checkpointData) {
+    const checkpoint = this.createCheckpoint(checkpointData);
+    return new Promise((resolve) => {
+      this.resolvers.set(checkpoint.id, resolve);
+      // Auto-expire after timeout
+      setTimeout(() => {
+        if (this.checkpoints.get(checkpoint.id)?.status === 'PENDING') {
+          this.respondCheckpoint(checkpoint.id, { decision: 'EXPIRED', inputs: {} });
+        }
+      }, checkpoint.timeoutSeconds * 1000);
+    });
+  }
+
+  // ─── User Responds to Secure Form ───
+  respondCheckpoint(id, { decision = 'APPROVE', inputs = {} } = {}) {
+    const checkpoint = this.checkpoints.get(id);
+    if (!checkpoint) throw new Error(`Checkpoint not found: ${id}`);
+    if (checkpoint.status !== 'PENDING') {
+      return {
+        success: false,
+        message: `Checkpoint already resolved as ${checkpoint.status}`,
+        checkpoint,
+      };
+    }
+
+    const isApproved = decision === 'APPROVE';
+    checkpoint.status = isApproved ? 'APPROVED' : decision === 'EXPIRED' ? 'EXPIRED' : 'REJECTED';
+    checkpoint.resolvedAt = Date.now();
+    checkpoint.userInputs = inputs;
+    this._saveCheckpoints();
+
+    try {
+      enterpriseAuditTrail.recordEvent({
+        eventType: 'SECURITY_CHECKPOINT_RESOLVED',
+        actor: 'HUMAN_OPERATOR',
+        action: isApproved ? 'HUMAN_GATE_APPROVED' : `HUMAN_GATE_${decision}`,
+        details: { id, decision, status: checkpoint.status, riskLevel: checkpoint.riskLevel },
+      });
+    } catch (_) {}
+
+    console.log(`[CheckpointManager] ✓ Checkpoint [${id}] resolved as: ${checkpoint.status}`);
+
+    brain.broadcast('supergence-checkpoint-resolved', {
+      id,
+      status: checkpoint.status,
+      decision,
+      timestamp: new Date().toISOString(),
+    });
+
+    const resolver = this.resolvers.get(id);
+    if (resolver) {
+      resolver({ success: isApproved, decision: checkpoint.status, inputs });
+      this.resolvers.delete(id);
+    }
+
+    return { success: true, checkpoint };
+  }
+}
+
+const checkpointManager = new CheckpointManager();
+export default checkpointManager;

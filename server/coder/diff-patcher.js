@@ -1,1 +1,164 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"51d2646f2fc4cee2f7c1615a","tag":"9f97f4a9b9e2756e60da793ab8edfc62","data":"1f608d7115f8f173232786a96cedbcbe27a06e0e3fab60b65f46e41a17271f64073e9e12bc9c72553d9e8af11d680c7888b3de3d678ad32e4b04651d5d29ddce6bf5a237872d3ee2239b8a6ccc49f8ba47ea6cf03357280cfdb15899f8060a73f2f6fd5c3a26806d2e66073237871c5ba3fd5e6631760c0da536a51cc28fa49fba5b070ebf4e4372a683a5832b12ba0f3bd7ee4c01716850e922bda39f6aa44cd72318e9bd7ba4c3ed7a70ab423b133a24faa441615e347f5c6e0ca692ab008c4466abac40581a914a55d8a952b2377172a0426b1384345dcd62daa833547139225b55beb95dde69f93f816f79ff31d1a5a50900c26924cb4737b25ac57f1bfc2c99a1694b6417f6e3f1d35cb55b8bd604ca67170fa5a01770f7835b929e923c0015c29cd5b25a6e6818942fd32999798adf5dd8be2a925c738014a3cac71410d73ea5b98a386c5765122e4feafb53bd38323f47c52983e30afe41a6a8283065f12886ee02d7eac55d57135cb956885d0b4ea1fba8042cb467e26da0c68d080ac5e1b4abd76418be5e774006454656628c183926b036c1fb8773b82af7ed2d0f6b49c3261b91d9a189c5dca0d8b65b91980406c2870c2f11e2f4d1d1bf5ffc5d9d6fe4b1ad7893c2b1ad6ab7775f7eadc8c2ea11baf7c77805bd204b203950c69abb4a424fd89ba0f50428882adc75b2b30b66eed798f9966d6d12c8e7e96e6384cbe216a7421fce93b275cd2601c685bc556c7d6082d737e2a2c7d74717b8a49767e592ad05cb6b44df422b5d4a78a657115569cb538e852f4ab23380fd1807a46ed46842d459f0de243eb0b8af111cf3cc9ef72b9a1b86b98151deb337371096e8530a37aa06bfa181889b12bcad6aab85718c403f693535766c995ab83dea4027dd6bac9db3c9c6fd9d9774415b3336caf9fa6d27c66764d080be8bc8dc94b4513f3a83f3ee069bba407cd48a639e49e494b76d32b0a2123ff196cffbefc985a2b1af1bf5fb7f175ce27fe65b2be5bca0a4471950d45eee41e58b715b9c4697e60788b94345ccfbb6ffe67082200b09d41733129424e5d75fd6fd4b7013b8f0a102af3599a6edaae51a6b0ed19135bee594f044084231e283fcdfe44089fa26ab15111269dbac0a431460ba9e5e84b6f58e4f658fb9d71c91a823fa2b97374803543769e53d8efc4d06f86214eb98c445b55eaf67165ace1a30a4c1cb91ced43de9f08f05d2dd873a096e14b30e3670d8ab2558829982885538d384ad255eddee0daf16483f1452f3266e88f1e44f3813091cf8553552d1695e2e75d2c2d988926f093f294c03ddb07fdda85a0fb785de51b76d4b264e53f3719e03977071e438fd7797dad73d94c8b2e5621d4bb396a1372783d9c8f9204d2a45ed01d365b3045f29482d59998a381415dcf8f0b0aa3bfca42557d8db6598e7b68e3579680337814b1c3ac1d66105713548eafc0b8a792156ed607a413c6d7e792da7734eb1e435532e01630a54fb0746ffc6fb663813f1f6786ab73a45a16974be578ef0a1a21b344b03d18de8871cacb66b44416f2e2284dd75f39fcdf6d1cc92f70c5652c63d397cda20ab5c4b1dc20c64563b67889cf0aa68b1e7185c57224d08cf8607631f012d9e3bbcb6f162aa2825fadae76268b27f84c4ccbb7f6fb663c6947cdd59ecd8b111b4ad433ebc2c1154a90444790bed0cb1177fcc947b2f32b353e7e9f677ad87d7f4a453168b0e8e2257e1595e6e1080b7064cea73bd6fa4e43aa3c8354f93a2c74b42b6c67cc6e3c71191b17e3572ead7d4125f557f9c04d417bdee4b7ac305703fe7b5eeede52037806f9ede3ffcba45588e4f8b1582e1ca98f7c3460e589c1c888bd482905b5e03e7f287c654a8aa673b67f836622eeab03a34e84d3b555e4b01b200a47ae3740a021792fc44c1ab195ec24dc59ac973418a65dad8abe506bd662783feccf5809b3374c5334e72dc6f04bafc3abf56ebed6f29f7342f0cf6867bf99228f6475f1d086200e9a28c61747fa2b5c2f8e3bfe7c941b8592ea953405d434c3a16a2fcc161cd7571732fb64f034c7cd92f3116f2d0b1cfd3e94d27ee9c562f6eca30229eea65fffeb28f9b5413e6d324d1ca3494a75a8ea0b896b1dfa83b0ad98f9f69f7f16e8f6ab1ecf426504b846415a8656febecedd1d0e9f6f104eefe7464c05bedc1a3c1101690131062331b612d4c37c7f94417c6fb51bac6b2241ed9afe5e7c24dd28fc1d7b90be3143204bf1f1504dae0d54ffdb2081c339b506a028d1251706b059e5d132b2fe782fa2e04def7b0320223b7949b06e033b7a4a5ddd675a3806ad758d566b9912b30d9989cb2fb52d63ee1c19b4bc1bcbddda8263a980cc9e2c4616491be1aec60797cfb06786914ead2156c28267a97f9ec075d923337815121f2c67f7c845afce34197add8a39cdb70133396dd019c0fc43167ac8572cb03262ed4346e937e4852acf0a76d998632741a928c70cb54b3cc18f1438e6eae08d6bb79b50cfd02ee8208d540cfd91a0f5567fc7fbed005b4da8e6e8b1dc2344c1001e59f5c789f32bc3ecbe0abc09cd113131e4b9776c155df1ac7c4f196d2cc33fa0d8b56ed42cfacddf5bce1d72ae99d18f08d94866b87de10fbb99bd4a5be18ce2eb364758e6c610129d72e5640bd1d8bfe5dcd0d9b1d7e1c506c198ecff100bdd55a7e7d8ab7d21fdb39e0397bf64bfb8035e134a21067e7d205f4d62d9452833a8847204e5cc92be26a0a2a4081894c632d3ca428b598f5bf364bc6ca183db634a7c3f2ea0d752de5e1005e63e6164fbaa46333ccb094dd62c35d10b239259940c8eb7d9fe5c0129f9a6dec8b56fc79049f1f987324405ece9906c98ec69360e3b33e60af39a5db735e2aa230a98608dd4ff3bf149796dc4e0112002d23c1e77ee1cc9e6cb29108a016604fa6d8996736a4e5129934a7e6a72a527a275b98fc3d071b3f0ae8534edac18267cbaa3f93583a6a1153a8a344186665155b560c03d1acc2b91793ad0beed0f8949dec178906220d2334b46d9d7fd09f5a447e5639e0b55a5e7c2189a06661bb033f19ea9cd48da13f6dabc87246c1abae6caf9b86bc39618bb6611032c77cbf3c5db7b145030df7e8bd74be945a35bcf9e65d4f24ca22b3b1b2b419ea4d0ad95f57b551226cd4fdfd0b23ce1e2ed0205aa17d9b1e15c145d30fe07f73fc9451ac849356a637f2dcaddbd535206c1b02e46e2b2eac128678e8d150b67388babb5140992e6e31b8e139cdb3a43836057dbbbbae4b22e1b8b2d0243771e7448284119a9cb049c3dd73de39b73f18779ab47dae8c03f36bad1cda46be6d3746aa1aa665b2e1262c7a6e1fbcfd9ca81299272e76ee343c00e11843f555d3487517661be014005aeb104532a841d4c0f396db2899dba34a7e7b6fef7d8e0999e10b9fe35e3e1d92b22d8b1007a2f76025c4861f2cc104e8681cfb36e10a67a60a780b0669e1f1591312bd0564ab5fd9298e09446a22dc06b67b4e056c94587b2191419dc874747d04cd9e162ef5d72ba16cf30e02207962ed00d2a849ab2c3870e46bdc78817ed49c4d933c4e3aa43db4adcedc1a6c0679728058be515ee11cb31ef60447a72c4b0aedbae05d4c04a7ea166aad4a1411a029fe6021b1f37294cf90084f9e6aba319beb01df4d1f9bd858a071f360da82f46243fd81df385e1189c908806021e182d07ddaacafe037368f2990b9ea03401fe33c053d10a0bfc34f7245ab73d9c686c40772c75995e7a65cbe4f5a1747ad0be7e9b77e1e0e9f81ad1843efaf460678cc701249002ab166c3b30ea4318ce0619b01898a0280cac0d004b19fc041b9bf920e8e85a3434100ed1459f40ea7c6249e616b7208c6a15f6c8f0d37e4d890f509d93c9e55d8b603844f096206845ca744f8577c36bc859492d35559e2fe032158ef970d6e479c314f92fe6f7c0d9fd6857f983718cf88d45af6bd40de6ebe2ea77582d68c3b910c5841234c350a49d835fcc3fea17358f3ccf1193248ea4b08231cf9d4933ac2152c345a2fea7180e3466dfcfcd35cd937f97c734a6c4955f1f636a6a5cce7b247d6b7925064af4022cba7ebb6ff05edf89cace457d2960382afe5b164c1f76860188f105b5a144de230e76b02fb2daa101cbf5aee5aa22679580fbbe293c9711f0ababc5ad6d7e1f1a68a65cb36c7fd85cc27a8789173bb246f3fc1810edb1f71760eb535d1a0bc815dcdd356069ffff83a82e7edb188b084a6b3b3cf865441d0880193d810fae75f63b4e901349a382a0e87199d9bc97d17d11b643f7b31f905fd8fea0a76524a0eabe2477d24f4554460811e02050f9020dca0a98bc41249019dcdf19a23dc2162906f1392401f4ee2beaa863932d7dd6750dfaa7c5fccd31901bc8840d99d0bf8b1b2167b5396ad89f46d67c439c03023600a60de7cc6490b24dc85df3a188b43375305c03771bfb77ba8c826882dd919d9e3df55d6f0e48decd3a4f90f010dc4aa80d4be0f7807b2aa96b019dacf8129fd6dc4334a89418ca9fcfa89f3a5e440ee7d5f381afe0800efc46604e64759aefd49b457c050a6b738fa7a75d66ac8a7f88eb7301d850d22a2973e1698a9b4aff1cb32d3f84b7afec47e2bbfb8bea28e88c2e4dbe0039b5cef47cd11c43f52968f935023afd581e909086d95f14972eccbb261fe57eb76772be933ee777ae701e116096d39b498e0beb5542793b4772ef2121fa1f6b002c014b54b73fd4cee6c343725362dec2d22cd627ba4c7cd95b202420104dcddc11b04432a863fa108125f7a0eae28ad6a3cb6b7f6d22b9f1164c9f767bca467fbf929bb63883531af75dc4b35d7a349691063f0fa2b97cdff2d29bd8c4892891badc22393f2da8a60e58ecf29663c2ca0c2676dc99cb94a5bf5f85af6b91b636d5dbff4356aac72b62dabfa4e31d29ad7710aeb5f261f271d4044f0e57b7ec616109cc53419e85d38155834602f046e37b241e59ce7b03b9a296796648cecc76306503167b5e46ed9c68c8232b5a5a0d8daa67fc7b53eff0c41efe9d01817ccdbaebf0176e5f87535fd2ca6f45bb8adb1adc5ca5cd69a3b5ccbace8343789190725a3acb981800242f8fbe77cab4663a3149d02de867c6a71acdcd670099cf1211a8d35c14453f71cbae846e35ea462d40966e39b4ddabe522ff88c19d5f9a5e55830f83514f49468a78e6f1c7e31dc349d9bf071aa8af5d07d6ad04eaa417e305219fe2658edd86e091cf25b4e490748fa88655276d152067c3ff6625d860812b046be4d57c9ee0e995a9471c8b2ecf014b847591f5feef4017fed04928a8fa69ca99a3b1e69265643437ed1f9a4a3ad45f1375bd4575ce99b2501787c15cfa0565ac7af19e8f2a50daf863c4d65489d686aa8cb72e1db74da497a4ee057e83f34532b11f413b6d7e0170e8dc47f4a48e97f2c8dfba46488a3e714a0efdf6fba1d211890b40c6af2d92330d38fc3d514ef522abcac037aa32f48af8c351491214bde059164a904b94cdbd9af74c920ab8141e8851378b3f3ff3aebfa776236978eb5029253ced79b53edcbd9495154dd449cf154f0f318d90a6d204f674e1aa719ca3592142fdc805535210f4263459207246d00032ee3c1f39118330cc3a1b997720208ad7e21aa58673bd463e85da7365c3f13817c84c5c50123fae45007346a50b16319fc55c3c6e7a71070c732ea7abab9e62e3b046b1a80e57e22cd5db0af9fd9fb62cd4028b66e6f48bb0f7702c46c43fc9d27b72b3338307882f3dfef1cddec17183a383f546aecf27adf22ecd00da4735189f518503e8377c26b2eb301e99184d7cd1fade84d1fbe0183be957258277071c4bc56b5f439d8171504aeac11620503923cf94d81ea58361e40af371361f4d116d895d3d62b161bee82471ff0789f967c77e1fe299476a1e7761d76625a6c79d77aca49f1705fdbc49004ede187485aedeaf1f1f1d78366ca53b3617f2b4dc7de26b3434b8355ecb94ed90fdb968a3a6f00fea45378f9f513825a287fc361e363c7bf7bd0370b10fe666a7289ea0896d7f10d18214372bdd8db5081f3b80603dd23e6139f249c0a30f8a682b9579acbaba562de1fbb780c47614cddc58ccdad8aef9d5e8aa27dd1dac04f3e36f23731896ef91c6c9af69200bf27b93f331149b8ec9ef17ab8b3e3fa61a69feff718a9f51f44f223661edb271b0fbccd80207b7356aedfa096164adbb4d145f3bebadcf8301ad2540805e6c7f8963d08b1f4ad0a0fc8c08f0e3d76765e227ab91e508a4ebf2c00f66db1970c840a0f8dd251df0ba3d07667cc7e238be3e5a3a03e93ee06ff57e36462a372e58a584f173e4e751479538479ae89b962eeca7de447c0ba85586007d467e342a85d98687324cbf04b44ac295f977e54ff6fd6b001ee4a9e0183653d812e35711b8dd8486d3f7d8ec6bc21873d0706e3921f29fdbb273ed6c9f09c1ef38b1699b4a6b3d23f25675352781cb5625a26d13b5e8c1c9d9aeec1f87b08f7ebb19f2effbba7388efd3670083b53c9802531a0e4d7b3c7daf00fa4b9f238509b457b216e1a37ce95a45f76a83291aa7ff56aad8efab235c9ad5448d7f56bbdc513891ea24cc6ba4a56a4827f93790640a0dccb9d26b9e2c94127ea0cb945b0aeffbfca96fa087984d30e917c0600b7007f0394f61508590198611ea77d4d12704b9f8f98f18da77a005e7b80501a61b676e0090923c37513ab72a54c30cc942234a9a294d198468b5e935710c573c75c179d8f11adc4c1e1b5b5c4787fd419f0ab4f1729d985a88d1da8019bd701b5b275933dd9380f2d8dd924e0b893488061bb02decb671424cccba6b1afc14cc1882da5ca9d34001902e3b9f2d9b0265ddc12f58d84e1d5060d09fed99fcaba474921a57a539a7367d4799c335153e5153642516ef86a4e92930bd9089f11614c94e0e3c1af8431c312cd8058d10c42d8dd0ceafb0bdb13c44ba5257edca0f7f0a3041586904d1e98b32c51a97b9c651321f2b67696a1f072114678730d5d051031fe4e60f3a77d3b73d438e337b4e5463720ef12e2fe498cf93a9c6440fb3a7cc8e8d8d595b85565d08cd17dfc5d8166f89f4d913ae1b9c62107b4b0046e40ca261799c770959318e1eb129c5b8def004906be911eedbfe032286424d8357ac2720d1563afcf4868f9ecdfa60b1d7111aa551e7db61b711df0dd58f6896dd29fcc565d8bec1bf019c9d029ceb29c9064c58c6961384a1a3efad38b5d8a099bd35891fb62f7dd348e82bcca9a14d71246c5fba00ca528ec72452830b896bb7f1551c57091de3f70addc217a58d2e0abc3cb15376a1cc18cdf75a7184e0fda2f2f4100657a54bb150784352065fc285cd46d0a7372168055fe40f53cc82634f3d51c3fd6ed39f6e5ac1bcb3377eb391896486e99276f778134c09741dc25b40a3e6b07c08155d1da8cd704be7f9a8311f051b0d0574b72290d80aa56aefdad8925f3b4a4b9fbc8cfe98285a461b8557268b859ff3bba751966182ba89bc4d8e0d1e7699f4901610a72b5701b","t":1795247179869}
+// SIS 1.0 — Surgical Diff Patcher
+// Implements the Surgical Editing & Diff Budget specification from the Elite Coding Blueprint (§2.4 & §2.5).
+// 1. Enforces unique-match exact replacement (fails loudly on ambiguity).
+// 2. Enforces hard diff budget (<= 40 changed lines per file unless explicit refactor declared).
+// 3. Enforces test-tree protection (source fixes cannot modify test assertions).
+// 4. Pre-emptively scans replacement content for slop suppressions before applying.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { scanCodeForSlop } from '../improvement/anti-slop.js';
+
+export class DiffPatcher {
+  /**
+   * Applies an exact search-and-replace edit to a file.
+   * Fails if oldString is not unique, missing, exceeds diff budget, or contains un justified slop.
+   *
+   * @param {string} filePath - Absolute or relative path to file
+   * @param {string} oldString - Exact code block to replace
+   * @param {string} newString - Replacement code block
+   * @param {Object} [options]
+   * @param {number} [options.maxDiffLines=40] - Hard diff ceiling per file
+   * @param {boolean} [options.isRefactor=false] - Explicit refactor override
+   * @param {string} [options.refactorJustification=''] - Justification if exceeding budget
+   * @param {boolean} [options.isTestTask=false] - True if task is explicitly to write/modify tests
+   * @returns {{ success: boolean, filePath: string, bytesWritten: number, linesChanged: number }}
+   */
+  static applyExactReplace(filePath, oldString, newString, options = {}) {
+    if (!fs.existsSync(filePath)) {
+      throw new Error(`DiffPatcher: File does not exist: ${filePath}`);
+    }
+
+    // Anti-Reward-Hacking: Check if source patch touches test file
+    const normPath = filePath.replace(/\\/g, '/');
+    const isTestFile =
+      normPath.includes('.test.') || normPath.includes('__tests__') || normPath.includes('/tests/');
+    if (isTestFile && !options.isTestTask) {
+      throw new Error(
+        `DiffPatcher Security Error: Modifying a test file (${filePath}) during a source code repair is prohibited.`,
+      );
+    }
+
+    // Pre-emptive Anti-Slop Check: Never allow unjustified suppressions or escape hatches
+    const slopCheck = scanCodeForSlop(newString);
+    if (!slopCheck.clean) {
+      const details = slopCheck.unjustified
+        .map((u) => `[${u.id}] ${u.why} ("${u.line}")`)
+        .join('; ');
+      throw new Error(
+        `DiffPatcher Anti-Slop Gate Failed: Replacement contains banned escape hatches: ${details}`,
+      );
+    }
+
+    const content = fs.readFileSync(filePath, 'utf8');
+    const matches = content.split(oldString).length - 1;
+
+    if (matches === 0) {
+      throw new Error(`DiffPatcher Error: Target string not found in ${filePath}`);
+    }
+    if (matches > 1) {
+      throw new Error(
+        `DiffPatcher Error: Target string matches ${matches} locations in ${filePath}. Provide more surrounding context to disambiguate.`,
+      );
+    }
+
+    // Diff Budget Check: Calculate lines added / removed
+    const oldLines = oldString.split(/\r?\n/).length;
+    const newLines = newString.split(/\r?\n/).length;
+    const linesChanged = Math.max(oldLines, newLines);
+    const maxBudget = options.maxDiffLines || 40;
+
+    if (linesChanged > maxBudget && !options.isRefactor) {
+      throw new Error(
+        `DiffPatcher Budget Violation: Change touches ${linesChanged} lines, exceeding the hard ${maxBudget}-line budget. Declare change as an explicit refactor with written justification.`,
+      );
+    }
+
+    const updated = content.replace(oldString, newString);
+    fs.writeFileSync(filePath, updated, 'utf8');
+
+    return {
+      success: true,
+      filePath,
+      bytesWritten: Buffer.byteLength(updated, 'utf8'),
+      linesChanged,
+      oldLines,
+      newLines,
+    };
+  }
+
+  /**
+   * Generates a preview diff of the patch without modifying the file on disk.
+   */
+  static previewPatch(filePath, oldString, newString, options = {}) {
+    if (!fs.existsSync(filePath)) {
+      throw new Error(`File does not exist: ${filePath}`);
+    }
+    const content = fs.readFileSync(filePath, 'utf8');
+    const matches = content.split(oldString).length - 1;
+    if (matches === 0) {
+      return { valid: false, error: `Target string not found in ${filePath}`, matches: 0 };
+    }
+    if (matches > 1) {
+      return {
+        valid: false,
+        error: `Target string matches ${matches} locations in ${filePath}`,
+        matches,
+      };
+    }
+
+    const oldLines = oldString.split(/\r?\n/).length;
+    const newLines = newString.split(/\r?\n/).length;
+    const linesChanged = Math.max(oldLines, newLines);
+
+    return {
+      valid: true,
+      matches: 1,
+      oldLength: content.length,
+      linesChanged,
+      withinBudget: linesChanged <= (options.maxDiffLines || 40),
+      diffSummary: `-${oldLines} lines, +${newLines} lines`,
+    };
+  }
+
+  /**
+   * Applies a series of exact replacements in sequence.
+   */
+  static applyMultiReplace(filePath, replacements = [], options = {}) {
+    const results = [];
+    for (const { oldString, newString } of replacements) {
+      const res = DiffPatcher.applyExactReplace(filePath, oldString, newString, options);
+      results.push(res);
+    }
+    return { success: true, filePath, replacementsCount: results.length, results };
+  }
+
+  /**
+   * Parses Aider-style SEARCH/REPLACE blocks and applies them atomically.
+   * Format:
+   * <<<<<<< SEARCH
+   * old code
+   * =======
+   * new code
+   * >>>>>>> REPLACE
+   */
+  static parseSearchReplaceBlocks(blockText = '') {
+    const blocks = [];
+    const regex = /<<<<<<< SEARCH\r?\n([\s\S]*?)\r?\n=======\r?\n([\s\S]*?)\r?\n>>>>>>> REPLACE/g;
+    let match;
+    while ((match = regex.exec(blockText)) !== null) {
+      blocks.push({ oldString: match[1], newString: match[2] });
+    }
+    return blocks;
+  }
+
+  static applySearchReplaceBlocks(filePath, blockText, options = {}) {
+    const blocks = DiffPatcher.parseSearchReplaceBlocks(blockText);
+    if (blocks.length === 0) {
+      throw new Error('DiffPatcher: No valid SEARCH/REPLACE blocks found.');
+    }
+    return DiffPatcher.applyMultiReplace(filePath, blocks, options);
+  }
+}
+
+export default DiffPatcher;

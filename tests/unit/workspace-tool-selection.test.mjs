@@ -1,10 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { selectWorkspaceTools } from '../../server/services/workspaceToolSelection.js';
-import { nativeToolChoice } from '../../server/services/assistantStream.js';
+import {
+  nativeToolChoice,
+  extractToolCalls,
+  extractToolCall,
+  responseWithToolCall,
+} from '../../server/services/assistantStream.js';
 const definitions = [
   'write_file',
   'run_command',
+  'search_files',
+  'grep_search',
+  'file_stat',
+  'workspace_git_inspect',
+  'delete_file',
+  'move_file',
+  'copy_file',
+  'batch_file_ops',
+  'delegate_team_tasks',
+  'read_team_board',
+  'broadcast_team_message',
+  'swarm_parallel_execute',
   'browser_fill_form',
   'open_workspace_browser',
   'read_workspace_browser',
@@ -115,4 +132,40 @@ test('ordinary tasks can use verified reusable tools and evidence-based learning
     'retain_knowledge',
   ])
     assert.ok(names.includes(name), name);
+});
+
+test('core selection exposes search/file/team/swarm tools and extracts parallel tool calls', () => {
+  const names = selectWorkspaceTools(
+    definitions,
+    'Investigate the codebase, refactor modules cleanly, and delegate specialist work across the team',
+  ).map((item) => item.function.name);
+
+  for (const expected of [
+    'search_files',
+    'grep_search',
+    'file_stat',
+    'workspace_git_inspect',
+    'delete_file',
+    'move_file',
+    'batch_file_ops',
+    'delegate_team_tasks',
+    'read_team_board',
+    'broadcast_team_message',
+    'swarm_parallel_execute',
+  ]) {
+    assert.ok(names.includes(expected), `Expected ${expected} in core toolset`);
+  }
+
+  const combined = responseWithToolCall({
+    text: '',
+    toolCalls: [
+      { id: 'c1', name: 'grep_search', arguments: { pattern: 'foo' } },
+      { id: 'c2', name: 'search_files', arguments: { pattern: '*.js' } },
+    ],
+  });
+  const extracted = extractToolCalls(combined);
+  assert.equal(extracted.length, 2);
+  assert.equal(JSON.parse(extracted[0]).tool, 'grep_search');
+  assert.equal(JSON.parse(extracted[1]).tool, 'search_files');
+  assert.equal(JSON.parse(extractToolCall(combined)).tool, 'grep_search');
 });

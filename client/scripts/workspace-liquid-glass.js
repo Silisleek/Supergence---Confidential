@@ -539,6 +539,14 @@
             <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
           </svg>
         </button>
+        <button type="button" 
+                class="sg-island-btn mode-pulse-btn active" 
+                id="sgTaskPulseToggleBtn" 
+                title="Task Pulse (Alt+P)" aria-label="Toggle Task Pulse" aria-pressed="true">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </button>
         <button type="button" class="sg-island-btn" id="sgSettingsButton" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-controls="supergenceStylesWindow">
           <svg aria-hidden="true" class="sg-notification-icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16M8 4v6m8-1v6m-5-1v6"/></svg>
         </button>
@@ -649,6 +657,23 @@
       e.preventDefault();
       window.Superbox?.openTab('tools');
     });
+    island.querySelector('#sgTaskPulseToggleBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      if (typeof window.toggleTaskPulse === 'function') {
+        window.toggleTaskPulse();
+      } else if (window.TaskPulse?.toggle) {
+        window.TaskPulse.toggle();
+      }
+    });
+    window.addEventListener('task-pulse-visibility', (e) => {
+      const btn = document.getElementById('sgTaskPulseToggleBtn');
+      if (btn) {
+        const isVis = Boolean(e?.detail?.visible);
+        btn.classList.toggle('active', isVis);
+        btn.setAttribute('aria-pressed', String(isVis));
+      }
+    });
   }
 
   // ── 2. Mode Switching Logic ──
@@ -687,6 +712,8 @@
         voiceReply = null;
         window.speechSynthesis?.cancel();
       }
+      showcaseOrbInstance?.dispose();
+      showcaseOrbInstance = null;
       document.getElementById('sgCardInput')?.focus();
     }
   }
@@ -1447,11 +1474,13 @@
             voiceStatus.textContent =
               state === 'listening'
                 ? 'Listening…'
-                : state === 'idle'
-                  ? ''
-                  : state === 'microphone-unavailable'
-                    ? 'Microphone unavailable'
-                    : 'Dictation unavailable';
+                : state === 'transcribing'
+                  ? 'Transcribing…'
+                  : state === 'idle'
+                    ? ''
+                    : state === 'microphone-unavailable'
+                      ? 'Microphone unavailable'
+                      : '';
           },
         });
         mic.disabled = false;
@@ -2003,6 +2032,54 @@
   }
 
   // ── 7. Voice Mode: Futuristic Voice Cockpit ──
+  let showcaseOrbInstance = null;
+
+  function initShowcaseOrb(stage) {
+    const wrap = stage.querySelector('#sgShowcaseOrbWrap');
+    if (!wrap || !window.LiquidGlassOrb?.mount) return;
+
+    showcaseOrbInstance?.dispose();
+    showcaseOrbInstance = window.LiquidGlassOrb.mount(wrap, {
+      preset: 'azure',
+      state: isListening ? 'listening' : 'idle',
+      size: 64,
+      shape: 'circle',
+      intensity: 1.15,
+    });
+
+    stage.querySelectorAll('.sg-palette-pill').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const p = btn.dataset.palette;
+        if (p && showcaseOrbInstance) {
+          showcaseOrbInstance.setPreset(p);
+          stage.querySelectorAll('.sg-palette-pill').forEach((b) => b.classList.toggle('active', b === btn));
+        }
+      });
+    });
+
+    const cycleOrbState = () => {
+      if (!showcaseOrbInstance) return;
+      const states = ['idle', 'listening', 'thinking', 'searching', 'speaking'];
+      const current = showcaseOrbInstance.getState();
+      const nextIndex = (states.indexOf(current) + 1) % states.length;
+      const nextState = states[nextIndex];
+      showcaseOrbInstance.setState(nextState);
+      const label = stage.querySelector('#sgShowcaseStateLabel');
+      if (label) {
+        label.textContent = window.LiquidGlassOrb.stateLabels?.[nextState] || nextState;
+      }
+    };
+
+    wrap.addEventListener('click', cycleOrbState);
+    wrap.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        cycleOrbState();
+      }
+    });
+  }
+
   function mountVoiceStage(container) {
     if (container.querySelector('#sgVoiceStage')) return;
 
@@ -2035,6 +2112,29 @@
         </button>
       </div>
       <div class="sg-voice-control-hint">Microphone <span aria-hidden="true">·</span> Return to chat</div>
+
+      <!-- Liquid Glass Orb Showcase (Bottom-Right) -->
+      <aside class="sg-voice-orb-showcase" id="sgVoiceOrbShowcase" aria-label="Liquid Glass Orb Showcase">
+        <div class="sg-showcase-orb-wrap" id="sgShowcaseOrbWrap" role="button" tabindex="0" title="Click to test orb interaction" aria-label="Liquid Glass Orb. Click to cycle states."></div>
+        <div class="sg-showcase-meta">
+          <div class="sg-showcase-badge-row">
+            <span class="sg-showcase-title">Liquid Glass Orb</span>
+            <span class="sg-showcase-chip">SHOWCASE</span>
+          </div>
+          <div class="sg-showcase-state-row">
+            <span class="sg-showcase-pulse-dot" id="sgShowcasePulseDot"></span>
+            <span class="sg-showcase-state-label" id="sgShowcaseStateLabel">Ready to talk</span>
+          </div>
+          <div class="sg-showcase-palette-row" role="radiogroup" aria-label="Orb color palette">
+            <button type="button" class="sg-palette-pill active" data-palette="azure" title="Azure" aria-label="Azure palette" style="--pill-color: #3898ff;"></button>
+            <button type="button" class="sg-palette-pill" data-palette="fuchsia" title="Fuchsia" aria-label="Fuchsia palette" style="--pill-color: #ff38ee;"></button>
+            <button type="button" class="sg-palette-pill" data-palette="mint" title="Mint" aria-label="Mint palette" style="--pill-color: #38ffbd;"></button>
+            <button type="button" class="sg-palette-pill" data-palette="coral" title="Coral" aria-label="Coral palette" style="--pill-color: #ff6038;"></button>
+            <button type="button" class="sg-palette-pill" data-palette="honey" title="Honey" aria-label="Honey palette" style="--pill-color: #ffd13b;"></button>
+            <button type="button" class="sg-palette-pill" data-palette="indigo" title="Indigo" aria-label="Indigo palette" style="--pill-color: #69027e;"></button>
+          </div>
+        </div>
+      </aside>
     `;
 
     const messages = container.querySelector('#sgCardMessages');
@@ -2051,6 +2151,7 @@
     voiceStage.querySelector('#sgVoiceMascotFigure')?.addEventListener('click', cycleVoiceMascot);
 
     setVoiceMascotAction(currentMascotAction);
+    initShowcaseOrb(voiceStage);
   }
 
   function cycleVoiceMascot() {
@@ -2084,6 +2185,33 @@
     const heading = document.getElementById('sgVoiceState');
     if (heading) heading.textContent = label;
     setVoiceMascotAction(state === 'thinking' ? 'thinking' : 'idle');
+    if (showcaseOrbInstance) {
+      const orbState =
+        state === 'listening'
+          ? 'listening'
+          : state === 'thinking'
+            ? 'thinking'
+            : state === 'speaking'
+              ? 'speaking'
+              : state === 'error'
+                ? 'error'
+                : 'idle';
+      showcaseOrbInstance.setState(orbState);
+      const showcaseLabel = document.getElementById('sgShowcaseStateLabel');
+      if (showcaseLabel) showcaseLabel.textContent = label || orbState;
+      const pulseDot = document.getElementById('sgShowcasePulseDot');
+      if (pulseDot) {
+        pulseDot.style.background =
+          orbState === 'listening'
+            ? '#22c55e'
+            : orbState === 'thinking'
+              ? '#f59e0b'
+              : orbState === 'error'
+                ? '#ef4444'
+                : '#38bdf8';
+        pulseDot.style.boxShadow = `0 0 8px ${pulseDot.style.background}`;
+      }
+    }
   }
 
   function showVoiceStatus(text, visible = false) {
@@ -2093,14 +2221,101 @@
     transcript.hidden = !visible || !text;
   }
 
-  function startVoiceEngine() {
-    if (voiceRecognition) return;
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) {
+  let nativeVoiceRecorder = null;
+
+  async function startNativeVoiceRecording() {
+    if (nativeVoiceRecorder) return;
+    if (!navigator.mediaDevices?.getUserMedia) {
       voiceEnabled = false;
       updateVoiceMic();
-      setVoiceState('error', 'Voice unavailable');
-      showVoiceStatus('Speech recognition is unavailable in this browser.');
+      setVoiceState('error', 'Microphone unavailable');
+      showVoiceStatus('Microphone access is not supported in this browser.');
+      return;
+    }
+
+    try {
+      setVoiceState('starting', 'Connecting microphone');
+      showVoiceStatus('Connecting microphone…');
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      const audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') await audioCtx.resume().catch(() => {});
+      const source = audioCtx.createMediaStreamSource(stream);
+      const recordedChunks = [];
+      const processor = audioCtx.createScriptProcessor(4096, 1, 1);
+      processor.onaudioprocess = (e) => {
+        if (!isListening) return;
+        recordedChunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+      };
+      source.connect(processor);
+      processor.connect(audioCtx.destination);
+
+      nativeVoiceRecorder = {
+        stream,
+        audioCtx,
+        processor,
+        recordedChunks,
+        stop: async () => {
+          processor.disconnect();
+          stream.getTracks().forEach((t) => t.stop());
+          const sampleRate = audioCtx.sampleRate || 16000;
+          audioCtx.close().catch(() => {});
+          nativeVoiceRecorder = null;
+          return { chunks: recordedChunks, sampleRate };
+        },
+      };
+
+      isListening = true;
+      updateVoiceMic();
+      setVoiceState('listening', 'Listening');
+      showVoiceStatus('Listening… Click microphone when finished speaking.');
+    } catch (err) {
+      voiceEnabled = false;
+      nativeVoiceRecorder = null;
+      isListening = false;
+      updateVoiceMic();
+      setVoiceState('error', 'Microphone unavailable');
+      showVoiceStatus('Could not access microphone.');
+    }
+  }
+
+  async function stopNativeVoiceRecording() {
+    if (!nativeVoiceRecorder) return;
+    isListening = false;
+    updateVoiceMic();
+    setVoiceState('thinking', 'Transcribing');
+    showVoiceStatus('Transcribing voice…');
+    const { chunks, sampleRate } = await nativeVoiceRecorder.stop();
+    if (chunks.length > 0) {
+      const { encodeWavBlob } = await import('./voice-input.js');
+      const wavBlob = encodeWavBlob(chunks, sampleRate);
+      if (wavBlob && wavBlob.size > 2000) {
+        try {
+          const res = await fetch('/api/voice/transcribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'audio/wav' },
+            body: wavBlob,
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const text = (data.text || '').trim();
+            if (text) {
+              void handleVoiceSubmission(text);
+              return;
+            }
+          }
+        } catch (_) {}
+      }
+    }
+    setVoiceState('idle', 'Ready to listen');
+    showVoiceStatus('Select the microphone when ready.');
+  }
+
+  function startVoiceEngine() {
+    if (voiceRecognition || nativeVoiceRecorder) return;
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      void startNativeVoiceRecording();
       return;
     }
     try {
@@ -2141,14 +2356,10 @@
           showVoiceStatus('No speech detected. Listening again…');
           return;
         }
-        const message =
-          event.error === 'not-allowed'
-            ? 'Allow microphone access to use Voice.'
-            : 'Speech recognition stopped. Select the microphone to retry.';
-        voiceEnabled = false;
+        // Seamless fallback to sovereign native voice recording
+        console.log('[VoiceStage] SpeechRec error:', event.error, '— falling back to native recording.');
         stopVoiceEngine();
-        setVoiceState('error', 'Microphone unavailable');
-        showVoiceStatus(message);
+        void startNativeVoiceRecording();
       };
       recognition.onend = () => {
         if (voiceRecognition !== recognition) return;
@@ -2163,14 +2374,15 @@
       updateVoiceMic();
       recognition.start();
     } catch {
-      voiceEnabled = false;
-      stopVoiceEngine();
-      setVoiceState('error', 'Microphone unavailable');
-      showVoiceStatus('Could not start the microphone. Try again.');
+      void startNativeVoiceRecording();
     }
   }
 
   function stopVoiceEngine() {
+    if (nativeVoiceRecorder) {
+      void stopNativeVoiceRecording();
+      return;
+    }
     const recognition = voiceRecognition;
     voiceRecognition = null;
     isListening = false;

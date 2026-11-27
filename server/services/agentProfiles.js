@@ -1,1 +1,111 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"75d220dcb6106be76a7eed39","tag":"f7b20d2dec8144c005d322551f23d915","data":"f0474dd91943e7805b9658156b904951efc9181541b85e9c4ba48300ccb436521e8fbc84c1ed0f3accf4ad53e23a0a082297a19adecf4f85bf14cd0b7b5eac685a9f0436086be06f077f361c6c3472e9de84c972a809d38ffbe33129ade68a461713091548a8c3f455ed8fae316dc31366a9605353b2caa242bf0c9e04b61b053f9766c44cdc3ab58bcb735a055cfb9f2c58f812029a6f6e24056b2d824cff4b01c3b3582a2ef113bcc4000321c3400b9ab7091a26fec78010882ff2a65327b9755bc7674721344bea6077bf4a99a5cde3aac25d030c2722559f411650966ae6d3b42907896db0731465860b521c1aa91511afec7758175369a52cbc5ab95eac75363765399f583d27d88f2ccc633711c819caf34b6f5913463fb12192fc4a9f425213d368ab767981b0a8c1baf8db79e374b5b6b7f6e0f0e337c608e3979109bdd4c9e2d5e7f3ce3bbc87989b6e38c9eb1b4baefe2ce2aee80c98660e7b16f4824fe15e68a670f2908dbaf90df010bb6d3c013fe6bf467fe057140186e71a2a0c013cccbcc07aaa06955d012fb4264335154e862e932824be87d1a2002bf8da092abd76f2834fd14aa58b87b1d7885ce2d2be1cd3bd9dfbc9409e76800c36fd215357227b049ab72cdc69ddee9b0d44f0e40c15423ad68c736e1e2154969e4bac0da0fd98bb62e68e55873dc90cccbf13bacd8829ad68382c8b57539916c6429751fd7d6f1c5992ff002eee4d284babe26a94419393df200bf9af2e55950f85dd5e846e870c85d0ed404b5c101b13b0756ae45be4dd8b5f5db15a3b00b50e0f3fa20cbdebde61c0ce421e3d5af0ed1036b36c24f88e52cad4d73ac317c95934c58071ebfa86c52aac12dcb2f57e039f0bba4838a88d1ab62f145406cd6a17bf30b768637736b472b281306fdb10ac4af34b03bdd4e40c2012007d741213ae02b089b2b5d0bfaae5c9e170c880a050a05e45913bd090156bf617edfb1428ad93a605aa2a7027a7dd1b7d386078278652a488c6cdb6b640a467b774d21fa17f6ce130ad5102fd020d8769ef0a0300eeb72077f8f6a93e99016de862e723582ad4ddb54259b2c19db93ec699c5094789823927bcb5eec6ad0da97ba37635d1e7c74936d7e52a8b988d36d115a16392637688c2246932add1ab1fa94a9879ba762c8d09b379578fc5d856d83d1f8c2a907eeeb7ecdf1c70b22491b04942d960eac8aaecdcc2dc7fc005b8b7b717616d884517d10870872c2ac093e94ccd5e1486f364dbabc7a32d06ec3311d60117bbe60fd62071197d9c2bfc9e6664247522aaf2cc87dcb418036977663406eec9bb2b11edb99a551fc829427d792a1a16b0ef8024cfecaf51313a5c45332b34e127c4c8c7d0de1a87911cc5b7dc09ce58a710b5c82b84e2acf0d3ab79ebb87b07a64fedd87aed02e00be9acf90b46f94f7e551e0855fd87e2a77c018d2525b0296339e5d4d8237caccab353257b85604e080adbb10989cc7650d7d032abaa1defd88ac44d75daf2726444e26200847ae8a3fb22d4675eedf20ccf8efe5da43c88adcad558ac2f177e0b0d8a73aa8d4ec32393269e5d93eeb0ee68b94099b5e52b894cc4bff1a12d3cb2a5f1f0fbb8685ccd42857297068ff80436e4e199ed9ba92f53670f586007571392632f1c394d1e04cbe81796575abd278a3429ccd48b48048fc6ce37b81959a24a247d5f784c3e6c79b1d04497792987c19563717894309c27f73a0384bcdb8c014e22cd772080c536f557870dc6aa492323ba4c47b8a38ec6f1cc49c9e2df745b982fb3bd0a05803f09c54eb0a84de2485d308ff020808c146a1cc5f06a8e8b5f5fd250cccd7dec97372a44e694f987a87563513474b4f149bed70de90e53475cb40384f41434bdd92409b3132643026d75a35fa711645619795e60000d00a44d3c6b0937b6ba6802c5832d0d47151c9406417fe2dc205f2ea2cc0898bd6d58818bd32f42efbdb082cd33984daab8501374dc929ecbd7501b9f948a898c398606b71bbcc0901f64e4949448781ad3debdaad30908eb28817c1f6dc6677202f9d82a9f81831c1c53295e8f36ab6d6e10a3b22b88f98402e8b5e297d4e103a6cc23bc4dc25ab729e9d5df979a2928f02c9d746c6eb8aae89147a39899fe836b1cd8dad27ee8676d8d9ad62b5ec3f68bf149739d4d0ff3d221241c80a7d3c9175090e0f1136999394d03942b15ce67a9e2b54329ea964d31d106d8f1970875ec21454ddda08f20d340579b89bb163e91c22478b5a6e2e9ea54f4ee04ac0169676ba0818ccaddf7c89380c3de3761df9dc74980efa951be5bd25dd74cd34f077c7fc15b53ba9340294b2750bb1307d2503503f436a2c67411471d810e490ed98ec0f7a27272f4bfbfd909525d867e6a56cb92c244fe8fa4deffb78459214ee52416142b68648de5628f88f58f99f0a91f25deb395c16ddb43c78fe86dd6b6f9a93a80bcf490feb0003b6ade3bd2e1ae79cf1322c1d134f3bc537cd27a42e39edf2a2303375a6c69ecfd802bdfd572173576bfade99d1c6d340f1a00ffa2228448d9194fac3fda5e7bc4257c770e1ecb6bfb7e20959631d920fcc27cebcf6191aa7243b5a9200dbc3fe3fb904b65a4b0678391ac1b7a2ea5f4c2d2ec71936a8d403097032026cce93ab21585ac59bb10ca8c82cddc9fca24289c873360d9bff735c361044254400538f8092925bd12a062d32841232b6f3e02ae3cf0c5cb4a9c1e7cd52307b543d56cb86d82d6046c76ebf86b85bcde7aeececd7c1b266088066268fc41d64191927d5fa12d602e1402b9a7353537a97e050ba2d395ef637382af0d3890efc4fd544e3bc26b8b5bba17556510150cbcff01cc498d5a7764acfb498a14d5f68e82a18044de2a366fe483d6d4605dae8594abe078f878d0a6fe846f417b819bb7acc48986d468611623a1362e18a199823f57aba73e425d4195403359618cf653dc792a1fe7247b2f642969b5264e294e7a394e3dbafe5f87543c50fb7261f826defec0b0fbbf6eb91d8c123dad7f770a52b11d5fb54b29817bf9204114d8fe25ea3d3e55d622eff779e90d03f8ecc58c28bc85927fd8405e8ff6f77350417a2a15e98e586ffca735c492f01f013ba771090cea39c4007211d2e910928c3e4c99a3911d5fdd4a3380ba621dbf9fe4ef923bdb1d9c4b5523a8cdc4ea91b3ab0f6abbf25de30155f807fad6c017658cd6c90d692943e8bfb3901b77929e72d82733269f4e6235b1364713959801ceb08e710503497efe09e84cc9434b79e2ef0f94062009ccc648de8792a619b68ec512713ddc0d3d5e6fdc0287d1cfec9e9458c185e582cff98a5af44bc6e5ad6c54de4eb197af8a07e0580b0825c40775e3ade13d2c694e31a6bc8118d146ff49162bce1a0033e8d7bb64108b26141a6b313d2145f9276b729d2cafb00c92f3d651d81bb6ec8aeeb25fd43c5a459eef5678d1981c15a11b9d848150b96ae81c3b258f6116a86494fb317e5864fb4dd4df6bbab64268517e6cc2d46d718321116b45aa873fbc57c39c0f101548721f96066ede6c150a2642427f2adddcb0629497bd9d00af1d4389d945c42a31e13cd726b6b6d23def28c32488998e876a669ce997afc105e8c3085d2c10bdc79f78b5720657c34e0a97c98bd37f069c40b8e294985d7502352cf57cabaf2c2845293cecdeed37186b1f9be31ca814244e102dbb4b95b9c96965b18d02abacec8822406a8a046ad4fe4b91302c67305168d46443e9fd1e9e03c7b3ed08815cfad8e696d285354e12a753c6e564edc5a7dc4c3cb0a73820dac7573a6f140233b79baaf66ccbed158c57528685637ffe118502c4b4b656d8a0ec91f4a8fbe62bfc6492fe7fd84188f1eeb5714ed0e687127d0a0e87e737a20a89dc0bb60c7a6ad6095feccd11cc9e43902acc159fbab102412c1e62aefdd7f42a944a5a505932ace08073e5c2580ed4ef5617ef3d461ea0e84b333a8ce85690ed5805b195079568f853cdd70bdab931fefc1afc70110e60aa8a0bdbda722654093b505c27f3c9bb6ff35f14b93d759db76645199e3d2754498c3121c19afd28db93bbe09189eed6c82ee5487663b5c3aedb973c6973c30438a48aaddfd0c21f250f07d14c410bc65f927169372ad5c74862b92a6242c80a6832a2fc078666de1168e1d9dd700d73999dc0850db0deccffbf2f846012930750332a65432aa6f7dd1cea9b51210123f0c7b96d048fa0718acb659beaf80d6fd732eee2bf4900f85214e95bfb600fe83940c12a40a6af30e030fe20fbd932d3122675142e7d23e9b73157b6b90c6d9645ceba0fb9debc9983de5e2ccb5e7315d05904efe1c06d682abb588f7ea9a4ebb5ad1c0296dc782b60700972a6dba1b7b479f81cdf9c1170dd7d944141317d81bc1e0c01d50ca4e1a8f77797bcb75e7cb9b933becb03ef2b44922ae2c0b3f7fb896ce872dc54d60752bec5b18c3d95bf60ce45ba08ca9e7631b9eaf3517cbd47caac6147a6b713ebdb959f2697814e1f346f10ce87527d38bee6c30a246e0ad65b0e39cc0d6ee4613bd351cd7cbee162718a78d87b9fd74779cb0f394edf8163e972384a2b2f963e429eb95d0dea132d93abad7eafbb0ffc1e91a1eba384238b9636fb4b6d0727d527b81d96d2d4be0d48f1c023cfce10a27fb5cc13aa06de80e6dfb775ec238c26bfbc98703f57a0c03947e52422cac0b869d4e4ba2769853a2ab3499a54aff304065af0cf4cf6ec0c8ea6109a03f7165bd273c501c5d891c27f6cda662d03dbf73e7f55cd665a566507b49ec7a3332b4035e09ffad0320217cb6dcaad322dff93b741199206d8a7043c1607ae1897ca6316eed8e27099aa2b8a85e3ff53932191690a9ee0d94abee977c22dcb574c444b74c615f9467e1ed58f8897e501efcb00e3bc03f4a7506eb31e85b5abc984139bbe779ef53e62fc1e54df0b31625c2622355271ba80f88b4c176c6a48f5928a476f1c19839333b509a615c25d5531e813761a4afaa4e486342ff89c374b2b60efaa8e8025e23a7f4f63e4c9f33381b565f7288e06c5ea879a4548aa58ada429544bb29f5a7c138588151aa47ecb3622b45cd08cf320e963ffcebaeb48d8ce8c2d3f01bab390926f0b9b37b1084f5a1c0cd74c513b252ac8abe1f5cb479beab01121ec01000c875dc4fc6bcc5b92bc2aaae490cca1021be6c47699dec2ac672109552937b93fb2b63cbbed1ee597461109519c8efab9b292b4054657717dcc21e1d6d9d328632695c9f529088f16b81d858478979c35d082d7fcb11f91797649fdda3b01e5235c7f6a628e0b3069068f280448fe00b83488631305491a3fcfafab52c77a21e5bade492b1ecaf6503a580bdd528f988262a6e9651e1aa0a5d98e81318b63688707cb05330a5098676026e31761c37280f6d5c98db9064646cd1c31ef9e8112b5903aa856184dc83d3e6618cf7f14682ad54f952a35fa24d54129a8e5e2351a4a72a2d7f9f5b728d1f5d832e560ed8a693e61ea3a8bd385930466700893b01846b22c90b202cb2f34c355030db1d7b8ce9a76e01feade7c24d4ab6ebd914f6709b53c63b0e376e62ce5aebf40bb7ddda6b8f58a4a2b5229cad36805db9c3a820c5cad02a8196eb561d9a4361faa45f39b3dd6a73d195abb5fc192cae19f42611a1d9e8e484f3c0cbfbe4e4237db17e3ed7bcd00887673c26564161a4acf39f55d88c74c26ee84ebdb3d6109339da94f9b09e47116cd214c0f1ac2904a72f07a710d2e462e6b34fe9ea78e2d20f29a82de1f5eee41713d58cf9d0583a11f9d210ba455f1ec5cfc538d8c780fb57d16bdbfcbd1159330e72ea798a34d646736a60f4d660b6061dcb3dc07785ab200d2af25fc395a70f2563c055eefbff8d8c9b24531f9","t":1795247014960}
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+export const MASCOTS = Object.freeze([
+  {
+    id: 'sparky',
+    name: 'Ignis Flame (Official)',
+    color: '#ff7a00',
+    src: '/images/silisleek/supergence-official.png',
+  },
+  { id: 'superake', name: 'Superake', color: '#6579dc', src: '/images/mascots/superake.png' },
+  { id: 'supermull', name: 'Supermull', color: '#b974a0', src: '/images/mascots/supermull.png' },
+  { id: 'supersion', name: 'Supersion', color: '#d96480', src: '/images/mascots/supersion.png' },
+  { id: 'superbold', name: 'Superbold', color: '#dfc18e', src: '/images/mascots/superbold.png' },
+  { id: 'superbit', name: 'Superbit', color: '#afc3a7', src: '/images/mascots/superbit.png' },
+]);
+
+export const DEFAULTS = Object.freeze({
+  'agent-cs': ['Superbit', 'superbit'],
+  'agent-cybernetics': ['Superlink', 'superake'],
+  'agent-economics': ['Supergold', 'superbold'],
+  'agent-biology': ['Superbio', 'superbit'],
+  'agent-mathematics': ['Supermath', 'superbold'],
+  'agent-ee': ['Superspark', 'supersion'],
+  'agent-data-ai': ['Supermind', 'supermull'],
+  'agent-dialectics': ['Supersynth', 'supermull'],
+  'core-astra': ['Supercraft', 'sparky'],
+  'core-ada': ['Superforge', 'superake'],
+  'core-hermes': ['Superlearn', 'superbold'],
+});
+
+/** Presentation preferences only. The real roster remains owned by AgentTeamManager. */
+export class AgentProfiles {
+  constructor({
+    directory = path.join(process.env.SIS_DATA_DIR || path.join(root, 'data'), 'agent-profiles'),
+  } = {}) {
+    this.file = path.join(directory, 'profiles.json');
+    this.overrides = null;
+  }
+
+  load() {
+    if (this.overrides) return;
+    this.overrides = Object.create(null);
+    if (!fs.existsSync(this.file)) return;
+    const data = JSON.parse(fs.readFileSync(this.file, 'utf8'));
+    if (!data || typeof data !== 'object' || Array.isArray(data))
+      throw new Error('Agent profiles storage is invalid.');
+    for (const [id, profile] of Object.entries(data)) {
+      if (profile && typeof profile === 'object') this.overrides[id] = this.validate(profile);
+    }
+  }
+
+  validate(patch) {
+    if (!patch || typeof patch !== 'object' || Array.isArray(patch))
+      throw new Error('Profile must be an object.');
+    const result = {};
+    if (Object.hasOwn(patch, 'name')) {
+      if (typeof patch.name !== 'string') throw new Error('Name must be text.');
+      const name = patch.name.trim();
+      if (!name || name.length > 64 || /[\p{Cc}\p{Cf}<>]/u.test(name))
+        throw new Error('Choose a name of 1–64 characters without markup or control characters.');
+      result.name = name;
+    }
+    if (Object.hasOwn(patch, 'mascot')) {
+      if (!MASCOTS.some((item) => item.id === patch.mascot))
+        throw new Error('Choose an available mascot.');
+      result.mascot = patch.mascot;
+    }
+    return result;
+  }
+
+  decorate(agent) {
+    if (!agent || typeof agent.id !== 'string') return agent;
+    this.load();
+    const defaults = DEFAULTS[agent.id];
+    const override = this.overrides[agent.id] || {};
+    const mascot =
+      MASCOTS.find((item) => item.id === (override.mascot || defaults?.[1])) || MASCOTS[0];
+    return {
+      ...agent,
+      name: override.name || defaults?.[0] || agent.name,
+      specialtyName: agent.specialtyName || agent.name,
+      mascot: mascot.id,
+      mascotSrc: mascot.src,
+      mascotColor: mascot.color,
+    };
+  }
+
+  list(agents) {
+    return agents.map((agent) => this.decorate(agent));
+  }
+
+  update(id, patch, agents) {
+    const agent = agents.find((item) => item.id === id);
+    if (!agent) throw new Error('Agent not found in the active roster.');
+    this.load();
+    const validated = this.validate(patch);
+    if (!Object.keys(validated).length) throw new Error('Supply a name or mascot to update.');
+    const next = { ...this.overrides, [id]: { ...this.overrides[id], ...validated } };
+    fs.mkdirSync(path.dirname(this.file), { recursive: true });
+    const temporary = `${this.file}.tmp`;
+    fs.writeFileSync(temporary, JSON.stringify(next, null, 2), 'utf8');
+    fs.renameSync(temporary, this.file);
+    this.overrides = next;
+    return this.decorate(agent);
+  }
+}
+
+export default new AgentProfiles();

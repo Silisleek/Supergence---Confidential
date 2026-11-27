@@ -1,1 +1,124 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"79ca47a2b6623fa043ad9b0e","tag":"8b388ce11cea9568b9e2ac34f0bdd7fc","data":"bd65c6ce7b912087b5c2b747ff121c7d9fc1edd46cf6a2043c25e737aa6ca3bbe7edab7461354f431bf141efac0175645a16d11d808a634dfa32debb941381f1e065fca0586c82016e94e5d29d1c627adf41d171d729e5de694ab1d19a68f8e4efff96ee6edfba6f8b336b3d79092f03ae638a9fb2eb66645b19344b643e2cfa4b357443c7ac940482aedeaf810ba3898632174655d02ad0ba9d3591ce0e52dca9b0705c7d48a272cbb52bd1ab0587903cbfe6b5c6f7f62bae65c1d077872f514d197df9306b4559e7189378d1149f4ddbce190a33081ed7022d2f1db71fdf6735752e5f4d718d08ea555ba040cb4fa2aa791aefde7c9fabf2267ba80b0b6a9480f981e6fe3e7e9fb3a3ebf1de9d0a7edd6ad97ad9c8c866f11fc473dbc7690413bf64682c3acc597fcc0cbfda6e666569861da374f1182cfba6d1c9d703295d5c05bcfa4553874ebd3ed1e46df5701ec47ee125bb00581822d8389fdc4d24bddf53191cd7e43da636a66142d0f19394649e1d63d60227417376d14c66e71135557f2021b8ea4e2659f7ed3a0845560543b52224782fd1dfc77c67ed5d09c1495fcd68d3233f7a94dbb00292417ca5378ac2b729f2d9ff8e798f319ccb0c26f6f491d86d2721523e79bad45cc714b816351967deaa9ef7512c1a01a54bcd5479796f313e3cb2c2f267a77cf10acb049580bda3ca6d685e1782c2195382d3b2e3ef2333555217efab76dd0565cc4cd3eee7ddcb1823ca8c9c36ab612a80368af303f4d824b131080695faf27bb2fff6db6b068dbfd86866fe0463446330352e6da2bcdadca1134741bf15cc6bc6375f59fe8113a167a4b6c57a9773f6cd6ec6ed7d338c00fb3bc2e8fefc3118d4b35bdc796ea9378254dcdef54abae02694af3bacf255ba6f0b0ce24f0b5158d0912950d2d7541864dc1b395b077b825330f542b82be1795dfe92e6c3d98ac06b4efa195626636a38754bc274e1a26f833db7c41108c3a75f8f0e2a3d00f21c7ebc09698de62c603d67a3d395f0a34e55d951f927925236420787df2d32755dc7de88353920f82327031bef88f873c567c87d49db5393aae23591b0756dda02cac80b286131dd22bb189cb05ca76786ed26fc87cb79cf0a4cf86671723981af5c62df6e02846b2f7482b1b55809f77c02749ac9cbe8519be6d7550e32e1c2028bed38bcb286d5e1e4f2e0867774ab87023f2a98c09fe5200963da4cdf191be4602520362749363ed2d521a6abbce2c32aca0f309854d96352c56a4fe450fc5d5653db00e33157c456b2b7650d32aaea3d65ed3934181d31d1f98279110132d0fa38fa6e91e59fb2c90cb7678dc90e8e50e58805e63a871020e52cb3d62a7aad7837e23358f902ce1a2fab37d5dbae3c3945d788bea07f24d5790bc6d790f6e513b459b62fb3847791e1fece6bf8294e258676e189ecf407fbd5b0f364e990858e2c2ab1df8e01a525d622ba6b6150dad89188d0c9289a7ab9d43ccbb4c9f08af33be2ec1e44ff6e1b9503be0bc54306f01997ee31a8c82f56dc579de6d36950fb5a169136f84259c201acc0b044dbef968c67a175f4a0fa97efbcec6f9845789822613749cdbbe165abc6d02a4990e3b5ce60ca6c3f12206a3d971f9ff04c4203fc4a440a4e34b79aa25d4b5ede2e0a12fb59708caf5bcd793b8dae47b9568ada442c1feb7bc523cecf76c9a4afc81d6e6c9f292f8e17d988c66e7ba747c25d4b5780dc26e2e7760043073bb05b175a3614e85bc994cc0b0e28472e996da93e964a6bd242a496813ef4926210da870bc8dc167ee8f3bb73f261098d0bd526b3608d15a1252a4fa31d19609145c75fdabf6022e5a329a75ad1d1be9835a7746fead07e9fd1f07a5adcfac5928dee93f40a3584cf27ba35df85e82e2a624d4e631622051137d08bca74af69c3621ee6b9f3380599ce294781d2f8456dedb8aa4af4751bf7fecacd67fc0106a45a05f2ca46dbc01be54ad76f321383102147da06ef052dd2105fed4d7a1fb29f858797de772f1da5ceed338457c434ef49373dbe127c340473e3aa22555a25d7595f5016bd784925ea5f06f5324cc4fcbaab697fe038c87cded879c133646a2ac54ee62d494e0cd456d830214a85657e88892920b6436fd545577d876d1b14ef0a47fba20ae49f5ad296cbf0be52cd47ed032d268024f19a3b42f93d82bc02cf57e25f4a1b01008aa3cb3773508eaa2c290e5bdf91404767016636ce14dc9f0afd3dc40093a939d28b89bf0455a0b280b096590742709667f37837a0ae654e2931d17effc06dc7f15775111612168f188b7a6958dc9b6d02c90bb3e8699a32567ef9fbd2b5ab88f3c7a582548b3caf00b3e144f5b20b3a1d74001254b9d4ba0e8caab35a40768e6463afd8fe08cc0029cf4063228222102ca8623ba4054a199185519b8e9eda03981525231a0189c930cdcb5651585771dad5673648e88798cc1607944a39fed117deb039e55e16eafeedf8c5e6d1c8812d2b6e3a5e60ba6b6302dc09f928f65da5f007d1c9a25d7d2535720dac1f80fd895eafbff6599280b6753003fa24b9490b5bdf9d4b39c4d065aa7eb8f32344436213ad36ef24253cb2a53f70a7e074ce42cce6fee6208b7a667cda2dd6482f37fd2cca2a7183e9be910a3f2794d974fc6543be15fdae30bb67342071225decfe7e83cf030cc3fa1fb04dc73942c10891081d8fdfd91b5a1d9390333899b8118fd7d3f55957e48bd1fdc5225709f78360ba6bc246427a0d66a5f3297c6b3f97e199215d54a399c18327eb24bb7e30e8680dc3c0794668607577612cb3b6178f1ded96fb4ed64c4d06f8e178e26b64185bb073760d55f16f1b0e3b4a44b322bd256c21e0923ec585ac21a59761d94c2e2f0792544e98c6f7d2b8e2c2c36e24916b1ae6dbb5ba0d0c968b7501a9ea6d3c7b06e15c708356e50aadeb1f9bf3e923352563a060417feec9077d539ee7f3bcd03b4716d636e31076fbd8d52c95e7904dc3d19e827155aa852d4e9cce1ca0f02fa90c65c00df1bae341fb6ddef4262deed87845d56e4245458ef0305afd4fb7b8a513d3838a919a62f5068a695751049d23f03be89f0ddfc464381668e973dde399d025897114f36e382f79771690ffa63f926fc3f3c255c6438711ad0c9860b4060a21c17aaead0e276ceb463704af3d0f97d5d7770b24e797e43e0ffdd83a7cb2f0eac377528eace3955c1eb12b143817ad16082648e03b9dd23fcc01ccdb711ffa16c49788956ccee374d7bd86f6afadf5886e3b856654a0a9963e6adee094ddf46ae648c69480f16c12b1610427f991596bf32dcd580a472385e446389247ad52875b0788b9812c103f79845c6c8c79aa90840c25d82355de8141a38b5b5a9ee5349c5d99f119afebd4468edc32187f89d04c50940ca87673d0f0b1e65dd667c61073710b30f44b4270ff158c7c46eccc24d26d4426cc616a871ca19de70282e1500642deb1b664a8f1935e2d327694183ab1cedccb06c3ba08d2ad26f1e98ea29560ed5ffddb7d913771faf60ea67601e8d4bb5c9b7b72d2cb7248d9f466a87f1adac8cce7dd2b0916e9da5067ca2137baf20cff26915ba1b6aafb9efd7f54e8624939f7368cab39e29afc9e22086c23fc988eb61fe96946fcf0ea618077aa7073d89fe0a037a93151186e165d5e88cdb86f8d7d1965b9f149bfb31bf85e3035be7592dd3457f35503a10d46237d1bbf72c3128fde57bbe0b95a96a324d9693fa2b0e60da6e2852307c1d7ea32c61b2570996d88a1e1bb939736e51826871c9125add8994785c1d52a01c6e01926f2e694b1a5c0164d8b16bfe1593b11fa41a2b31a9a333b40217a6015c64928e9e4aab99f8cd75e536b706f0a4429f1635788d2260256cefaf6d1fa57334269285c43fe5534dc5380e51d22f35b6b47160d5e998a0873110929a9ac94330f6c649b9bd4de13bd989efda2f815218f0532411db37cdc3ba0f26aee01263d6e0bbb84549dfa5e7635e06842d79f7e3c35ccd4fed9749ae6d529cb2ce775f2839ea7c2832237d8080c6f696078a3aca16b653e6ccc71ecb00303d4f7148803bc54c9fa8a3f866672ab509dac72337cbc0f427e99d7607542889549a48ec9d0ce1fb01c34f136069367d951ed69f9d588cd5055fa8f80fe575823a960111cbf05c7862b5cc0fdefc957dc1eb8bcd4668d5b846d1563921202b6d4d7cfaeb7d9647eabb60bc7c1af5b485a55da7ec521da849e77592f68f3763e72b3cb6708e6c209648778a4403db41a14fe3088a12f059f67c81256dd843234cff1f2ee84b778b188b916ea9a8c652b1dbc031652393e0ee7aeb90ebb0ce80009b4ea6064f65b38bbb921be9194a5de268ed3c4955ff731edc5ca7ef10f48eb6f37fd439f9167ee55fb6736aa6f2aec1beb2ecb9d7136e65e471a483c61e74fec83663f4fd457302fa0206721e2e31f8d749f7848f67eef5933cba0702a5912f546123d27e1e2707f2e0f1ebc79d48b71edece0e7b40411cdb1167cc3caf7d3e3c9f0a520b682b4157e8fb8f27f955bccb074d699452e76a4d92da4c09f4717f39d2cd1b25c1e355d190c3e13ccff5d8c59c6cb3050a0a2feb5cf071bccb362c8f24572293b5d6d6ce4e6f82d8b031470b3216bf974ed764a5dbc99eb14d1fee183835aa8933520f725e1e99258e1ee6ffc073486b3213e2c2882ead6d61cdbdc0eb466f1739f037e577d402af5903022b04a5479e6e4b35c686f530d4551d1911e484ff57a1dfa7088beb19ad8dd898756921dec880c11603cbef2f301a95a29522cef6075adaa123121a61ed394451d579238260fc913b441701fc221223eac35cc0433b8ed3a43f94754bf55ad3f1f4c7235f11f7b4b9d5b6193fb71981710255250a3f75a5146bcf0eaf8c9de432dc8bab41de3510a6c551c0c1cedc6250195421063e89a936c58b2a7e3034abb6e21699357373f5cca6565c232699307cba386da07aa77e4636da1dbfc1e8f19e75ac2ddc58643bff7e1693c7ffb0bee75d46784a78fd30c896cbe4a1ee08739c3d840d7d6a3aeb8911be1f5fe4a8be44b21a4fdd03942c335024d773c4a03981fcf92c37bf5e9dd62fce29508fd95f2432eeb9f0b21db3977a51cd7c7138cd3b55b91a3c1c389130f311e7459a40a2f9b74ce5ba2b288377e78075a0f79c6971a438255af196b56bb36a39ed08fc05b8b6b6aed1a49ae8431d4edaacba9643298a39f8ee8f33b022f78005320f45526ebd9b3cc9e025dd614b67fb0984b2ef901931896b93d0d26b20d63b43834be04a49e456a116502d0cedfdcb081797d0bdd6f3e7fc38f8620392c2b79aecc29e24df038fd3c5068cd72f0ab29b68253a77153a1b6ae8e5678675b954767e6b21e22ada369b967878ac6c45b3e746dc26ed6aa819000","t":1795247048431}
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { AstParser } from './ast-parser.js';
+import { childEnvironment } from '../security/child-environment.js';
+
+export class LspClient {
+  constructor({ language = 'javascript', serverCommand = null, rootPath = process.cwd() } = {}) {
+    this.language = language;
+    this.serverCommand = serverCommand;
+    this.rootPath = rootPath;
+    this.process = null;
+    this.isReady = false;
+    this.requestId = 0;
+    this.pendingRequests = new Map();
+  }
+
+  /**
+   * Initializes language server connection if serverCommand is configured,
+   * otherwise operates in high-performance AST fallback mode.
+   */
+  async start() {
+    if (!this.serverCommand) {
+      this.isReady = true;
+      return { mode: 'ast-fallback', ready: true };
+    }
+
+    try {
+      if (process.platform === 'win32') {
+        this.process = spawn(this.serverCommand, {
+          cwd: this.rootPath,
+          env: childEnvironment(),
+          shell: true,
+          stdio: ['pipe', 'pipe', 'pipe'],
+        });
+      } else {
+        const parts = this.serverCommand.split(' ');
+        this.process = spawn(parts[0], parts.slice(1), {
+          cwd: this.rootPath,
+          env: childEnvironment(),
+          stdio: ['pipe', 'pipe', 'pipe'],
+        });
+      }
+
+      this.process.on('error', (err) => {
+        console.warn(
+          `[LspClient] Server process error: ${err.message}. Falling back to AST parser.`,
+        );
+        this.process = null;
+      });
+
+      this.isReady = true;
+      return { mode: 'lsp-server', ready: true, command: this.serverCommand };
+    } catch (err) {
+      console.warn(`[LspClient] Failed to start LSP server: ${err.message}. Using AST parser.`);
+      this.isReady = true;
+      return { mode: 'ast-fallback', ready: true };
+    }
+  }
+
+  /**
+   * Returns symbols within a file
+   */
+  async getDocumentSymbols(filePath) {
+    const resolvedPath = path.isAbsolute(filePath)
+      ? filePath
+      : path.resolve(this.rootPath, filePath);
+    if (!fs.existsSync(resolvedPath)) {
+      return { functions: [], classes: [], imports: [], exports: [], variables: [] };
+    }
+
+    const content = fs.readFileSync(resolvedPath, 'utf8');
+    return AstParser.extractSymbols(content, path.extname(resolvedPath).slice(1));
+  }
+
+  /**
+   * Check diagnostics / lint errors for a file
+   */
+  async getDiagnostics(filePath) {
+    const resolvedPath = path.isAbsolute(filePath)
+      ? filePath
+      : path.resolve(this.rootPath, filePath);
+    if (!fs.existsSync(resolvedPath)) {
+      return { errors: [`File not found: ${resolvedPath}`], warnings: [] };
+    }
+
+    const content = fs.readFileSync(resolvedPath, 'utf8');
+    const errors = [];
+    const warnings = [];
+
+    // Basic syntax and structural heuristics
+    const ext = path.extname(resolvedPath).toLowerCase();
+    if (ext === '.js' || ext === '.mjs') {
+      // Check for unclosed braces or quotes
+      const openBraces = (content.match(/\{/g) || []).length;
+      const closeBraces = (content.match(/\}/g) || []).length;
+      if (openBraces !== closeBraces) {
+        errors.push(`Mismatched braces: ${openBraces} opening vs ${closeBraces} closing`);
+      }
+      const openParens = (content.match(/\(/g) || []).length;
+      const closeParens = (content.match(/\)/g) || []).length;
+      if (openParens !== closeParens) {
+        errors.push(`Mismatched parentheses: ${openParens} opening vs ${closeParens} closing`);
+      }
+    }
+
+    return { filePath: resolvedPath, errors, warnings, valid: errors.length === 0 };
+  }
+
+  /**
+   * Stop LSP server process
+   */
+  shutdown() {
+    if (this.process) {
+      try {
+        this.process.kill();
+      } catch {}
+      this.process = null;
+    }
+    this.isReady = false;
+  }
+}
+
+export default LspClient;

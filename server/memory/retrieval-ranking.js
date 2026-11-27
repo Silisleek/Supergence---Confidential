@@ -1,1 +1,46 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"e103bcaa875f414cf776df9a","tag":"8d27d538b384297cdeec3f105129d3b2","data":"ca2fb5c94387f5498f925d4caf150fb74b8cb1f14b9d33127b891efa1aa1bd83e7dc3bb55ca587c757b904b3b181e423192d4911360f369a3e9484cda82cce9928dd5b7e1a3d090bd7c97c2831bfb6d3f4c52ea12148e49908a7da941e4c6aad2fe00cc87bea83cd91a0832e6326e487da0689297f31fa87906cf44ea97cef39f6ac4a149d2ad0e653750c29c701ea9c8036f12248999ae6dd14ac3306f19f5b624c218533b25e4345c78a2d87caac1201b69e9ac20ce41fb45c10fb4646d25f305ac3d5d75e9872b4cb33c8db784eec51446ecb70032da71fb8f2eef7bd43d94cf5cf51c5feffac728c2a40f7db922018cedafd58e4092749b4ad1e0c649a6aa2b39996e48cd8622eac46a0a61cc2b2a87c6d37087c4934fb99c26e8b332a793ca7c435f675f919199b38133573d5b13ef6bb2f88b945b8c7b64243546e9a325c1ab5a47b67db971c551295f14bc66c3b7aca50d9fea20bb0601f92b1ef31a6342376facf3f2e8f1aa985b2af0c93b887097d45a77e4d385f72ed548f51dbb2a1838d0fce43397af41e332b1868f41672f772385b0e875412820084f1afc7ca085edcf282c5ae909fb1d6927e50b7ee40877bf6a74f14a7848152dbc8249c5fef21204d37778cf34500e17b768f27dd6673fe6a1a44eb6d1b69d27a9cf88c03e99fe7df9fb18fb7723e7b9b20bf2495491527d9af274604104553aa7abf04eb33bf04d9a8a83898fb36be3d229900aed542f89007fa22fb721d5ac06c2d12b0565a00746bde7b39da792561044c4fdb859888f9186ea8d7b5caa41cd5bf89a3b7111ef980a54e3571f3fe9ff7b5345cbb8d7bd81a01eeeb22df4294ca2baf5ef787c00bb987b08d7ecde2c91cfcf9ad116f6028f5455028e214a594f6419db7fb312a4d700de2c1d14cdd520bf26b6e45f1f77578df945a50ac95b5da6f4b894a54502e57709d6d4bed517b6585648de29b0cf7b2139567276c5d4401e29c213c0ba4626b71366b003633d5e292b51b70b1c3e3f31bd131db351c59e52a2c0b1056a166513a652fc43de93ed09b52a4c6c7d654e4e8af6a57d3582622abf51ecb3510f540baa132cd226f1552a1b0037b11150bab731d3bfcea0334fa555f24cd7eaaae8422413281d6f11807bcb6b457dd3e88eac4e439cd33f8f3f69a9b4835c1f2c5e61aa31c53b7351b1190540a2aa3b8c38669a704d7fdf6707ee51d479c274760bda869fae5f125576e06ee156754345f5f1d5da96026cfc4f3df4cdedb770e333575a3d0f5f1c852fdbf21de0285369a1f3d78f59019c17c666189f8da8f1435a98bf856b80eb8c6930a6f8f92556126aeac869fed160c72dccccd0e71318e588d2c29e9763b5faa434a337a26ab5415907d374950ffcb8fb2b9626c672720566faae6b8d11715456c30332a74150ba38bb38d0a4e5c4a1e8f1ef312c7d91efdcf803b2c997932cd9a58f7629c9f469b75793c12c1e2100fbe5a80af0a05352c690fba85d6a809d37fe635bd1a55411e7ce7c98b1ff82e26e09064fe3de28af9c33d74b0c30e03cae57a02cbfc13a9d964048f26bb1bfcee1f6f935846afb4fdceef15047a0c26b5cbf6416ad91fb9bc83b3174a1d2d747d1863160f31a2915dbc28f6c9001aecad0cd7611c5e439f4b51805012bbfa24b749d78646f4d0db7833dccb89f508d763a693e2653db097e23e39960c0c75ec3b96a74738abfba24cf468b8625cf7ecb8278c5a924e82cab3919216b7aec00d81a451cf4a49b85f5fc0f7b9c88e5077bf7192ce530aa8f51ca4632a1aa67c9e1ca8dcc1da0e57d470e2b06624d23e40cea48d96825a90238e2292c0c18cd2f2acdd8268f45fe36dad0d80e9181c64551b79b3a8ec9b2128c3a004c673600be0f79768fa11e85476f910dadaa2c495c322769a172ce2f791d9406629ab2e2baeb770b0b18430d64168bab6e1aa141c835d57d2040264160f431f27b850f5a6525b17e189f3d523433d6bcd5e76668c2149d0d7001f24eec27cebc3a86383e113d832b81ea2f8d6026a6a0133c8ce63ea8d07769da10aacfeb675c3b696f30a3f7e6481ced9235fc16006e9d85f6032256acc667ed64191003d3619f1176c9f6936be2ff9baf8818c7b741465ac3094eba73e804c7af24358c1042a95cfa6f03c740d1c5aadc6d95f937675e0d7a3d625c5b7ea5cae7cf98cd02ed3ebded557c80becd21f144bd9","t":1795247048449}
+import { cosine } from './knowledge-index.js';
+
+export function bm25(terms, document, frequencies, count, averageLength) {
+  const length = [...document.values()].reduce((sum, frequency) => sum + frequency, 0);
+  return terms.reduce((score, term) => {
+    const frequency = document.get(term) || 0;
+    if (!frequency) return score;
+    const documentFrequency = frequencies.get(term) || 0;
+    const inverseFrequency = Math.log(
+      1 + (count - documentFrequency + 0.5) / (documentFrequency + 0.5),
+    );
+    return (
+      score +
+      (inverseFrequency * (frequency * 2.2)) /
+        (frequency + 1.2 * (0.25 + (0.75 * length) / Math.max(1, averageLength)))
+    );
+  }, 0);
+}
+
+export function diverseRanking(ranked, scoreFor, limit) {
+  const pool = ranked.slice(0, 60);
+  const selected = [];
+  const maximum = Math.max(...pool.map(scoreFor), 1e-9);
+  const seen = new Set();
+  while (pool.length && selected.length < limit) {
+    let bestIndex = 0;
+    let bestScore = -Infinity;
+    pool.forEach((item, index) => {
+      const redundancy = selected.reduce(
+        (value, prior) => Math.max(value, cosine(item.entry.vector, prior.entry.vector)),
+        0,
+      );
+      const score = (0.8 * scoreFor(item)) / maximum - 0.2 * redundancy;
+      if (score > bestScore) {
+        bestScore = score;
+        bestIndex = index;
+      }
+    });
+    const [next] = pool.splice(bestIndex, 1);
+    const text = next.entry.chunk.text.trim().replace(/\s+/g, ' ');
+    if (seen.has(text)) continue;
+    seen.add(text);
+    selected.push(next);
+  }
+  return selected;
+}

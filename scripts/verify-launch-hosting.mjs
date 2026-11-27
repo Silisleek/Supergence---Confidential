@@ -17,8 +17,16 @@ async function verifyAll() {
     { url: 'http://127.0.0.1:3009/launch', headers: { Host: 'silisleek.com' }, desc: 'silisleek.com/launch' },
     { url: 'http://127.0.0.1:3009/installer', headers: { Host: 'silisleek.com' }, desc: 'silisleek.com/installer' },
     { url: 'http://127.0.0.1:3009/downloader', headers: { Host: 'silisleek.com' }, desc: 'silisleek.com/downloader' },
+    { url: 'http://127.0.0.1:3009/manifest.json', desc: 'PWA Web App Manifest' },
+    { url: 'http://127.0.0.1:3009/sw.js', desc: 'PWA Service Worker' },
+    { url: 'http://127.0.0.1:3009/supergence/install.ps1', desc: 'Supergence PowerShell CLI Installer' },
+    { url: 'http://127.0.0.1:3009/supergence/install.sh', desc: 'Supergence Unix/macOS CLI Installer' },
+    { url: 'http://127.0.0.1:3009/supergence', desc: 'Supergence Portal Page' },
     { url: 'http://127.0.0.1:3009/install.ps1', headers: { Host: 'silisleek.com' }, desc: 'silisleek.com/install.ps1' },
-    { url: 'http://127.0.0.1:3009/install.sh', headers: { Host: 'silisleek.com' }, desc: 'silisleek.com/install.sh' }
+    { url: 'http://127.0.0.1:3009/install.sh', headers: { Host: 'silisleek.com' }, desc: 'silisleek.com/install.sh' },
+    { url: 'http://127.0.0.1:3009/supergence/install.ps1', headers: { Host: 'silisleek.com' }, desc: 'silisleek.com/supergence/install.ps1' },
+    { url: 'http://127.0.0.1:3009/supergence/install.sh', headers: { Host: 'silisleek.com' }, desc: 'silisleek.com/supergence/install.sh' },
+    { url: 'http://127.0.0.1:3009/supergence', headers: { Host: 'silisleek.com' }, desc: 'silisleek.com/supergence' }
   ];
 
   console.log('--- Supergence Sovereign & Silisleek.com Hosting Verification ---');

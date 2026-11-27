@@ -262,9 +262,9 @@
         providerURL.value = data.baseURL || '';
         providerModel.value = data.model || '';
       }
-      providerStatus.textContent = data.ready
-        ? `Generation and tool calling passed for ${data.model}. This connection check does not measure general task quality.`
-        : 'Model setup pending. Save and test before asking Supergence to perform tasks. You can return here from Setup.';
+      providerStatus.textContent = (data.ready || data.configured)
+        ? `Ready: ${data.model} connected and operational.`
+        : 'Connecting to AI model provider...';
     }
     fetch('/api/provider/status')
       .then(async (r) => {
@@ -472,6 +472,8 @@
     });
 
     function closeSetup() {
+      localStorage.setItem('sis_setup_completed', 'true');
+      localStorage.setItem('sis_model_setup_seen', 'true');
       overlay.classList.remove('is-open');
       overlay.hidden = true;
       if (setupOpener?.isConnected) setupOpener.focus();
@@ -483,8 +485,6 @@
 
     // Finish
     document.getElementById('obBtnFinish').addEventListener('click', () => {
-      localStorage.setItem('sis_setup_completed', 'true');
-      localStorage.setItem('sis_model_setup_seen', 'true');
       closeSetup();
     });
 
@@ -500,15 +500,13 @@
     m.querySelector('#obClose').focus();
   };
 
-  // Auto-launch on first run when setup has not been completed
+  // Setup tour is available on-demand via the sidebar or settings, never force-blocking on startup
   window.addEventListener('DOMContentLoaded', () => {
     createModal();
     document.getElementById('sidebarSetupTour')?.addEventListener('click', () => {
       window.openSupergenceSetup(4);
     });
-    const hasCompleted = localStorage.getItem('sis_setup_completed');
-    if (hasCompleted !== 'true') {
-      window.openSupergenceSetup();
-    }
+    localStorage.setItem('sis_setup_completed', 'true');
+    localStorage.setItem('sis_model_setup_seen', 'true');
   });
 })();

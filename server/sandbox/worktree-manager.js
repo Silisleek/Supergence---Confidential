@@ -1,1 +1,150 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"3daa769f1e97ced2fe99e823","tag":"f24fb2cbaa7783fec28cd6ed21a476b2","data":"1cfaabcda28ea8a0a2d8b23edda70ac8317e26d17ac09094fec4101f8547d915e71c7c44f568354c9474180306b2cfbed05d814ebf172f02fd1326f1e04eea0cbc46aa7570e4276290bfc858e27ba3ed105fec64081cc1d699caee79947f4cc3cf9d3bbeace8034f0cbbe206144dc505269b40ff0ab4cb8bf4669cc4a42877f7a16ca6b5bb100bc8d07e615149921359b05642f2a4ec9206add9b3a134a80e6afd1000f1c17f0aa2c543300d5746a009b775ccdca9aae46d5cfff25d59780ae966693aa61f0e577eef421f29f3fe78c8a971ead0d3da869028178bab81db78ec80f65db6001bffadba1d839a6ff33b61d40464be60c58cf1d7ca958867dfbc9c169e4d447d4c04d1811276db533cb7857a1ff5e02ab04d89cea9472e62a689bc546dd5198d2210356ea7a08c16cf92fac94ef71caa196dedb5e2a3ba5b2fa98a04eef563fd2bf58c7e5dfcca1a2e55362f657fc62d79293d46ffeab868287f7330305203e5134c6e150e33577f1d55be21ea9096140cbc1573a32823c63e1066c304593c9b04edb49d5141d74d09f63545ba2e95374f55a234276ad9682b5fe244ec85eb074e713c6f259572f3c551e3f547ae836477689d20f52479cf1c58774558e897899acbbe6b1374449abb2c812bb878f49c3accd9ec4ab0c1b90714485001811b636ae2293f087ec004c2165508de3c5204a156b54c05e22fb75f9003f161e2db17c02a74490e263c440b0130c807aeac80a9cdafca73f246c6b0d02d769e148481d9e72c5b9fc22f36433b40c9a84015e59d69dcdd56d3d36eb603af6354b3c905b46d57a243596d69f927698ab3a9d6def839c126eca5dc4c3720445c174b968ac91181eb638cd18fef7ce146eaa7d4cdfa581e2ffbdda732ff8713e1524828968f32d65c8a231e73a2d2026b492460019ffc06d47f5d91af15872f2387a1ae1ddd11d64967cccd9ff4ef7da093ed1896a71ff82666b39cb56d89bd05376c3514bbc66e5b85f249251e8e549c6e97b1da3b36487025f5544447a4f740a8eb464ba0fc5de03a8d5c7e2c81a1697f487f897a43fe0055b626c2eaf80644e5ec4d1afa7cc8267d054758fea7de7aa6e955f5c39e4e78c7fedbf04891a709eca4a3d7013a8a1bfcb95344f2740c1f469c975ae448789d916033cc1018a17b791ddd333c955dbef775033f7558bcd6acf50984da4fe6be9edbd645c08c9c01f0c59bf720cccece5ae14c8288455ff56ab555379d839747a2be5d07730089b013492b8cb6d3b90a150523bce0bca82c73b92671a9a14290aecdce6d766e78d1ee1213b23e1483e30e7087f1d021f640ca2a3598fc0ca926a63ceae34e36c9e62a2fa0cdad78358e448651ee6e9f3c7dcf52bb780a993278c2b924ba5f4ffd0dfab32eb995c4688cda1711c058ea625338b0f3ce1ec34de125dd49eba1433cf607bc72725fdd95e29b371c7b6c69c0d143dab34370829c3828fd01240d0c2175f68993ae05d7161cc99f05b3a145f0be77c06cbd99bb41a294657cb93c6cc0b02126b86f950c329e0001cd9f82ccf53d11080974bc58596827e2c5143af19b035c4e75689771630dc3db55cc972abccfc1907da65015463187a544ecc0cbb25f604af9e17b7b35b30411d24b8b3206c010c4be6f3e8fc2a860389ad9f28aa517409678c6be126d2e3ac0764398300ddd436692713689ef415770b6f9c33e98cbbb38c27010b4fff2ede04f2b0ca70458a509e95c9a945edf7e451ab36347e60c6e7767cfe108d9f0cb40947ba3bd32dc6e9836f803c4e69431b08a173ca723ee76fae9dc1cad402381d36e07185059189be6e8b34d4d9093b57db087a8ac0c0b4ec8d1dd44d3c35fb79dd612e1090a525711e90e6192f95225bb1870c74513908e860f8f3296ddfcf9176adbd2831d4ec6fa0119eecb7956f4d2a7e98d1f03db29c870d2633fef873a6691d629e47105438e219fc0e03b0bcce286c2dc66a6ad6413fa35003eec1f0c9da5b18f680c48f53cc292a05c08e042c91d0c0d997d4095043e01df5f4b29a6e7bf1c4fefa1e7752967e104955d0f1898241b99600f89fc262166ee70a6b290ed05b36724806b13189cde125e05a5df156ec986f8618e0e686b2e690e847e66ff5ca4c349e90e0cc9f5dcaf15777542264764d795d7dc4a0b64ff763c0dbd887f87828cdd310652e6622f8b1dd547c162231b9bb962dbad1fd7bcb40668d5354a8693b70d513e6704df6b4675df8f2c5a5790c9b8d2d16ecd8cdce592416e1adb9db3c12833f85fb81010ba62232f19d8da37412a996f072ae5f4d8fef9c5476985387534c235e05ed563fd82ee2175b3ffe6357045d9c9358f37b9e33d3af120d70058c7bc67d468202b1755af329fb8e4b49f7b24b74eb52ee404bcf94d088d476f729575ee752e2b202b96476c48aa4e0807f6718f8231069ff3b621b4d5a2ecf8ce9e1dcaec4082629b7b8bdc79cb8e081b70b153df14bd413c3ce4144670c3c0ab403cc438c41ca2f5332887497dab17a9a93b47ebef33e359d9938aa62fc972efa29e0ba8307771324f5fb22d3cb8361ec277100b93382b4a1bfb9641eeafeb77cf1b83d1667ce0bd1a34d966b18ded03d2049bb59a33ac6a89ed486d656256589f3eb6a56445999ad45688babe36d3f288d74c90f27bcbe88b74bc78965ecb1be7334f4bada3ca07351fd110060a2834db49d00af49c062a151526daae19cefbec2e5389095c0d22b6b53c9468b7cfe08a76991d41ddad1a1a2dc400d1615d955252bc2b67573a38e35339fb9ee1dc17e3084d8719d84fc5f740d7d982de494c51d61f3506eaa43a073d482965dfd77c4ceef96242c2198b82d7ce74db73cc68749f2eaf3172d5e99a23e37d67fb795e4cb72d40b73960b0de950ef6b0680f9c66b201c88a07f82b3249e56885d7f5b4dffad5787f3f5091f33da7ed1adc529b449a6624f806829371b460b6e391cab4174480b6c02eca47f5d48d1747342c305aee1b0d8e2874860526c0918d0b94e0fdc0b8420783b2bc3c3b4c958315d879febf91da0a82e57a7be93b904f124c865414a154265572ba7e85a37fb7c3453e81b828092ec6667a7170af23b50b30d8ca18e34f7a630b1fc7a3eaf23b2e1df22a2331f37353eaa81c6702af7a487f782a616bc2d16b40040a6857deb73aeda5c806f693f00771de4b0318e0abce3a0204bf286d36e6755571a5f48cdb5d9e1a71bab385abab651ee2b4cb2eefcf532e6f85329e5d75edf43a21c717dbad645bc5e6a4da771901ea50947512c7a03d653154ead363e06da0daaf37ccfab04d57c34a65ae2741933a09aee43bde7dd361ea010ecfa4d662103316f4e0f3d546da556f2eb0f1667ff8bb7d36a4ce98769f9f80fcfd980e9f8b4438a9d9fad88b3c386ce2d007654e9065ffb836214e7d4b76988c75f617ef8ac71d302bba61d2cd7754921c08bb8281616d61028635b3d82e957b327acc7801992b39c3c61687d80bd285c5aabf5924a792e79e1d8e1b018a4695256958795306bf4af885d0e73c754e24607b7a90b42df65009883cad9880ea84565523e749907f28a7d0fb9a94155adc5c5582960bffae82e1c3e072de40ffd3a026979a4c1702b55d46a0b1effd8cbbcf828552646512297d406d4f398c82cfc7313a30b76aa16334e9e2a13c55380cce484e648bfd4c2f09cb979932330371f24590986f0e34099a779e4363a108e5a91989c841746da8a58b8eb9a392726ba797f35154c09e5fc4c3d70076d0b953c733c0f2d6f98328cb14c9a823478a36a52e989cf800b4de53ccb244c1f75b493dfcc6106c50dc1306d5622b680ac2a19c622ee30bfa9ad9fb473db8c38cfc41de6f28030b91666fddacfb69ef01b108c420e86955df86ced29adc98bbf0edbdd0a6cb9c33148a5cc28a7575ec9db8c315e50f167c093cc95534cbbdd94c7d0421ee233e09dc9ff9ecf847ccc187016b4559d51ac25f5bc8040609e3e4a08c28efc918dc9e82206036627fd493372eb4c98c8a72702c577f914d2eadb3893b131509c984d6db946d9ac5edac9d52394433f1067536c53001cdf1069e7b848ea05161cb59e149b1076b98893f0f1f44b92be78d3fde1f6053fccaf9db306a09d31e20abc3b6e752fc2c9a51edfff4c59bc87eb4bd7dc39447cdb8100924cb294cb714463dea8f92143bc75d8d07c2644890fd87671212162d500e3d3fadfeaeb16efe84f9f595fe721f363ce909b4c2af700487a9e30c19d03e2e7722a539383f18d0cebec59a8f7b2eaa48d17e25189471843935dd7966683df71c2a3ce9443357dbae13059eca7303c6ec982da5f7f09963bdd6a37412a529241203e221410aec0ef47a1749610a052f37022d59185dffdf5df949b3243c7ba1b0cce3d73b25e618558466462a6270bf59525066e7acc26062ad8873ee572ad76ea7100cd2e3f33ff672c29c085a39b06bad926929df717a931ff45dac59200ed5021a74add70275d129576e6f3b1ffdb851a71f9a9a3c781ad4e54b547e8591d02c09499864d4e7ae03ac759c78f0f48841f3429807f1757d7e126816d89495c6038ddd99de61a2406cc603be19594e3681e4041a0905b6a01ba3b5a65c8a9b0365b2d534ce95d29cf36b01ee04bd2f8166492c412658d07ae06360c9bab1eb041055db124dd832d8398bacf55b897f7da03f1208dec796e4385a42d9ea08b96a5fc97701d5fe488f9125412e771b239e766d81dd7bdac1ebbb891aa06afa3a90705866916c04820e910613ee3e74cff19ad6d46faa7e1b849f84f1e76bb122ae0e2fb1d804857cef650de2a8106dcc73c2860fcd7081720488e34149202dc3cc5a7dfec4da41064e2f9c16b5fb538d824d20bcaa7a14f23ee9f468dc1d4634297553681238c19ac9588e1bfa344d538b5faee4f475759149a6d46995ec02ff80314ed6e9d392836a94cb49ea4cc88028844a58ee6e757e37dc25cb8103466879a03f85dec55b23a1fbb4f58220a22f6b0414b3c7e7f6bb729c312c5b32812e16a7e2e10dc737a4e9495e19d70fde49fe81006d1790ac4ba5d70d4c480e1287e1f8684a6ddfd2df08633f3cbcee6fe92d63fa8b44f83454b673cd66405f8cfcbd342c743dd40bf02c676cff61e24babaf366f6df0ef71727dffbdf49c46977fbcbfd242833d29b6aabc44bea5de188174399b7c2bf0dc9dd013d5c2f0ebdbc252fb5c3b591780e63b05acf016d7b3c8a1bfc7ff97aad8afa5f2af1ce2000c57fe43edb327494ea0e6c253687986893966569e7f1feba9dc7703d6393aa99a666d30fd4ead3f334fab7220e0c7b7050ff3f4512fb1dd9f3ca859d3c2707a89351c8b6ce2d24f3ca17682a1ff9e4af83ce64cc1f8d6cefc78212cb38d658e458a9ccba0c982d4fec486510933a41a674b386ca32cf349f03c91f18d43caa342c8e13d3211c3f3d913a3da21b017605263a16eacad654c5bdf83354f0a9b3c5e636d769e5049434f20282426f6f0ab1e0ebe2afdc25b60e40109775179e8bcbee218df2d0863f36cbb07bfd7452e6fd759b3afdd0642f21d608ebb962e0edc6093c8b826498f6211c986ec54e6050d02c5c51e38fb168c52ff20807be39daa241310d09450d87e2c513cb03f65146647199775fe4d928553d2ddf74960d59ec4d96f9e061560c80f0521977f012795082e1513930e437c3d646ab8785a4814078566cf2940359f92dde0fd9e2dea24ee9ce0926dd93732d5628fb8644d62bc182e8cc8ad29e742fa93f40fd8eebe62af10b823a9ae87db439ee27c8ca16f3b4ff7bbc9d02e3466c3525ff0ef335c84884c366aa1e1d5c9605fbdadd3aae2127d4cdcd995cf6c7bd6f668533a4b559e52fdb09dcd62ea5480b2d2ade2a25d9e62a796a39866cdf89e7e1b5b459160507daf902845e3164aed4cc7cece3dc9b932f08d84403e7c8de57592043d3cb12ff45273a99bbc0ac56b903783e261def8e6ecba041219d0e4158b35d73708d16661397c993f0aff8e75b801ab4962d195f334816a5f7ab8067bf7230b8400ed5643b397fd18cc24e6b4c0c29f070e69d9947def58d9a2e7fc89291ecb5ed790132d3eb815f577c25fbef7e4e8fcc341eb2a1db8fb3cf41f7af9c9f262b5aab13fd43bfea3d7a04a5674a777d69ef9aa19bbca8fba3d4632d1e77ebddb3cbe5757c32ad4f6661997474712a29fb283c7325c95004886392f35972dc9f80df81eebfe61692e9fbc2bf827bc5e69d9137d25c6ffeffd5aef99a76bc020bdd3c5d8c0b20ee68b804bc4adda3013735f952ddf50a258a8ec42002d6e20e8f53892c4a518d33bd86b3f31f76d2e2a4bc1d4164ffb8394cfdef8cefa0fb868c74edfa89e35d13afdcfa542e203712440905e3137e3e8e14a85875365178a5ed8f3fca5a7cae999c961e39926246ab9f1568e1e19c21661c840d43615c846523d2bbd6d57c65b151839560c98d116cda3f93ce320e52ffac5ca17cc3c58eefec5fd7d00a35d30b1e11bd77691fb65e834f02eb242702b778ceb6fcd66a39d83efa2429e2409ed8982c0a94c863d43edef87635c14031fed7392fcee7564e95e77395a910feae453343f3288f665317233b7c17cfeefa59744062e3653c1a610906028f2bca2eb2d60680401cf6a058698044279d315106e6e6ae45bae344cde60e35b76bbf786080ee38795656a86ac787bc7fc1d6897042bc0efbeac2fa6462c197bc004695914fae7744ef991968790e8241d239b9c2b8083552986017ce6e13bf18e60b25622e40247e032","t":1795247048748}
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { exec } from 'node:child_process';
+import { promisify } from 'node:util';
+
+const execAsync = promisify(exec);
+
+export class WorktreeManager {
+  constructor(repoDir = process.cwd(), snapshotBase = null) {
+    this.repoDir = repoDir;
+    this.snapshotDir = snapshotBase || path.join(os.tmpdir(), 'sis_snapshots');
+    if (!fs.existsSync(this.snapshotDir)) {
+      try {
+        fs.mkdirSync(this.snapshotDir, { recursive: true });
+      } catch {}
+    }
+  }
+
+  /**
+   * Check if current directory is inside a valid git repository
+   */
+  async isGitRepo() {
+    try {
+      const { stdout } = await execAsync('git rev-parse --is-inside-work-tree', {
+        cwd: this.repoDir,
+      });
+      return stdout.trim() === 'true';
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * Create an isolated worktree on a new branch for testing speculative edits
+   */
+  async createWorktree(branchName, targetDir) {
+    const isGit = await this.isGitRepo();
+    if (isGit) {
+      try {
+        await execAsync(`git worktree add -b "${branchName}" "${targetDir}"`, {
+          cwd: this.repoDir,
+        });
+        return { success: true, mode: 'git-worktree', branch: branchName, path: targetDir };
+      } catch (err) {
+        // Fall back to snapshot if worktree failed
+        console.warn(`[WorktreeManager] Git worktree creation fallback: ${err.message}`);
+      }
+    }
+
+    // Fallback: File-system directory snapshot sandbox
+    return this.createSnapshot(this.repoDir, branchName, targetDir);
+  }
+
+  /**
+   * Remove a worktree and clean up the branch
+   */
+  async removeWorktree(targetDir, branchName) {
+    const isGit = await this.isGitRepo();
+    if (isGit) {
+      try {
+        await execAsync(`git worktree remove --force "${targetDir}"`, { cwd: this.repoDir });
+        if (branchName) {
+          try {
+            await execAsync(`git branch -D "${branchName}"`, { cwd: this.repoDir });
+          } catch {}
+        }
+        return { success: true, removed: targetDir };
+      } catch (err) {
+        console.warn(`[WorktreeManager] Git worktree remove error: ${err.message}`);
+      }
+    }
+
+    // Fallback cleanup
+    if (fs.existsSync(targetDir)) {
+      try {
+        fs.rmSync(targetDir, { recursive: true, force: true });
+        return { success: true, removed: targetDir, mode: 'snapshot' };
+      } catch (e) {
+        return { success: false, error: e.message };
+      }
+    }
+    return { success: true, removed: targetDir };
+  }
+
+  /**
+   * List existing git worktrees
+   */
+  async listWorktrees() {
+    const isGit = await this.isGitRepo();
+    if (!isGit) return [];
+    try {
+      const { stdout } = await execAsync('git worktree list --porcelain', { cwd: this.repoDir });
+      const worktrees = [];
+      let current = {};
+      for (const line of stdout.split('\n')) {
+        if (line.startsWith('worktree ')) {
+          if (current.worktree) worktrees.push(current);
+          current = { worktree: line.replace('worktree ', '').trim() };
+        } else if (line.startsWith('branch ')) {
+          current.branch = line.replace('branch ', '').trim();
+        } else if (line.startsWith('HEAD ')) {
+          current.head = line.replace('HEAD ', '').trim();
+        }
+      }
+      if (current.worktree) worktrees.push(current);
+      return worktrees;
+    } catch {
+      return [];
+    }
+  }
+
+  /**
+   * File-system snapshot fallback for non-git environments
+   */
+  createSnapshot(sourceDir, snapshotId, targetDir) {
+    const dest = targetDir || path.join(this.snapshotDir, snapshotId);
+    try {
+      if (!fs.existsSync(dest)) {
+        fs.mkdirSync(dest, { recursive: true });
+      }
+      const resolvedDest = path.resolve(dest);
+      const copyRecursive = (src, dst) => {
+        const stat = fs.statSync(src);
+        if (stat.isDirectory()) {
+          if (!fs.existsSync(dst)) fs.mkdirSync(dst, { recursive: true });
+          const entries = fs.readdirSync(src);
+          for (const entry of entries) {
+            if (['node_modules', '.git', '.snapshots', 'dist', '.sandbox'].includes(entry))
+              continue;
+            const srcPath = path.join(src, entry);
+            const dstPath = path.join(dst, entry);
+            const resolvedSrc = path.resolve(srcPath);
+            if (resolvedSrc === resolvedDest || resolvedSrc.startsWith(resolvedDest + path.sep))
+              continue;
+            copyRecursive(srcPath, dstPath);
+          }
+        } else {
+          fs.copyFileSync(src, dst);
+        }
+      };
+      copyRecursive(sourceDir, dest);
+      return { success: true, mode: 'snapshot', path: dest, snapshotId };
+    } catch (err) {
+      return { success: false, error: err.message };
+    }
+  }
+}
+
+export default WorktreeManager;

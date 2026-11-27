@@ -73,11 +73,16 @@ export default defineConfig(({ mode, command }) => {
     build: {
       outDir: '../dist',
       emptyOutDir: true,
+      sourcemap: false,
+      minify: 'esbuild',
       rollupOptions: {
         input: {
           app: fileURLToPath(new URL('./client/index.html', import.meta.url)),
           guide: fileURLToPath(new URL('./client/guide.html', import.meta.url)),
           silisleek: fileURLToPath(new URL('./client/silisleek.html', import.meta.url)),
+          'silisleek-supergence': fileURLToPath(
+            new URL('./client/silisleek-supergence.html', import.meta.url),
+          ),
           installer: fileURLToPath(new URL('./client/installer.html', import.meta.url)),
           launch: fileURLToPath(new URL('./client/launch.html', import.meta.url)),
         },

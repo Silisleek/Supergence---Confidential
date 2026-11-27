@@ -1,1 +1,42 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"04ce094d95e116d6ed614894","tag":"ccfb122cff88901364bdea304373ced2","data":"74a90f6d9a123699eed32926cfecca7e80f7fc5004e61649601580876778139fd3753158bc8af085dcf49df836240b2740dd2d3ca0f55268f8efdf89f98faff9dfe8a5e45897cbf9d1f68d818bb971cead112ff3211241ec5f5a143db0c48d2689e66f7621bcb560d6db5816c1a5ed45f6346a089e2c9834f95c3caab5c6174c7084c10cc59b71d959fc67b5be47d080835fcc9ea8262cfb1297c5a4521a2b67e952d7a31986b69cbd074ab939cbab3542f7afc5e6630abd0ae7d708669a9849abc5865df748d757ea4aca87f8cc1a804fdbd80989ef81f6c394382da9171d2a2445194dc00d57d5b4e700120f27256ef1a66b841f76ccd6a29b213e299673e5302ded34a9201b7afc63664465c46696ce18ccc8ef3468a52e1f57fd174185783f9b31224558cdf02f2aab1752ba352c98d41af30e8cce7cacffd13f8fa66d8328afc97439ea73a8ca798bf1e23ae78a3734745e7cfe6b7c89eec82bc51c082191d513cb489fc6df6cffbc345c3905ae475e947cf309ae1ddd7da69d36ca3dac79a35f75650bbcea2dce1bcfc2db6a26d1d866b80bed45f1189faa8a3861e9d800385d5679251d0a892c7d976dffb11da2ca2bfd4292446abed55c7a67d886cd6df1f6ad2a63f6f63429a2fda307f0b717a660e71ffbc55c00a4add39563b922a37a95d02356ac4d099b1b085d75846a9e5f589265c56b2391ebb0a0576f9c4eb855b48c1b9254b8909fb5bae50670a295951d8227c3d3aabb40ac29c1bc1bf2e7226bf4ce1396ba19f9619ab403888069b8776dc86f48af8255c48c260932a86f497e138bdb61dba32d80c4bb97fe628eafd2757754b0db61b1138ed4ec60ec5485cb794aafe5864156f987242ebe9c0e55e048b845e0fe2a46b505dadc626532aa488c989cf1c7911036dcd91e7dbc3096cfb88f04414d355df846948512aa5c9ceede3478e14904b97edabccd0c69cc84779a8610f3de3060253e5270a52c539abd45c5cee66182ddcd67665d40faed9b1319ba8d4079b39dc9b4acb4c9437bed70a5927c684721eac28ba7252ac5ead067b089f529d596d39bc003db60303189b63d5244a97feed087a8d71a0e700827564b29d370fda71d41f4ecf55607d637a7e2838b59c3c56cf8bd7bec1bdfb43004433a1e1d8d180a04ef497aa564ea39080a3ec5a8e3b4bf846e7d533ba2960910b34faba1d84931590dda4b47d7c3f9f229edc895129d2dd3673bbdaa9142e7abdca99f08f763d0505ff437cd6bd358651963f004d9bf9c3ec03fb24cf5e7027189404135e8d5dd85335507cd1491daae6afd1695a3f143fa06e83fc0be8a42848af5aac4ac3e6a962023d74629c48d71d5bad52686293ebb4be27a286f204b39cd7a104f0c74aeed80da4aa94d1b1209399947b4b26cfbdbce424913c6714c1f5a72d1b576c1515ff542b45acc15bcd61df1a5c96f54febc87c134dcd005fcb13f93ca384929517abcc738b0c47161461ae528e54a2ec3a8118de35b42edc9ba4316d4be72cde8dfa4e975001928763feb16f05280c9b1c16a05cac464","t":1795247048678}
+import autostartManager from '../services/autostartManager.js';
+
+export function registerAutostartRoutes(app) {
+  app.get('/api/autostart/status', (_req, res) => {
+    try {
+      const status = autostartManager.getStatus();
+      res.json(status);
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
+  app.post('/api/autostart/enable', (_req, res) => {
+    try {
+      const result = autostartManager.enable();
+      res.json(result);
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
+  app.post('/api/autostart/disable', (_req, res) => {
+    try {
+      const result = autostartManager.disable();
+      res.json(result);
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
+  app.post('/api/autostart/toggle', (_req, res) => {
+    try {
+      const result = autostartManager.toggle();
+      const status = autostartManager.getStatus();
+      res.json({ ...result, status });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+}
+
+export default registerAutostartRoutes;

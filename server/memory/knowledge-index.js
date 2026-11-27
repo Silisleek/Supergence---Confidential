@@ -1,1 +1,59 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"bcfde88e1dc22dca38d284c5","tag":"cdb4e69c860b9c74ebc817ddf75f578a","data":"d6daceeae39fece88dce497942338ef8204d123214c8e85d12dd61a45583e84be8feff307cee11b9354d4775c3eda94eeaf17cbeb21cc254f0ac38a1735d4cc09b0e1d8def39a1ba5bee0480aef163e901ba148317e272a08fa601ea1de944cdb212530facae61ace230b85c2e74699a348fb004a98e91026d5828c93cdaca4366aa70e281d107067b0275fe1518ebb74a2c7aa87c877c26d9b70869e189f25f9257748b8031cde69db7dcca70ff75ca893ce4d320ccad6268051c92ebba42a4ea22bd7b9705842f8c06b7876d5072a101c7da3c6d781b84833e443a7f351a089531e1d881a63c7ed7506157cf9b6e7e81ccee8e2973143e57cbcfee1b4fe37aa692c03db100b1332444726c95cf3829dcd6ecc642f5e79cff0463cfb3b36699eb50b7bd355d4b7c805c1a1944d5d8c63f55e6210984156440a29c0bbdfb383d174b63d9ca4036a3ca8d5438b9699c44071ce132ac7601072dc59e5137bc377b8aff3125138c2d45001a8924261d5d7c90e92480848f61ff81b138e5a5798a5b8166f561863d7ed41f2b23171f5b1719d083742e0a1ed7ec9006b8b079fda32551bc025ea7f20ebcc3a3f76033fc32a9a91f292cfc7a4138766a995dbcf1c3b2ffd762c19a6901d224fdf0ae81267f99ed16f93fd9e5c96127d240348991865c7b4cc1bafcb9c7a99a01ac82eed587c3e0a2971390f4279739476cf3b45c61d5d2742d0f139a49728d9b797e521e8a75e846f67a6bbce25b605c8eb90d81c4ce7e9ef1e42c815da6dab38434858377dc74891fd8face6be76a432e42fed78c3cbfacff8e56fff65f2c2d755038bc2941c848048b42fc1481793d19d6c19134f880d1bfca8c5fed89fade42baa230b9e2121d4f3acac1f13f72bd47e53d70e62ee683fb96264b5e55a7b32e667efd6a71be1897888d6ac36dafdeb59dc73b8a3971582ef80415f7eb3abe9e1b9bf0d55f1a52e7ed38a3ec0eda88860afcca002cef0476818b7cf329ce2c73d6b9fe338061d0b603ccd11a1a27b9adc0806c2fd8aa45b37784ffa4f71bf4ed9585af626f470a15a81f60705958ea0f2d6bbec6c8d4f3493836beb1b39262e73ae58b447a62c98324d6c14e4ed4290241fbcabaa5686649e828b23307ee3ccde8dace810eb10c73d550fbb6a9ef014a099450f306619d15d44784b5a2990fbc6b0c74df34548259d0c026efc7548fe9e74a6f562d6d0656aef015716e0ad898a172831c0ca1d79b4aff1df5f7feaff838ea03eb589082ed6403ee98a0398a0e14e25ade187e507836711722764d2db3c196873a811334e4ab4c4a3f2ee5899118309e5a201db99a9da2235e8618761c1e5b8636493d7288c48aadb5ab62d761168507b59605df6ab8fa43409c2d63c0cf0b1caafdcb00943ac5e488e303e023e4dc447a6db7cc872f132cc7264fbed963e212d7fada4446aae3ec7d43aee195c506a9f77f8e5edf0b31c1c22160f2d4a9e2d30f4d0af5094b3dcc7ede6153b7a1662908140976949654e5862140cfc2719489e103f16cf5cddb09ac6da92f401736ab0bb4164f5d63387fa3df372a849868e2942b8f186ac9b46287c38241823b0c4edca63e7e2bb42823b869adb7494efa1c2f8e7734588979b1d5b657dcec0931fe9dd9e86d79d9975b5f29aa05b27044233507b047315032d516e5a9d2d9bf0102c22490bc43b17c2d3fc7b73f46328d09ce007ea4bd13f001ed61ef7561152e781a81f84d1aed9e9f181aee73366655c0585363e7069b0e4246b03d23838ceee11855372c0cce72beb9d5aaf923a8cbc81e0a01a62bd7d2d0fa1c85b5e5fafd04cc53b6f4d28523f9cdca7fcaa34c336e3a1fe443b525ec44022aca2a786f2f773e66637807c9b2a2f034c4fc4108a320d50fb793d7877338a5e4474fd58bb7ea2aa3786923b4b3313ca09f514097324a4dbad5deccca32434ba5f8d28de7d69f7a6503ad02e974cb4a709a5c77715221067d286a87adc2ff820d451388a8dfa12db6352e6c69e96fc871a4a33c304bc8c6e93f59f06acee59b8b387620a316ba8bace86d7f5392ef337ed2b83971122c582c80bd578ceadc36bcb5b85cf01f750b8bee7510c6fb9d95cd4da5a4e41f980e27475b3ea472da8e40e8f67031893496bf4b1d08a688a29700b808f112fade010077fb8bc45bf7d5e7d2f1cf83099d2dbbfcca5f7b6fe0abf5f8e11a59104331b589ca1813e58913dc68ce926f798e170b759d0d755f3444d3f6d7b5bc9145bcb186ee72814f929f3ee39674cc502f70f5e5c4dd9d33b463f9f7184945980f3fa73304159dabb58ec86a192db04d1c11a80e9ef839592a7b87a16b047d64638a7042b0477314ccd1b61c399ff2606e309d535aa9503a66fdaa370e7bc965b8c5855dd61cff0b5fc924915568e152aeeea7a52672874aff6602fb60bc2b3ee519c059c26aa79b0e69e3aa3581aa96d5755feca7c12a4710fac3534240480b14f738299a2c7e8f21bf58cc818cad8c7ab4e41bbba6e8e7b0a975e896698d9447ebe0c82c01b845880f184822c1e80646b2d7804135dbdd39ec89f3f3fb58708f2bb6ea3fa94ce007657899d0fcea400f6419475a7a9ea418038e6d9a750d408c3a3e59bedf6dc5ee76c03f6c33fdae6783851d42fb1b6b3eda5672ec764206b6e8c6c6c2fcd66a2ef364eea34a1de7d9bd2037f8df27f3c557bf66980be80027d8b708b381b8e1b32972a8e31757adfd181f73ddcbaf5a936cb72d4cbe7a0153ad1f40751b86c4ef5c198f7296782e6a64d8b1372f00903b1c952cdcb36885a2549871c0487a1ebd52d723797a7ba4ca39349663de95c9b6fe25a2163ba67f15f8031e0b88c4f62d3b627e6bf3615a617b60945b7d25d61cf6769a9e48f3312824afde6762c9b74e47c95bf7bac47e5338aa93505afc10edfecabcaa9d86b85dd6409dcd77e2d4e52c7e5c6718d48605b6628d77d9f3c1f56008896ef6312ebe92fde2765cb66c37891f10ba93725e624c5f358de578f9d771bd3b0d33c1170e9383099190dde4607e7f135e6f618b6b381b20afe82e22490c29ba4adbe1c3d6f2afdd7ae3fb6038623c4915541b04c4305f17286b92aa0c9af2fae1fc356d695b6dc54c8270bf2406415aa6b50ffd50e706faa0ae2776cd580e08c9d3ab41adbcae07e852ed8d6a111938cd686faac98fc9872ffb","t":1795247048441}
+import { DatabaseSync } from 'node:sqlite';
+
+export function sparseVector(text) {
+  const counts = new Map();
+  const terms =
+    String(text)
+      .toLowerCase()
+      .match(/[\p{L}\p{N}_+#.-]{2,}/gu) || [];
+  for (const term of terms) {
+    counts.set(`w:${term}`, (counts.get(`w:${term}`) || 0) + 1);
+    if (term.length >= 4)
+      for (let i = 0; i < term.length - 2; i++) {
+        const key = `g:${term.slice(i, i + 3)}`;
+        counts.set(key, (counts.get(key) || 0) + 0.2);
+      }
+  }
+  let squared = 0;
+  for (const value of counts.values()) squared += value * value;
+  const norm = Math.sqrt(squared) || 1;
+  return Object.fromEntries([...counts].map(([term, weight]) => [term, weight / norm]));
+}
+
+export function cosine(a, b) {
+  let score = 0;
+  for (const [term, weight] of Object.entries(a)) score += weight * (b[term] || 0);
+  return score;
+}
+
+// A derived SQLite vector database. Canonical source JSON can rebuild it after any interruption.
+export function persistKnowledgeIndex(filename, records, sourceId = null) {
+  const db = new DatabaseSync(filename);
+  try {
+    db.exec(
+      'PRAGMA secure_delete = ON; CREATE TABLE IF NOT EXISTS chunks (id TEXT PRIMARY KEY, source_id TEXT NOT NULL, digest TEXT NOT NULL, vector TEXT NOT NULL); CREATE INDEX IF NOT EXISTS chunks_source ON chunks(source_id); BEGIN IMMEDIATE;',
+    );
+    if (sourceId) db.prepare('DELETE FROM chunks WHERE source_id = ?').run(sourceId);
+    else db.exec('DELETE FROM chunks');
+    const insert = db.prepare('INSERT INTO chunks VALUES (?, ?, ?, ?)');
+    for (const record of records)
+      if (!sourceId || record.id === sourceId)
+        for (const chunk of record.chunks)
+          insert.run(
+            chunk.id,
+            record.id,
+            record.digest,
+            JSON.stringify(sparseVector(`${record.title} ${chunk.text}`)),
+          );
+    db.exec('COMMIT');
+    const rows = sourceId
+      ? db.prepare('SELECT id, vector FROM chunks WHERE source_id = ?').all(sourceId)
+      : db.prepare('SELECT id, vector FROM chunks').all();
+    return {
+      vectors: new Map(rows.map((row) => [row.id, JSON.parse(row.vector)])),
+      count: db.prepare('SELECT count(*) AS count FROM chunks').get().count,
+    };
+  } finally {
+    db.close();
+  }
+}

@@ -32,7 +32,19 @@ test('AREM sleep follows the selected provider and updates after provider change
       }),
     );
   });
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  await new Promise((resolve, reject) => {
+    const tryListen = (attempts = 3) => {
+      server.once('error', (err) => {
+        if (err.code === 'EACCES' && attempts > 1) {
+          setTimeout(() => tryListen(attempts - 1), 50);
+        } else {
+          reject(err);
+        }
+      });
+      server.listen(0, '127.0.0.1', resolve);
+    };
+    tryListen();
+  });
   try {
     const { AremClient } = await import('../../server/arem/arem-client.js');
     const { evolutionSettings } = await import('../../server/services/evolutionSettings.js');

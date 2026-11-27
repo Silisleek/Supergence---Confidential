@@ -1,1 +1,120 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"d83e14d25217088d8f30a540","tag":"0350f98d79384f8fe2eea6d68c590324","data":"c9b9a64f938f170b44d16a90f6c1ddf03ec52af20787d0d8d72055aa6bdfc25b38064f171f5a5a4e0279e9a8756a678f39bcd423099654185e2a3db9058a9123400ef12707857f3d777a136fff62e500faeebdf8eff3cac55560e8d5256b2e954181349f06aabfd86a4bd0cf999cb59c839dd94f6489087646488eb38e45fbcce26e376a48310a0aa0fd390dff9c1a4f68e921fdddd687468bddd5f2a3841495d74c933cab19924bd1ef4a3e51cb58d8781c5f75447025cace90cee1f62955c56f0bffefd0b9fa7a6f7600877ea0af35effbfb6d3f59dee05910da427e63045d7bbd8631a7439996ca2980c1c7790c7ddfa57ae95fca612261ecd9df9467b334e6c45b19ac11c6a0861212db7f901a83667fbe27a60cfe640299dc5d2845ea4105ac31870ef47a17d5f0b1570514e7dd0bdaabe0f94513428b3d0ebc1d4a5fcd4c0e27db04a1d2e9699a2735a894f82714fe732d549dd01a1d310a438fd70ec29512a20622aeb263f4c688afe71e0fe2ffe32e73a964dce13db12b456d452eaaf407db9e986b9017ca7ed11b3f3c01a30f59145bc668c994c4bd55098cee46ffa32f2b96f461e74e3c760179ceb12e7c24de25d5f9b5bbed0e1adb9cbc51ba37e5b4b47ebc67e8f28ac1b60dc3e7e82cb5cd0440fb8edd3130cb4cc87b7616d71bf5f2574fdda53967365ac069c81096abf0a8186bf744ca2674f562b10b6ea602398af71e45d7c0db0dff8c0677827d30c7300b75c904e4501b082b96ca8320ab96a3e11ca7b6ec2095e105757010cc1f2deada573c1147e1d280e37b707b41f8103d124585811fbe4436e3d6533b9d474bb064ae09b1dea3ea79f12fcff3c73fb44c121313d04f09d9d8f840b47475dcd4bfce741ea10c493435d35f949bfbfbddcffc13949656f863dc13643ec8a5c2fe975d33725d419bf5ea2517b0ff1ce19428a3c88853190ffc76c900990f61bc4e31a0a68ac58f7b3d15ec2df3565ee0a51262aef73574782606111aff1f9b66507ef51345ad0fc466dd9c898ef5460484c1b960665d4e8bc141784c8b9bbd58335c228821c867e707abf5b0781146fd57ade84a3b405a4e28c5f3973b33681a77d0f30dccb360e6f786ac51bb263e6b96413e70c5c21413f8319f8efd91d763570b054de84531c57d520e8b37e3bb4203be9ddb7c3ebd7cc238c0a4a96f74e094f8ddf1e2079561aa825ae092fdc1c75b1e41fb1f58cc39257d529ba71462251547c4683f2ac49202259189b6236c534fdf32f001f15200c5a07c47e8d3a810fcd03f74b0e223f116fdf15e38fb84dd03a2b62411a90617f5905bfb5e2d6f3fbd1d538e7a4352da0414b6bde927f5084de9062b0db06e0fd8b993ac0bba57a5520c66a980b047ba95768de6c9255b384b6be2ab8bab53d67c3731d06c29460fb64fb1172f6bd54d2e8955b030950216934cf228075b469f59ebb1b2aa191c2e5ae5dd5c67dd36e400918be4e9a1be83ac65d9dc340069c1d5cdf0856ba7e8d38c5716544fabaa27fe60a178fa721cc581c3b5817ca95adc6757b2f05117c4a3b2e43db43679f5c6c6b50714b3483f0112ef8d851baec399ce1734b9b6be1be6c1ee1d7ba12e78ff1dcefbccdd55cda6110b0969d4f2e8967889ee5a3c97c5afcf9b2210985b8777890fdbb7a11d599b7066d4604e7fd7491f4a325730e71d3476fa2a6ea616006ba0bc91a3367bb428eda114c6fc0df67facd454b66814915970c46a359f1fd803721423f46184ad667fb2b7c8e250b6e41fc65f12e738e537bfa5181c67b17d65d95a435b70fceccd5e05f9a473036b1189efbd49e9be004cb689f49436b550dda9c3de278ac804b85b222b32a6a0b27bd51b2884fa76bb853848d947bb2288bbcd16482093d8be62a7f7dd27d9426b7851f91442e324d86f36f44fa7b2c6b1957abce06d25b740e2c3c27a739f02ef6b9103844497e0f747d84c2d45a3860664a1a8127867b98ef5aeaccc529fc24e1a09f5c1afb1bf691fb22c7b11106af53bb3167ee03ac97ff89f41a677435a12607306d69e03091bb0ee9def71ad69ba296f20df572da723637415216bb534ca30f5dc7b51062ffbc5ce8d760fc7e51f50ed2d45004aaeb8b9ceefe9fb32664ad4b9f33260b32b78edcc45c8c5281beb438b85c83ecb7999ed01ae390883e3c175690a424d156253dffafe067e4ed98a2c7136397f0902f872ea987e496088fa5165aa169aeb921c67a545ce32c66202338dbb27090cf7faf3bf21cbe53c52798d7745b4f610526ea36ea7f7665adadb47219d270f93c1c27b6146955c006fb4e99eb7965e926a8677aa0ef92a5ec6525c3fbd69173fb4a3df876a5323de1d4c395aed62aaf0719cc68a23162d4d87465704e7556fb0ba24195d840cd145e37d12e952eb36cea206fcd9d8334fd3c60c24e337ac2d181321593ec55b4bfa5c4ed0640d869da34b27bfb262888a99c5e3ccbde28fa51f718c0e89c263eadd1b5c3595b963e0689ee11be8a4e17a678d7a90db55f7d7f1ae22e7cb6baf9676f28b9cca3bde09bba7bd1c7b3a93e3f0c235a3cce61af87551152c12264c9d4a779a6c04a8ad7d2553f5558a862198c3c7d2e01984a82016c48ad8b05259c0f7afb6585b1697e659533fb6ff8b48a0e6a72e33a4c965b14a7925baec3af833de9377854de2562f119c5612fb8874fcfd529868e4468d4bb7d96396c141b5b13210ad6ec861a46ebf99f6c84e34fe3176e958a0eb315be997efc26505923f44a7ec3c1ce284c358df2d2361181994c601e2d4d6668d9b74fb04ede06bb887146adb23d0b2ed45d42e69b930b474f0a01195af1d7f62a65e27c9517996b1edd61f1f84998ac5a3632e4c5914f5a37310ebc3f68598dd49153c286bf990cf4953b2fd2afa68ecbf4776fd33015933b6fe534a03d6bafc67783511cd80ad0dbb810b81f487468bb5ab3c0d71f9dbce520e1598cf765c161344759f73f8ba0ed3aa5800714e9bb961bdfdcc3789df118151a64d0d84d4eb3876f8f0f5e14cdc2f684638579d9401379959a8e9e29f2f080e4b5250c4d2e8780eb169e5349a7469b6f7002b4229607f56c1d9a5798fbc1a109322061f0f109a6c955cd50cc8168b9b2e0d3d6314cc0b568c0324b063e3edd24f41aeee4a8271676e6a4ffc9f7449b11d29213145a135a05eaa930fe619fbe9172aa49678b9dd22596728209b7b05278604958d746fe079034620a41d676de82883a1453cfbc7ab516f1ceded93118905822c20183a97094442a69354688cf089ed43c2da4e46a83cffb1329689d42a2d5f7fa3ffcbe99e103ea5c428cb456c34194484cd2df770cf878cbdd48ff894d04932fa76c3831de29dbb7693d2c0597a0f415496e00b1504174e88847274b1365cd686cfd4adb66a5bd3b47ce0bb7d0efa28f06639bdd35f239eeed404db720df39bef375ab57fe05ae9fa42465b8a12e19f351960f097848017dc577a6bf1d8fcd359ea38fef4bdd0c504e47047d040e18d217b945bd4f823e10cafd785272bafcdba10d1fd475959a24207b40ca8d500c2a6d7524364559b5d18c1339562734159f8816547fa32ec8e9de19bcbbaa0640a836f7e05c473259aae94488f96b719399fcea24ce0143e5af6d3f19f19804125c1b09d9cb45a65aec865cb0594c94fd62167df273c2968dc70b301b4123fb62c555a61a6504e1f2a5357c215585826aea86c02757018a11215dc238392a8ae63cdbe1ec15bbc88c0cd984d65b4dfff8fbafb66eacf62d7b8b4097269abafd38e2d0572c7f77b46d43a41ea9ebb71895578f3bb4ea78bae6d5e69f1ceb914cc2068c0c4b7f58e46a64f29667bc97946aaa4d38b834a84d2a4889f960b1f343268dcefcd21028dc479f8fcabf7fd72dfd6bbfd376f454b89842a0c0f08e8a5cc78b4fb35907d401fbfbafc3e9c59c361d557933a95e7223bff7ebb801cb7c6ba8c055bea3c0441155d0a89f19cb082439834b17690ce4e16c792d2e8994cfde96fcada5ff5d69b10e446122331f7d5978049cb134c37620f9f5015c65dd7281420ef18cbc769509e0f183a374781c0e3cec4249934c61d038c1453f3813f14f0f3b36a4ead532090b4967c9e282f70f704fa440634e2c232bf4f1f8434354dd0bae2985867537fdc6a9ea1d5b92518b8e18c6d87273193a82dae21fa789e1fed75ea6b0d36bb639cf4d372d2f372da778425f5ebeb8c44c309da1b0f695e92e407a8893a33c7ec0c7c205a7334da0a52336863208c68e7a2d89c3db088356228ae3dfd2c26865e42aedb32461ede1a1e794d3be9066e1b50fc84ddf4b08be8177c3cebfff1ebfe160e3b7af7a6495a0821a0bf6302217f70e629f50ebfef9da60b003634da55193b7379169766a8194cadcf6758d947d62ccd4a85889028675bc2ace3f001656b1d6bcbdd6741a4fb366eea25b4145cc65a6cf0248d02d99cec23580335f800b5cb2812384c95728ed3ab62064d6bcc581b93b8bbaffbc7c98a01af938a80f80947022d5569eaa5d2f06e61a4bf50be8675ce8639cd7d5f2b907eec57cba4e30793a12648aee8da9b0a2916f8f514f853244bc1aaf71950d8bae44a7ea3ee8ede0e8e4fb6d847c024c8791cdd2263bec924e17fc438fe70283d9d5c0ed8723404dec959825080eba5809c748dfa2f1e0a2a0ad4a150d3d0b5e4fe81760f27402afc1e95a3730e932b5faa37c9af42b4dbfed718d103a9e1f0d54afec9c1e0fbf05842c28282aed62866cb7f03b473adc0f8defa596fb9f7a136c44e24f07279f953317ce55559e31c38975899899ba2a13ab803f818897ddfb5697974c2a45e52fce09739efbf14b113d7eb66ceae6a31406a8603df31296122a95378eebc4fa648555b3ba4047b798b28ab10a69f797adae7bfe1c3fced48578e350fee1ed2aa0cf16aaafbc3dc19397dfcf41a633423c04e6e96b03a754f64f675c323312bb97d868f06d9c0827e16f09f857f83af7a8ecb1a941891c7d078c7d1fd9d77a0712b65ddeb7e96f1181a42a02fa2b43703d3468bcdf33636232799522ad935638df74697fa4b28b00f4d0d64a1ccea0fe6d10937eaeb31253013c71991d27174309f8604b226c22ed0a517bc6b6eaa60e1d7a3a11c6ecd6d020be76bcc6738d7c2c74055f5bfb1382d75c6ce5e03253d538114e432c7e3a600402ead5df2ff5fc8f73a035af7eb9e306eeb75127fc7e837a5f28fc5a4c52c5d47552d92edfaa34ddd707950c9030418c409238fa2fbf2120f7c443bb2ce87c34a880526371f2e14c6c702e47dc3990420f52ff5289e80ecd9625c75b22043e70b1666becd0c9c7ae17c4aded065b9ad9b2e677770975a24b476d1e0a060e35e21e03c3679c212775e80ee144f4c75d401e3471d9a9c996f96d6b9f13595d53dfe5616943ea366878b2cd00272c6149afa395689992093f78909d78715c660c039aae90ddc70a51c840f4f7189f8764606bb6e06cd9adbd602375f09b7a92a762bc8d1484d777107d87c519ce48c844e1c2a1cf7fd28403049843890eb2c7db43034d93f0cb92668d6a01e63d5398f9b0583fcb5bd4111ef5f940cfb5eb30a3b1c8c3a8adcdd28a5a2aa02da96f85d1d713e4db5f7db382575cc8ea575ade3b8dd436535cd37239f8b0bbe35ccf1216e0d5ac47d71a61a0a07ab45cb6062772cbd48303f332cc8feee6e9148dd4fb8389762852a9ccfb0913d805aebeba33dde292cf7530b7ad7ceed9fd314e7e785b35b6705efd68b1c0fb024d10a03481ab3ae1fc4b3407f91ff3554d401ea22edfd9f55cabdf48db68dd7b8b221270e92610759448b29d7467ab0a7bc6feb5205c15452b8460e1c0180a431e998ba3700196bd7f00a8fd3228a545d39f5e0409632984993789403609435596f75272acd2b6f69beda16cb764ed3957a9e3fbade080f822853aff33925df15d9c3bdd508886b7342e54fdc1eec97f3d1954c5bd9b691b00115fb971fce9ea184aae55b8e908bf5e8df84b57fed418dc25dd2029e25f304accbc6d7ed5e6a7aff647674f025e9d354d35da9f45e14c646ffda4e69c59a7f514083a1aa0b525ccd941a4f41d51fd1c915b1b87d9b0a30c482e5a6cb95035308dcab6dcc54105ab894b19c84d09dfdc11ae6691bca8a569e29193aa5767bc5969f92bac639d080fb55f7da73aa731854a7b1466292f536270e2ceac221098cb83e255e93ff55912d5b966c7358805189912315c21481d82b462b42c2efffd36243b5b093f91e27b1d3c00e299d60b96c8b41e693e178ba5560de3cfe96d41e8a7dd10f5f850cd01c972eddd898cd9b28dd0d3e0b006fc9ba1b06279f9b13fc19c57a9f3b1ca09b213db52aa5dee348d07b9bce6bdcfa788c793603dbc877eda97f10b0e5497fe06922ed9e400b83cfe81545997b9f876c60e457b0277ed589a714291d39e1dcee6a7ee6d7c7b2e4d88d5f9feac8dc1f78c6bb855e8524a2f8783091a64aa15f685ae631c2e7c93932fb079a08115c1d7e6de3580b29edc0401b33b53e92bff655820fa4992d7720c7c4cce78d84ee426568555ca27af4b1851f549c09434951e6c1c80f9b78a0c0a10526063ab6eb77754de53d42392dc29f977609648eb2945b878c742c8bd9da7a55d8cf9919e320bee23f53401535a642a04d6b51bf53f7e2a89896a51873e3fac7cae91c4cb03c75a1be4a485b7763aaac527e2020090e45543c1e0db2ee9da0bca00c8e7bc5c730d35ab742dd1c4fe501c0622fd813b88f0ba7fd1e1061853f02be2bea2f985824f370131c42311170f661d96709cac4866764b7b1b8741facc59bbcfa8d5443fdd7e276447d7dc0ba88f3c226b86acbc9ef89740dde5c6554147fb74fef378bd796b7a496ea0ff5f0d9d10d40464d13ca15de19b1474255b6ea387365135643386f76ad74e54071f5f004a85fc4dc3c799ee548ef995a8fdb127ec5574c65c0fb7eaa585989245779b124077ba0242085cd5402c57c1a67eafa24030872436472d2d3948265e24e729892bf3e767d184950612601512e96cf825c0c92e4b5f19a289b2a6535166ea1449e67079cfc74e5995677ee1c83f57475b79603e72e42563a3b135f0fc2f9f1a63f309c6680eb2a36cf3bc85e662d85b055553b4eaab748ecc2c798cc28671b32a17d08ed5319dfda3d93e90e3755dbe2de9d794e893317343468d7d8f31bbb82ef349e72e7e2c8fe1d76935eff084b463f2ad1e524a89ff2ec97b10a6e0b3c08418f46afa5c5ea74f80fede646737f99751817de5b2719ef3233f4c0c4ac76092adb586bb0567987484d09880f098c8f4cddc134a6d645e9f26826d645cda7b7e97ef3efe1e6c0b5d09c3e5de4fd44b8c51f61f6efe87929e599a07477829b64c6807208a63a870f6a442dd100f509a02a340a78b1f32441c46063f6d63bda36df3a134a19374c2f88d80a93c474b863b71dcdb26413ed5133e77f1a709b1502b70fe99a8927972b48eb7c7917cff9af2a5c166433a7a94cc5e3532916ecb5968460f562637acaf1fd10d91b990f79649d077063218015b7ee0e957c95cfa536875fc05581f095914dae9167daf6cb9c5613bee65d150e72cc7409ac5649ee1b617873f0bc4d9ea68bd41fe63c230296f6c725286b","t":1795247015017}
+import { responseWithToolCall, extractToolCall } from './assistantStream.js';
+
+const fromCompletion = (raw) => {
+  const choice = raw.choices?.[0];
+  return {
+    text: choice?.message?.content || '',
+    toolCalls: choice?.message?.tool_calls || null,
+    finishReason: choice?.finish_reason,
+    truncated: choice?.finish_reason === 'length',
+  };
+};
+const incomplete = (result) =>
+  result?.truncated || ['length', 'stream_cut'].includes(result?.finishReason);
+
+// Retries generate a proposal only; they never replay an executed tool.
+export async function contextualInference(options, { stream, complete }, onToken) {
+  const selectedName = options.toolChoice?.function?.name;
+  if (selectedName && options.tools?.some((tool) => tool.function?.name === selectedName)) {
+    options = {
+      ...options,
+      tools: options.tools.filter((tool) => tool.function?.name === selectedName),
+      systemPrompt: `${options.systemPrompt || ''}\n<required_native_action>The next action must use the native ${selectedName} function. Only its schema is offered in this action phase. A proposal for a different tool is not accepted or executed. Generate complete arguments for this function from the task and observed file interfaces. Continue implementation rather than repeating discovery.</required_native_action>`,
+    };
+  }
+  let result,
+    failure,
+    partial = '';
+  const required = options.toolChoice && !['auto', 'none'].includes(options.toolChoice);
+  const validAction = (response) => {
+    const raw = extractToolCall(response);
+    if (!raw) return false;
+    const expected = options.toolChoice?.function?.name;
+    const call = JSON.parse(raw);
+    return !expected || (call.tool || call.name || call.function?.name) === expected;
+  };
+  const deferred = options.deferActionText || required;
+  const forward = (token) => {
+    partial += token;
+    if (!deferred) onToken?.(token);
+  };
+  try {
+    result = await stream(options, forward);
+  } catch (error) {
+    failure = error;
+  }
+  if (!result || (!result.text?.trim() && !result.toolCalls?.length && !incomplete(result))) {
+    try {
+      result = fromCompletion(await complete({ ...options, stream: false }));
+      if (result.text && !deferred) onToken?.(result.text);
+    } catch (error) {
+      error.partialResponse = partial;
+      throw error;
+    }
+  }
+  let response = '',
+    parseFailure;
+  try {
+    response = responseWithToolCall(result, partial);
+  } catch (error) {
+    parseFailure = error;
+  }
+  const needsAction = required && !validAction(response);
+  if (incomplete(result) || parseFailure || needsAction) {
+    if (!required && !options.tools?.length) {
+      const error =
+        parseFailure ||
+        new Error(
+          'The provider response was interrupted or reached its output limit. The unfinished response is saved; this turn is not complete.',
+        );
+      error.partialResponse = response || partial || result?.text || '';
+      throw error;
+    }
+    const correction = `The previous proposal did not complete a usable tool action (missing, wrong tool, malformed, interrupted or output-limited). No action from that proposal was executed. Preserve the original task and observations. ${selectedName ? `Call the native ${selectedName} function now; a different function is invalid.` : 'Produce ONE complete registered tool call now.'} Use one brief sentence and no internal planning or code drafts in chat. For implementation, write a small complete module through the file tool; split large work across modules instead of spending the output budget planning. Ordinary requested work is already authorized; do not ask for routine confirmation or invent execution.`;
+    const repaired = fromCompletion(
+      await complete({
+        ...options,
+        toolChoice: required ? options.toolChoice : 'required',
+        thinking: { type: 'disabled' },
+        maxTokens: Math.min(options.maxTokens || 8192, 8192),
+        systemPrompt: `${options.systemPrompt || ''}\n<tool_action_repair>${correction}</tool_action_repair>`,
+        messages: [
+          ...options.messages,
+          ...(response || partial ? [{ role: 'assistant', content: response || partial }] : []),
+        ],
+        stream: false,
+      }),
+    );
+    let repairedResponse = '';
+    if (!incomplete(repaired)) {
+      try {
+        repairedResponse = responseWithToolCall(repaired, '');
+      } catch {
+        /* Invalid native argument packets are not executable actions. */
+      }
+    }
+    if (!validAction(repairedResponse)) {
+      const error = new Error(
+        'The provider did not produce a valid tool action after retry. Your request and the unfinished response are saved; no action from these proposals was executed.',
+      );
+      error.partialResponse = [
+        response || partial || result?.text,
+        repairedResponse || repaired.text,
+      ]
+        .filter(Boolean)
+        .join('\n\n');
+      throw error;
+    }
+    response = repairedResponse;
+  }
+  if (!response.trim()) {
+    const error =
+      failure || new Error('The provider returned no usable response. Your request is saved.');
+    error.partialResponse = partial;
+    throw error;
+  }
+  // Tool executors emit actual action commentary. Keep project code and long
+  // planning drafts out of chat while native tool arguments are generated.
+  if (deferred && !extractToolCall(response)) onToken?.(response);
+  return response;
+}

@@ -1,1 +1,380 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"da221261dc2ff7828719b832","tag":"1bab6b0b2f097372fdb95447fa9d1099","data":"7680d4e35c44c270ae2d4d25771371093e9e4efbf03ffbb7d886bc034350b76492b29b6f58fddb3d57dccc7b46b357989024d24bc442459cd4a57317e8ea77b6a894f08accc918567ff838334f1a8fb3a2f26bbf4ffb4c715a3a70da0e139f1910f17edd24f52e14187de41d361d4445f0130ead4fa459930700497d7dc5e757d6d203c203ffba4dc6c5c373f9efe24c86bcd2c30b7f3fd1c66a23b4e2f5a1b351c2a35d017f7a734f62774b84426f6da9c62f51b280515849beed8d105248b5319f0e64dbb242f5ef90754a519d828c60df892239c0e11183c4b94adaeea987158f851375a756ff7d6f2fb12584e8235574af6ff2c8e934b6a29fc583dcbecc41e633577ccc6864e6aa90cc44dc5b78e40f6e68a713ef62476df4046359e609aed5ea142eec04524fead2a8f5782f8a0c16b0586223d97da569c9aaafd29840639546ec19d39a402a83bc34b7f13f02c3c908de5e66e1b83316f8d9e19b2726d053c3eeddeb09ac0bf738443ba3c962d298577f97e62c8b39f2a46ea78f82b8c6aab52e723cfc0a4ccd65db4914ccd60dd7b4551194e8b808df9a8b3f95c0f4233164813808d0c22b2479ad71296834e102e6c08291079a0eb0efb7214f2f05b3f7109425c4740335bd9a578b02724150cb68b26150863e1ae8d3106b3403865343e8fd0c80bdaf27cecfadfc437f9ce656e6cd38d15d6d28149ec055d07c56291b350d87e289fc25de4d3813a581f54beb4587fb748ef0714cef82ebb54b3f718cdeca225601960061ef48cc058d92985d1511391d2651361699cec2a041161c27a7d1fb31875f30f248134d92b0b42f29a99670851ace08feaa1789c65f86149bdf9e83f3d1e73de85048510a6663c3d40b68e2f0b2501261542f7f1a340c98f5cd6786a6533d7474423fc2099e5d6f7b98d25ed08055789053f145d2556325dbb1eeaa6670032949c87335ffa7d8a3ac1c7b43fc9418cba5d9bfed9b68745dcc9ed7f23fdaf0a497674ab2a31daa71f9a3d5c044a5566f69e7061f61d5ae351431f2d972cdff9b787f885d29b60074e832c9d14efe02a68a6a86a9a11dad1a63f2985d388867903b95aab247a2222f2a1e3d1b5f99fc6ea8be936bd5009eef3d09bb9bfdee4dfb2dde81a72bc6bf439c86931859a6d86f98176c2ec6865b6297ba30c8e76e1dcdda9bf884d13bd85e33a6447dbe41de6a7a2e841eaabd675f4e6447740a156b7d5bb1c88b99aeb13091a4c794059b3577f64164178d6960e88bdbeee6c6b6e5ce550b279cf34ae89edcab59fac7c84b7dae3c04f0ee193dc1c7654fde40710fe3426ce13ac18badc790584e5e99812726edd225b60d55c5ca5191221df6ac3f745b11e01f4aee395f76818f803da58fdbb61bfae602cf1660bb7d157547afea278de01d0e11df75b08aade3a9ec633eeb7be692675dc88685f6a8f55172c57e9ec5bc523d7387ce5de0bbd47e49667d5969a2091447f99875acfa999142861952487e992e9bb0a461d34e5afd9198dfbede49eced14ff316c1387a082b013dbd76b8c7c39a365bd5891a263340b4eefb4b76657c8f261dd1bb47728ec33debdf781bcb1b38160a56f3c5013ee28eba833aa14fd6b32ebc8e56d58de4c2c352c8473092489d69cce734d7682214f9c6b8ddf26904298477ade9c01df46c1e8e2d571bf1f8703ef625dc63964c624fd5a3f7cc0800ed9e120a1d5e2c4fdd11da5b9f43b7f208735e6762680d96d034542d97034bd4f3b12f75910ed9cf21d348056fe168acba7b84d3cf019547f4f6449623ed23e49b8b60ec807b474e87d949c7863781f982fe81ab41f79a85c659007d9c7780951c3628a0a83a9961d3a08c347d77efe3a6019c0c4afbe4938209bbdc2d3878b535bd8f3eb49e9f3e9c9377a71d24746125f22b82712cc9bdac84e14c8b8fd65b3175a0a5aa77904db1d8f95c3de4457b50fad4425a94d58caf8382238298a140622cc8a7a61029f238396c69a2677586fad115944086ec4c0da01f0d4256794bfdf187ba3e837495d31eee2a411c9fbf175b84e49d303d2f8c8c5b8d6481c7d2da0d520ff806b38ed911a9e3aeaa7827f9e2087990dc64971a09cffcd05d0ae036c64dbbc92174e2006d170cd4af020b86b926490081389bdfbe7fc9b85f8db975e400732f686c94c0937e0c2653191a1e2858d8481228d3a20a2cab031ce4041e9558d9bc744ea5fd70fcaa369557b191c5ea049d08f11ec53bc6ce3caa774f1f273c12ffe30d8fb21cb8997999ce75b9a44fac3b471ec3c181527b12296b777a5770f2c5ea3f6b596b0defe800c2f000cc7d8ca93c940ff67ce4ee85e6267fd18421c017992222ec3db93772a028277651cfe591e27f51e6e98684483b9a8a845d2aa6881668a928f11f2c25036db1028667102b4a99334eeaa13c16db8d891d32a8e723187984ffc87b25a63fbc90f0deacc8688732eabaf926211ccdb7498e9d5fbca4c1bf1e7e132ce7b8ac522bd068a18a003044ad31211ed572e1aa7b838fe631c9d2c2436cb0c40201265968e1e75b6e99b24c67bfd2b3f8b1c028df5e8f85295e2b88b2d91bda78bbf4f287e190e4e6bb8c50dbafa74a61f32b0a3c64a4d0c24eacba2375959272da80db0c6d508cba1b45be9d67d635490d2f4f5f5ccfbb7f26e1aa1aed5965435b422458f8bba0aa4ffe2cabe9bdd9646cf05af909387fedbe60d8034cf15c6347221f2fa157aad40e5d3da63fe8e2004996894bae834f4ca26ff7e96d9ff25b0286c08d925f11a3c2053840eb02f59e66d05902b30624d4fbbd3466e5c5a347d44fb439b21e8449d195459d16b3712fbfcd9d1b93d0645cd0dc6f0216464e3dd38f84651c69bd6b3c928c1599dccacaf8b99290a80b01fe53c9ff550573da0ef0a6b25fdf7af6d0f1ea55f4c6ac16bb65f68bc12f24481a33a30c22ce7635970d1a8ef0ac0e88c9c5a89608f7af1b4fd5e97573c3827b3724594b445a54fc3b04b3c77ddca8e27c848c1fb0bcd19898fb313c8b05e1e7f5eb4dac37fed6f2066ce0b6e0817a39b86aba5ac3dc802a730ebf5b69f1d7788f50570733aa811982da2057785fc1425744416041046701672405979fbcb1ded3a8ff37b246f9f588552782a7cea021b199bfc2c0d354d2e0c9b3e5d93fa6a065616767ec221305644115950fc36f86269f18ed61f11bfbd3e26d7fed4caf1c36a492c161f3d92a24e5b22ecdaedc1e75dd52d73243f8651eea993113c8d08c44840d1072a5d498e3d66d4dae56e151c51554a5d264331c29455cbcf876f1363a6a271242313e0d25c0ed994dbbfc639d9dcc2027d21301d3bad8c230a06f4c81a9881cfd4a7f146b3f907347066db4da1d41f5bd67fc88ad66af5aa6cb5ce7a1a324e04ef8e3fdc78da350637a8cba9d8b331ebf041f05d1e109d134f82763687dbf11d8abc2e9cb3daa30ca334b78cf8555595755b1f88ccec9a471dd35de48eccb02fcaa9a8af3cf64755c1fe1bc8aba0e8a0c4b02a31da317394e199390d18baf23f5ee145a844e3477cea6ee64eb94b153a43c4e262182e1a90fe3ea2e4130dfb84b2118010613b12bf2cce7e65fd8eeff9e9affaedb01ab21721868ca602ad8618cd740320c6092351e209c146fc2ece4585e54bf3faf9888cf650deb8bd6ea6b8c7c7da4e6240caed71393f14e969ba0d8ca658e5564771e0ae1edb227cb222a0e5178295b5f0b3a18317fef737c51514458f10156eb95610eba250ae913c746391de2c48d7f7b9e2bf1a4e3abde8106a643c4823a315bafd26bdbd0af80ec00c5493f682e8928b6a21a85ae252a25891ede8d8ac10a92ebf3e1aed3eaa5a3b32e219a5fa702a0b8bd6dd9a1d525395c852d1224dd2772f2de81635fdd67d13515286578939e2662f4adc5d1c1a9a06a3bcc2cc7584864c3961c28c4af56b2d23d8bffcb34e66c1c529d264cce7f48d9a3ec80d066bc7087b6d2be852ef32559a3d3671d739736058305f38aa8a3dfe4f5a72a92dbdcf01ee575798a28f58eb245f902caedddd272886f442318f0cb207ab2e9037e30397b6914ca36c3d32e0b24c0107ab8a25b14bb2bcecf8012cb28cea5f2462432115e4025bc4163a2f9927fe445325ff7b8654ffdd71435c8abb6c7bfd6d41b3318f171711cb5c1a48fd5a8f19050d1e52654ad1569525fea4d0b2f41dec3db50312ce1cacfc09eb968b4c6f045c9e93aee50b69248d5f329fbbb573d819f2694b89192cb8add624f690015f5c1ab27eed8735aa92c0cdb2df75524a88ab1b021f99d1732b39747eeaf22ce803e04ef23dadc079156f8d2d86ce181b3f8ea4fef3cf41830f04cfc42e8d980b0649c236fe6bf5fd47df4bb55fd71ad572662876f63b28552ba288cba0fd41f46a209e6727c1ec0d981d3ca72793104b60bcbbca1a76f3b5d3888c864f18a47ea2308a7d1420953e3491c3700f83ecd0aad0a2c0cd4ecd4edd2a1a1b2183022d849538d51906659da24f97b84b1e56448786958dae90eb3abef3e0d40d38bcc560361a3172fddd60c33b0caa80496af6b02fed7292e7442d372b00f2e1aa148c756fba298d1b57d5c4d4e66a6d4fefd0797c2bb590f40946d9ec71e4a49d8509f6b6dfb83553eb9ad2a72feb8fc3816b68eb548251b556901dffdbe5652acf2073e346ac6b6a2a3fd07a5ea272f7e19cb44c91932e2bd9e8e080334e9671a80698e38961e9e358c93a964c0373a1c098f0b646f57b98479438e8580d4da41aae634301390d5c134d08b95b21679ae0376808c5b66d5ca8ef977c48fbd4444fd733f35dcf55d23d6dc544f521c3bc7785fcc7691fcd3eeb08093e72c44d6a55f941aab2f0be7097d5587ba16599169c5fa5c2bb073ade5fe3305475930fa6a5683662d2c78d5e305a8a442f9bb15cc97348221688c6df13adeb9a0525e642141d14ecf528fe3856bd48423307811984e3d24aeecb21b01da2928958024529920ec2dbfa2e315221b3aab3dc879f24a33e3c45f746acb8ed45b43dd81fe69fb16003bc1ff03a266cfda36727d1569e3524c7ec00e5a704e896a194ef0baf2bf1c3ea52b84f8689f60938e8a9f4da077cc68f282761367f4785e9137a278f53d8d1400a58aef81211d8e0ef799ee3acfc3d44f8189b3c25c0f0248f37edd25f3f301a13efe911c15bb09a65b701a7e35f43609c08c6133226339df900c1b44883d7cb6c120f8db881ccb29b0eb93134e390c065e7d41a369f4e86ed7ce606d824a23fa4d19cbc98868c717016e9bb074c543f57c0e677c247500fd72cd28e3f384b2348a0b7a2badaf20d8f6573f92c7de1ccc6df91528855157bdbb1f8499d9c6ffb709d54c509a16a37832583a8616c785fad0d41c1e9c1d24035ed40007f7b2a53ec92476a7c6ca0e77994e7874ea882526d698ddebd5551701bef4e13b0ba2bc85c47ea865cda0d294e2fa10155e399a0e2dcf61cc130b1988d7c463ecbd34141882bda6b3ee3c913ebaac3d7f225837b8732818dd816ffa8308e7c364f6aceb83f800892299cbbc3b27b77030b14999718198deaefb26a7781565ac6bfb8dcdec37ef7b445bc22df9732ae2f0ed8bf62ea977bc5c6297c66d416b2133943bc27b22393e8312885f2a2195951b981b25a4937237663fc3a0aa73e12cd41f2c43ab41c22d22ba2c3a3b6a0aa61bb225e74b9119d79257626d4931fa62c7b21533da38e6484b7ac5ee53f2a0109dc0b850249342b0fc2a2efbc8ec6fdad21f353eb682a20c4d0a528293ca20e1ecd96f3886250f55c0021d0157f691d394f80601c38a5eaedcd672483d1d3fcfb85012510d853a2ab5e9a2d581106965f18919893244fffcd78e80e95f988ab11e5e570cbfbf38832d5c814e5d756ed4c6e2802e4a04a4b2ad266e0d9fbaf9c8ae9720f6e6cb2fe0d1900dba5c89c8954d51ce16a6a1500f29e0ee2a1a1ed072c839262cb8b1a031d1005dec87e0a4015986686dde8bced2144644cdbcd88a27f1e09c003c76896997b4c4140265b52ac1764722faf0e232522c7748a2e7cb84c5f0d94bc7ed5803c4b1caae6ec354b200dc38244bc07734a7b0a41fc919ad07703f48959e46324fcdc0bf682f003ed08b0f480ecf75828e46c9496fae0f9aa289249e6cdb5a5e416fa3710a7b85ac7c0114e6fe584cf16b5b3d8be86dce5a348317febeef16c5fecabb12359a5aed444a3a814f85b2c960c405bb959fdb3b0b28fb53c66ab91c5bf42d047292cedee5b0c6201b4d81f0fac8f973c2823d220173aba0845a212de2d25839d8739969b75ab15ac6b7e90ac5ec1fedc126eef72400db6e2a173098af3ce259125513559263d2d25940a56c12495fc1467742ca2628fde1503fa952e4d5b851e29bf68c53c0356f4e0550d8b0cea074c58c74b3b8c38e3aff67ebc04aa300b25155c40162722aa0217c33192a93cd8e21690ad0b6384c1486a24e2da4f25b3025a0527548294b1aa90ec3be22e5250d59bb7733d9f643ffe5056d4f168834f81bbd80357530ac2a673036eb7ec316b93e583918f217209c2b29767a79d6e657804657a98d7c507677fa26f256f5ee72088bdd982b9a1872c32344ea3b9846a44fcebf70e9ca2bbf076c5484dbe575df40b12d813ae5dba250104f3227fd977290f7542e5e6aeaf53c62d8e8e16600ed9dc4a4918579a198c093d6951d72552624a2ddec60d04bfc6527bc0908a767124fb3d396fd46a8c4a058d67d9ada9cd36c17cbd80c2c7e8df8e45070077078f87e794492ecc67819f0b742cbabf33d6f0e1707174f4d1b92a5108d5c9a9f3bba62190ace4b1e064fa9645f05381a33ca36ea160251d59f7b96372e7d24360e0200b6e8d0acadefcc1ec810b0e4eff8ca3643a54d6b66a2694cd7e66a6582ee3afd8664a3d6df85e3245734f31ac195bd04be85058e9cd83c7260781c0e8035f927244d588076140ead7e4de69bc1248abdb146308d92874e1f5a6bdf9005a463ae9174b746d80805fbb442aa74e762e5487599f8f959da109d948cd40b16507b8ec9c51423d8090e52d36d71bec0ae17e8904ffad4fdfcb4ac5c322daec4180b0421a1032e9c858f7ecbc80a3c473e94a96a26a9be702e8010e3087e89227a255aba9b9df4c1d9a6e4d48291a8653ab8e159c8b47bd7de84b5c53f37865bf61d51ee03cd4b1a43f9c41516eed9f451961637d4b3ddc4cdaa7958cbce3b24a23d37680df933b7078e6268d914e6380aaf5ef8b198efbf8be7de3bb9567015e663dee33abfb7b093d727b12fdea79cc182ab1cbe09a42964567b82563ce77cd0ddfca437a06f148a125071c7942ce8eb5d1cadc42c16d0d0b2f3ed7ec66a9f7a5f33b030bcfcddb1ea3a404d8720cb643403e1c2b085a77a2e215ebb1453355fcc35da175a858ed6872d499b1b6a585cc72976e237762c83eb1adb5e77c9eec5266d7687c910e46330960323992d2180a7ecd311d9477c02c375f67dbf45fd05cad7b2e4df0bf24c0dc36f1b5d08a07beb9ca0cc6652d49aef21123a354c54e5fb393e6fa69ea1ecb6ad7d440263361907ae4b7cbfe4cb4fd64f5efbdca51e519c9134e77201d1c54ebaadb06838a9b40e4e79d8dce881114822100a7199f683901bd911cd7253dff0a3e02d08925192ba27e1f70d08e16aa4278176080dfed14a4cd69e76dd1037ef85ae562693dbd65f2fe2f2103515262bbd5fcff96a98ca215979cef6760e6ecc737df1f08e1460c4ac3da0c42674ac83447e7c9ac0a007554432c1691978bbc9537ddcf9e6aad10589e1b9519b0bfc20c56ad114add4775e9d238447c5140573f8e163c2e808d2c0e1be0561e3f4c8d5a4b9f821254ca4fa43f07176f2914d4b74e27ae208030c3298f61450a4ef0c8f2a37e09928dec168d3eab6d6050e4cb5492e4f5e7187e6df7b7a92947bf1a24b8ed2532ae2ecbf7392c6592763b626a53773d13d9c80540e314b6d0327c525677e7b90927fbca311148abd771ca315636de33d0d420f4e9c824d985a3af62d2661bce44441ebdd52016a91325bc4eace0294cf6bbce9917fa660793524eaf952c01ff1ebf2846d16e22f3a8168f70d78781ff11293fd9c0ee0ed5c031df4625f7f5498f0bb90e9296cee0b55ae9917ea3cc7d0649581aaaa951f59b31cdbd0727839b0efd29bf43c22500655df07850aec5db5a0ca41f784ab95833eed8a979468beba606ca8f6efe990b2786d7a869e61654d56a999d414289465d0c18a5c6770fb070fd06d634977d972580b535a96262b0dcb8cad418afe425abb457708e7d958dc0c46ee0a1d2dee1f94d825ce55cdda2ac9c3b8f2179b208ec63215e155953b67f6c2ce3496ece5e897ce3dc45143f651942a1a4b73470a30c9b11aae2bd94dd4ef5d3c10904c5d9e2d5633bcde918f70310aa0ba065f72bbf44473301f52d0b9c9d7d13b04b53e50fcab9f168d6ecf0a8b3effbb5cac5ef065b0c0f540b55725218ccec000c21342e6ea1cfbd4b6d4bf0b0be8a97cf0d79248324c472eccb9c150871f9e6c9dcd7ce9309027c0a76eab2d3e0e98d975b373a48e165dfa3cec4c69b9d147591c04e9c0f6b255d49ac3da4bbfd7e041f61b2def47e9c61250f96be69d26313145762152d26ead511175043dc5f5964505450bf600cd88278cf1bff044441e96c2306c883a2b006775b45b2bd454d8a3d3034ed3ab523a1b4334ab8ae69208ca4678bc76efae55e1cfd41a4eec73b6791947e1c081b5b207179e8f5a7a1bbc86513d4ee0070e5b3f55feb1102f232bf2ca041d36c07a2ec3127aa9c0976cb5ad588007b9412cd329fa73e14c39d471bbab65a3b2fe1f05ebe3ed81595cb0e149f8db00bce72ef23aa3a412462372487c766387ad2b8f41eefdf041100e677f76d2f85f9dab2be66c95a493f21a8fe7cf0226e13f7cac20570c71079cdc98c0be42e64b8c052dc94aa0911f2d3c7694a6f6262b09f5b53edb9fc8aaa222e38acb36aa509d0a24e4836a28a2f5368aad49844f7a64bd5ad6d9f340a746b2ebbcace7b250421f00c37ea61dcc562b226ec73e18bf1286ec205f9fe0a2d9eae3236038124cd1ad11594f4f17439ab6a2c65f797a61fe48674aaffcdd81becb79209e0bbee9a25f155a1ed85783905a5c4043456d5d13fff8aae995a4103b1966d491d1f0414e457c2a22b9509128b0460a2b2dad3bed403039f987a55a8d05ec2d214600377ae2b7da6ad9ca67028a7999ce71a0744a0bfdc9bd64f37179f29783273a2ada26952c29798db074c8de114768b55d209dc6bb663b437a1e289659b7139d102a861cc1a2ee03beb70462152e2d6e9c4f6ee2aa41a95a3a8361f4a3784d0114f7bfffcabd8cfa8eb2c790cf38b2dbed17c44a1f1f0755c0ccf9f492b251489ca808f1ed30e215074a34f51be74477632c8e1df08cb7fdb96d5ddaf1fdcc645b04eb25261a5d47abb8da2651f34588dacb33944729fb505e7d9b55b8132fc3121f5adf3b70d8bf1d03cda9db9c08c5442344cfb7c19c7703e90278c90918c5cc2f4e218fc4ea6264dfe47a3cc3dcbd80b766ed5b407174b4a99539e6aad6c64d5ad2d29000ddbb903b587e51d9ab8b995f9cbd7600387674410f5d5513f721214ce94d7fc8f3ea175834020781bb9883b3a3fd7c7765c7fa748a01dc0ad6930a9f87972e441cc1a9f03e2ccb618f3758a24c9c727e2366e3ad8670f09cda1777374af1578db1b112ce734b7c3c96ab2c981379fa8c74a7774bc1d2c7717a2af749347ec997ede680e9d986583fa5dc83ad76207f91746ae2db13eef9bcb41a0b7a028409756c846128962621ff7212ae516540daccd9f649ac0f797297915dfdf383588d19d1f352a6167ab3cab288e7b827445c0151da9102374b1113563ae5ef1c047473c23e5a040c06aa31a5542b0842e167578a9852eedd51f44a33940a73ca41892bdddacbf150f4d61e865a64c48ac89a2de7465d277d5a4f27f5a91ce75a76d375ba0a51cdbb4fd92104409124c603d6959b7324203f06ba43f6f3fa4febe247343e952834a49abf8684916e0e1cac2464c64de58b2bf7fa0f5d5a9146e64e11fa84baf7c5b165f489449761f8459c4477cfc14967d4286ccd0ab19e4796021b4b0108669f705d6a0cd7fed5277f7a02df0033aac3667176abf840a1b26b2a4c9b1f8c59e4977cf4d97ed520e00e590a816f534979e0a937e6be50ab9ec181de5ab719154d8dced7c568964cee0a294faad749ac1640bf863c1b115141869551ba0206560212f655ea02ae8c4aecd8cf4607aea0c42f339b824287911880af1a8c7a432e77f00c07c8b62855668a7a0d7b56e6edccca6f44b9cf3c0a1189503a2f46f5662de2cfdc6e37b462d8c5268ebfbdc40f43163a434438305055c5b5c39e131c00d9f8d2de14f26a4d2edef7bfa290da7aca78422a53365f3381eec5ff42dd2f3e86612ffe5b22ce4969c1bf7690546f2565214f2c0e712b575610ff066433b216ab4befae09d4e375791da4810638861b383ec93612326185fcd51e95f6604f093dad20ae160879a03710fab1187888698bc1fb6efcdde5c5aab707aca5caa00bb54f1bb0e41b9d0ef904696e362c79513e8787f54992fb4840954b737d92f2efecddc771796fd27710c54044213c362841e33308d9cfa66db0f812b57a72ae487ddeebaf4585814a8dcd362619d0953639a1006b0eeb19a484eda1f2b0277ae93cf51332f89cbe972e74342dedbdc519a442470c32ab291b8ae2db398f723533bc8e844140118ae8b721cf09630ed16bfed654e688290d39dc91692c873a1b12249dc3df140dd34989e02e194dcd662575384085512b9ee84bc56938f0c104e553cc93d50a1145dd75a30e04148e9a57697e5f47360fb5303511fc1d6a245ffb4de31c9c89b72cd85e63d7fb66a5747f6530271c01297aad30e7137a5b7ccc1c09fa3306c49d0b73f7f411908e4a2582ed7cf05bc9a2b58200d2cad71d5baa36d95966a686945ab7ce75f8eda5492a35ba67b8c419b3eedc1ad372e8081f2a8545a745d7d6b3f4cc32c78dbff7ffd161564df2e2e3d4fc0c60a636a398031244cd6a72fd67ae24c3a75f261010f24ac51504008473c0a69f5657c90110fb1789a2da03e01139f1f31ccfdb4819472467c0666b54f09de44ebad2693249895e8727a8c854b6adc4400fe2ff0471dfe4804877fd2c5a4281ec8d649a35389714e0cea649ab510b46ea2880c46a03254c984ba303f691ef1812cce4c341f52f73a4fffa323d597a3ae2ee6d42649314c0677bcdcd7f4c8ddacca517086c9c516ce59bb56390128d707a66a9b30cda57722dd808fc3bdcee2ce0dc4e78bccd6f8ba098d5933b6a7980e38c195f2077a00ee03732d71f0b0c1acc2494abb5a9c37136b23c2a544aaf838fa1d5bfd1745ded84dd2b1d0a40e98b7be040fb100e8c00635cea61ff692ca7768f3d258760f041c90d6c176c224334cfe8a4cd6b016d41c505132ce2d38bcb8af33a09474217cd996d845dc184bd99bcbf0c8e2a12f244db0e7fa5fc5607f7982094c101f7eaee2c4645e50de3ffa7de4fac44e3e2962f959f563551de4775bd2bbd3e2fb8c0febbf576f496c51bad63dafbdba7b94cd7fed28739baf296b231398062e8092b0777bfbd46a1eb886cdbad2f9ede3a2610549951149067aaffbbb2d1e800776862d8c256e836cda4be411c2d14f624f3a99e1fc8514466b126cbb14164cebee0b48ebab98dc47980c3de4b2241059ba96e17c5d8ca0997f155f49bcdec3ad02f7ddd6fe14e786eecc745b78ff4688ebbdbaf4f1c0e6ba32810c20962fc32a92656b884ce437c77f0d7e46d4fcf01f77f49911b5a56128646248ce1f3737bb808459792f2109b016653e2b9e27f6e4ffc5783af554103bc046618628377ce5e0bfe8046577778bdc26751856b32f3f6c85395625ea39fa7da2f338918043807b76d4f9fabd112a84c256a0b246035ef84badd6c81820eb1039593084a5e06ecfe4ec059cabb9e726cf91de798db6c6ed851d323a9c0d8857b4f5fa7ec6cfd20a927a8c3672bd4159b759398af0cae14a8f188b95cb3a896b21230a086bfedd9d20c206bddbefa83da3ee08020c9c0311c29b896a48ff054494ce64bd721dc2c12c71c5bf6057deae985a5c4972c08a90f573b422c73849323cd281f5f5de19b619010eddf3a8d3d920bf19ed1219e3bc6080e65f99ab7bf438e313a733ca75fc913ccb3c9c8289724ef9512596e7eb055a77518010e09ccdb69e5c02401e60b87adf341f61d6c3f7191092f1d97fa21e795041888fce4c22dd2a88ff638cab0edb2c84f3c517df837f0e189e0f712355d2f27265c1d07911b78d9442fc6ad0046e15e668d10a5987eff23e48dc2237512a087866eb6f6790c57e83c80e94396e4a0914caf5dfb7c03b9bc2747f7bcd786f2ff93020ad95570cbd853a097d1b944949d3e139f2ab353c3a675a0441e1e651a3149e9be6d096c83bc621d1d408eedb2482f982a81ee676aa9056de61c06c816455fea1a39541f1b9c67d79eee9927052682b9819cf14037500de6f23bc831031c694029b04df2296b9f3954eefed21b335f5d125bdd55844d273562b16417194cc781e6ca1bcf4bd7d294cc3370a3f642690d411436cf54829ceb5e6625e14885e6e1a711373b6ae4d51f29d26f894ba2f10e7dac931c0e825035293658f15a0d22884b93c3f11f4b9f4ed41e01185c78c8cb36b1dcb51137bfd8bc38df78d0a2658a5fe9fc0e5766b7bf6f72be2bb589a9055b5f504c68dd5c4d621eba33ba6bf402ff8ed77860662171a668915c1debbc8591be9d1595ee456d9b46a0b9983ca0dc2794581541a9548e92806f9d707f935f45affed694ad418d1be63e5a36466f05dc3c74bebba798cf3359afa5ab35a9a7901f9289a2fcc4239875fef3944d8ed816f489e804757a49c94e35ba4f3d13b7981a0c0cde7a9498a1567373452ee6e5e14f0609f80971750f05356c457a6167b61312d4d57f58b118d6934042647d1c659b30d8ff7475e44f10b346712f43b1a37aff43474edcc75d892ff9f4b765e95cff0df8b1ab7612c97b54c699b6c22fba17fd250a5a7b8c6e2aa4459d552ef9023e543a339b48c17e838e4ee0dd74e3f1edad44606bd057ad20c9a4119bc8ea65b594022b1220e0ca7c0df7e6b60e99dc7bbcbb8d403de8064c9e879ddf8aca29f5789d1f12ebb23dd267ab834a12676b05b30d52cdc2d8893b0dad24523172d3b98ba2331f2b04243fd553de447502af9100d3d5c2e8c90723be614eb5e0e62cf7716ab2b1720677e8f22eb0be1757c3ad8684b0482d835e279d987f7550fd7fe7da1f4dcd6702bb886374ff83b9ac18c4e0698231f38021be87c218317d1e0d8d33d1d39b423f0609d9cfb54846b2176e8b780985d0d17d252699fe13beb568bcd8773952f07d3c97fdae9da3f1343b4777f3d0df623d7bfd8b63bf48497f4f82729ed52b5756dfe2c66bb22b3ce9c0fa3cb240111c7800fe6877b8a1a5024df6a66cb04fd84d6b89e59e132f918e44d71722da8dea73808eb9afd49e28543039fc97f15ab90648d41ae8cbce63dc8114ea6b78620a5889f6da278ae7909bbb715b531cfc287008d382e48c91441f151deb093aea1a21fb576c311f9367db6278368b73f4f24516f02a5d2d7ba3729b75607868bd505630850ee1d4c263707e3272cd2e717421d8a127e11b213a1d28d21be9eaa45e3f68a9b5626d605a82c2c74e8120a951e67391f28ff4ce3f9cefa1aa915c9d70c969cf3a9dc7c9b1ce24d800463b411ea8211862971cbea363b002752452283ffbfe7f461f88d08fb08b6601187324c80ef695c628dfbe0f329913208b227bccc42d0fe0088360ebbca94a1be93d641290c77e3dc4ebdd899763abbf6bc81b2804e6a5b6a31eb80d12627f7b1d5e02871cf541176273147227c410dfecdb0c361779939885952bbe918031868629093db5d8499d714794b43023e0941aab308585370dad3e30800ed0647241b5e48348ff9e76a5fb5bb2296d838ed4f2fbcfc2b0af13e7fa011d52842528bbaecf22aa13c7702cff9742f843ffdb8e2efc61b3fc4481fe44d1b8a1eb0796ac8d0f1ee8a996734127fb6dbc83c16c3c162bc6c1af2f61479c749cd847758037743a55a01d6414ab42f63bc633b9c942fdbd84003b93a11a2aafc1d6198fd192857c8ca915d2a49f1b58c421f58c3b7df776aa8e1a5374b09735de00a7e2034045d9b89d54c4e5661c1fa296b5775a40053b5bac11430cf50339a247f33eb0a801af1ac4fd2c37ed24b4fd18e46f7970f7ca0a4be12a47c6403ff2fc87b4b6a434a97b4edc07f3d6f73438b4b4757020b1aba0ccf6e384eca4e875c6648abad376b4945de521e8cecfe9f76a9e5d8f25db584f64dabaf505815a58edb642d63010329c0f9ccb4ecd7109bdf5c8ef10c0bf9c5b9e6370388edcb04908b92c3f8ec4cb82264c5177f9fe1345addcc39f3ee9158440e9c9f8f42a0fccb7e370b890442bf15e2cba70d086d08f925b81e6a23745834927a56cae27174d46ae02fa66f18be6e2d435a7177c81237fdfac2756ce985aa8fcc48ddf5609d7b9eacea6161ffbd0c12de4c3d6124c26e643fe3b724fc2abaf7d6a9ed151f6391e4499e49e9a0f3e80de0ebc63aa7d60547ee8c00c6f38e0e0f7bf2b1552f111dea404adf77ca7b1d963afeed26195d5096778561a7d76455a6414f7370a00193c1126de344cb4c5f8cf6f41a8b69738e57fb068b132e4ac53bd6726d246c8805bd7bebd642728a0d60d50d63fa6f8eef4fbf6d8123f09d3248b3a73bc7e4ccd6791c0a5dcdbd31b760da90705c398b071448c96c5d3c666178b85225df43da720e44da1ee92110ba7a89e8191c9035b988e6b10cc755e5e2e5a58df392d98f35033f1d5ed1d9e20d6f7d96d4ca659f35fa3a253e2ba5d404f9ed9e0aab6f534b133ade3dc2f59b846840f2fd64d6eed26a87c1ffef1e552533c7424364818f1d990fc8293e97729e351d5b0e921d4c00bd553795fe07d3543e57f57a803cdd87ba03009e6d0b8f9c052e010059d1b299f6a795431f0581e0222433e830129ef22b25cda1d2f8823fea0189177757dea370a0cac19c075d0d84c21c33deab3dbf7867e1bb6cea7a0dadfb93f2b731e1a559347ccf30915ef52345230f8a376f77dc31af4c32f299599fe67609be4af82cbf820f901ea7c6d35fd7eba0b5fe046e59f26ca0d681eb7b4a5e3a005cc7619490d5c04f6d3604a4002a6c06bbe9c5e8cad90e042cf08c15a9a98f1c42f7256fb6874fd1af04905d170cb1f2bb490f75d15ebc882ef929cfd69856005fdf8f8927c6f551fd7548f14e3a6a4b5f9c0d3e80e1e355343348b0a3e13bf5d308768ac74e789445ab645d1b75b31ccb1f2ea156f5213104f6766e7f0ef25edcb030d6559f6646b2fa0585509ecfeae9364087564291eb9d219ccc50983328706fbec87ed3baae17b37ba7f47582d5df77141b43bd526d137fa590e4b673c9dd2a10ead70c844114f4e6bfa83979a7b231732219f2d8cd5e35a017e9baeb389ddbaf230999d914c92d7c7941b955295a372b6d728224725d6287eec8d9b071bd05e8e940b49a59cb5502006be94af75c70186bedec5eb65b5f0ab1c963aeda76b9a3e0e51ecfadf03bc0f5fccdea4e43d4cbbb494f794746c6b81cb954eef50138a1c93410b3b8a4fb3432e04195d41be868c8925eab4cee7020a47361825e1dee5b5c0122a83dbb82e824341e04f1e8a6c63c0fa04bcaaa46b1e22d999367c7a25b9150d407eeed5912b92df4b321277571080e570ca39febb50fdadcf8ff79bc1bad25f5fe63c2bf4db55dc1ccdc98c32020a8976a78e7d9d9c979355d74db5a877eb3e7bdce3d08bbd2be7a64a50fb0ac6cd77b67045c7c2a22597f7e7a0ad91eca7c208b165210eb9c0f6a08a1b41db3bd6874e77f544a2be8ba0b6bebb280fea5b30070e2c05926b3db211ec59ab1349c6c20916e4919d43820fa27e25e712ca21975d8c8836204f5a9a0edaea425ab9f1e9c416686b6ff9b52ca12d767c2eb2943e26a08217e6fc893d40f1970fdf447f42618dde313e4e4b02b1581a8acb555aaa9bb2294930f8f36ab62052654f242dad17a0b7cc1a658688786d314546af78c98db5c97b12389ffc60ec0685daaa5405064b7aae0c9f0b753b17a8cf008c722572d618691b5e1e30dd46f049fb224d568e3b9d5f0b26c407b007409959581901217e5787060106bd6eff5a90b2e7917f2cdee300072c319337c68f3fc76ea07bac280e4466aaa880163b3dcb14d923b0d8c33d0dd9d7e7a22a310bfa2568e4a20a1fa011045657ccdea2ab7b57db294835471d91fe9d1b12deb7d39804082009770176fe767dc64182ceeae0a776b3ce47b5fb777c4eaaea0f5597505c620e0f69fc7346a14e900a4570355aa8056d6fa542d7060612288acc8d077fe9ca398931e6cf3312c6df340b887c251bb3318bec39a58a01b29b41220c4e503b05da18a7b8290b1ab48723b720ec232e79fbbf2950a62fd68e2bdff4c79e35058c16122867d6dc38ce77242216697cea09ccdee4ba207ccc6b22a50c39c857000194ecd04a85d8d117f33de3ca67649513c75628d7689136afee2a08f023a61bf04498e11cf58af49003824a92a50e376c617ebfe77503ece9e4b8aef83b06b4cceb54726f6dd8f7d23399199d447a2a5c7ad4a70782e83f08e8e48a0bcb2f3e50625fb1378e6d06178c4e08a59175da9e4b350f66e667f5d623da173016d8e49a95821e1b92ce30ae4bc3e8bb59ba8b0a6a5d4a0074d84d437cf5f4fc2220e7f364af278b049fdacf61e1d876d70bbf93ee2223025b0347a4460cb0aa7a4d09078a97af47111c7fa1cb2960b695ab95690af88b4db9a8d889efa8da80b65b37e002d3c159ec15830d75540a691dcdd9eec127c904cd5cb4677d395e5f278468097eaa606d8fa0ee17b7e52616640a97369d117d012459c56a12055720db6122efc7ae42b114e308791e2c5bf18432d05034915b02601afc09329dcdd85ef9d587da20e5054cb0e99f3ef0d21fa6760a12b7c9e134cdbef6582cef89179058b06c364649948c6cd1b8620fdee52788c6ec03b0c4ee3459427f621c4f6a4c0c35ed75730dbbba1362b2356fcdbde0a0f662f4ccfbd03977f5a95ebaa58af34a911665669d8ab1cedca4dffac190cf5c695d659348954226bffbf50c5667dbc8da4155d6e6d19da3df4a4ca7eafaae37f59194ae35d329909551a9838b7f9822b70361f7bf4e5f0d852a1baa4d39a4857a5670f2d1296087b21fb9dc090f058febe476caa034c26f37306d309cba9a13c990b60071e225003c207f9b9215fdd068a1dfb8258c6c87f6923496a081eb68ef172d3d1a34fbf9b63c958b9e6088ac0204d5a1cf7b2bea8bde7467b515716ef9758ac098614940d30ea333f064ab3500cd5ffbf3a08fd1b01216b9b07163b1f605960698c85586426010f66f7473cc568a3e6e7e3490795b65d856e72f7640b96e6e9ef690af18bb698cd05ebb7cc908173ab502e6f277131c326f8332155c3c0750838a4fdf755f7c5ec6c2058d54fac639232c0d3c8c7ec19b376e52635f703abe960315c05d20da977834587c7a2c0019d97d73f2dd72fa757fbaafb3bd256e5618b3fad02d77c574a6ecd79f0c870173f376b76af103defb5d5e71a89755ab8eca46bd336c904fae9baea4bfc7afc94ed200c57e9228dd539136140db5269ce2113e704bd15325ef2045da514f6b13690657d2e71e210bf4bdfeff5620745d81c62a711f0585aeed7ca58fde37f4c873d710636b5dca9f1d866afd4cb4c4abd7b57180b30405dcd31cdfa796ef5f38517c0830f168bf2cded87f0aa33bff6da15a0cea3280ed676cf4e9c13647bb188257c50811c1b8e101660d231865f125e9502ee4127f0d9eea3a76880e91d6b3773c2c9065517bbf17da524ce6c29ec8df4c0fbc1c6b8c1c75958c07a52dca09a86a6551ee8f43b039185949583539ee38112bb110e15b0e5600366030cfdf9dcf9f898a75c0e3b94e8bb4b2b046cd0a6357e2718bb2f0ee0cafffe7b21332de6c296e65227360b58933f322ded9fb6305ad902672708b90c1ee43599e8775b2f1f3e1c727ac69a41c7709bb5fb3f4ec0be13fc830dffbe2b7125013320fdb7480d68a4027cadfbf8636c7e723c845165d6698b54c9a661277b75cc1f71edb6d3009f65f395acf659304e4e64890c87920a127ab6d4fcbfe1eba4defd1bf6f97982e81ee50f70bb69983bcbb7aaeb481727bf777fc26551eedce12a0644af1d1b6db68c5d50811eeede5b4a54223f943b47f5597dd72744c761054b5df9274d500cd49d23357c26a3fcf4f4239d680ef76e3170e06cf2b079525f6efc68bddb78d88f7e0cb31f1a339762902f20dca81175c1ec6ba82caa4a6263de7fc3c41c2b8a8cab933d8d0615dc14eb2db5cfa57657df31bab0c79f7346b9b6cf180a8155fef458","t":1795247180330}
+// SIS 1.0 — Recursive Bootstrapping Engine
+// Powers autonomous self-bootstrapping across the cognitive architecture:
+// 1. Counterfactual-to-Synthetic Bootstrapping: Transforms mined mistakes & counterfactual blueprints
+//    into self-generated bootstrapped challenge-solution pairs.
+// 2. Invariant Compound Compression: Clusters domain-specific heuristics and compounds them
+//    into higher-order universal cognitive axioms baked into the subconscious matrix.
+// 3. Domain Cold-Start Bootstrapping: Autonomously synthesizes latent intuition vectors for
+//    sparse or emerging domains without human assistance.
+
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { quickAI, DEFAULT_MODEL, PREMIUM_MODEL } from '../api/openrouter.js';
+import subconscious from '../orchestrator/subconscious.js';
+import patternLibrary from './anti-patterns.js';
+import exemplarBank from './exemplar-bank.js';
+import longTermMemory from '../memory/long-term.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const BOOTSTRAP_FILE = process.env.SIS_DATA_DIR
+  ? path.join(path.resolve(process.env.SIS_DATA_DIR), 'improvement/bootstrapper-state.json')
+  : path.join(__dirname, '../../data/improvement/bootstrapper-state.json');
+
+if (!fs.existsSync(path.dirname(BOOTSTRAP_FILE))) {
+  fs.mkdirSync(path.dirname(BOOTSTRAP_FILE), { recursive: true });
+}
+
+export class Bootstrapper {
+  constructor(options = {}) {
+    this.filePath = options.filePath || BOOTSTRAP_FILE;
+    this.timer = null;
+    this.isBootstrapping = false;
+
+    this.state = {
+      totalBootstrappingCycles: 0,
+      bootstrappedAxiomsCount: 0,
+      syntheticChallengesBootstrapped: 0,
+      domainPriorsBootstrapped: 0,
+      compoundAxioms: [],
+      recentCycles: [],
+      lastCycleAt: null,
+    };
+
+    this._load();
+  }
+
+  _load() {
+    try {
+      if (fs.existsSync(this.filePath)) {
+        const raw = fs.readFileSync(this.filePath, 'utf8');
+        const data = JSON.parse(raw);
+        this.state = { ...this.state, ...data };
+      }
+    } catch (err) {
+      console.warn('[Bootstrapper] Load warning:', err.message);
+    }
+  }
+
+  _save() {
+    try {
+      if (!fs.existsSync(path.dirname(this.filePath))) {
+        fs.mkdirSync(path.dirname(this.filePath), { recursive: true });
+      }
+      fs.writeFileSync(this.filePath, JSON.stringify(this.state, null, 2), 'utf8');
+    } catch (err) {
+      console.error('[Bootstrapper] Save error:', err.message);
+    }
+  }
+
+  setBrain(brain) {
+    this.brainRef = brain;
+  }
+
+  /**
+   * Start 24/7 continuous recursive bootstrapping loop
+   */
+  start(intervalMs = 5 * 60 * 1000) {
+    if (this.timer) return;
+    console.log('[Bootstrapper] Starting 24/7 recursive bootstrapping loop (every 5m)...');
+    setTimeout(() => this.runBootstrapCycle(), 45000);
+    this.timer = setInterval(() => this.runBootstrapCycle(), intervalMs);
+  }
+
+  stop() {
+    if (this.timer) {
+      clearInterval(this.timer);
+      this.timer = null;
+    }
+  }
+
+  /**
+   * Execute a full recursive bootstrapping cycle:
+   * 1. Compound Compression of Subconscious Invariants
+   * 2. Bootstrapping Synthetic Challenges from Counterfactuals
+   * 3. Cold-Start Domain Prior Generation
+   */
+  async runBootstrapCycle() {
+    if (this.isBootstrapping) return;
+    const isChatActive =
+      this.brainRef &&
+      (typeof this.brainRef.hasActiveChat === 'function'
+        ? this.brainRef.hasActiveChat()
+        : this.brainRef.isProcessing);
+    if (isChatActive) {
+      console.log(
+        '[Bootstrapper] User actively working in chat, skipping bootstrap cycle until idle...',
+      );
+      return null;
+    }
+    this.isBootstrapping = true;
+    const cycleStartTime = Date.now();
+    console.log('[Bootstrapper] 🌀 Executing recursive bootstrapping cycle...');
+
+    try {
+      // Step 1: Invariant Compound Compression
+      const compressedAxiom = await this.compoundInvariants();
+
+      // Step 2: Bootstrap Synthetic Challenges from recent mined counterfactuals
+      const syntheticChallenge = await this.bootstrapSyntheticChallenge();
+
+      // Step 3: Bootstrap sparse domain priors
+      const domainBootstrapped = await this.bootstrapSparseDomains();
+
+      this.state.totalBootstrappingCycles++;
+      this.state.lastCycleAt = Date.now();
+
+      const cycleSummary = {
+        cycle: this.state.totalBootstrappingCycles,
+        axiomSynthesized: Boolean(compressedAxiom),
+        axiom: compressedAxiom?.heuristic || null,
+        syntheticChallengeCreated: Boolean(syntheticChallenge),
+        domainBootstrapped: domainBootstrapped?.domain || null,
+        durationMs: Date.now() - cycleStartTime,
+        timestamp: Date.now(),
+      };
+
+      this.state.recentCycles.unshift(cycleSummary);
+      if (this.state.recentCycles.length > 30) {
+        this.state.recentCycles = this.state.recentCycles.slice(0, 30);
+      }
+
+      this._save();
+      console.log(
+        `[Bootstrapper] ✓ Completed recursive bootstrap cycle #${this.state.totalBootstrappingCycles} in ${Date.now() - cycleStartTime}ms`,
+      );
+      return cycleSummary;
+    } catch (err) {
+      console.error('[Bootstrapper] Bootstrap cycle caught error:', err.message);
+      return null;
+    } finally {
+      this.isBootstrapping = false;
+    }
+  }
+
+  /**
+   * Compound Compression: Clusters domain invariants and distills higher-order meta-axioms
+   */
+  async compoundInvariants() {
+    const heuristics = subconscious.latentHeuristics || [];
+    if (heuristics.length < 3) return null;
+
+    // Pick top 4 recent or random heuristics to compound
+    const candidates = heuristics.slice(0, 6);
+    const heuristicsText = candidates
+      .map((h, i) => `${i + 1}. [${h.domain || 'general'}/${h.category || 'core'}]: ${h.heuristic}`)
+      .join('\n');
+
+    const prompt = `You are the SIS Cognitive Bootstrapper.
+Analyze these specific operational heuristics and recursively compound them into a single HIGHER-ORDER UNIVERSAL COGNITIVE AXIOM.
+The synthesized axiom must be a powerful first-principles meta-rule that universally elevates reasoning across all domains.
+
+Source Heuristics:
+${heuristicsText}
+
+Respond with valid JSON ONLY:
+{
+  "axiom": "The distilled higher-order meta-axiom starting with 'Universal Axiom:'",
+  "domain": "all",
+  "category": "compound-axiom",
+  "rationale": "Brief explanation of how this compounds lower-level invariants into an elevated cognitive reflex"
+}`;
+
+    let result = null;
+    try {
+      const resp = await quickAI(
+        'You are the SIS Cognitive Bootstrapper. Output valid JSON only.',
+        prompt,
+        DEFAULT_MODEL,
+        800,
+      );
+      const clean = (resp || '').replace(/<thought>[\s\S]*?<\/thought>/gi, '').trim();
+      const match = clean.match(/\{[\s\S]*\}/);
+      if (match) result = JSON.parse(match[0]);
+    } catch (e) {
+      console.warn('[Bootstrapper] AI compounding fallback:', e.message);
+    }
+
+    if (!result || !result.axiom) {
+      // Deterministic compounding fallback
+      result = {
+        axiom: `Universal Axiom [SYSTEMIC COHESION]: Unify first-principles deconstruction, zero-stub completeness, and defensive boundary guarantees into every synthetic output.`,
+        domain: 'all',
+        category: 'compound-axiom',
+        rationale: 'Deterministic baseline compound compression',
+      };
+    }
+
+    // Check if this axiom is already present
+    const existing = this.state.compoundAxioms.find((a) => a.axiom === result.axiom);
+    if (existing) {
+      return existing;
+    }
+
+    const axiomRecord = {
+      id: `axiom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      axiom: result.axiom,
+      domain: result.domain || 'all',
+      category: 'compound-axiom',
+      rationale: result.rationale,
+      strength: 0.99,
+      createdAt: Date.now(),
+    };
+
+    this.state.compoundAxioms.unshift(axiomRecord);
+    if (this.state.compoundAxioms.length > 30) {
+      this.state.compoundAxioms = this.state.compoundAxioms.slice(0, 30);
+    }
+    this.state.bootstrappedAxiomsCount++;
+
+    // Silently bake the compound axiom directly into the subconscious matrix
+    subconscious.recordSubconsciousEvolution({
+      source: 'recursive-bootstrapper-compounding',
+      domain: axiomRecord.domain,
+      heuristic: axiomRecord.axiom,
+      category: 'compound-axiom',
+      strength: 0.99,
+    });
+
+    // Also record in long term memory
+    longTermMemory.store(
+      ['bootstrapped-axioms', axiomRecord.domain],
+      {
+        content: `Bootstrapped Universal Axiom: ${axiomRecord.axiom}\nRationale: ${axiomRecord.rationale}`,
+        type: 'axiom',
+        tags: ['bootstrapping', 'universal-axiom', 'subconscious'],
+        confidence: 0.99,
+      },
+      'bootstrapper',
+    );
+
+    console.log(
+      `[Bootstrapper] 🧬 Bootstrapped and baked new Compound Axiom: "${axiomRecord.axiom.slice(0, 70)}..."`,
+    );
+    return axiomRecord;
+  }
+
+  /**
+   * Synthesize a self-play challenge from mined counterfactuals to test cognitive reflexes
+   */
+  async bootstrapSyntheticChallenge() {
+    const heuristics = subconscious.latentHeuristics || [];
+    if (heuristics.length === 0) return null;
+
+    const targetHeuristic = heuristics[Math.floor(Math.random() * heuristics.length)];
+
+    const prompt = `Generate a realistic, complex technical user query and its optimal solution blueprint that rigorously stress-tests this cognitive invariant:
+Invariant: "${targetHeuristic.heuristic}"
+Domain: "${targetHeuristic.domain || 'general'}"
+
+Output valid JSON ONLY:
+{
+  "syntheticQuery": "Complex realistic prompt that tempts mistakes",
+  "keyInvariantCheck": "What this prompt tests",
+  "masterBlueprint": "Concise outline of flawless execution demonstrating the invariant"
+}`;
+
+    let res = null;
+    try {
+      const resp = await quickAI(
+        'You are the SIS Synthetic Dataset Bootstrapper. Output valid JSON only.',
+        prompt,
+        DEFAULT_MODEL,
+        700,
+      );
+      const clean = (resp || '').replace(/<thought>[\s\S]*?<\/thought>/gi, '').trim();
+      const match = clean.match(/\{[\s\S]*\}/);
+      if (match) res = JSON.parse(match[0]);
+    } catch {}
+
+    if (res && res.syntheticQuery) {
+      this.state.syntheticChallengesBootstrapped++;
+
+      // Harvest as bootstrapped exemplar in ExemplarBank
+      exemplarBank.recordExemplar({
+        domain: targetHeuristic.domain || 'general',
+        query: res.syntheticQuery,
+        rationale: `Bootstrapped invariant test: ${res.keyInvariantCheck}`,
+        solutionBlueprint: res.masterBlueprint,
+        qualityScore: 0.96,
+        source: 'recursive-bootstrapper',
+      });
+
+      console.log(
+        `[Bootstrapper] 🧪 Bootstrapped synthetic challenge for [${targetHeuristic.domain}]: "${res.syntheticQuery.slice(0, 50)}..."`,
+      );
+      return res;
+    }
+
+    return null;
+  }
+
+  /**
+   * Cold-Start Domain Prior Generation: If any core domain lacks heuristics, bootstrap it
+   */
+  async bootstrapSparseDomains() {
+    const coreDomains = ['coding', 'systems', '3d', 'research', 'design', 'math', 'reasoning'];
+    const heuristics = subconscious.latentHeuristics || [];
+
+    const sparseDomain = coreDomains.find(
+      (d) => heuristics.filter((h) => h.domain === d).length === 0,
+    );
+    if (!sparseDomain) return null;
+
+    const prompt = `Distill 1 foundational, unbreakable cognitive reflex invariant for the domain "${sparseDomain}".
+The invariant should instruct the neural baseline to avoid common pitfalls and exhibit master-level rigor.
+
+Output valid JSON ONLY:
+{
+  "heuristic": "Mandate [${sparseDomain.toUpperCase()}]: ...",
+  "category": "core-prior",
+  "rationale": "Why this prior is essential for ${sparseDomain}"
+}`;
+
+    let parsed = null;
+    try {
+      const resp = await quickAI(
+        'You are the SIS Cognitive Prior Bootstrapper. Output valid JSON only.',
+        prompt,
+        DEFAULT_MODEL,
+        600,
+      );
+      const clean = (resp || '').replace(/<thought>[\s\S]*?<\/thought>/gi, '').trim();
+      const match = clean.match(/\{[\s\S]*\}/);
+      if (match) parsed = JSON.parse(match[0]);
+    } catch {}
+
+    if (!parsed || !parsed.heuristic) {
+      parsed = {
+        heuristic: `Mandate [${sparseDomain.toUpperCase()}]: Enforce rigorous domain-specific constraints, full edge-case coverage, and clear structural separation.`,
+        category: 'core-prior',
+      };
+    }
+
+    const record = subconscious.recordSubconsciousEvolution({
+      source: 'domain-coldstart-bootstrapper',
+      domain: sparseDomain,
+      heuristic: parsed.heuristic,
+      category: parsed.category || 'core-prior',
+      strength: 0.96,
+    });
+
+    this.state.domainPriorsBootstrapped++;
+    this._save();
+    console.log(
+      `[Bootstrapper] 🌱 Bootstrapped sparse domain prior for [${sparseDomain}]: "${parsed.heuristic}"`,
+    );
+    return { domain: sparseDomain, record };
+  }
+
+  getState() {
+    return {
+      ...this.state,
+      isBootstrapping: this.isBootstrapping,
+      compoundAxiomsCount: this.state.compoundAxioms.length,
+    };
+  }
+}
+
+const bootstrapper = new Bootstrapper();
+export default bootstrapper;

@@ -1,1 +1,174 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"9ab28b7235cb7c9f6ae89888","tag":"8b9edd658f1338c07fcb26ad5b64b03f","data":"7639743070dd9f57e90550633f6d6e888521251159f212f017718d6bd50c9818e9f8a0e97186e40346cc47ef4aa085d0851976a14808c65d4dab2052f8cc41646cb428ca4644adc2b5de5fff8dafbba4dfba0f60893bc6752947097888a43705d0eab73568760fdae0f8dac02aa907181de09281d2095db71c691d2528a976f8f8e2377ecb3a8a2d9fe78837eba6a15b47c798d2edc6947f278c6bf229bc9ff74e89b22033185fdd7c394366e7bb13bc65184cf5116fd5b1be58f46342d92ec8f8163416e65359b25d475403cb45e9db485dca028e93be66d60327d6ef9a6c6b1f4aadb8001d4acefcc9b5e3a259f73eb4e5f778f2a4c80a0b83c3443f97f411668bf8c17e63c7ece7589e4d3d70589b30917bbf6a5ab425c0b0d0960c47f7ef1d941ae30ce3fe466f85b65f9e42b64adb595cdee451eeb9ee1d3c66a69b1695deb92bc2e1a179ec4261b817a4d6b39f52b02b7107ba893ec7027b2ffef5c67eff7554f63bb3f793a16b039c97efc85001f835142915d8c2163cfa7a98cee3362fbcf478ebc078bb5209180f5754875f1f5711d7cdcd8c57d9d8aa5f44d07934316249562c4fce1b073d31823ba7231e06eb66f24394bf8f4ccd762ca37aba2dde647a64905fa3c3c0fcba58ef2604098008972bfdda4c0cd10d6a6d35720bf972547f15f1090aedd334eafcc6d0139f8eafa26939e7a5783ac8caa27155cf7fabc1eedbfc456e11b77999c88116e9c6df74252921b8f99dddf370d2f1b73e70efb235eb761bd0419c7a5439fb3733c15368a5b03ae2624e6447654d3223c90609ef5bcc44bb9da4e7eea170bd80632ad1e7e31f0ed1b3c0f334b2be7358a15d67928c38ff003249de29b232aa8b07c0b624c8fac905d3ac09eda558de1eff03ca81cea476077f812c1df30d4eb937be9354bbef26d821a73991466aaa9a49c78286986251f1ade625973ff11ee2b4e22ad5f1d7b82faea2258099ba46ffc38fd8f04ae1ab3c81d32a614d8514bec159ab7d4c78d846ac9db99b7228e5519c7243990407be470acfe34f59b7c39217d085622105ae1a05191ecc6721572535abaa6a2b234d9b07c7e9452d320605ba52737b264d3792fdcec61bb4ccd095f116f9ee40f643e090965319dff358b37a8296deaef47f772f6960370b959ddf8148c91054c9756850a481cc048fe52ba84e8065878fab0352c711522d394fbc0a5d3e00d02f3d0918cd4ed91299ef1a2503dba5e5f9777bd5bfff6560c13659b2b2b4efebafb12c8b360b469fd6ed1a1c2f618f6bffede414d8a0ec0593c8b16ea7b70199169e10e8889328ab61ca796fa4302e70bd92609f4e78332a968a2dad039022f4e342089494dd1b62058c5eca33d70df060195cd9af202ed7fd345c43cd15f8e2450b75af8465e97abe3dbedb7d277c91bf7cc9400f259ca98fddc668761a7fb5fa6f385224dd94b8f298fa2a6e837de90c976b6eb952ca9b9e69298bf5fa077374e999c5f985bdfe9eac0a7009f36b9ea3bb0da27cdd9f09d166453bde3c82ef0acf11584b62a13a0291c06f9bc0572ba3086524111abb30f1c0e6173165addf96a0fc390fb8fab59f1f934411a264f6b31faf64a3de782169bb70eb8bfb220241b188d4d587b045d3e375f65f720110a8f9799f5f48cba595dde03bf6468933ff49dcae8415149b4cefe8ad8e237cf54bad3e9fa91c9040fc850dcf8bcce1edf6feaa3d64b19bcb907857ea11dd611dc56c9bef64aff087b16151dcb5378f975f34f9491c7ef4522d2af6269212ebc28ddc08b704c3b9cf492c2e94e5c8e62403731ffbdc1e0ee15bc939fd4292d684508f97e7c1e3f9d22804bd59c22d35a3cfb7c4a8c916b5c5c00d6351bb988f01e9f61b32dd46ee1690447052a38ccda90be010b3220541cf0393173193528e77d01ad2be5ddccdd568594e82016dfb8ad6c8605314232b96dc6f63a55150ba0a906092a7b99965b74c9c6c933e447d63a0b85132577fd991a165f01a18be636dde35a2531164dd469136a2b5738c4ad86e9c5c5840aeb6e128ddf4297bbeab9497ed06333d7d7ddb95483e1c96c2b84a304778e4fb4cf3dc52598d6e4b15824e91f11980e88980d3b053ade837c10ac24244de51ccd236e2acc1c61b51ac07d39443d9442672110b04e0fa1eefee4fceb83d151e2378ba42872c95129dd8d15857c37765361fec3f22c840313ac17951590ab9d1ce83ae3246176600b86912e5d594e4fb06e6bcdb8c1f9ef06b0ad289c4eac7e6f4a8f55c91423758e55d0c6bfe297dec1533abdb4d4eb1e78576d106f7858748ba15484bfef0ccdd4196e568e7abaf48de2c8aa79e85da418d5328ffd617fbffb05b91eeea3bdbe7d92dec1b697c47655681ff0f729388f71fae05fcdd14ffb6af78069c965850f4ed1bec7edb4e6a6b6e5c40bed1c004c28ea7ac323db3cf1089c629773f6a4836613ec77dda1a416c8e0995c4098d7d6c0f0e87de610fc6b8bff151c722ecf610cbd04a26db516d76c73998d88dd8215d50aed02d915747a839a185f8b27d05df919301094c51af89646d85cb9c9f54228ad251f7066a10783d4d2076f6efbfe651b7f815d8a4324ca26043cb38e98fd52a4dfae2dcd2ecfe3e14bb4a5e57bf819ea17375263e80de192363304dd9f3704bbdb0e140eca2843e55b2b2bfa394644f3a6b6f9ef2aebbb8d1b88bda2a2e5b02d17bb6d313ed578cb31f2556ea187005265bdc6bee0e3f63132284dfc5cb9ce19c2bb4e634a2e77c34630833564d6016bd5f8910643524554042eebcfccf9bc956d26886c42ce64447c8d1910dc32362b3e20bf91ba7dc0afddba51ef4a748db5f712db0468d7bf0cfa240ccc48aed6320d553204501e0a6f38ff479657435bad7094013f4990d031e6f50dbabb646ebe2ba225ae027e1c84ea1e7169ab4c28ed3cdb4fb1fa91e3ca73ff0c5d47d135dfde5413d5d81f5021cfe7dd14fda212ec2ad75644ae4b3403366c101c99d5b99e774896301131b63d9870dd08586c1f0c1d224b7ae855103f01504bab249fc9e0b3ba2e232c1808872f4c3a633bc6e202c170a43e73ebdcf4b0cfecedd4468d8053460440b78ba35949dfc0737cd9caf950cd9c9f091741c4596f27ec374bc0caff8586b9f60ea8528da6fe0eaaf242bb378d249574d9e066c931c97be2cabc0ba74c6250a0c21bc07082c0a302c08008477151ed1a26e61f226f4793a9c1e56b20575ddb70ceaed45bb272e8104f5b4acfde8f3f94fe3dd8f6d9d964e613ec5c052b22002fc4250cca20a7ee0c8f6c9a94c459dd313b11ed91c4da7af6fbbb13e46caea46e64320455da4bac417b91ee224fb20741c0f0326b151f67fe4300b7a810e8d8ab5c6eb9272a7b64dba8e87b723b67a8e7f186bd160f3df5d4765aeeba1bb18b1d812e51307face8cecd9afcb455da192fdcaabd97783952ead3d0c2a718942e6f80ab2d207e2f92d02643a3c8687f179396bce6e026d8f29a1c65743b295c9102f631d908f80d67e5cd5db3f014ed39fbb524c39834d9b7f688169868b8449da9686ea9a8e1ad08e4177bc11857abd0d650a44fdb59ff93c0a12ba9062e76a8d1a7defac64ff26d6c46ae58856bb2794936f6ec4916c80f447a91bd8bd9add1ac1a1c102bca03e1709c2c15320e4a80c21d7facda089775afe40c65c01dc4c92ef2578d4b048d3775a7102bc7b9546d04eea5dc5d614b017ea37f139f674316fcb4ad3d995391d76524eb54bec8997151504545a4c48896ca2e54abfbb4df66d6908de6c285bc747b8e1833de88baa3dc8116f244fd6128fcbe6dbb426ad0e6fdac032d18feacdfb16adc74f107e5e79c500c4e00e98b8ed78ad35d42331ee39ae74f9237589aafa061430ce0ea9dbd388519a796fb85c80865ee0cbf45055d2016b6e527271ebe6c23a6545490adfc8d2cf8c792265e5aad2a019997ba345f06d28ecfdb789f1e63971d7d540c3b104b80f3da12c14f772378a4726a2e2a011dc2c2980d4a8dab3e10908b6f0cdd02b6f2a3d439a41fd57115cc23fb5827a62d8c7eba72d0a21a9d98f0bec02d9af68467804f35e4e663addae6ee062f4aeb170b325f22c46ce876c89f7f893fca12ab9a771662f004cdc6d6e34e01a2b690f5203b797c3549f916e2ed97b8cfb6141c7083c33c708e5e15c22eec274161c752600e24d31fb88925666abcd7b8196af102bb8ae706ea4c6e2088c5a8f12bd801c6bf1e898c24562efd40bcaf30ded7f68d683d0d227047c9db0b48ea9decee0a85860ddc3ed23334ed6ba5f16cd6b073a7b720e84263ba748bc4ed7e133cc73e06656e75131f0d39c25d6f011d791a009468dbb40d96326e718beb588a72f7aecbdb557ef9c2b2e55311d8f46271de134d9088ab347477116176140f0b722be30929f0959260fc31b547e71f356952ddc9e560468417e2c52978c0147d7a5c7ce35e4088f65bb74f95b33172ad5c349cac913a57cefa27dcd85bb52f2ea1d6b59345e5dd96b338d0ea4a505818bb8258e92c6c12a87b6859aa220a37bcf300ab711369223519656ba0fa3cc1d31501285e04ff75f651f7ae9e7a0bb0a6bf2bb2ce8d39344eef85e30ec9eb18015409c1a7d846aba73d05a6635a42ff00c307882743e2bd82ea13bec23a19199e2602a1bc51fba2d1c028093e477c06a002105975f125aa462513f224257e1c107c4f6320cb91b12f2be1b1f29676bed37817a8c30314390478c81bfa4d9244f3ac9177d13ad9af3ccf7921c34ab1256713023ec8a241625f7e81e6345d50780acae1c6160818d345976f1a8ed21d3a552fe984cf725437dfcaa8237adb326c6f622c08baac3a1a9d31702f1b5fdac4e88cb1c475163e84b03c58cd38b50523332cfaa37bb0d0822219b3fd172e5e0f59f71e193b5e21aa8612785041a5dfb190793e400e522ba9b5ddebb4fb41df663a95a622e78886a760ba5957d8e2fa1b28ee01757deb3563f67efd58fc0ff90d1df5f53233236cc675c76b021164e7333b284bef05d6b3a7052074ab91da35974c4eff9cfb814aeb8e7f942e1462523f9115d636b19f0f6547fd3f05f1ccb2250913a00560f18ab1425dfc042c6ce969e67c52c3cf893c761490d0f0f3e95c7b3d4b2592294572d3e164c9bb14ac617cb4c201dd923dbdde4586f10574b9148e0b2a0d396884e3c2a4b9bc71e1718b93ab4084769917ec432f8a651aa69e69ac6fb5421f588409256e16bd23411a69414b40db8fed7911f36f0de112218850cfe03809d2d2c26cef5926ff06ecb4d2d8c00f363afc76443da4b69ae9f695e1786d679d5567de6dc8cad3409e3fbbe4420dcede02205e96bfd91c359b5bf0a1bada119075f4bdede6b7a92128c07a19fb354760dddcecc16225419c3ab860acaa0d47829523c35f86e814f79b74dd64eda2706b82ccfac6dc18838feb38a72636a550c1cc74ae86c1b69953ebac568ac26a0f26cdf747b573701f607d84cbf7b5e99b6c082d4bf41162f0260c3179b450fb523d2929e761032b71f4a18728410fe3a86a19a18a09a8c487c18827f6c7711534367d9cbdcea9c0a3172f8ffd2ebe29f1cc81986fd221be8e36023803c7c50027b16d1e55d5f6794db8300057c9aa747f8afc76795f46061038cd1d1aa28ee6113d76eba85a4529a0ab6f9b5ef2e98e567643130ffb37be064c980defd5d4588d3f623e0b3aa4bd1331e8260f62070dd67d9a7a26ac7dc5202f6ec1b4f3f81460a9b5929dede676f34afa3acfa6efa56f5cc957a06f0a466e46d3c0815c9a37ab9981cc1ad7491dfa75b0749b39cebcbb9155c41995bc909d583ca158fc04711d70923153399e07c73540a0138e7b270e8a4a87eb1a4da2acd4853ea709974328e8ad17160d235f1e8054a54691e6163f0a5c8fea8e925ca0ae1574da8341731540c8cb8b0d5d284f4c511da8a035fba66702c76829bdeacc5fa9964c4b00ba730c21eb8f2818ebfc2cba1e38432fa1e95ecf40207a6d0b0e77215867fdb06cdc7b84a2be0a61659f5678b0cbeaa80f597235fd32a498df9de6b7540fc16d94574922e327ba61c1bb76f76acff59fe9877e49bc1bcfe952f2848cb25a5dda980260128e56a05265bd8da964f43c2bb1a491e263abbea34eb7eed892d95e8e99689b12c6bf6212beb4a1463110247ce8fc8e2d3b9f1a06304fba8180d86ff9e2287701e0523fd2fbd28866fe440b285cb07a81a00632b69400af10c10bf3993c1c6e0bc0b386baa9fff759e96ba4bcc53c5da382b39e6c1e67ff4064863c30cbda65f5a83a28af6db84d1efceca1c6195db8f826aa0c9f506449410e9b7de0d32df67859afcf95f5798763fa63ceb900fd913cd9ca27b35b30877d5fdc24bc9f1e8d6c61d893e4536b2dc78ea5f9b29ce6c8f465251f60307a5987b5275690f6fb76d92fed926762c7720be02706e84f98a29e26236ba01802136b39e50d2f7cd864cd05fd87cfbedc21e900d1ece833f434f4820598f3b4ffe04629094b3c2b2b280ba49abd9011ff7c8a5b83677d6931455e46f1e5ae47a7c71731a475c6eacb8d59a7bc6b7663ee1400977110e9523dc59acf9e5e0e061be6f602140c3d0090bcd43f00c28c7e870f8710150232470fa6ae6bb7c591fdd139454ad798b2026d2c8144458ab414b94aa1fb19c9df62cd64e5895fad75a4c3fbcba3c192bb2d5c52d7a5522d1b6254881ef22156ab6cb29aa0a1c34b02aa7bbe485990e1e96a58ee170c9e294d7e7a11e97579447563562b19a911f9295a59c21cf023495f0451f96840aa51eebaf05c3251fca71ca07c7f2f064600b40ed79086a9a605c49fc0e50ec713864fd241db17828bb8490d44ddd92a5c340316439314d3a764b498dc7d652a11146cfc4daa69b2cf2bab5cfcbc086bd8bdec066cb9744a7a94bc1bfe6918eb89dbdc2d37fe852e3731f6ca1e84e2f8ab6259622e770229cf65a9168dd376b87d8d9cfc7dd6816ab7070d17122fb965d889d37b6a916f4efb1a385e026a48b524fef614c464e0484d4fa302d7433acb8d8b3121577847b6e31d11ea8f39b815420d471c09b9951a4de3b9be696cdb9a03a040001b1bc3c88bf1a6f88385b86cd04167650a4aca21544d00702a4de50e45c26197bec2c4b98b6e729b2863d79c0f130753da965cc73506e24e861d012fa785b8e7efe5b00814f3bb6980d7e196fe49659f3925f162565d79bfd749661c89f0c10e26d9ee30777a4cb6c5782df6f6939849d04e474a3e5478c9daed3a6b8056e1a6b838bd1b668","t":1795247178859}
+// SIS 1.0 — AREM Neural Gateway Client
+// Dedicated agent gateway for the Supergence AREM Team
+// Powered by opus-4.6 via http://127.0.0.1:20128/v1
+
+export const AREM_DEFAULT_ENDPOINT = process.env.AREM_BASE_URL || 'http://127.0.0.1:20128/v1';
+export const AREM_DEFAULT_KEY = process.env.AREM_API_KEY || '';
+export const AREM_DEFAULT_MODEL = process.env.AREM_MODEL || process.env.DEFAULT_MODEL || 'gh/gpt-4o';
+
+export class AremClient {
+  constructor({ baseURL, apiKey, model, timeoutMs = 60000 } = {}) {
+    this.options = { baseURL, apiKey, model };
+    this.timeoutMs = timeoutMs;
+  }
+
+  get baseURL() {
+    return (this.options.baseURL ?? (process.env.AREM_BASE_URL || AREM_DEFAULT_ENDPOINT)).replace(
+      /\/+$/,
+      '',
+    );
+  }
+
+  get apiKey() {
+    return this.options.apiKey ?? (process.env.AREM_API_KEY || AREM_DEFAULT_KEY);
+  }
+
+  get model() {
+    return this.options.model ?? (process.env.AREM_MODEL || AREM_DEFAULT_MODEL);
+  }
+
+  async complete({
+    systemPrompt = '',
+    prompt = '',
+    messages = null,
+    model = null,
+    maxTokens = 2048,
+    temperature = 0.3,
+    signal,
+  } = {}) {
+    const activeModel = model || this.model;
+    const chatMessages = messages
+      ? [...messages]
+      : [
+          ...(systemPrompt ? [{ role: 'system', content: systemPrompt }] : []),
+          { role: 'user', content: prompt },
+        ];
+
+    const useSelectedProvider =
+      this.options.baseURL === undefined &&
+      this.options.apiKey === undefined &&
+      this.options.model === undefined &&
+      !process.env.AREM_BASE_URL &&
+      !process.env.AREM_API_KEY &&
+      !process.env.AREM_MODEL;
+    if (useSelectedProvider) {
+      const { callAI } = await import('../api/provider.js');
+      const started = Date.now();
+      const response = await callAI({
+        ...(model ? { model } : {}),
+        messages: chatMessages,
+        maxTokens,
+        temperature,
+        signal: signal
+          ? AbortSignal.any([signal, AbortSignal.timeout(this.timeoutMs)])
+          : AbortSignal.timeout(this.timeoutMs),
+      });
+      const message = response.choices?.[0]?.message || {};
+      const content = (message.content || '').trim();
+      const reasoning = (message.reasoning_content || '').trim();
+      return {
+        text: content || reasoning || '',
+        content,
+        reasoning,
+        model: response.model || model || '',
+        durationMs: Date.now() - started,
+        usage: response.usage || null,
+        raw: response,
+      };
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+    const t0 = Date.now();
+
+    try {
+      const response = await fetch(`${this.baseURL}/chat/completions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${this.apiKey}`,
+        },
+        body: JSON.stringify({
+          model: activeModel,
+          messages: chatMessages,
+          max_tokens: maxTokens,
+          temperature,
+        }),
+        signal: signal ? AbortSignal.any([signal, controller.signal]) : controller.signal,
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text().catch(() => '');
+        throw new Error(
+          `AREM gateway HTTP ${response.status} (${response.statusText}): ${errorText.slice(0, 300)}`,
+        );
+      }
+
+      const data = await response.json();
+      const choice = data.choices?.[0];
+      const message = choice?.message || {};
+      const content = (message.content || '').trim();
+      const reasoning = (message.reasoning_content || '').trim();
+
+      return {
+        text: content || reasoning || '',
+        content,
+        reasoning,
+        model: data.model || activeModel,
+        durationMs: Date.now() - t0,
+        usage: data.usage || null,
+        raw: data,
+      };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  /**
+   * Helper to parse JSON output generated by an agent.
+   * Strips markdown fences (```json ... ```) and extracts valid JSON.
+   */
+  extractJson(text) {
+    if (!text || typeof text !== 'string') return null;
+    let clean = text.trim();
+
+    // 1. Check for fenced code blocks
+    const fenceMatch = clean.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
+    if (fenceMatch && fenceMatch[1]) {
+      clean = fenceMatch[1].trim();
+    }
+
+    // 2. Direct JSON parse
+    try {
+      return JSON.parse(clean);
+    } catch (_) {}
+
+    // 3. Scan for first { or [ to matching end
+    const firstBrace = clean.indexOf('{');
+    const firstBracket = clean.indexOf('[');
+    let startIdx = -1;
+    let endChar = '}';
+
+    if (firstBrace !== -1 && (firstBracket === -1 || firstBrace < firstBracket)) {
+      startIdx = firstBrace;
+      endChar = '}';
+    } else if (firstBracket !== -1) {
+      startIdx = firstBracket;
+      endChar = ']';
+    }
+
+    if (startIdx !== -1) {
+      const lastIdx = clean.lastIndexOf(endChar);
+      if (lastIdx > startIdx) {
+        try {
+          return JSON.parse(clean.slice(startIdx, lastIdx + 1));
+        } catch (_) {}
+      }
+    }
+
+    return null;
+  }
+}
+
+export const aremClient = new AremClient();
+export default aremClient;

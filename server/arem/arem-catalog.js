@@ -1,1 +1,107 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"7800c86693dbcd971ec192d6","tag":"622f1952fe96a2e5f111bc01d9d2aae9","data":"7deb3d30e72289e51d36b0793fd3eea1fb52633f57bcd74dba2a05e4a2ebaa17e0a2ac700842d13ccab7f552576d91d4d8fffc7de63abd8ac771b0247751ae5f0153f01cda44daa333c3917b73b2520903611c508e5e951f6e396ed0d0150626abd6f8dca2952d81e586521ad4d5cb14ac4bfe944d2113854842362e5b78b935c27bd76872a18157464ec797067c7eb6c74e81acb2b9905dcd86b7d4017fa1833f19393eb7b3f67efe32200097daba505ffccf1c69ede78628a967d73602f2ad8327d3df4156fea9fb3b2a6492ff2f14b6ae9d4e08e9002f575ee26813ac1563ffb612a52900e04d064badb2c915d1b91f36d6f17b506c87f2e2c24ab5861fcb7881b0c3b30c2b70fba957f1a4f4f45bc09bd77adac8e165a23e1a82193453a9226338eb848fbbec9e1f3e89e6dab6b4dc60af6b5756483f3771348be412b3f68588501d6ff0d3bee43bd48a2c56cab6e26290bcb30e39784a1eae9f5a6f6ca5f8e96b8327a105250095450a789be828ac58660271f08d7131a33def057f170ff283f7fca0a3dcca564e9d83704cb9e7f56315330dbec874d84560d98ca3adcff06bd8252788eaece6862d4274e9d515ee500e12905ae369e1823a8bd32152dd53e93c2fece82c5902586171fd70e6246d457418f0efef71c824e9447dc8d39d5a9f5e97fa7034be4183347f6298924fce589694742c668fe635958cbf8fba954dfa3c03c8e35e2146975bd940c9b4393b339a9c09c3ada72e7aa4d47ff9122ab0f7f715329e2464250951d4e545da1bdb8b54f383e81c4fb34fbefd0db622966ae1317f71d4419aa2d0c25bd9c3e65cce77cc390c9a6d4fa3fbe446ac2ee04b6ffb82dc6a0737552e3ef3853af233d96fbf3e8f7fed8a02ea47652ce1f352353bb42b39fe0bed222aa20d9192052f83282f7e144e6308a89b15abef93d89fdd7e02942cb6db1ef97fab5cfc4a6de48456af91993da987861c1f5ff88569120ed75b8b6d5d5c64d91d46c19928d17585d1a84881963791caf8f3e7f81ca7d73868ba6f8920282b87743dfd34350282d3c4f7da0961b7f049fcc6fe17e1c3c03723167911339345adfb4cc1bd45077fcfb67648376245c645cb95e48b27296702dc28451fcd8469769105bf7be270031f40dd86052825f29119f333ec618509374dcf47a0701f6f60d53817cdae6868341f9ed37c6b067afcf214c2cf12e7d3b59501fd103a4f1899bf96bde53959b3dcf4498b92ecb79b75808657bd9edfb66244514bb4ecadd69b663cb93d7372ecac6a829340e64e8314b00c6f6a1671627bae1e8b4547fdaaf62479a684046a9b63bbb33aeafdf15a3949cbf123455a9290b1fe2bd5b3eeb08973e808cfaea17570309ed8ba2c46c55b861b795467dd6fbe00e44687c6de6020cb7931e763baa3f9d65b51cbd55755ed9c3030720d73f67fdfb5e85f8ae7131a9bdd7f97d3567b597c1d9bb0c3ded33ca3e60a2fc16c54a235169c10b19d6db9d826fabf810acdd780c978b0efc509c42cd4e3846e5dbcc342da560dd03db029409a3c47939941486dba3b53bd49a4a5ae2b7ae94a29b6cfb60e9ef99e2ad8662c4a581248c20d5cfb2c5d72566ee70a0c0c23b4ea97465911ffe502c513d15c211c42cdbae7fc32088ac5729ccf7e831fd470b7e2b1b2cd6ae080998fa4f67f0140d1cdd86833dc75b5b3980967d05564a85cbb2646122ec4e1829048ca1433e7e0fa62c58d1f22b6f4a97c705fdd3187a362d725330305ba3f8d0192d2e7053c76f7f1eda23f0cfd204079c9607dce193c9bc2e0c902c28ff13dac424c11171c81856976152b4cbfb5530f825b45ec74cbe5fbfdb6c094bdf5917850704a3b61e98625f3ceb6520430e92212949b2839ab3edda0ee8dd5ba68d5b60dde89ae6f872d2ffa22ba747fa6a3a0c354e2a24ce56ddf0efc9db3532a06247b7a468873321b8bffe2e1b92ed9036368c324d484eabe0d86a478573994ebff731458c0b04ed6f2da65efccdaea7e95e0b0270d6fa9736eabb213da096834966779e5884993ae7d03aa755b2fcbde8015c95d6970ef79cc695979c4db7849469bae9532964e99db48fa4485f974e7bd772de556ddd40046d88f5d22ecaa8e8c96f2085b1c5756c7732410dd91472c22bcb259f510c168e36574f3d51d03b90d32b31297b32b4d04fa72fb59d9eeaa1cbd08abc232f1081bc4830ed99f7db60acdb3cc43271907beef901f08c22ac378a871043dc2c7b0dbdb84cd8d91cde3e7bcf608cf26103a53d5ab81db3cd23b7a4ca7fcea892d46b29f2fd9a26f53afb3e755d12d6975904b2813f29e3a3b93fd6725a3999a10f9894e2b9e3d87a97f57aa608fa677529139d2cb6e49018c67519bd772eae25d43df031206c938768e753810073274f85cf054ee4a9c611d395b21bddd467beacdd8d8cbac7e04777a0b5ced89cb89a2614ce092c32b3c985e39a0d76661fb8d9806968fd61ad48e301c45c852cfbfb4d5f36a7185972b9c6f233cb6881339dcbfb775b89f2411c55c2a277b151f50e78eb2c30e176cb40c9b000fb16fc74035bd4b55e99b663ae00ff572b5c17ba17d79d84b6dcf0ee6e2eb54b62beac6c827b983b131856414cc605f5e20ae830eb9d12113dad08731eefd4fdcfced71b5c2c4d94123ad8fbbffa0dfc9458d5183277f10083276624e6aa2ace0faf3e529ee8eef87a081093767bfa6987106bf11ca3f4c013620efd2517f938ec7173c8aa261bcdad60ce3c9db957db4178a4f697f17efbab4ede294be45141bbfc2311be1750f958df269adf6f93103f5bf68512460f02a20b41b6176a7060b544c1fd2653fab74833d6b4bd7c40ff850a7ae6fdc258b4d733b2cf420de5ce1ea1bdf2199d40e89e0e8b7c66810ba606acd65a8fd2ea30e70191e19206ad41a9a12ebb44562d360718bb55db06e8e175764ed1c8d31970c5871e908bb8cfd164786479e8310570bdf51115b3b0e901a54a39df51f0e44203daa8bec3b369650209c9df18362e433f0980299def3ab1b50602357d6bb456bba2d7492e495ec977b441e29499690192431eb15bcfa73a4dcf7f4bf853a1815103fee50ee4bb979613b93e20b04cd08d98395be117e57628dd6515c818dc3a79d198a986c3e1e51a8cc60ddffb3a43c5d41636d9f8b0ab3e9fbf847b7b6f2fa3fa2846e3422448652ce06d80844c40be2ec60521f1d0a31d9c0ec35d1110569dd2fff8bb45cb3e837833ffed2aaff44fe99a4f709df1cd3fa444ccd5f1dc38a5c5ef98c4178644861dab65c0fd08f1edfd947bf291e297d3784900909324f56bcaaba78db5a45b1e2a4efc8234ad666bf892b088cf6db6ca9cbcd56d5ac7a2812b508a8c2b24fafa92eaaba82e676ebc2d2b3fe58bc6dde11c86ebb0dbdb182ca00721d546b5ae2263c86216e4c587d58f83aada05d2cd75fd25a9a8da78d654e2e27b579f3e9418e3ee2577dede9aceca86ede44fbc0b3e5ebcfe02dcef4c0bfc18e4ead7e6593bf8ddc7bba41701eb93095836e66ed6e0891fd80ca7079042e81d3dcf4ad00fd17bdad807c8f65c5d321c222cc1815a5903f0e683f9a0907815f8e177dff2ff3cea267ad5dfc4e2db4992346bd4e1418f0f6e55ad5c33280393bd43047e9893918e1fc2e0b395dba7c7a823f15ff3a44336e3b1e08edcea53ca046112bb7abf58ba59169300614470787825830631fafce3eed9c58346e29d9666e6b344569a33019a84144508e63f4e61dc61cba99af08373721872ff773249c044530ef7c6b662307521628d3ffc9ad045c37ecb2fea6a885167638eaff27a7270c230b7e95c8e6bddff5e55ae72910e9a465512bc7963425c3ee7be792b50156ffcb6271d4394171b0b40eb9c9bf049b5d987a5f96eddad0aa2395e82dc9d2d90c9e2bec87ba6f0fc96276331b9128a8e17bd7de8ada92c55390e0defa419975a15665875e7738ad7f01ea13b548e163b171609268456191f8bb3bd1311ceb2b71633851c3adabb52d73c7782d3a0da129baf2e9f0ed69b86410f3322d566f54f28356e9abd06d2647ffeed4041ddaab35dd1b21d98eed4de2bb6f1d6c773c21b808db527fb698579cc1f0377c86df24869d5c9d2a940767b7c44b6e63f7507f68a4cc81daf1438e0288d71f2014232c15bc5901eabba436d7dd6ba1393ac74d9446a1a9044d071ba8c21d5fbea86e0979b8e7dd29f65079e76a39664014b8d2fded9d912106073e8dd73199f6e02ec62e0bb2c66d8292364f2dacb22b6387f6754a51a51036901ff5941b3c8cbe59d478aaeba721e62ff42989cd8591fa722c073e39be6b2a10e53a815041b4530ceae453d1c427de863bf86cb1f7c76dea9b66ed0b2ac4f133902fa4dc176b562410e44fbdcebf70b150738805f1d8b67fc114f4caf06594130181253e8c7a54e23cd5a48f7f266852959b6789dd56b51b2aa683c99661b748461a5454742db7387d64de8bec8870f04fcf1178771d05f1ecc0d5ba31e28a2aaf15d746898f7bb66984413c80b750954599b5d3fdc60c50f0e172a5785e6f430a48817e60aa14975d7d98b774e4ed9004389adcec10","t":1795247178846}
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { DatabaseSync } from 'node:sqlite';
+import store from './arem-memory-store.js';
+
+export class AremCatalog {
+  constructor(filename = path.join(store.baseDir, 'catalog.sqlite')) {
+    this.filename = filename;
+  }
+
+  database() {
+    if (!this.db) {
+      this.db = new DatabaseSync(this.filename);
+      this.db.exec(`PRAGMA busy_timeout = 3000;
+        CREATE TABLE IF NOT EXISTS catalog (
+          kind TEXT NOT NULL, name TEXT NOT NULL, digest TEXT NOT NULL,
+          content TEXT NOT NULL, recorded INTEGER NOT NULL,
+          PRIMARY KEY (kind, name, digest)
+        );
+        CREATE TABLE IF NOT EXISTS current_catalog (
+          kind TEXT NOT NULL, name TEXT NOT NULL, digest TEXT NOT NULL,
+          PRIMARY KEY (kind, name)
+        );`);
+    }
+    return this.db;
+  }
+
+  sync(kind, entries) {
+    const db = this.database();
+    const add = db.prepare('INSERT OR IGNORE INTO catalog VALUES (?, ?, ?, ?, ?)');
+    const current = db.prepare('INSERT INTO current_catalog VALUES (?, ?, ?)');
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      db.prepare('DELETE FROM current_catalog WHERE kind = ?').run(kind);
+      for (const [name, content] of entries) {
+        const digest = createHash('sha256').update(content).digest('hex');
+        add.run(kind, name, digest, content, Date.now());
+        current.run(kind, name, digest);
+      }
+      db.exec('COMMIT');
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+  }
+
+  list(kind) {
+    return this.database()
+      .prepare('SELECT kind, name, digest FROM current_catalog WHERE kind = ? ORDER BY name')
+      .all(kind);
+  }
+
+  read(kind, name, digest) {
+    const db = this.database();
+    const version =
+      digest ||
+      db.prepare('SELECT digest FROM current_catalog WHERE kind = ? AND name = ?').get(kind, name)
+        ?.digest;
+    if (!version) return null;
+    return (
+      db
+        .prepare('SELECT * FROM catalog WHERE kind = ? AND name = ? AND digest = ?')
+        .get(kind, name, version) || null
+    );
+  }
+}
+
+export const aremCatalog = new AremCatalog();
+let syncedPromptAndSkills = false;
+let lastTools = '';
+
+export function syncAremCatalog(tools, library) {
+  if (!syncedPromptAndSkills) {
+    aremCatalog.sync('prompt', [
+      [
+        'workspace-prompt',
+        fs.readFileSync(new URL('../services/workspacePrompt.js', import.meta.url), 'utf8'),
+      ],
+    ]);
+    aremCatalog.sync(
+      'skill',
+      library.skills().map(({ name }) => [name, library.readSkill({ name }).content]),
+    );
+    syncedPromptAndSkills = true;
+  }
+  const entries = tools.map((tool) => [
+    tool.name,
+    JSON.stringify({
+      name: tool.name,
+      description: tool.description,
+      parameters: tool.parameters,
+      origin: tool.isDynamicSkill
+        ? 'learned skill'
+        : tool.isDynamicCustom || tool.isAdaForged
+          ? 'created tool'
+          : 'built-in',
+      verified: tool.verified === true,
+      quarantined: tool.quarantined === true,
+    }),
+  ]);
+  const fingerprint = JSON.stringify(entries);
+  if (lastTools !== fingerprint) {
+    aremCatalog.sync('tool', entries);
+    lastTools = fingerprint;
+  }
+}

@@ -1,1 +1,345 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"a9e40e4ed1966aaca6a2a8d8","tag":"a18bb3351b91af9417db416bfda0a99b","data":"8b5d38910322dbb690357cd98eb5cab4ceff452b66d767eb6d99478797b53115eec755b7a768149b4d7cd7ecdb188a52c5cc7f1a19354d56ec52df30dd4feb0e6d563d07d8e87eb56bce29da78a157a0861c975a3325856ad89c2dce2109553b37ee9e2843585f14666dcedb1eae3ecc7f75eefef61563cdacd1787ae2f255f3ebc3921dd5346e63256d0aab43791d3b25f61e0f62f46d8953c3e40069b826777a897854be00c441f198b1eb964efd746abe465f922083be82c675a9c8a30ef1724b1be5c2ba6debb505a23e06bc08f03617559ad3881b8987ad41449e3932a16f162e6a817679fdb557944849008414fdf56012fa71d06189e36237c8d30f294e30f7ba33642b2a1d4490bae60d7bf880c906688a81dcc75d8b7fbd3d7f8ef29a1bfaf800f1a2abbae6ec2ba82189f8f64103eb91be3aa8edfbf2e466672159d1292d70d9791f505f03f46f2c8e2024c73c9930dc60d19f980577bddded1f2f51d06d2d0b4504b47ec0ff09d4a1f5c58d759365fa7f7635cf87ec62d399f2a9bdf80143121e64bae706b31190c33a779ef24836a8296b4cdc12c53f9a57035d513b3e2cd83b01db38e7ec408357f04f34cde6992d21de7dc77665fb721b2b1a0af5ab2ca05e7d4372bab706fb3f98a39f8d09d8d4697456dbeacc58061abfd29eb371813ae1d1efd6fc34595dce48385e16a06cd92b7466816b8a83b524dfbba10346cba36da18479b99632cd23cd0ae83a2f1526e00745f01e9322869c2b86f0851cedfdab298a458a43a19e78131a8b08e8245643386e715dee0afd28fc60421bbc629de0d1563806a7d4e33cce50f9350bd266192ea406506ed098b2f85ac61ce23eee5d5ce2c26e169cc348eb876ec7488898ac5504ee3fb7ad4455d9ea226acdfa2bf3926ab34c9bd8c6250ee7c2fa92c4a21b3cea3f3f605ba9009dd836ee26443e7a46ff8d5653b8ddd851aee6a127cad3cbd30e93782d74d1fb539250c6e37e8e82f9e105b78e32d3ff3c84c9cea8183688661b039667626b21a66f2fa311dc6e173ccc96c71d22549f883fc2131e786abe7bc4e16ed6d31e48af534d6690e3c5bc0549c7f68f1aab1b657b8cceb1066c9e3c8150d657bda34c9c1594c7b3f39c158c550668235a05cce7ad1583db3c0ed12406c12d42e8f8e225b4f8dd1334548ab33d7246a1ad1468b21f1dfcd6c7761750bddc8725341d1969945b6225aaa75335e975e6c785cac6173ea7c906d93e7105b7713ab1e3375007cd6208f35b2ca9e9459765d2575b03782ea5e26b865d171b84eb1f9bb333683a2f35a5b9b4f77f4d72fafed353fc78cd1438e0a12626c4a1521b3da9869052719815c59f242f4779dfb30e52f30c3245a7645d2bbbe63fb96a3200604128edafecb68046e9d8eac24b40cb7e73e13c298fbd13e3be747308ba2334e25d322396067ee896d8510bd7e1f6570b5b226e29be583740b8813cc75fff849266203160a634779b20e810dbbe2407fe9f313a4bfae44b3c8ede77d03c0ce39e6a39ff054a26ce0befefc696d7aaa0386d0989f401cda8296f5521c9442f3eeb894854987655fe6761bc15fb575300d0370a62c513c85d3e688bd790c5456993a4c6cdbb8c3bb61328377e2cb4ded8ec8b5830f1685a1eb50745cd25dd5f81260368ce7ca6a41bb52ce393a04b557312477f1ef8e2327bad6d57f8e12185a8d5d2c42e2b03e47882dcf1fc74af0e6b9ba4393beeee6268ea089b8b97b4995aba0b168c2bf09586e623fe26f80b588aaf1b13128bd7715b13c3a3b583f5537b862829834f9a9b4a75247ff8d59302ee12d5cf99f7e175ea20981e083a757e789742f7047fad15b6907b308eb0e346152a27adb006b42341141c1a823747d12bcb87744f305b82984e04623219a2ff6e423b8848fdb427a9ea46edde7b6f3e149d03579cf070369e199d3aa02a6e2faa97aa99f1f629e9b67d07e32741408f154b1aecbcca20b408c3e41a555aae229823c208ce9147cd78d10acff9cd1ad266022b80006c4e17ae0303f305f6de15c49f9a1a1d9ffa26319ecce7ff6fd47b5d7306bd7b4a880ad83a75bc04e36579b3bebaeeda9e5662685e78bd65cc9434282801e555b43b4d8e3082bba9b0e2f93a40c9f19a41dfa3cade0b53ef9c457023fa0798f3620d2296027cd54895b5d0f56fc4a98949f8bbf4480858fdec6e5c1558b58a295a6d8f52a0b4f22ea54e33d581eb88dcfb687898dfe6e9dc694ecf66032c9243f9515e4e452e37a43758c47393d06b050a4a540d356478a8ea80434eed3dd9356a7c7636f19dd0f45ffe873d1f65c4005d06f03a85612ba16591f1bdf7f3ad112e27ed0bbdd6aceed92711b9602ab548ff9168a6d3c0259b6046f4d274bd5c7e75c453d4615d0ace3a2820f3bcf61460715448004ecdc15e097a3ffd3c1714a215f8eea298efd013141ed1d76224f46b2636c6f27eb2681d9ad7fd84423335462001c939d30106c854aab8e2d4fede1b41fd686cbb70994cd039c9e70f956772a4e678c2925225d4800a50352ad088fd5b02b670bef6cd984dfcdc0bfcb3852de7303bf0fce90f3793a2e829387d56b28fea7b3e7b78ef9e981138c9409ada5ac20441271027f1886d8363cac1a87654fe0a62b946b1c9bc7eec4f76eec2af5f51beaf6c6f6d495b9837104f29b7bd25702ddd7210d080074a9c96bb2a301f9d5721d892a36d41ff4155a41a2372ae97b883789b862ee7c4181239a43e33d30b2062cfc6376145c75877d3ed2cd397f47443fecd08596a2b6eb654c7ec0213b2b959ed60541bc60c609676edaa94a02bbc5e68b5e98e22e09f68caddc38254bcd1098198273a8ab617adf02fe1e56aa44411c6a58aa576d81ff0cd91b4ab482742756f6567f07d370aec8c10ac63472d3eb21ac121150777b75e4285cafe460bad07c5310fcc51f7427e007782d13d220dbf9fabfacaa511f374b1d45badacfaab55da1ace74b8c8ee08544582e123a5890743132bd5df089bd379c39511f99d65d7364407eb2cc8cd0ee4e876625dc4726b48bb97b24c4310f2929d65e2adcee70860424df0babbd7144b70b8bb049eed59261574ddc57ec24cdf4017973d3e9360d4b5cb815e7987dba9453e9d524ac4f6ce52dcbce9ca54250f160223ce95c43243e4c374f475feec6e20707bf7638d6373c7c0de2e227e85968a7d0af53460d43277618635f14f060e2f313ee084378d84484e8dbd7a528f12f4dd34ca685491faf8ee413ddb9fb5a028681528b70347abd9784245277966bc61ce3312bf4d302cfc7ae09370eac609d4f00ec4e892e937feb015273b731c2fd9e83f6bc99f14ea1e9e11fa73df3cf0ce71781c221078a17fdb22b28ee94c0660463dd95f8a6b31ee74793cb1f92c8194198f6da0a4c689f45d5849093bf0e3e6847c4a42c522eec23f435173c83a71921edc1797fad3ea4797a2399fb45c94000c6fd7fb9d731363faad5c8e7c284b5b4a2db86a1b01eb43af7a37e870eb6cabeb25dee065717f58d71f9d6df406dccdc0f3390ec17018bbe4c8b8ca296446d76bff23ad8f649f05400426fd0fd807eab7a693c6e560a4a93c469ae160798f8cbf7d36ace36263925e8c82289dc261c46a0369b2130718cc6d04852e044ab97e819d9b531fb318e53d91ff894702770cf0b0fbb8a9256b6295516acbf158ff9afdcab6a09a285932351ef955853a8917eece433235c406a74aa0655daa52a51f257f4108d047b4a5473da8fa4f09689d8bcdbcfddcc01d42c34dd774e6da365a3c5a2f627382b7de8eb5ee91ac1efbd7243a0667e993793223385af4c5ebf644bab7840e009e991cf2deafb2a9a5aee8d502eedf517c1cbfa5e43f694d4559657e971d50a24d544608700c2a7a1bf6ede83e35225233b5a41e12f116bf221d7db58efea215331f96d87889f5150fe96f5b2132758d69a7168af11da5e1281fdaccc1f31a5fbfb6b69f9b6cf583f447b19977848b90ef40153ce380445923fa250b3e1e17ed1bd08b49df94da57c033dff7547465fdd4b91b4b1b6f22c3730a2269db092573e9f1d0931b21a569677bab0b444429193ad4516b5d0003a637f250c71a5f669f6bedd5792234876f22a9fc04887cb2541a2a2aa9b31a294b2c6fd881e9b330cf91d6b914d97836e9722545271f9ed0978a4e8dcd1f395118db201c2f81b942b342965e3c49cd4691bc80452b20b677881851104d52d5dca0ca1f63cd20b89486faece6433c4b7184e07e65ba251c5c0aa7dd3da9ed2ae5ca210eac9ed3934f8dd3c0b31f946c114b5d0b8efaaad94a8e74d99e07bbe1bc9d982ffc67755bf1661e17235ccf13653a7d0f6bd96cdb5a12cb7c724744201c9c96d6c0973324eff6c3fea972b7cf5a5a202eec538c590a5ec9d0556b52144f99b0796b9cda26b3274c55ccc38561e9e667c46aef5ab3bf627b29ce2010ff3000a30d20df5d4d08af2999b8a58dd330df34a67bc470d03afa5776a9a8371dc6c8b4e905df2edbaee215c5a08583b722945708c4b6cf66ff26d5b12c85ac72c2f4a1deb992d3b38d5be6078177402c0d7ec8034220d0f9ab80938dddb73b27bf63a1ac460a838ed6398318a81c34b0aad995a2972237c79a97b3195873d2cb7929d778dc38c79e2409cdb8cf1ce6cf8e06a7abac5830bbd94f9519353df141fea3a04664561415de4aacdd4903bf19ddb311b2ef0ecf963388bf4ee16548afda7c2334de38ee6d1f6940765de59b7619ba34f0cbb30715a12e0e644e2e77bdd6f3f13077b86586791cceabbd8cd33eef375df48d3b14adf2a2c0ed7f5bd501aec98ca020005220df5310fac39c571e58dd6a3d570de91f3ea07376e83f233ee3c337834cd58ec56b1a85286422c64d33bb6df93c1a075ade352ba2f482e6589fd6fe2071fc52b428e669d4bea90bc8e3f402e9056ce1373e690583495164777927f639e11dddf3ddc873a1c6a7f0188853084e6e293c86e9506d47fc282291da2fadf3834a60ee4331b36b16c28cb0fad07c8c67a702634deeba06ff49912f86ad23472a5a4e83bd6919479e8e47068f9a2a9bc0b3eb264f2be7dba750a7ce9143e012361cf7df85641be63e9693525e5bc85e4351bde6846ede97440c218467e61efc42dc0d5b1b16e7954a567826dfdfc1182de8de576f0d128ee190a96c846983788e9eef57d07c8606d6f4d7101e4988b858578a8a6395f506a09b33d02c185b6b52c10077d91a581868edf57b2743d2b55e5793f527aae3f1ce32d58809823eea10284cfe1482e0e6b7cdddc43bbfe302ae4ae0e97fe6345e4b36d8c8da88e05fd409b960b17ce8b98e9192bdc56714758524eb5549bfb214b868301a52f6c372c25eae777a0a65ed67932504be4144939f93f01a81bb889abcacff99d972eee4ac0663a71bdaf1a85474059219553dade6a612465389f27a5cdfc30a3d789d677f07f3e32090d5b603b1e2ec3a81ce5d42e4330709dc0241f30ef37fffe570fd823577c936e8bec05507f882e588dd73bcc806ea0e27db29525789787e535eefcbcca3a9f8224955716dc22d3c653c9eeda315c6adf426ee3f0cedf26d6e55e61266c3b93bb84c5e65ed3dea4491d7b7986354f755fe0082144d23e7279c5d0728dcbe2dde5e3dc44b8b382034cae7af3b9cdfbdeeea2257871484db2bd8fd43325e17307156d9a2ecad8839b33c50b53bbfe1df92ac5625aef045c96e0a345f63ed0a519079b3ddc88e841483d633f605bc04cef53f445a933ce751bc4d98bfa70b1a2e000fcd2b402aeb666d42b2e93b7e83f83f60cc40ebf212371185d56b7a963347bacb1c3a10c74074a8b024a27022f4cc223df1f81ebaae829fbca62a6ee75cd6c75928ccc37066cc5c431b3fc312f5f71f857273b8db193b61f921f86ec7574227b10d8f046a62736347af19b80481f7c6f368cebfe8343a8023ea6c78d4d16c92a166dd1946f7a1ef4c18701e988e002150b90262e1899c8c64518bdf0375adf0b1d3010d913a0fa030a86b7b5256a08c5afdaeb08dcc936d355fa55377b72e2eda4f8899a0ccca61af90e8ed0c793dadb9dc0e79a3df3a2f98543bdf3505f67deb81f7508046866e0e84972f4e3af5725bc890c2390227d890b38a9b180cbc77f1aaa9cd6f8279a0132d59cb9a499ad12abe443b5897af3a82f2eb2b5ba596676d661f3a254333f28f6b63fce7db6d4d12a6fc8433b5bb2a392536dc412e055c729ffc23f80d6a74a00379b3ab9f3cc606c44adf05109e3a23f0ece37e36d0bcb60a3b21f433ba2f30e4d38067a70892f4851b4b1feee4c8371520ed05a0a56d15128631dfe890c81ee51d4db6c86ca387bfca553e8715bf0baec08f0ba60065b748509d5dfe24e7bbe581cc9355cabc4a0a368b9eda95891d231d6d779ad64e750b5266cac6f1ca1eeed921abc5b05152688774d5d9c272a8b537eb9e446b53711cb13122fac8d10159a168af90cf526563afa0b8d76c6fbd14c2aa3777e1bedfa75e61f9af89487ad4436807369bcf0a49818b1b033b64a31e903e492793467611ed3d6d6ff667699adfaa562513566da0b52b55c59a140b6b0887fb7ae39558594ec7b0911ade0b32257b433184c178f710a6850256bf1e7c81933637544a3fcb9d951c0c851affb8186cc884acbbc1cf777b01bba21bbc70aa475f8fa73e2460d904a8f4b8d962f55f7e52e13d9e637865fa7379c3f20298116cd3f77b6c4d09ef8ba20f92d60cc5ed17af1ee77ee4832e30dad32ed82bb178055da2e53acc3954c8f48b8782c1ac10ffaa20e3fedbc7319fd9191010159421ac2c02d1b42c68f09e1b98b463f7318da579a1390387c19cd1d08d5631f8fee99c732a016532aad2dbbba488d9b0a0ee49c2920ff74c06ec0cdccf8395499dc0aeea08d3a3410d7e22ee42f4939c35baaaf598f8f9a92cc8b6b27f7d60bd50f026577b19d5c7657d86a2ff36130640a6cdaca46875a8edc4c1ed06aab961d876e9c8c1e745823381c95ecd5197072819360867852f1f61e134e42d9f1e30f679737bfff381ae8a57b2b929a44ffbe7f77b87ba701575adf29374db1f0ca10eb750a1ef611fcc035e69032737270905e39883b106ce8117846023d1a977eb753197f888d0fec8f69087967745b569471207ec5e6502055ac46a06f87cec06fbca159bf2b96881cbe955c791b102eee8c1b6914d36711de20f7ac79a4b3cb34f4c1d7ee0b01fd4568ac25460627b8a1f24c72e6df55ba0f66f3cb2113093eb7135229a5d58318efd10d277c103c371c6937a3999e720706590a3c15a42596e28c8d58be90ca73e00dd3fd34273467d69fdfa53e7bedb6afda6bfef255dcfda07e048d7df92075228c6cf55cd694a4a821262c8dc2eef66f8769b8572ee79d912038ffd592c4602ef085936a7cab6d4885962a0d26f7bce5c3484414a4027f4c4d597e155e01c8e8a4274cd223c799f00e6f01ac88642e3856db5a4f8b790c24a45d75dfd22dfc01418431f8618e8463b6d979b59618e9d990c29b123153fd9c657fe8843aa2118b1bc2105ca760aa6cf304479c8925bedcf0dafdef6c409fad154cc2cd6ec1107894017b06d7761807cee764126ce726be4737bf574f455eb69d0baef2518ee547d33fc5801640753b9e2fc8a0dd366b01ef365723260644504e9cb74329379eb6308bdf96551cfbe1dd81470e069c20f73c444d790d3133a58dd4690ad65f25f15ce9bddeffd6a5a83e165807a4b1945b1b8d2e88b21a8b73d8c7c7e3361e62b1c6fc08c606a16268d412c4b7bec6e14057046459339f0a4a8b555d7c03acb6b2a316c08ce0a354b2597ba94c8a0d0a1b2a0cb2bd3f959cc9519aa19e32df858a74a5d21979090411ffb4a189401bd102d3bf127c84dc269b9484bfa32c4cbc57ffebbcb4ce50daf7229b9eeb1c87a2ac37cf69e25b46b7e5d6bf78b1bb6155f2552a71ebd9b96ae06384916198eec2374d653f6bf7ccad7a3511a7d74bf4b8e841c5de1d68d4c40e05fef782f973aaeabedeee31273406dec7a3a2f66a7ee8bdd59e1c7970b9318db89f64a390954d3ec95f32bc2ae34ae313120828025f385589289c52bd295d5335a7969d4cf5bd98826b3175ddea273ecca4e5b445f21afea293786332854911efa82be0dd1034e7105b271262364729656c22d4498539f64511234da1ca6e23974a34c8b8aaa962ce89b383e8ad8c30c7edaa23016e1fa0511a14c1573131f1844d3dd6a017b4e32c1ee328c92764539d48164316e1fac4e5c86ffd0a7b44528947c9847e92129ed4d094707837426d4e2248e48f145de5e4bf355cefd9a0d33813d4dbadc3532c967c7aaee22479190452cd49a7f2342734c784269b79f9da12325e97f97b90910217cbd2548248893455264d4b6a7df3d1eb49c49a3c336ac2d1bbd56ff75121f4e673950c69093abd995b247f40fe42e643d25afd709f36641a2073890006cf562c3841e07482e7507e15e67e8f976026eae0e08ecca2858ab62b2128a2c9e477ea50e1b5aa976eafb83dc0e0e4d2147f819ca6a01af910e15cb2895037e4a0185d751d7ccbfa24ed14bc54305bf9e43a1404842312234cae5c87cd3935cdbe1d5511e920b0738f024e46b54c7733b679751456cc15edbf11b241c3896165b1e7d03f39760e049decdf41bfabd606401ba4ae67acf85669a6aa03550a00abebbca95ac3dd46cc02c9bba300fac7d9ceb5169c1fd85b08140323b9219fbae9f1f0219d3fa5d19e642d486e97373d5254a4b5edf536588a71e5fd60ac4c4670420a359389f8e42ef5b6a6452338cdcb86b8d6bf4b389647c8a34323e1569e8c8d5c612be3ec1806ebbde91136f4319c4646315f87f2cc5618634b471628af4ba30e022e33d49698c75ebe558253bc26707940962f941bded608f1a1f17ce5e44f696ebce1c0a38028c833880852da249bd4b236c0b8b69b31a23adba1ebdeb0d0043cf1f479d9ab972e6124aeae6ad08dff9a54d7518f7dc3b41c0a58732c4874e7cb055d0e7b71634b8cd214f69f97e806b3997b95945387bea899ad5fe1e147a30f16efd048e10b597275ddf79bedb04fe5eb42691a96dfc0f911ef969cba073222574a206589ee55e23f1a84e08d4a6c5359dcefc3e8dc4124aa9e7983b84e8a0ce907e4d36e829e3168edda1bcf638f02639e348a2c9043f3a729dea40f9e75d14253517293245430cfb30a6e3e50d775400fe5be41095a07a466a3ff3420c344e15e4acc5193a1a916201d82d4cec778b129c06859fca0b1a59ccb33513d6693e87d5985fef13c6d1079ad6b4da5add7c051c979fc16f7cc0c6c4ca0f212126ba4f9841bbf3e217ebbf9de7c837fbeac72901a506c4d8b159499a6b60a89b7803db6fcc044e60dc2174c57dbeede494cc00e589f37aaf4e009ecfe3aeb1cb809077a97048502993b7172f2810f39ba43bc061a05ccf83153f6fff15459cc53150f262b62d6fd2203770cbceedc8af78df54b78c87a553fc73180a8d7038bb79ff163a384a4dd0e91bf12db2935f5384adf064560242e01770660abf81107ffbd7c40ee065dc739f1d9f9dd7b7e88629e3ff438e2cdd07dadf0f48717e026ef1a999e01efc0ae842864f53533e59b8b69182ed540ebb58e9d755c561ea16b86aeb514bd4b99db0b96160fec2fa74c504e1a7d6d95edbef50d6a098b9a82967a6b453bd9a6390e4a27e6cb6dc9b57a1a80b35b45ed96e66207fbc0c750a0da70f4429af57afd03e82c15f03201d68b4a4c1a13acac1fbe06acbcd8ae1706108ade1b8e964b363651191735872e7212628f068239b8c41c60e83ddc626e9d5f0f23ccbd36bba08ec93f74fa979a858fa96d2313ddd93dea05b6c175268e16437236fa210491c230e60c1304a1f4ac4d02ccaa3a38361842ca97a8d9765397b0706b4325fc6bba219516502b3d4be4a64df0c6a344a706a772b3a3e1c65f6cf71ef07ce092bcbf3a50bdfb993d7a1992c1520bd57e291f531b105ec3f9b939034e3cf3f6853adbf51da771141b6736de3c02278237880e0494d5f616d40507d8d00055acf4f4e203744f4e2ea397b7128de88a5b388cfbeb2a4bb26e3f07c1ef6d514b77fe8100445b53f7e672d5da70dd8d7d27d3f226daf99c951c3ade18d16c4d973f4894f12ddc7c02c8f16dcdd3ecea84841e538557c4fd46ccf036654b10927bf4b42fb1cd44c7bd769f7e489ed98899323952e188bde0fb68eea45e7f603bf065fd015efc794672d38633a0c1c3ac02c6f0f2729b329655998294c47e2b409f76b0c35f75cd82d13e3acc955eec6618296e52060057df1e87d009db073aea66568bb164f190c92c55e6098ba0c1e1809420b6acdb610d448cf1abcdfcc856a19fb794b13188dd49178615ef3560c5e6145e1a94c29f3f6478738931b3ce4204005fb2664ab775c81b2b30e856422edc88eb7ee38eb31137c8561c4b474f3c03ea68a9d985e6596d1051d2747b757b438433e951191674ed907f1361f7fe1d4fb73e2d2974db43cb312310d66188ae32e101677caab03dba3b077d071989e29326def65e53b97acf3f84c101b9ae4f44ff5cf26848a6ca358cb98cb0645addf151105604d35633177c7615b67a25844c8b93070e0ec1d9a6b589697e91cdb09cc8606cf6602b49f8a74159b439208e16a3e3204cfdc0c9ce81ef95c3c3d92fc84fda79509b126e54f7d8c3de7c211a301fb902331939bbdfc1cd59511f60efd7045d4acb309152ccac6e2ba9c55ac93d50b5ca3bff98c9ddd3d508e4af5fb800a772990ce08a52ac80124330375b0e20e7393967a3141e236b115ab2fa00c265e45c4b32f445b4222e5851813e852f32e7be22a0bc8526c90dbac4504d61e4d11a8a67eeafaf36a8f111c5e0cb481dbfc98d067b07507d1de1192811f70a7e55a803764448ea0d93da69dc5508cedde620919dd8cece3bee57c11c6955161db15c5171f03d857fd848f5a8d2752a691b32c7c2b0ea14c846629df527752900291bbde639c179c777d3ad125decb609df26ee7ed1d0fa9102d07a679527307345188cfa6facc9d679c298f4a64a4a083174f8cb31eadf1ca78277138bda3a1c519867904aad897a1c09977cb2a7a32f193603c4284a56fe613a069ef89ee5cccc9131a5d1c0a27e1dc7bbcad14c29ec7b274fab5309b9188bce97fa0cd3e38e52de33ec77dfdc333196107ac5b6111b0cfa073033008c1fafefca06f39473ef2e8bc53631bfca076cb752a6e2024016e03eff23c93db6f18b54715bcdf33b5df108d90a31693b1e9fea5534769ff9cfdea81fc3a4428ad9ad7bfe8b0f902a9d8d92d64853b4b12c70896e52cc0d66b78ba231a13082bfab8022086ca8bb9a0d64483e5b9cab8f26b7abc62fd3fd39554ae429eebbf31308019a5b56b75170cb6d08098384308f48cb44b89e8deeec422405c410e96c22243c29a8e4a846669878d0fe443dcdd4fe6bf8360bc04376aad6e3db0f94bca8e449fa85c211b7d2cac188ee9f4ebe175cd678d54ea119b17411088e0a7f0715ac36c8faa91bc96cee3f7b241302c13a5355b1e298604c79596dcf362f83959a4873d06e904d3498903e9885c1b5a53c4b441b3e823c8dcd3b2fd69e2c557bc3d5426750a06196541177cc74a4dbbf30d65af7d188b3b9bf3e9ff590f2eddd5bad06b14b777036ed6caecbc8ff5ed02724b86749cb1eaaf8a39660389dc443593c76e8a4bd511b27208a582e81c79f405f6609249befdbe474410c6f1e7b9916aa338e7a1c5743c0b8320b12b5199f632e62be526c814710f939c7908b756159486cfe4d3a4ba452a40e5442afdf371031143795cb6351d9dea65b194ba7ec28f8d6296283ae797893e37b23715793d7a3e4d7f980e5d0b9d03bfca4b8c3b1cbccbdddb79722d06029cf36ab0d94ac8808d6755384b087bd1a07be68eb1393e3175449e48404d4678a0726e28241a4d397f4c88cc230e06517155615577ad8a245163c4c37a7c0211f8c423f0b4be3094f31e84811d69fbac36678ea138b255e404b503dae716a7015301a8070460079ce667edd37f18c0460ee36bfe8939d29c7fd3d07a1cee4b98f73007e3b52694fae9e8f13f82deb281e59d56d2750060f0bd4e8528743f7be993ec194a279ca1229437765e0b24350c56b0ef1e6b6f81086cae019fa0b1fb90dc67a1c2397a0bc087d90dbe124a6cb647246293e4864900668fec61cb84cb65d560259a93b566fa1988af83effa381737bf92fb048a470f4aa63d61bfcc0281647aae4942cb44e6a04afbda2cd4011df454678827ccb9bd29c3535a65ddd50824750571f07552247aed611bfefc081e2a55bc810b4b6ed4596b0374801d39f56d0bbd87d6739ee92c5f0ef28a067239a74f13dc4eb8856a722e168e9203b144576b3d213fd5fa0647f6a779e615db0cb79bfe5dac9438f43db727e2771b3d4aa653871ef5206cd2a832d8d1511643b01ba959ed26be2400493cb20a2705a19ee0f439a8ca17ba344052ad9aa7c1199cf30869980bde570915e38dbc710dffd3a1d7ee4473df6e18370c1ff4fe6099f123434f7c728d1d31c2b91e87401c9c2f437173a776085728b0d0960122ee5f028ac6cea67dd267d2ae6d8b54720aba4c2a1cc2c2e8874c1271258d2877544bbd6c04d2cb26a07d7cd6dd43850a40c3bb89299538f1a65eae701c32b9f01d1129e12ae8fa231ca0115c328befaa70179ca4fc1e588eb21447e0ddbc5ace9555b6766ecbb468d0868583e2abb273384674b2f97aae0ad2bdc01ea8deaaa9e1654185f862a8a711b9367b7b17e04351e9d0cb7ab34d02655d08b140125b5ce614dc01d2fed18c6b4c4607af5f6fb619a2f49abbab7c71f391cee9088c140c779fc88ca4af43b56cee3aa5a2710f79a42aa7882d069e70c6287535f75a014f5a4519ff8eb0e441d7b0a8d723184f8fec73314688cf3efe2159aa877da967fd080ae1d1182349b3f40616941d8707063548252a90f87e18f432d263a232a8ee99676713775c26d2f88cc522cf0c7ed63acbfb75afc3c521483b74818fd07fdcc6ea3882f59616c26ef0b7f452002c2ea06b394e1e56691e778b3717b427c5167fc77fa7b412e12b441089868a2d87bec1facd0a1aea422fc31c2298d1e946875c5ecf1f35baf61377fc9a116b9f2eb9544d9a38d4b17b920e4270d66936b3719e99c5ae8ebe9c724208928fdb06a920c9d0a5a78290dc8e4b88109b1e80f1a877acc4e323d8d357c883369915727e3810d1fa64dcff7f782c60b6ea15758a624e1500dca64495f9c8926882b47b6a2feaca57e28304d0819980c89e30765512314fed2acf3c0e54381d89ae71e9c818086ea43226d6b6b064d41daee5f6a6a6ab7f9be3c6c5618f531f36c0e2b75da1c15b498391c4028f707dc4e316e9e245035e5127f38a7bef961b57ecf202774507230daa226e0f3e90ba7fa384f3eecf57cb8ab375c5bf1a532d1c2584a26b92d5abea7948fef5f6e514c4da8f466ab44d7c3d573252061260c9d74c82257527cc4da2128ea31da652aef4ae3ec28a68bd693b68e2cd3988b9a31adb933388387069342ee65e7240c0c50d2324ab9101fc9dadd8b87f27423a3b84eb7097ee10ab468b5977977c4d68fff83fad929e914713451ea3d525532372a636af432f45df82947c548fd8bef9df3756985a0812374f19b53cfea3a0462396dcaac3fcdda5dd1000d0426a755c249b31a8d3dc820940b9fc763de544532a3d6a3ba117f97a206e04e711ad12bc48962c414470f4ddbaddd3cf09a378f72dac1f6fcc64b1e7b7cc19d7b9d17af4e64d1f6927401da1ff9ffbcd0d8af762ba56a857155c1eca0d7e797f197eb4395a665314df320fbb1053d4f551140c28cb74eeaa26f8c9171caa139f54b5aa1721996ffe994231807287db75069914d2b68b62e783aeff62effd76fbb53fe61e41913b9b9854d739074e848f736faf8b74fbf678a74db576faa27110805707948b8369e5976b11b6c139427ba8e1a127e138b8794c41522a71725dfc4187751d04859ea7318c4a221bd2b24ac21b8671d872af4f363644eae380166ff8a4524f1cf368f28ab919e222116b32fc7900f151ec4beb4901fded14dcdde1a2f80cdad73cb45b424c6b13dd56b8ca8407546493b4c24b7fb6893a2412e650651ad77dbc2dc3585bb8bb7141f7ef0dd0915a9200a12feb250710f1a5ae4db7c6910519c7e73d900d33843cfac1b4797bcd5f8b226fe6dba2ac8167785ea24f28350698e5500794c516fca198083b356a54bb2ea8d59808130244010d0f62242a2b1986aec9df36175eca6d7d64d495a1cbbf8831cbf3422fe595404bbb95ffd7a9fd1bb5230b5d0f15e022c1a1f9a6e8746c7eee6d7cb7a7a354afa3c3900db311fc5655aa3d1260cd4feac77d614a58ea85ba6ddd56dd01959f8dfb81084da442f51237630123ecca71ec21c1ffca4de92015d58eb355126f840e91ffa8a9db5bd43df2dfaccab7ed8070f88f00ad9870844a3c87447e4619a1d05ef0fdd0ba0e80bc846763d43d3d9982ec0c99d3ccfa76e184044c20791d4ab42128512d1a89aec66fe0f1c7a70f890286c5424d6a3772ff2849e557a49fd66bb2ef9937afa81196877b6731a0262dd1ba95088fb38c0ddd894149a249a7b528a18db6e1714654c1f49c11322ffe4df6952a79781d09dd017954faca74b485a929e1b14e41a62291bd21258a376d3c66b7d2997ebb646aaf81276d1b5a78a2cdbc2391fccb24bc4b85af637a6eddae423ad7458cd348a54072c91112299b5b2ee98625ee0ca44a7058f9444aa0174d8ebac768235881d658627647b131463eb693ac2a7aa2637f5288c3df37dc51065b6ca011d2918be1a73f9177304f356821ab9f5b6277a1b0c48515deba62870cfa873a379d1c0ff32c68045f3ecc3defa0bab0d79ab4c392984958b237311922dbd2e6bd18cf09f079eab3d673bcb0cfa7d65c458df5725d6d01b021a8b9ae8da058db0d678ec21be57df1aec49da01cd2321b563d52a7c83867321c51ccc71f4a1284520a216602dbaeb76ec46d6876f013dead0b98741b96ee11d573462e6e76e1f5ef8e2dc92db8ea2e845b4bd37338f385a52e9d01ac75d151d132773245f70b2e1945ec5323cd4d5449996329fc8c8c628aa1b5472d7f6cdf5c4e0fbeb730c8f56020312e99727610e12c072d0d463e5df4b98638cb55522185a0aa7011c6c8e9a03312f0aae5c71f893ce54451d3e2aa02ade9e2b2e527290a5ce21501f01fcadfcaae79918a7777275c2e6d26db6750232a9c821ec7c76a1bd44e857f9393845bce556f096712dc26f6d7d611ac2a0ecb11bfdc7d0a1e69dcb0bd708e370573aeaa037cdb0d958c1e8bd6003a7e991117e13afd849198b5","t":1795247048511}
+// SIS 1.0 — Continuous Cognition Engine
+// The system's always-on background loop. Two distinct layers:
+//
+//   1. A local tick, once per second, that performs real work with no model
+//      calls: advancing goals, probing tool health, consolidating memory,
+//      recording telemetry, persisting state.
+//
+//   2. A reasoning controller that decides whether this tick may spend a model
+//      call. The cadence is COMPUTED from live signals — user presence, token
+//      budget, sleep pressure, recent failure rate, goal urgency — and can be
+//      steered by the user. It is never a fixed constant.
+//
+// Every value this engine reports comes from a real source. When a signal is
+// unavailable, it is reported as unavailable rather than assumed.
+
+import brain from './brain.js';
+import homeostasis from './homeostasis.js';
+import userFocusTracker from '../improvement/user-focus-tracker.js';
+import goalEngine from './goal-engine.js';
+
+const TICK_MS = 1000;
+
+// Pacing bounds. These are limits on the computed cadence, not the cadence.
+const MIN_REASONING_INTERVAL_MS = 10_000; // never faster than this
+const MAX_REASONING_INTERVAL_MS = 15 * 60_000; // never slower than this
+const IDLE_PRESENCE_MS = 120_000; // no user turn within 2 min = idle
+
+class ContinuousEngine {
+  constructor() {
+    this.brain = null;
+    this.tickHandle = null;
+    this.tickCount = 0;
+    this.startedAt = null;
+
+    // Real observed state.
+    this.lastUserTurnAt = null;
+    this.lastReasoningAt = null;
+    this.lastTickAt = null;
+    this.lastTickDurationMs = null;
+    this.iterationsSinceReasoning = 0;
+
+    // Rolling evidence of whether reasoning is actually productive.
+    this.reasoningAttempts = 0;
+    this.reasoningFailures = 0;
+    this.recentOutcomes = []; // true = did something, false = produced nothing
+
+    // User steering. null = no preference; the controller decides.
+    this.userPacingPreference = null; // 'faster' | 'slower' | 'paused'
+    this.paused = false;
+
+    // Health probes on installed tools, one per tick round-robin.
+    this._probeCursor = 0;
+  }
+
+  setBrain(b) {
+    this.brain = b;
+  }
+
+  // ─── Lifecycle ───
+
+  start() {
+    if (this.tickHandle) return;
+    this.startedAt = Date.now();
+    this._schedule();
+    console.log('✓ Continuous Cognition Engine online (1s local tick, adaptive reasoning cadence)');
+  }
+
+  stop() {
+    if (this.tickHandle) {
+      clearTimeout(this.tickHandle);
+      this.tickHandle = null;
+    }
+  }
+
+  _schedule() {
+    this.tickHandle = setTimeout(() => {
+      this._tick().catch((err) => console.error('[ContinuousEngine] Tick error:', err.message));
+    }, TICK_MS);
+  }
+
+  // ─── The tick ───
+
+  async _tick() {
+    const tickStart = Date.now();
+    this.tickCount++;
+    this.lastTickAt = tickStart;
+    this.iterationsSinceReasoning++;
+
+    // Local work. Always runs; costs no tokens.
+    const localWork = await this._runLocalWork();
+
+    if (this._shouldReason()) {
+      this.iterationsSinceReasoning = 0;
+      this.lastReasoningAt = Date.now();
+      await this._runReasoning().catch((err) => {
+        console.error('[ContinuousEngine] Reasoning error:', err.message);
+      });
+    }
+
+    this.lastTickDurationMs = Date.now() - tickStart;
+    this._publish({ localWork });
+    this._schedule();
+  }
+
+  /**
+   * Work that needs no model call: advance a goal, probe a tool, record state.
+   */
+  async _runLocalWork() {
+    const done = [];
+
+    // 1. Advance the active goal by one local step, if it has one ready.
+    try {
+      const step = await goalEngine.advanceLocalStep();
+      if (step) done.push(step);
+    } catch (err) {
+      console.warn('[ContinuousEngine] Goal step failed:', err.message);
+    }
+
+    // 2. Probe one installed tool's health, round-robin, so the whole set is
+    //    covered without doing all of it every second.
+    try {
+      const probe = await this._probeNextTool();
+      if (probe) done.push(probe);
+    } catch (err) {
+      console.warn('[ContinuousEngine] Tool probe failed:', err.message);
+    }
+
+    return done;
+  }
+
+  async _probeNextTool() {
+    if (!this.brain) return null;
+
+    let adaToolForger;
+    try {
+      adaToolForger = (await import('../services/adaToolForger.js')).default;
+    } catch {
+      return null;
+    }
+
+    const tools = Array.from(adaToolForger.installedTools.values());
+    if (tools.length === 0) return null;
+
+    const tool = tools[this._probeCursor % tools.length];
+    this._probeCursor++;
+
+    // Only pure tools are probed automatically: a privileged tool's inputs
+    // reference real resources, so a synthetic probe would report false failures.
+    if (tool.privileged) return null;
+
+    const { sampleParamsFromSpec } = await import('../tools/capabilities.js');
+    const args = sampleParamsFromSpec(tool.parameters, tool.required);
+    const output = await adaToolForger.runTool(tool, args);
+    const healthy = Boolean(output && output.success !== false && !output.error);
+
+    tool.health = {
+      healthy,
+      checkedAt: Date.now(),
+      error: healthy ? null : output?.error || 'no result',
+    };
+
+    return { type: 'tool-probe', tool: tool.name, healthy };
+  }
+
+  // ─── Pacing controller ───
+
+  /**
+   * Decide whether this tick may use the model, from live signals only.
+   */
+  _shouldReason() {
+    if (this.paused) return false;
+    if (this.iterationsSinceReasoning < 1) return false;
+
+    const interval = this.getReasoningIntervalMs();
+    if (interval === null) return false; // cadence cannot be derived right now
+    return Date.now() - (this.lastReasoningAt || 0) >= interval;
+  }
+
+  /**
+   * Compute the current reasoning cadence in milliseconds from real signals.
+   * Returns null when no honest cadence can be derived, which pauses reasoning
+   * rather than inventing an interval.
+   */
+  getReasoningIntervalMs() {
+    if (this.paused) return null;
+
+    const health = this._readSystemHealth();
+    if (health.throttled) return null; // the system is telling us not to spend
+
+    let interval;
+    if (this.userPacingPreference === 'faster') {
+      interval = MIN_REASONING_INTERVAL_MS;
+    } else if (this.userPacingPreference === 'slower') {
+      interval = MAX_REASONING_INTERVAL_MS;
+    } else {
+      // Derive from presence: an active user justifies frequent reasoning;
+      // an idle system should not spend on its own behalf.
+      const idleMs = this.lastUserTurnAt ? Date.now() - this.lastUserTurnAt : Infinity;
+      if (idleMs < IDLE_PRESENCE_MS) {
+        interval = 30_000;
+      } else {
+        interval = 5 * 60_000;
+      }
+    }
+
+    // A system whose reasoning keeps producing nothing should reason less often.
+    const failureRate = this._reasoningFailureRate();
+    if (failureRate !== null && failureRate > 0.5) {
+      interval *= 2;
+    }
+
+    return Math.min(
+      MAX_REASONING_INTERVAL_MS,
+      Math.max(MIN_REASONING_INTERVAL_MS, Math.round(interval)),
+    );
+  }
+
+  _reasoningFailureRate() {
+    if (this.recentOutcomes.length < 3) return null; // not enough evidence yet
+    const failures = this.recentOutcomes.filter((ok) => !ok).length;
+    return failures / this.recentOutcomes.length;
+  }
+
+  _readSystemHealth() {
+    const state = homeostasis.getState();
+    return {
+      throttled: Boolean(state.shouldThrottle),
+      tokenUsagePercent: parseInt(state.tokenBudget.usage, 10),
+      sleepPressure: state.sleepPressure,
+      recentErrorCount: state.health?.recentErrorCount ?? null,
+    };
+  }
+
+  /**
+   * One reasoning cycle. Asks the model to work the active goal, records whether
+   * anything came of it, and never claims more than happened.
+   */
+  async _runReasoning() {
+    let goal = goalEngine.getActiveGoal();
+    if (!goal) {
+      goal = goalEngine.dequeueNextGoal();
+    }
+    if (!goal) {
+      this._recordOutcome(false);
+      return;
+    }
+
+    this.reasoningAttempts++;
+    try {
+      const result = await goalEngine.advanceReasoningStep(goal);
+      this._recordOutcome(Boolean(result && result.progressed));
+    } catch (err) {
+      this.reasoningFailures++;
+      this._recordOutcome(false);
+      console.warn('[ContinuousEngine] Goal reasoning failed:', err.message);
+    }
+  }
+
+  _recordOutcome(productive) {
+    this.recentOutcomes.push(productive);
+    if (this.recentOutcomes.length > 20) this.recentOutcomes.shift();
+  }
+
+  // ─── User input ───
+
+  /** Called by the brain whenever the user sends a turn. */
+  noteUserTurn() {
+    this.lastUserTurnAt = Date.now();
+  }
+
+  /** Called by the brain when a user turn completes, with its real outcome. */
+  noteUserTurnOutcome(succeeded) {
+    this.recentOutcomes.push(Boolean(succeeded));
+    if (this.recentOutcomes.length > 20) this.recentOutcomes.shift();
+  }
+
+  /**
+   * User steering for the reasoning cadence.
+   * @param {'faster'|'slower'|'paused'|'auto'} preference
+   */
+  setPacingPreference(preference) {
+    if (preference === 'auto' || preference == null) {
+      this.userPacingPreference = null;
+      this.paused = false;
+    } else if (preference === 'paused') {
+      this.paused = true;
+      this.userPacingPreference = null;
+    } else if (preference === 'faster' || preference === 'slower') {
+      this.paused = false;
+      this.userPacingPreference = preference;
+    } else {
+      throw new Error(`Unknown pacing preference: ${preference}`);
+    }
+    this._publish({ localWork: [] });
+    return this.getState();
+  }
+
+  // ─── Reporting ───
+
+  _publish(extra = {}) {
+    if (!this.brain) return;
+    try {
+      this.brain.broadcast('continuous-engine-tick', { ...this.getState(), ...extra });
+    } catch {}
+  }
+
+  getState() {
+    const health = this._readSystemHealth();
+    const interval = this.getReasoningIntervalMs();
+    const idleMs = this.lastUserTurnAt ? Date.now() - this.lastUserTurnAt : null;
+
+    return {
+      running: Boolean(this.tickHandle),
+      tickMs: TICK_MS,
+      tickCount: this.tickCount,
+      uptimeMs: this.startedAt ? Date.now() - this.startedAt : null,
+      lastTickAt: this.lastTickAt,
+      lastTickDurationMs: this.lastTickDurationMs,
+
+      reasoning: {
+        cadenceMs: interval,
+        cadenceDerived: interval !== null,
+        lastReasoningAt: this.lastReasoningAt,
+        iterationsSinceReasoning: this.iterationsSinceReasoning,
+        attempts: this.reasoningAttempts,
+        failures: this.reasoningFailures,
+        failureRate: this._reasoningFailureRate(),
+        userPreference: this.paused ? 'paused' : this.userPacingPreference || 'auto',
+      },
+
+      presence: {
+        userActive: idleMs !== null && idleMs < IDLE_PRESENCE_MS,
+        idleMs,
+        connectedClients: this.brain?.wsClients?.size ?? null,
+      },
+
+      health,
+      activeGoal: goalEngine.getActiveGoalSummary(),
+      queue: goalEngine.getQueueStatus(),
+    };
+  }
+}
+
+const continuousEngine = new ContinuousEngine();
+export default continuousEngine;

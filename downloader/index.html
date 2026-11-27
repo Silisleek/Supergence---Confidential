@@ -9,6 +9,18 @@
       content="Supergence standalone downloads, installers, and deployment scripts for Windows, macOS, Linux, and CLI."
     />
     <link rel="icon" type="image/png" href="/images/supergence-logo.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#050608" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Supergence" />
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
     <link rel="stylesheet" href="/styles/sleek-fonts.css" />
     <link rel="stylesheet" href="/styles/supergence-tokens.css" />
     <style>
@@ -406,6 +418,161 @@
         color: var(--sg-text);
       }
 
+      .quick-install-section {
+        margin-bottom: 36px;
+      }
+
+      .terminal-card {
+        background: var(--sg-material-pane);
+        border: 1px solid var(--sg-line);
+        border-radius: var(--sg-radius-pane);
+        overflow: hidden;
+        transition: border-color 200ms ease;
+      }
+
+      .terminal-card:hover {
+        border-color: var(--sg-line-strong);
+      }
+
+      .terminal-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+        background: rgba(255, 255, 255, 0.02);
+        border-bottom: 1px solid var(--sg-line);
+      }
+
+      .terminal-dots {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .terminal-dots .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .dot-red { background: #ff5f56; }
+      .dot-yellow { background: #ffbd2e; }
+      .dot-green { background: #27c93f; }
+
+      .terminal-title {
+        font-size: 12px;
+        font-family: var(--sg-font-mono);
+        color: var(--sg-text-muted);
+        letter-spacing: 0.02em;
+      }
+
+      .terminal-badge {
+        font-size: 11px;
+        font-family: var(--sg-font-ui);
+        font-weight: 500;
+        color: #d4a373;
+        background: rgba(92, 58, 36, 0.25);
+        padding: 2px 8px;
+        border-radius: var(--sg-radius-pill);
+        border: 1px solid rgba(92, 58, 36, 0.45);
+      }
+
+      .terminal-content {
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        background: var(--sg-surface-2);
+      }
+
+      .terminal-line {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        overflow-x: auto;
+      }
+
+      .terminal-prompt {
+        color: #d4a373;
+        font-family: var(--sg-font-mono);
+        font-size: 14px;
+        user-select: none;
+        font-weight: 600;
+      }
+
+      .terminal-text {
+        font-family: var(--sg-font-mono);
+        font-size: 13.5px;
+        color: #ffffff;
+        white-space: nowrap;
+        user-select: all;
+      }
+
+      .btn-copy-terminal {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: var(--sg-radius-rich);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--sg-line);
+        color: var(--sg-text);
+        font-family: var(--sg-font-ui);
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 150ms ease;
+        flex-shrink: 0;
+      }
+
+      .btn-copy-terminal:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: var(--sg-line-strong);
+      }
+
+      .btn-copy-terminal.copied,
+      .btn-secondary.copied {
+        background: rgba(46, 160, 67, 0.18) !important;
+        border-color: rgba(46, 160, 67, 0.45) !important;
+        color: #4ade80 !important;
+      }
+
+      .terminal-specs {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.015);
+        border-top: 1px solid var(--sg-line);
+        flex-wrap: wrap;
+        font-size: 11.5px;
+        color: var(--sg-text-muted);
+      }
+
+      .spec-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .spec-item svg {
+        opacity: 0.7;
+      }
+
+      .script-code-pill {
+        display: inline-block;
+        font-family: var(--sg-font-mono);
+        font-size: 11px;
+        color: var(--sg-text-dim);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--sg-line);
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-top: 4px;
+        width: fit-content;
+      }
+
       @media (max-width: 680px) {
         .script-item {
           flex-direction: column;
@@ -416,6 +583,14 @@
         }
         .btn-sm {
           flex: 1;
+        }
+        .terminal-content {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .btn-copy-terminal {
+          width: 100%;
+          justify-content: center;
         }
       }
     </style>
@@ -447,6 +622,40 @@
         <p class="lead">
           Official executables, portable distributions, and automation scripts for desktop and headless environments.
         </p>
+      </section>
+ 
+      <!-- Fast 1-Line Terminal Bootstrap -->
+      <section class="quick-install-section">
+        <div class="terminal-card">
+          <div class="terminal-topbar">
+            <div class="terminal-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <div class="terminal-title">Windows PowerShell — Fast 1-Line Bootstrap</div>
+            <div class="terminal-badge">Fast Streaming</div>
+          </div>
+          <div class="terminal-content">
+            <div class="terminal-line">
+              <span class="terminal-prompt">&gt;</span>
+              <code class="terminal-text">irm https://silisleek.com/supergence/install.ps1 | iex</code>
+            </div>
+            <button class="btn-copy-terminal" onclick="copyText('irm https://silisleek.com/supergence/install.ps1 | iex', this)" title="Copy to clipboard">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <div class="terminal-specs">
+            <span class="spec-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> 1MB chunked buffered stream</span>
+            <span class="spec-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Live transfer speed in MB/s</span>
+            <span class="spec-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg> 15s chunk timeout &amp; auto-resume</span>
+            <span class="spec-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.5h-2v-2h2zm0-4h-2V7h2z"/></svg> Mirror latency racing</span>
+          </div>
+        </div>
       </section>
 
       <section>
@@ -538,10 +747,11 @@
             <div class="script-info">
               <span class="script-name">install.ps1</span>
               <span class="script-desc">PowerShell web installer &amp; bootstrap for Windows 10/11</span>
+              <code class="script-code-pill">irm https://silisleek.com/supergence/install.ps1 | iex</code>
             </div>
             <div class="script-actions">
-              <button class="btn-secondary btn-sm" onclick="copyText('irm https://silisleek.com/install.ps1 | iex')">Copy Command</button>
-              <a class="btn-secondary btn-sm" href="/downloader/install.ps1" download="install.ps1">Download</a>
+              <button class="btn-secondary btn-sm" onclick="copyText('irm https://silisleek.com/supergence/install.ps1 | iex', this)">Copy Command</button>
+              <a class="btn-secondary btn-sm" href="/supergence/install.ps1" download="install.ps1">Download</a>
             </div>
           </div>
 
@@ -549,10 +759,11 @@
             <div class="script-info">
               <span class="script-name">install.sh</span>
               <span class="script-desc">Shell script installer for macOS and Linux</span>
+              <code class="script-code-pill">curl -fsSL https://silisleek.com/supergence/install.sh | bash</code>
             </div>
             <div class="script-actions">
-              <button class="btn-secondary btn-sm" onclick="copyText('curl -fsSL https://silisleek.com/install.sh | bash')">Copy Command</button>
-              <a class="btn-secondary btn-sm" href="/downloader/install.sh" download="install.sh">Download</a>
+              <button class="btn-secondary btn-sm" onclick="copyText('curl -fsSL https://silisleek.com/supergence/install.sh | bash', this)">Copy Command</button>
+              <a class="btn-secondary btn-sm" href="/supergence/install.sh" download="install.sh">Download</a>
             </div>
           </div>
 
@@ -611,10 +822,39 @@
     </main>
 
     <script>
-      function copyText(str) {
-        navigator.clipboard.writeText(str).then(() => {
-          alert('Copied command to clipboard: ' + str);
-        });
+      function copyText(str, btn) {
+        function showSuccess() {
+          if (btn) {
+            const originalHTML = btn.innerHTML;
+            btn.classList.add('copied');
+            btn.innerHTML = '✓ Copied!';
+            setTimeout(() => {
+              btn.innerHTML = originalHTML;
+              btn.classList.remove('copied');
+            }, 2000);
+          }
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(str).then(showSuccess).catch(() => {
+            fallbackCopy(str);
+            showSuccess();
+          });
+        } else {
+          fallbackCopy(str);
+          showSuccess();
+        }
+      }
+
+      function fallbackCopy(str) {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
       }
     </script>
   </body>

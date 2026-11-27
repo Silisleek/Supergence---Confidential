@@ -1,1 +1,319 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"01f26b83bcfa58237b7292e8","tag":"8668ff83aff1aac6db22b202458e52f7","data":"3a010f848c387b7c5d64c7fe75193987fb004a5608b8fb2ad0a1c5c77e1babe13c7585138e5d4b5d6bcd6e56f3786875d98e6753b2d84d9e46adb9c704d78423884348e702c980a7f98440baa03d066f98141b0b61a763414d928560ce84168492b6d03808c75fe9c3ee63b4ebeb046b518484ab1bf37f9fb2d9947435d2169a319c7780a1fcec841de41dfbd294032c8068dc3ec70a5a8c89fb4fd304934fec13242abbfaba9fdaf13e2677ae1cbb38aad91a4209dd151b14609f7a07aa35a840078d4b61f6dacc060841567641aaff2c0c3b5619b27a9ea1bb57a68905df84609d5ae3643a1a7c1e91addaa26c2dbbf3fcac3ede06d66e9477fe0bbd1062a2e0384811a663faf9c76d609a5406c943e7defe858ce20a4e16bd7768df81027ec888f38ffc7f366c4bb4e90bf82e08c56bb01509e0b590899c5e7fad56c44b4872e0b276b8b3503e8d7b957d0520eed3633703b95cc942c7be4d11265c001cfeb1fc5b797ba4f111ef0ee1d2c067519d62018dc801f53f9bd0483ec2e69afe52aa1102e14d5df03d22fc6c47be28ce13402daf78ef63272551d1ce0c071b1bf7cc6471e96a5b05ee21e21f068a2f70797eaf99f3de2c40f5fbac188d31aa1648b66b9e3c227986710521a3923b5e537d4190a2b715d304a9b4090e365accb3fdfc791062832393d65b8dedcb2d6d115adc8a69fd23527b97d71cb2e5ab364a616eb87c398bee499067060bc05fd7eff49f27ffd0775e58a1d6572d990de751c9ff4cda9e60d147b8fe455e798da491595abab8fe007264dbf91a9fac04694c333aacf45f706721ad60a59101b0cf8f33802592f76d12dd7f945432fce24c4d5d7fa7d03149a82e483e1c3fd82104c490f2a2be6ec45763092b6f0395af5e657992b611b80d40b8d5aaa758dec2aeb5062138fca071f3f7814c6e0049bb8277d969274bed26298be34a72688933830f1ebd3c03fa76eace571764c97b60b6207b2d45cc6a5e9781635c025f7200c0e5731be027acddf420739d0c17d1bad45b68cbfb0d70684e819236354e94eab9dd5df59451494a4ba58d27a547bc4820618482e3daf0d763eda3149764532e08bf8634f35a3390f3a1437f9b6b32b762a7a39f4ad8709755356f6cbd4e6deb1f247a2f541fdbd7e2838325517578cfc23f765d792c9a71953962726fc3d5b083b24f0f820bc57cb1e6e992c8b01422db9dd541b7d4f0deb87248af1a03b07d8d773d06fe18420788f19ae3b2e593c8dbd68c713a1fb884b7d8b69fa690e30d8b7465a8078e86fd7937c222effff15935b3537dd999e54fcc1f426007e22b993651037520dcbb822d61e039705f05c81511a1afcc2c8a4d0035dd10b153b7bb9eda8ba1a515244e2bf6e4ca65015c8b52f0ec960446a1b5e10c7229b7f29c177b80ef19f651e6ff6810a4387bfcd310359671220e2e5567c9037354bc1bb115e374f89056582ef8dc2f5bc0ef2970567103c9febfe42410d38d4dfde74fba4dc95a519a832f21cbbc6466f6de55ad849eece3f2467bdfae87b03135aa7a8cbf6b44fbd9e8fc7feff764a705cc777bc043bae46ae6dbf1874bb8364a8b43f30c4c89ce6eb36db5059a9ae14fde366ad44c8120a6f13eb3b4e181c3866687fe3e1263f282c0e3b60feb736bbd5212bc917db224ef91275d119139424c0c7b5d8bc5e01a267c3d312b050a2aec4130b65cb1cb114e2c162772f0ba557fe8a91e560aba596847a4f2f7f0c4e40326dc48a8a17d7813ff036dd02365cd476db4dda2995067e3a8caffcd2065772cbaccfa7e442a6a342f9e7ddecb80891e426771aeef0d0c56c79802e4114d009b2db42958e1fd99d5f2d954c17dec312ec6238029bd7094ab4c957012ce39f58fae359c753538600fb043109f4af96d35c41890e11f39ae97a9454e272a2c424694fd5ea706945b51e6a427adc1fe10f9f67a63914708326ba54107107c8ca8bc3d2decab7ee8c0b58127a43208782df4ce48c78b5b8d929f3b09da11a7bc960cf815d3d0bcf89c9012aba3a5d772cdaac527232896f7a3371d267082716a030857af76247fc0a9b3d0159da48e41221d239f79b7bde05747cb61c9f6c7beaa37866aec23f63f44213ac45b701b86ad806c8f4f43c1fb6ce85aa54f591c1032f16c294058dc9051db85a79014d13ef7475861dc33d8b59a07b2a2db74e1e23eecf253b89eec413d83e57b899963c66c43f3917ecac8d509772164c5dff5891232ac4f76a2f7ce50309ef740105eb2cbd29119db4642caa49f1cd51a294ff1237dbd8a7f5706d54ff60f47e2ad468dd1b65feb31e6e96f3a6278c32669af1817101a48a8b7c96f3749daa0b97f9d1937ff0555f29896b99bc53bece98a7a657dede2b846bfc2b36e30d3f73f88a1a7fa6a493eea53ccc5c17c2720a8bd253b81a9f28d6fe741f02d14f91b70c026da4dffa9c24cc88f276b53157bf29c7dcfa0158bb92e28c33a5fde05b2a42b5ad758b479d0864d62a5486c7ed186c89bd17c6acbf773efd0244a832f25df2abb44b1869a2dfb9a26f33df5523e8c3a7cab40bb3735a5dc7c626e11c77e5582d6f7a0df1dcdedd8de02996c5c542f2bc45413a2777fd7d501ad9274f28d8f2e264e64557620332e0fd9cefdcca6070588e4738506058dece0621f2f7e72bd9e6458ac526f3529859ad06573987c3cd7909474b9aae7cab34807aacaac262c8a5a1528c7aac79bf3015ec23266a6f458bd12436cab974753e7f65518fa67108e561299bf52a7eb41fae0169466ed3285f4d22964bb0e672c45910ca60f0ad0975b7e922bf41dcad29e72ebabc85c1dab4e3c5cdd81cee4322c33164aed3e672989d44cdc30c200a81ea83f511ec1bd9bf4f3041d24ea8445803fad9aa9f2ee28ff653109bb3a973ef35cf953c091a64d7f14885693d29ca4bf0a56fa157bc53debc879e72e72dd06c006e22f5c2dc10ab4de64d25f9bf94e5119d92a6560096f9d9dfdfe3642f6d38d55833adc9adf7013204a80f44c3d80acfc0367c087eba3d8c42c1379a3752f8ba6a228c336cc3b3a038993180c090c74748b542e4a71ea68d54081cbc8f09723803a84503dba7019b10bb7ee614452872659eb3ce08ea086052922754e8364fcaa44a0b2a67e1495bc9e97ea859b336122fad24fc91467aaeb0a611e78123b08f336db4195c5ca985e4631bb0e24f2ee976f5a7f94e027edd1e3162ad61e37995b298fb21b0a911de10b13602076be253bf30b8e3e8375cbd4ccadb8e3665418c22c129f995695303f13c4ab599b0c2315dff572a3bae2801460b6027fcb38b8a2c54eeab0d77070063a8623ca169d71ebaff78ec883d4fbcdabc035ac0b9f5754d2787a9d501843b8ccff2574a92edfbcc5fe47729ea710acf1280abebf9bf61d141ace9a82f3e77d0e93df80b9b85e3e593ee686322fe6b0e2165ae9e0060d1de862a01df6d22994504d5d2a95e17de5cbfeaccdec2cd0529518c46d254180f6ee16475878e7c7bf2b7393926d1101ef060595f0e9376919e7b78d3105be2e821ea26b0d763555e1567ed307d6ee4f6c3e926ae8c57d627d0f108b29f328a60fdd6f442abd90f4433e6469c383495efe48539c2a49ee70e2ea0bd666410e1d8061a0f5635657d70e8317eeab845d83fe2e8eaf4c6104f1a6e7d383ad7c1a06f2c48b61c8e6b02a0f3c79310d74b090e726583d5bab1d633d7f537d4545c6b2c1796744d60f893111d219dd6a4c57705f54b2fd823ce8a2755bc05aeae8b27c3cad75cc19339d40bcc331f3ac657f01f236afbbcc07d5c587211bb38cdd4290977a5f7e15aa38cb29e79c7b612b9be2adfa43c091698820d392727e1dd2af36255291202781df5f7dfee496eacf3f1ff0af0581edf0160290c2b39d2f6dcecf2f35b82b9cc76df94af2c89280ddc16bc5c35d5c0a06f267788ea8d3855e4dfe6db6497ad7ab68babde217cad1da6a9a8aaa8786319bef5613672f3b8b60506fefca431b996ac7fbcaa511b19c182fc4e00c25af8a4e6e54893c21b62456e0471646ac8afb3156b3cefa010c552bcbab66f70ad81d4ef20a5386eb070e4d6f7c6bc2422745b1fddcc45e0ccf739206478b3551f45d9f7f0c237a4ccc34b4d0038f0404e6f587ae79fbae884736a592ecb302522b41443ca18e7b9683c3329f692ce065aae11f2e7bbf74595825fb620b6af4cfb8e91b98f2d09bec58ad08c59f02a12f4bdcd731d1fc3e7de523d4ced98ea8d8f73dde6908e0bba6078de6f12ed0bc7ca61034036f6dcb7fa6b667802d80b1bcd6c1e70300a7c494b9d5b388a6f18c5a8936ede2fbd80c2b31c52289e1f7a4eda6fe668940a2028f5ef88a9d7fe65cf8750da85e1c63514bb0a8db6089286f0b2c6e5762f1e7f11168f8c528f8bcb01f2bb0ee00688788584038c24aacc624dff3e6008d8b700abc38f17bc114e6264dc87f952a8a8db4c7afa927ba1845609c5ff1fea2465ea4d5c6f281cc3a7d82ea1dc9130e6d49e39323027223b71bcbd07e9855c476dc17e185db9a5010af41c175c883d522bb45e53d3258313a1013456657c4212d4df48a34c12fd180c22b1df4415e05f0075784085a683ab914d0cb84b1599865d39d01bddc267a4f23ccab95e0d6d5a222e3fce921c92880c2eacf13defbb0dfe0c82b8687c54ad5459d7611e7e26fd1c2b2002c61baf34f0af147603f51623b2fbe93380fb6158a22c4243c8486ec0ef0c7ba08e5828046f15b96df7960eec0d9cbc55a357a7e1e338a62391bed19dba2194e7494cdfceeadd5587ee3aadd31e541b39eff091a5316d8f4f0385b671589c15d5fd350b4311970e83b6feb7bccae58ee80a7dab6e9e391bbd1940d008c843e22f4308822a45976af5f9a85f9d5d34835a8169f5d927696dd340d934d79335a2ff64f7095ac69bd4b2aa56cfb44ac329dcc7af078ffb8bb279c15b0a7d979a363f75f0e92fd63ca8013d691057fa4fa13b2702e660369d6c983cbaeb89c63d351aa40808948989ff278bc7be0ee8df0e6b276eb305f7ae9a83ef77900f67546150e60d86d38dd49b2e9aecaa61dd52f92af3325388223668dfed4df29b0c049b99e6acd99e2c0facdbaadeed19f9a8fd333c37d821247e74e6d2dd2a65023d16b4a88084abf8690a5be0a9764eb9f95ab47043cc76120d95b35c49e2c61c3aba1aac4d0aac4cb589b5b23b06e560fc2da024fa790fa583861c0c0af6c43d1463b20c1cfae9c2c7be3df3d2c066780db5558ad92db3a7113b51544abdd9f4a8da4c8ba03e11308bccf053c67177c50750a7b262a84ab2053a963ff393f135746ecf58cda021e2ea9179263a4e421be3af70e7030720002510590a145b7d1676c2a9c37578fef877a1fe3ee2893eea4137a880f1714a1631a0602b7f6e3a30cb1de0d97a8c8287ea4f2ee921c7d8824b36e70d387a687d6dff5cd19db27c4c17b64874d447f17ce2d1fd67918b6a14596d266cc4ac40aff35ad61001715c2727a723e52ceae03e93523df4e8e19f1a0fa5d8333974bdee2fa04efcffef80c250b46201acf2ccbb54ad963b64a0b14d88b1d778eed4ae12e995ea1d549c75309de5f4e77ab60af6a022b92849333575dd6345b4e1319ec18fbb6e174f27ffb762240f496cba02cff30b5a8d5d5ffe011385d775bb76fa45ae393c6129092a5ebfca8725ad72d18d19d6f7c1d8dd931224c50c639ea35270f582466a81ce0060faefc7a54c6790e84b2c51b643dd63b9d312b2670a311ea982beaae202edecb31cf0c60b0956abbdab06c8aca337ea1caedf2a2e1588b38d3cddc3f7b7a2e1927af098940fc0a5d9edb9f54d5c30cbdb2090dfd5e262d5e60a3019d43aeb64e6ee8e913f4ea2f40eedc8c1602e7cd14741c1d70a789ad6449a412a08927c4c569bc96a9a94308ae59d0f12af0fcaf0bc0c74a37cf554881ab74e22112d07c50a2480b2bc83954adf7f8c7676995a7a426f2851d369a734dc05bd4dae72a897013fb84e8b57b01990772d6bd54a1cd5014a9ada15da6e613da34d7bbd20df0ab1b9bcc1b2c4998cacc34c47f37010ed448d33175ccd367aa3d17671d6337f0a3c59300a6dba5a40382e3eb9df1fb2388ff41cdae00fb6eef2abb3d9843eb2ceee4872327d7730aeffd708ea804286c89958e5ab5c9289209e1444e43c8955f487b944f540f72368cd87a8a5da371b634240c19630efca9df52e9d0ff3b7b559d722fb7537c524f194750adf86fe19972f3d7c4e6aaaaa7bcaecf5671e68dc7c129e306ff8b18e7a2f21d853432675ea3296c4af022c0c6b188dc4b7e11ff051da98bb9d15b0fc9cce6d9ac03772680105c6a8e3d2aa87197a1d79b2ee49bc8a5a0d5feab77520e40eb1f91e01abcca2cc0bed1513b8b691fa5c8d696ef8540721539a3406f13c40980af1d07500e89600bfe8c6654924b0e6b9e91e6ed9be02905335b5971f0143d219d3527c5d6b293b4df76e7dfe1361897adbf7ef16bd800954bdb5f56db244c360edaf41ad736a798abcf0f2a15af44c828bc6aef81e710c4a1a3667afaaf4319e90e1eef2d2cbabaec487edcb16cbd4b6be406f967bde4d8d57183fdf968159f0b50320bc1cc5f235f497663e9a51fe93f87436c51fbb07d5f5f5224b769953de0c492f7cb470d94097a81a0eff9c8b508c1df0b2f9fcbff7763a8d3c7816e7ee1649680b18795608306b606260fa30e94c420c8a307d7f4b4e46a1ff52254c0ad99ff9c5087006df0b0ffab790e0566920dc8381d2794c6e5902d943ace5590a4fa021a8ee9817cd65fbd67e2c96e715fbc3f88ed1770d51a0724d171b3569480dac7178d93f6503a23394de347faacc05f01bf2faeb8af876e02160839ed306bc85e4d04d1c25c08dd56387e11c59258d65dd2d002580daa4882d559eae5b1575db40742a7fdae0902a46a70dc23bdd9ece97fdd87c8689e09d63d4b1dd8c2869f11253d88a9dce6009056c60217bc875eefb5b69a202c6c726018a50bafbc7ca3010b9baccc24d51a2ed19f9fc9e101ef201870bb98eb100effa50229162bc7e3a40d52288d548c3cef3d4455572c8c55e0a5dfda541436d1ce9961d442ad27b69480b128bcdba4204ec2e001c8ea224237c5ff9f9c9d3efad0708890117c565af904dd2cce88b29597dda2c7b8f59e9e85cc0b649ec183ef20c2f98cac18567a001767be698f163a09d7374d3231df0ee98c2b426df5d1b9eaf3c0574e18f4a0b5d80bbb432cd1a953c68642363a3194f5812b6c10ddabb6ba9f1cfed18b57111799affb408e8ae2601b98ac68577afcb8527d7a52098dff9b1e501ee31c8843e0320bf9db86e48602710a997a67504e908ea2d71060411db1e81d2058e9c2b41e405de3d35a09457f63721c18de92ca9eff6e57c469f4c3e114d7d1353c4830cadb1c103d6082969b84f41d7fe13d4ac296bf1313126bdaee0aca8d4e16639a1a1e2d71b942e47ba8483b7b6a0e51bf1bce1d352c99bc85946516f73c82fb50e9290ee0ea89c268699e1a8aee214885d55ddeaf8ff6fcd31f9660e61c8374d43c7c35dd083594580b5783985fac313b09f3abfab13eb15f3280d5abd9a6035f37fdab6a48399556d3a4cb347926980feb736c6d2ca13e359b7f506803d835919c2a1a34bd1b69ddecac4e02af9328feae0b9ae5fab09a71af166e25cb17f4b9177224beaeb6d395cd4bd426ebe7ae528b00b5421c23e5dea8f03edd27cc3461d2e2f6188cafff67046d0e4d1e08722a064aa832c01836feb6e98b0e79932f8e35737b88ecbc4fe0aba0ce6a1c44772335074e2b9597dd5b0dd24bec9b3a9324fa76a56bc3921fbc90f66632c5ff85e7b350722ae7f66284a5605fd043c99cf18c62373218ee111fd68deff512f5668066378c91016d6cbead6147e362adb84befa5afa3bb175bd1695672bece85a880b1535e30db5d9308a47e38e03aa3868a17ccbdda1b5e31643d0154538f28219b46bb33eabb176f7f43b14dae6eb9833ce3af5edb0a3753aa8b94153c3b7011e66cc3472a2d6195aaf15730546c34c97e4c86675946fa0b68b12d1c08e2f818a2ec79545ed2d05646bf1597c40412f9b3fa13b263ac402519852eb19469622c961ba0ba44b4186747a3bd671d7a7c26c6c6a5c8a86b3caeb433f63ffc6b767232c6a4c19a491ae2032b3697a319e94b9096b6bc183e2e790f3d6ff16cd120e305d2cbd32fb557b199a35d3caca463df32b3d310d29eb61c831ed6869868ec895965ac0b2c127475f02e0c64108969c85f85351d499d3f09332b66ee84afff673088f13cf5d77acbab85410241eca38630fdef18329d3d6d03317458d859ba0d6758f74b30f1be0c81759828cfcf60dc0fb33c1b094c17599e22b2629827fe73cd8856bd058497c14ce7520c5d55585ed8a3dca2fad5dc1707e3a5d32835ba123a8a1e53b6929e145abaeb547c67a8faf9654331c4cbc592c0d38212398db4f6b2b2042e9de168f66e624ecfb18252d9ddb4b5b414aaaadf52f5585462ef1cdf43ec750197c13d403e4ad188a69864edff177a7ab8338e7c59f2085297c8347d3009fbcf6ab002633660b01b97178714de4d666906ccdbd100d6340791b83fdcbb036adaee7169f6f79957fd41ac87512479d4ce5f37e5fd03bf4d26ce4aef0834226a2111c87a22d58ce903de5b5df7f59a472fdd3ec71b59a98069a727fa17e9c7cef57f4a376b49133df0c356e5b67e85a9b4c28f59eda28efdadbf85f357eb02b6a1ce0770153fd66406c3b9e1cf8697264974d58f2cb842338b548db4f88096bfdd542709b943355e8310e78c8628503c902280dbf614903b00164cfc5bd8a3284423007121ac48fca43c8f7b6a5fc557989d55a691c9991dab8cdf4ed16da1225dc9680441a2f40fd41daedb059f49610c2ff184380f30ce7fc6eaf380c930030ac702babd4b3cacbc52b3bb3fbbfb9dfe0e64e003e62bbfebd617bc6d50bbec598112e0c2cb3cfa28263fbee56a7aded18f3e223f9b94152d4bb29cfc6c0ebaf912827a09baaee1bc4bb2ab7bd9c082300f3932d087991847c53ed69102f974da1a4cd07042c170bc24c797e523098320d1fe1ff6b91b2b7c8c1186c7a8f1e11ddf65e2d0510aaec74cfc484276bfd50a9060a763cf03514dbf62029b167f326ed885870bc1029ecf66916fdc9db0899884fe52990305b99e42071412a5d17248a95720576714766dda78b3e66d2553d30be841673059fedc97037aefd35ff7d01181ed690473773868576ea451943c9002ae5ba13006667289e209d5605ac827b228ac9e30d6da97fc872cd456db3ab27e7508ffed304219aedda0c3eda93f5cd826fbf8e4c3574a9ce7526adcf7982da56fa624feada9a3b4140e9ac1d3069bb9746eda6acbd6804c8804add571819cff85281f03adde92eafe54593980e6c6daa8bfa07c138234a995a6b7f9a750ce4cdd25f05ce64cac811f340ec6c19f5c55d6f8a9b7d95f3d1f7bbb2797f49e4e437bf0aaaf428d3671a0efee6cc115cd7333952d047a9f22b5a08d335f643bd66a7f67217089b60b303650e6c44a619143f2c26e862fce7e6aa2c73914123b96fc9bda6d2d59509c90a672912119b6769b3f4e063a25d5b0dc186f1eaf1193bef4297f6bb322185c58953d44d9979721eeb5d039b00c25f30aa8ed4ca2c5739b126284e3ca0c72309f6a0864909559e837fd7cd0635d27addd920317e915cf422718a459d64d1759526a9b59e8299b9b033b966f77f62a05ae9cd57cc73ccd2c835a58eac04d6b03971ba12d8517dc40ea09c0a5e0a53aa0be429b2926cb4eb8ee6e47d802ccce955ebc7970ff6695eee021e5feb16c96bacd37faf2b58f88b025d0b1651031f4c8799a85b09e8585e49678e12530a8b5bb6e78d6cdead80a717ef6907c271d15fdc6ec947157ce366e214fd923ea53f4b862dba1082d9f95c06d0d16f8f2d5a251ee6dc1663f13a740a794ea3633c32be65e2b54fa0761e766cf5552e16fbc66eebfa8e67b9e24298ebb287dbf164633955dad45391134c397617c7beda939826374c25bc72d2aa72f583446e462f47eb7e89bde1d6e575a7b1602897f5a37afd374ec1f58ce049c07ac0733161cff50c7432df411227e58337939b2a092c8f78573a031aba8b54b054e04ceabec7e13aebd0747095fc81ba7fa22c86b583b9cf1ebaa67156055df105fd3e4ec4c8de8b2166681e42c41b57639f5ef0fde09390fb47f2b09a66f0479f7046bafe68d7d68c4893678f1b32ecc031d1f43528d43a4d97be44482ca4e0f110838117bb9030246afd89e8d389f22cb610b42457cba06b3477bc686416dfe90013c00e9760559f4cec348f06eb6c5a723cb3bcac83441df01f1316f6626d342843fba6a1a997ebf58c03cf2e74e24bbeee4ec1140dd99f1a760fbf9f77acce63cd746d90dabb7cb54d49ffd4dc94c5cd5bddad216403f9cb0fdd9db2db3a381c6628e811e6b1ddfd573938d7868d82a2daf5413ead4a55474ac30e686c6651fc447a039b3245e6709efb3756502d1aa3c1d42e21c7b40b6e0050841915fa013d577fde265716ceb60fc8a4d291f90f9810009ed6dfbaeec2f1d6501148842add1bf121605f8eba8e4ee9961299d254de3621e6acba3e6323ce42445147d9a2d40d778a1e9844dfa8cfc1e9cc01375bc053200f36ac290087fb30c459974c41977388ff6ac42899716d88f406d691f9e6ada79d0ebbc3bf20fd5199b439a8dbdf79216af0951b50927fb982e041ccc3ad0cad46cd5899b459a1dcde85ed89ca70e04a1d88a68a9c26a9a7002c8721e0c99e2d54f8d8a2a3fb316b29c134f3720cba93c210dc83d88f66b5a23c967521d4bf4e02660cba71e72d6f28409010168aa8472d502e8b3c3667a1be62a9498a50ed837165ccde30760d476177f0e1b99b416c1191401c0a5727af83917722d90318bdb6ee910872f3c7ce2e9230e157d299928d20f2f1540f0188d59310a98d35a6f56510899cd7d57db2ce92e29b5996f0f7ab86d34c81a72bcf6e84494bad93bfd693482751a4506cbef216a4cb7a8f7f5c8db2e3cf37a39368ca0b167edec6a01f3ea5cba7976e294556e98cf9b12b40143aeee27fbf5afbf158f4bff1bf7d3855b192f3d1316c891ded4a25eeb4aa6828ac4ee5c9d8d1fd7dc5582d419290b716b76122318db5462ba551968a3930a047e677308ff930247467d313b3f7522f5728a5f8d21b5f96e7cb4483f54a0f1cd234361b3ee81aaf71e438913aede74c1164c49adc7d24cb737240cbaacaf74f35770329eafeb2651ed0c3244b8d27a5d907f279ae0366e7f7eedb1a044f8a82da9fe2b4bfb40e53fea058e42fce39789bf16fd3da809aaec70ca829ce2a85ca13335311e86ae730a13d18ed800c2aad1b3aa18ab2ca1b379ddafcc18e544920ff89f0de5b378d68fef69edc2fd04f11152c6eaca3cb10942e4bff16e0444f1ad54546cb09a008c9db3dd5b8ace01bb61f485185b0e48148249446c90cd8fa21720d694a13c0808b03d3b6d6fd504c14a55f58d05d1cc56dc7e64c672fd4bbab551915b8d81ac46e8d9d78b908581eb810a49adb78008f2d8dbf0054a3a6eb3369db54ff40e0890aedfbe0dd4a8a8fb606a9b0c13220e86d17e386a994c79ab720f895c5037a853ee4ca1fb9f509a68f46a37d60aa942365a1d52533f18a4e1ca20eb362da1ec61aebd85da7ebb4547a8cb260ea902566ebe4f79bb5e308a16a4d2c40e9aad099bc20c26af9763068859bf1790f916a8a669415431c875cb5464704ee205f9c6a50e1de6800bbaee9ce43962963e8ffe81e0877a037515472853aaae0595de368908116088306f75cb0070e3bbc77b013abfa2132b9fa7e3062ac388466d9c220750d049c3722287b92fc16e697b96986b4550833a00d422046063fedbc4a9e0a468ad329b7905314c98579cb4398282fa9e34698140920a6e921412a0659149bbabc0b2f801315d7d6d510782ecc2cd6a9c9206b291fcc2fbc2426bd7ebd1a47aa72ab04962e960a1f2ad12f844e306f9f3b0b45e1daa539839f2b1bd2470c94208513f9c470acea98cddcf98ab379141fe56ecf8119f2a13734fc2d28dd79454adcde05a32615da546ecc92641ad05eafe188c989fe9913e32000cccd5085c387f188d0e553b278ae53cf48f50074950877c013d051e8c2bdf9fdddc848f18f5c761c84623db7e55c5b28780d239d8ffe3e85ce28a03fe413685011159ed2538be9a81a2861d06482ed06d167e191c75349511457b4af61b10bf1f552325f492175ebb5e94de6ddabec30f2ece4d1136683672ad802f92a6968bb7bdb5de9626a6fb4581198d312b367ee42606b7805bad7b3d20658f8505765e194131196c74bf1e035b9f5628cf376bf090bed892f8d79c87fda97d2b5539b5a36d7632b564a1cc6ad2440eca9ded275199849f965d2da708f23a88df4d74efac966706cd1bdb3afa17613d207266b9c2f2f48fd8752af59af7c7ef4f0bf235b172ebd38d2b2c94daedc62c0a263148a18789709b5ce7888a5ca09939a70539323af38f74992341379fef452df9d474c0e04599ca0f4a5de055378da588b19034ea46cbc560cd4c0427139fc7712edc37689a3faa69d4e12578a2d2ef851d9e76d15c3375bb5b46fb45c71215dbb9700838b659a505da7c7866e8a09ad9b631614a5f9c1db017d9fe972066389bde7335083d7756726313f7beaf424346f7407978c18f87fe3cf17fac84294fa3c0a337fcbf6392c15c3cf64635281d4f6e6d8ac8f392ebac2dd933c0a099dea1fd130d2020871af4af5822267b987657a68357eb1c5435287d4345f14e5e64cec85b2313ef4af93d2297c7e7c0c4831604c47a96ce57235d5179d41181b9fa7b7b509183b229e9243c07347a5a526a9039df2c12020816a9da6c844e961e4de7cea48c1e7a94ea6e634a79089a776b26836ad9a8bcb4d102c83a5f66c5d2c5f312898043db3370f6bc59be9ad50f852f426d4ee60b38021732559a46dee509052e892c762e98c1cff71a4cced1f5f753f733c8925d1f33f37fbde0e3ca5cd92417581df3e1062b71b04034576aa280c67749633da74fc675e9dca63913b4565ef8d4734f2c11b76797b4ea77bf4f3e471bbebee5cd41e1f67bafea8d6becb786963aaeaad5db3c3bfd3f093e137c273f743e9ad82855123d61e6ccd0f6ee69cb229f8544e1fb1dec9d79fa3bb709ea178c8dea434aeeb6a45407632deedd9bd9cbceaeb674c5a6a345b0ae90647feb9b65e0b38add47e42ccf126a7136b9276addc2412df87c39c9ba9f28f44079a6b0937fedab98a813ba0f21f3b12547ba79046fdcb95d0ff9578781232de6d1923a4f4fc66acfab0bf4e95e0d2cf26ee02c46010acd1ef8a018071f41480b98e9697d52ef856ee78144078f64944768ff2cce8b56d79a873f3044f38f7fd2dd5082eb70b8f1f58ce67122bf2fe3951597fb1287a10adbce9d4b64632adff13a321dca7a5fcaf60b5e4a2081476a31788751aad1c67849c5485943a62fe8f3f02397cbe40f8a989dee6f1c83287b39821d35390ca52bc818e093acba9cb81f45ccfc84916db3661b872fa21d52ab91e7095528a70925ffec4898ce6a010fdaae247628b6f7a03c67793e05a8bbf962ac1416f632c000d84177381ac6f40f8fa44089bd67fd5173b15f7aa7f0a46a3cfa315b1f26d25d6a2e371159db212c04f23590fa6c53cd35915ff18c8815959dfd3f7857f123ec4311049563e6862135eebcc693a200d2b65f056ad0c0022ac4e7a45ec2a42cf8c5be3e732c3a80d64366cf732dd63da21773713908f1d4405033cee97ecb174506f57d5041b62f7b55c9d2fad5ce85e17c68864aaa650560e6bfd5569f257c2fe1ee429c7cbded5c49f64ef447dffc6a825159fb95ceccd5c8676e992c3d4daa9699af80f11625624378a91d7e0a35459f4f1a6856c0e1d75e2dc1e988a1f7ba516eb513dab2a205b2b8ed8f760ff902b832b2b395010368de75c556d5919c678c658c065f78fbdc080a93df31976a02e7b510b9b6df40924b0d74d6e928cabde1d9186162ff8beb3114174356e828fbe2aaba8ed9da33179d23e95cc4c5650f1d913330b7294b8ec32ab9f7df21657df57ed0264aa32ba3b59e20e9a6322269caefb28a9c079385339d35f61412d99733c941e01b7f74706c7cf9775ad34cb35fa3183abc51838d0caf5a4295367be26f74ed0b085949809ad2dadeb5452b40f8e49471e481f457dedd9fd54cbad0eeda09eedef4251ebabb2aa2cc816942fd5d078cdf891b94f3d43078621e520338c7284a9b19f82109124c16a364979c81a731489b713c31f1f72ab940e12437e58ca7f239649ff2a7545991218f559d21285ef4189d043812acdac7d9353b91ee7f52032c1306d7a86fe282215c85b3b1714761470b5cd1196f82716671b59a52e22917b4fd74ab103ebfd2c1ee9fb2f01b0fa99d8af09de98033389530f842a23030e5c347dd2dd88a3481b14e1812de0cdf9b794308f0159675d84182504e61e62514b62a2c7b08df2621a0d2f72a983b1e4a29ea08628fc930abfa3ef6bb0dead47ccbd62e18d47361f9a1d6f079d38e50d517d67236199113b9986055527d6d9be130e4c2c29444ae6db6a75ae3111373989fbce2b97eb8b6cfe6f031d2fe4c3bc2673e31df71d48240e6a8e2c1b0d2a050d0b6d8601ac69768a246ba06f13d2fbe1fcbb69fdb4f3863b5910f36151edab3958a580968c9cf87fe9fd2cea897bd3521635469d75ac408bca9df66c985bc85481e485e85a106dec9180a025ead9764ab3e5e2de89c9f2c81694048a6b306c30996ba83e035bb412139f7300e396fcb1cf80b05577260e5647703ce386f93b7a1aad7d8216102a5ba43582e7eae0b78b0925ab836b99f18e6fb4aa8843f55a1fa5ac5234ceaa732469fc2fc401116223dc629590979c28492e0c5053abd54f2e1d0ce8f4370995f3800fcc8b2fd8d82c63662348e35835d264d73ca5554502b0eeb1980387c6b8045a5b780dbd87488491ffcdcce78bd7ded8a4aeb2dd771ec187eef6641c5b4bba6395c3107878351d9d2d647e129131ba994e839c4153d3fbb7cd25d4e630ead2a075a367b5355215e8ad0e0978e517b34edc5c0df1def12a7cf861f69b53d650e835ee3e4d0aff8314d6d7b1cbd6c57522c5caa08ed216b68b1eaa7d750d85f2a403da78a4c066057e803e76a8e79a741134ded163637ef88cc751695251019923fcc912ffd58130c5b76775055acdaec11b86747fae4d1166bfef6aa85356f8366046c80e2e6a4844b4f46df7b80ba741526cab5580bdfd012ca023c8d7ef04db5ae7b8b512caf083461b49504f46ff402642f737d74c022aee93a9f440325d30baa1555909e8ab32569ac4397a4fbf68c3da52abe5978e18d24daf02bf0d4ae8d2c6df2b6caa4aafe9250cea8ba151d2a81a2176d8395ad62ab67433a77189172fd2628564ba4eb72ff76fb2c4e62d5d8efbdc5b01f6347ce9e6007e3c1b14ef487030150fdf65fbb5401cc5a28afab2dc12e2b1bea4e6e64f854bec95bbc6f0081ae85ca68bd9b2a636d053317f6b08c6d94557da16789f68f27eae7ec247b5e32cce4881db090772aa8986f01fe174ed292d557ab8e3626318da9dcd3dfe592744cf55f445b298715c4176d51219f486e5da5388a0ca8a67d2fd6fc7ab916ac470c0efbf5621da7ee67553b1f94e41b488c9344da4c0b64dfe15fbfd8b254c143d151808c906aeb9cfc753fa46fb6b045b74a5ff4716c9727dacdbb0590edb32464fd3e049bbfe61e06c59b57be4ccad30e8ac28e01fb6b6f63d93e907eb2d706f8c89f0d01d962741214854066beee0bdd87a2c5c2a1b0dc961687b51f545bc8a3c9bd6481714d39b40631ca4ad1c3e735653f1941d856da76e29847821fb0671fd46a686ff864ee0f9186a1caec2f581d9b9040af2c8b88533fbf9bec50b37ef4a21904d1e72474b2d25ba3c4d0522619d9189d66e2c57bf1edf770c217585a47bb2cf663f70128f5f20db8c8660982bff044e6dde8551bca043bd44e2d33cb1310219ddcea6fa2a1c451f46024e3035aab5b443017f538b12e4aa0343c61c1a958a1a03401e6a385de25bc00b4aab45c436e83ad714e2eea22dedcaed6dd3056bf52fc55de5417ffc00b43bc28d07257c27ba7d3aa2d41dbc96ea520dcdd9d02bd88b1a419fcc31411215ec2a135e00aa806bd9ae938f32afc8ff3ddf23c9743b010b832f73ee7819e4617ef9277bcb125975e27a86aa036044e57e553d9dae01f0039741c03af9ab8346014eacc1f71357c1f201110f59c13f69f1925b47ca0689fcfc44ae463e30477a3fffc8c05f26ff885873a63f5cd45d340533ef2a96a8d99030e7e3227ed","t":1795243961312}
+// SIS 1.0 — Oracle Synthesis
+//
+// The gap this module closes: SkillVerifier can only reach OBSERVED when a
+// test script asserts against expected values it did not copy from the
+// candidate. Nothing in this repo generated such a script for a stored skill,
+// so every verification (and every autonomous cycle whose benchmark suite
+// failed to synthesise) fell back to differential agreement or a syntax check
+// and was graded INFERRED.
+//
+// What this module will and will not do:
+//
+//   WILL  lift expected values that the record itself states as a contract —
+//         `assert.deepStrictEqual(f(...), <literal>)`, `expect(...).toBe(<literal>)`,
+//         and the two-column `input → expected` table the recipes use.
+//   WILL  emit those as a Node script that deep-equals against the literal and
+//         prints the `{"passed":N,"total":M}` line parseTestOutput accepts.
+//   WON'T invent an expected value. A function with no stated contract yields
+//         no suite, and the caller must record INFERRED/UNKNOWN.
+//   WON'T assert "it did not throw", "it returned something", or compare the
+//         candidate against its own output. Those are the vacuous shapes E-02
+//         removed from the gym and they must not come back through this door.
+//
+// Provenance is returned with the suite so the Evidence record can say where
+// each expected value came from. A suite lifted from a recipe's own table is
+// evidence about the recipe's stated contract; it is not evidence that the
+// contract is the right one for the problem. That distinction lives in the
+// caller's residualUnknown, not in the reward.
+
+export const ORACLE_SOURCE = Object.freeze({
+  ASSERTION: 'EXPLICIT_ASSERTION',
+  TABLE: 'RECIPE_EXAMPLE_TABLE',
+  NONE: 'NONE',
+});
+
+// A literal we are willing to treat as an expected value: a JS scalar, an
+// array/object of scalars, or a quoted string. Anything with an identifier, a
+// call, or an operator is not a literal and is rejected rather than guessed at.
+const LITERAL_RE =
+  /^(?:-?(?:0x[0-9a-fA-F]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|true|false|null|'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|\[(?:[^\[\]]*)\]|\{(?:[^{}]*)\})$/;
+
+function isLiteral(text) {
+  const t = String(text || '')
+    .trim()
+    .replace(/;$/, '');
+  if (!t || !LITERAL_RE.test(t)) return false;
+  // A bracketed value must itself contain only literals.
+  if (t.startsWith('[') || t.startsWith('{')) {
+    try {
+      // Parsing it is the strongest check available: if JSON.parse accepts it,
+      // it is data and cannot hide a call to the candidate.
+      JSON.parse(t.replace(/'/g, '"'));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
+/** Names the candidate defines at top level, so a suite can bind to one. */
+export function exportedSymbols(code = '') {
+  const text = String(code || '');
+  const names = new Set();
+  for (const m of text.matchAll(/\bclass\s+([A-Za-z_$][\w$]*)/g)) names.add(m[1]);
+  for (const m of text.matchAll(/\bfunction\s+([A-Za-z_$][\w$]*)\s*\(/g)) names.add(m[1]);
+  for (const m of text.matchAll(
+    /\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:function|\()/g,
+  ))
+    names.add(m[1]);
+  const exportsList = text.match(/module\.exports\s*=\s*\{([^}]*)\}/);
+  if (exportsList) {
+    for (const part of exportsList[1].split(',')) {
+      const name = part.split(':').pop().trim();
+      if (/^[A-Za-z_$][\w$]*$/.test(name)) names.add(name);
+    }
+  }
+  for (const m of text.matchAll(
+    /export\s+(?:default\s+)?(?:class|function|const|let)\s+([A-Za-z_$][\w$]*)/g,
+  ))
+    names.add(m[1]);
+  return [...names];
+}
+
+/**
+ * Lift `assert.deepStrictEqual(fcall, literal)` / `expect(fcall).toBe(literal)`
+ * pairs. The call expression is preserved verbatim so the suite exercises the
+ * same arguments the record claims; only the literal is trusted as expected.
+ */
+export function extractAssertions(text = '') {
+  const out = [];
+  const src = String(text || '');
+
+  const deep =
+    /assert(?:\.deepStrictEqual|\.deepEqual|\.strictEqual|\.equal)\s*\(\s*([^,]+?)\s*,\s*([^)]+?)\s*\)/g;
+  for (const m of src.matchAll(deep)) {
+    const call = m[1].trim();
+    const expected = m[2].trim().replace(/;$/, '');
+    if (!/[\w$)\]]\s*\(/.test(call)) continue; // must actually call something
+    if (!isLiteral(expected)) continue; // expected must be data
+    out.push({ call, expected, source: ORACLE_SOURCE.ASSERTION });
+  }
+
+  const expectRe =
+    /expect\s*\(\s*([^)]+?)\s*\)\s*\.\s*(?:toBe|toEqual|toStrictEqual)\s*\(\s*([^)]+?)\s*\)/g;
+  for (const m of src.matchAll(expectRe)) {
+    const call = m[1].trim();
+    const expected = m[2].trim();
+    if (!/[\w$)\]]\s*\(/.test(call)) continue;
+    if (!isLiteral(expected)) continue;
+    out.push({ call, expected, source: ORACLE_SOURCE.ASSERTION });
+  }
+
+  return dedupe(out);
+}
+
+/**
+ * Lift the two-column `input → expected` tables the recipes use.
+ *
+ * Only rows where both cells are unambiguous literals are kept. A row like
+ * `insert(5) | true` names a call; a row like `N=10 | O(log N)` does not, and
+ * is dropped rather than interpreted.
+ */
+export function extractExampleTable(text = '') {
+  const rows = [];
+  const src = String(text || '');
+  for (const raw of src.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.length > 240) continue;
+    if (/^\|?[\s:-]+\|/.test(line)) continue; // markdown separator
+    const cells = line
+      .replace(/^\|/, '')
+      .replace(/\|$/, '')
+      .split('|')
+      .map((c) => c.trim());
+    if (cells.length < 2) continue;
+    const [input, expected] = cells;
+    if (!input || !expected) continue;
+    // Reject header rows and prose.
+    if (/^(input|args?|arguments?|call|case|expression|value)$/i.test(input)) continue;
+    if (/^(output|expected|result|returns?|→)$/i.test(expected) === false && !isLiteral(expected))
+      continue;
+    if (!isLiteral(expected)) continue;
+    if (!/[\w$)\]]\s*\(/.test(input)) continue; // input must be a call
+    rows.push({
+      call: input.replace(/\s*→\s*$/, '').trim(),
+      expected,
+      source: ORACLE_SOURCE.TABLE,
+    });
+  }
+  return dedupe(rows);
+}
+
+function dedupe(cases) {
+  const seen = new Set();
+  return cases.filter((c) => {
+    const key = `${c.call}::${c.expected}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+/**
+ * Build a runnable Node suite from explicit expected values.
+ *
+ * Returns null when no honest expected value exists — the caller must record
+ * that as an unknown rather than proceed. Never returns a suite whose only
+ * assertion is that the artifact loads.
+ *
+ * @returns {{testCode:string, cases:number, source:string, detail:Object[]}|null}
+ */
+export function synthesizeOracle({ code = '', recipe = '', name = '' } = {}) {
+  const symbols = exportedSymbols(code);
+  if (!symbols.length) return null; // nothing to bind a call to
+
+  // Assertions embedded in the artifact itself are the strongest source: they
+  // are the author's own stated contract.
+  let cases = extractAssertions(code);
+  let source = cases.length ? ORACLE_SOURCE.ASSERTION : ORACLE_SOURCE.NONE;
+
+  if (!cases.length) {
+    cases = extractAssertions(recipe);
+    if (cases.length) source = ORACLE_SOURCE.ASSERTION;
+  }
+  if (!cases.length) {
+    cases = extractExampleTable(recipe);
+    if (cases.length) source = ORACLE_SOURCE.TABLE;
+  }
+  if (!cases.length) return null;
+
+  // Keep only cases that name a symbol the artifact actually defines. A call to
+  // something absent would fail for the wrong reason and score as a candidate
+  // failure rather than a coverage gap.
+  const relevant = cases.filter((c) =>
+    symbols.some((s) => new RegExp(`\\b${escapeRe(s)}\\b`).test(c.call)),
+  );
+  if (!relevant.length) return null;
+
+  const caseSource = buildCaseSource(relevant);
+  return {
+    testCode: buildSuite(code, relevant, caseSource),
+    caseSource,
+    cases: relevant.length,
+    source,
+    detail: relevant.map((c) => ({
+      call: c.call,
+      expected: c.expected,
+      from: c.source,
+      subject: name,
+    })),
+  };
+}
+
+/** The `[{ call, expected, run }]` literal, as source, for a suite's cases. */
+export function buildCaseSource(cases = []) {
+  return cases
+    .map(
+      (c) =>
+        `    { call: ${JSON.stringify(c.call)}, expected: ${c.expected}, run: () => (${c.call}) }`,
+    )
+    .join(',\n');
+}
+
+function escapeRe(s) {
+  return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Wrap the artifact so the suite can call it.
+ *
+ * The artifact is embedded as text and evaluated with `new Function`, which
+ * means the suite runs the same bytes the corpus stored — not a re-typed
+ * summary. Top-level `class` declarations are function-scoped, so the wrapper
+ * re-exports every discovered symbol by name.
+ */
+function buildSuite(code, cases, caseSource = null) {
+  // The case thunks are built INSIDE the artifact's function scope, so a
+  // top-level `class Foo` is visible to `new Foo().bar()`. Building them
+  // outside would reference an undefined name and score a correct artifact as
+  // failing — a false negative that looks like an observation.
+  const caseLines = cases
+    .map(
+      (c) =>
+        `    { call: ${JSON.stringify(c.call)}, expected: ${c.expected}, run: () => (${c.call}) }`,
+    )
+    .join(',\n');
+
+  // The artifact and the case source are embedded as JSON strings but used as
+  // JavaScript source. JSON.stringify escapes " and \n, not $ and `, and this
+  // file's own template literal would otherwise interpolate them. Escaping both
+  // at the point of embedding keeps the generated file byte-stable.
+  const artifactLiteral = JSON.stringify(code).replace(/\$/g, '\\$').replace(/`/g, '\\`');
+  const casesLiteral = JSON.stringify(caseLines);
+
+  return `
+// Generated expected-output suite (SIS oracle-synth).
+// Each case asserts against a value the record itself states. It does not
+// compare the candidate against its own output and does not accept "did not
+// throw" as a pass.
+const ARTIFACT = ${artifactLiteral};
+
+const deepEqual = (a, b) => {
+  if (a === b) return true;
+  if (typeof a !== typeof b) return false;
+  if (a === null || b === null) return false;
+  if (typeof a !== 'object') return Number.isNaN(a) && Number.isNaN(b);
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  const ka = Object.keys(a), kb = Object.keys(b);
+  if (ka.length !== kb.length) return false;
+  return ka.every(k => deepEqual(a[k], b[k]));
+};
+
+const caseSource = ${JSON.stringify(caseSource || buildCaseSource(cases))};
+let CASES = null;
+let loadError = null;
+try {
+  const factory = new Function(ARTIFACT + "\\n;return [" + caseSource + "\\n];");
+  CASES = factory();
+} catch (e) {
+  loadError = e && e.message ? e.message : String(e);
+}
+
+if (!CASES) {
+  console.log(JSON.stringify({ passed: 0, total: ${cases.length}, oracle: 'EXPECTED_OUTPUT', error: loadError }));
+  process.exit(1);
+}
+
+let passed = 0;
+const failures = [];
+for (let i = 0; i < CASES.length; i++) {
+  const c = CASES[i];
+  let actual;
+  try {
+    actual = c.run();
+  } catch (e) {
+    failures.push({ index: i, call: c.call, error: e && e.message ? e.message : String(e) });
+    continue;
+  }
+  if (deepEqual(actual, c.expected)) passed++;
+  else failures.push({ index: i, call: c.call, expected: c.expected, actual: String(actual) });
+}
+
+console.log(JSON.stringify({
+  passed,
+  total: CASES.length,
+  oracle: 'EXPECTED_OUTPUT',
+  failures: failures.slice(0, 5)
+}));
+process.exit(passed === CASES.length ? 0 : 1);
+`;
+}
+
+export default {
+  synthesizeOracle,
+  extractAssertions,
+  extractExampleTable,
+  exportedSymbols,
+  ORACLE_SOURCE,
+};

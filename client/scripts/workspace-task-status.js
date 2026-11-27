@@ -67,6 +67,9 @@
       finished = true;
       clearInterval(timerHandle);
       timer.textContent = formatElapsed();
+      try {
+        window.dispatchEvent(new CustomEvent('workspace-turn-finish', { detail: { status } }));
+      } catch (_) {}
       const dotClass = status === 'completed' ? 'done' : status === 'error' ? 'error' : 'paused';
       show(terminal[status] || terminal.unavailable, dotClass);
       if (stop === document.activeElement) {

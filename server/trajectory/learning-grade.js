@@ -1,1 +1,40 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"d8a213af788c92fd8aa49a09","tag":"bedc5f2e3538ef3ffe1c2e3cd768558b","data":"0282733300c6d49586a70b3d1293731398701095ea7bb174333f69321e47cec7f6822bbd1236196c6066b048d800213901b6796c99950f4b5aa65e03a23bf3037a7c5e6e1060daaf76b76cbfe8e67862ee4b4b471941a44688df58aad5dc93f746895a9fdbe3dc7d9d45ce869541cf034afe1d43f1e33c38d9edaa52c8387323635bb4494c062b7e76aee20470d9a7970dcb15ba05ecc38fe4d93bafd30586febf576eeed52a6febefa57fdded39f39f4dbf087d019288bb6ec001ab9e77e93cc82c107e8b156f7e84d506061a52972aa31225994763e3af335c6d3e0df396632a86ede188035b26dae5a514c09858e1b01d0ccecb3c4bb3b3c7e4fad0e6476053369a2d5d486254a57d4e26e064f3df7055067991d54bde802870c2775a30b98a0d842cd62a64ac9a7b8c368384347c9b14170f98b3f2f6e3d98554b18c3e928c931b45bd60f09d548a85d44d6fc1270efb9093e9db940c8771fe8d9c5f98e3af91863c3f78e12d027fe1b391aedde4b0a4aa59dd0d657dcd3686d767ed8b4a469bae5025755b1b227c2a0e6632cdf75e8101b471804f6c6a9ad8af6d2b241b370bf551c1ac2b5b6bbafd87e2ce2c59c62bbb1df67652dcdf1a03e3e4ab7148596dad65cbd6bad32f9bcd93e6df656b8cdb269f7755af505a494b16a9c4ff8b4f2801722aa0f146ab399144edbc4bc56eb2bed5868511994d46680d4aa5e8c0190705f2604ca5fbee0c65ca829fab40cc97013ef1d5aee3d7f26741d1eb39c82dfb06eff496c1803fd2cbc82d17c0a1dd11ee54d0722adaaaf246baf6444c563c4ac66068d63f52c912cca43fb38c71cfc9c96520ed9f88afeefe2cc393abf2a0043ce012c2cbd76e0f6ec67e3099c6dc89ff70c57592c6dbcc947d994254f9e8d05cdb7df7a955f2e745b3a45e9ce9dd26fda2f19cdfd7b2b6f13043c6771a9186c4987b9eb4d0a15eac9f5b740513251f460732a8f9583e52ffdb10bf1d4d41df5e4b92f58ac9afbf6caa7b98eeb06d21083ae5bc580e7b307d8577825b666858561e82e89dfba4196e36ce2be63c23e77600ab7851f6c3886d46213fb609448c6f76f802db1ad4708243f857b5afaa246204d926ce96a6f12fecde9454d06fd5134b386a4a24c0d4b67a378e1b288061932d8cdf2887321dd52ef290a6dccb97d9785cfacc4b4f8617d8683f2ffec17ca9dc700078b3baa346f9be4149b01fba4ee5eb9709edd1aecfbe069640cdfa624df449f97593634504b5019e0a1c753f11d5ddb1045fca583e0469972bf19dd568c4df29d59fd8603603a7afc5657872ac79ebad1a56d6436db8500eed4780d77fee70153a35c4277644ec8780cc225ccbd593117a344485df0b53ad99fde9c1d08ed393b430a3af8fc08317a8bbda607da178747369ea213d6661856455f477ecabca44000bed52ce9b20a805e1a67ab3b5d2c75b9d70938bf6e736159e3326bd94f8d8a8ac869fef6d3916dc42a0903e3af05dd4f4e9979a07cf6bb4048135dbb8fa2dd1e8f7d9ccfb0a86c8a8fd21d0a7df1095048b2232232669cf8338b867a3a2e72f5c7840ddfbddfdc50b9afed75ed5f60d0b7e962cdf82c91ade5fc271a00f9d9a4f3a4aeb065b87dfb5b4cd8e91586332cdb7e0dc638428387e82295ab1777bf4fbb9144130dd513aff15060e18bdae3d4ddf49453278c20602afb1ac24a7aa581f514e1d408702ece9ff4027c4006ac8c07e8a6697d1362b851e98fb72950d510a6a791df62513ca7a72129fd2e8b65873eab860f29596f85fd9ad68ef5f68fd8a65e8e5957f388374260f209ed2d34d973c75718273bd84cbbe2239afe63c0df40b1958d9ffcc016a537f14e19757aef496eec1f558e0830e41422d6f347e34756951c045d71b6c283c8b8bed8f67448c3793cdc81de1d4021b4b8e9b715bc2c16dcc06eeebd14602bc7be0155cf8fa02f51f58fecff1e662ddcbbf2b9b4ea086b348e70f3902cf26d977d02b22d9dfccf9a3d0e39fb1143090f4cb2da89aebd8b3a504a2e37572330809d7d1aadef416d2c153e4f49d00e3a9ee5c1630c0bc1f79bd3c9da8b64052007e209bc091d68dde2ba64601f7b64037997f3715df4344c5b26f689a200afa076c8c3d4c67b974d9fc928181ecfffcdbcc4e4d315047220f5d2131a1","t":1795243961311}
+/** A recorded observation may describe failure. Acquisition requires a passing oracle. */
+export function hasPassingOracle(record = {}) {
+  if (!record || typeof record !== 'object') return false;
+  const evidence = record.verification || record;
+  const grade = evidence.grade || record.verificationGrade;
+  const status = evidence.status || record.verificationStatus;
+  const reward = evidence.reward ?? record.verifiedScore;
+  return (
+    grade === 'OBSERVED' &&
+    status === 'VERIFIED_SUCCESS' &&
+    evidence.oracle === 'EXPECTED_OUTPUT' &&
+    evidence.sandboxExitCode === 0 &&
+    Number.isInteger(evidence.testsTotal) &&
+    evidence.testsTotal > 0 &&
+    evidence.testsPassed === evidence.testsTotal &&
+    typeof reward === 'number' &&
+    Number.isFinite(reward) &&
+    reward > 0 &&
+    reward <= 1
+  );
+}
+
+/** Retention and model review never upgrade a claim into verified knowledge. */
+export function memoryVerificationMetadata(metadata = {}, verification = null) {
+  const supportingRecord = verification || metadata.verification;
+  const verified = supportingRecord ? hasPassingOracle(supportingRecord) : false;
+  return {
+    ...metadata,
+    ...(supportingRecord ? { verification: supportingRecord } : {}),
+    verified,
+    verificationStatus: verified
+      ? 'VERIFIED_SUCCESS'
+      : metadata.verificationStatus === 'MODEL_REVIEWED'
+        ? 'MODEL_REVIEWED'
+        : 'UNVERIFIED',
+    verifiedAt: verified
+      ? supportingRecord.verifiedAt || supportingRecord.executedAt || null
+      : null,
+  };
+}

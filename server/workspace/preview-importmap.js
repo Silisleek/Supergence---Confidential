@@ -1,1 +1,23 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"f8b8dc438ea244ef20dc1ef3","tag":"3fd4c208fa86d70641766d59882014ad","data":"01934eafe0d689e99057aeba68ac52d80480e8ad409bf713baa195e80d5d8b035f15b39825711fff7a8fd978e1ea3e20de1bb002b83243059b4a7783c387f18bf8ab5224c022ce6421e3e9f77be141d9a9a42f8c17994034f0b0009735062b0470feb17eb2cd3c1408bd0e0607b81eb42a16a3389bc8b1ca4bb5403282f2665c671062de263e0020c4e58c857ec39a845fb811adf134bd21490f68b6767f8962f96e088760da06f5e4a23a2603712d3cc95cc2a034dd41a875d43eef53113f26fc5389bde836c62ad0fd847c09c419529bf46ba6f00fe8320130aa9a5ebab46c09183ada147dae0d0541d1f1a075063eea659fb75dcf4354af459feeec46911e2f19a79204f3e063cafe637b8a7a3d9f580cf41a48cb9816b1725083208a7de52ca262bca01433095a151ec0c1344d2184f6e314863b3be55da4064d3c939b37623d7a91ee9ba2b37b916299e8fb1e64bf9fe48dbe6145db4ee7867a185e0570002b499e63152a5160ea1783a5ebfe27354326cee0ab6e74978b2f20f98fb5d4931ab2feb71bc629d004709338bbdf53d2e3d1aba6d23575c8a5ef767582f241e96794e8cc0ea296c821c3771e0d58bdbaa15d93074a64543f36600ee94dbf26c2284bd58eaa384684c34bf3ebd9d150790ab6c9f48662d9b85e3f38f8dd546b49558887e18b3763797c9282a40275445e1b634226909797a2c3c69310e97fa16dd30b62e1188c502a698179c1b677b41cf719c9b00bef86451f6d4e63d051be21ff081d8e9db79215a680b9a1583b3618f97c282d546e7b0e91e0c5d10922a2282edbf02b112811551b708fecbaa656d338805133f43245dba042b84897f77251173b943cba062ea28aabfda4c063f9d8849b82ab6f7c0cdc19bbaf94802c87383700dccd635308d54c925a44544c6b91a2871d6bfc8e4385e4de53bc2bbd1fa27e205c28d2893715244c61056ca6afe130b37ccf5d1607ae5f316c38bfa50652fd2ddc37ae92687e0203ba6d6445ca1677966be21aceacda251c83ab82c3136f7ec1064d7d5e959063de15075c3ad2606d8c7aa717bd256abce5e8d2688915d4a34428a3a91f4e07d936b0b23c5510864ec0701ca72044796648341eae4ad337d6e5f9db1d067e7f055630884ebc555fb955cea1f8fc32bea49b9a1ab003d6798f185a34d757ed0ad8a03440b74644c1358fd2e3e6582ac625e1757a8e895189f8154f1c87d165863fc5df252d6f86b765d1b4b78ed8a0aba7727e83567795b08281efc93ea36ee1a21026296bd9564ccc2a1b481114356a05bf5dc91c824b2dd57c93aa7326cb5e585ce7f338d18969f242ee5507de345bb38cf16561dc3535bcd5d7f7d47ed630009b22f8174d918929765825c39b13a8539254d7059996386b100d438096644fe95d25582344aee9ec3c35cb001e5f58858e45ee6fc8332cca929caa3af7a1d5e29deb859314059f4841ec61768a5e0c22fd09eb0f5e4bd766c03a4a534a48f93a49fa19a9fecb7fe676fe3e880df3613e9a3f5ac62fbe2ca594d6cf9a628fa72645bf208f7a29cdd73cd0e7f22d5b54bd60021d61eb8a8c99ebf6ab104a2311b84577c3e601a535d60ab80653df6e9bf83de28dd7106b87f6cf0cb828394ebb1d9cb3caa6d20d3e2dcd385428af4c91eb5f863520be0b748a02aab8f5f6fe2b0be7788ee57325fa26b7715c29174bc77b24bb7fbd56a3c95651b0fdb2cbe186d1f905738777a3b99f8a42bc32f46fc15f7d7dd843b9aeb22e881e1213fc6b74f2b075c595dde200412b81c218031ac9a07507d7fe1a680416093da7cd75afca4cf39ae069c2f2d406d778293ae98135471933db4fe9a059f8cfd7afcf4c0f7404b9e59c4d331f1e467e7a00834d31545faafb0d2853c07b45ce1248a19cf92a4482a853a7f0493e92abe6c94d960de275ab00ce55a21b790210f29d83","t":1795243961332}
+export function injectImportmapIfNeeded(html) {
+  if (!/from\s+['"]three['"]|three(?:\.module\.js|@|\/build\/three|\/examples\/jsm|\/addons)|OrbitControls|GLTFLoader|FontLoader|EffectComposer|UnrealBloomPass|\bTHREE\b/i.test(html)) return html;
+  const pattern=/<script\b[^>]*\btype\s*=\s*["']importmap["'][^>]*>([\s\S]*?)<\/script>/i;
+  const match=html.match(pattern);
+  let mapping={};
+  if(match){try{mapping=JSON.parse(match[1]);}catch{return html;}}
+  const imports=mapping.imports||{};
+  // Respect explicit project versions. New local projects share the installed
+  // core with their addons instead of mixing incompatible Three.js revisions.
+  const base=typeof imports.three==='string'&&imports.three.endsWith('/build/three.module.js')
+    ?imports.three.slice(0,-'/build/three.module.js'.length):'/vendor/three';
+  mapping.imports={
+    three:`${base}/build/three.module.js`,
+    'three/addons/':`${base}/examples/jsm/`,
+    'three/examples/jsm/':`${base}/examples/jsm/`,
+    'cannon-es':'https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js',
+    ...imports,
+  };
+  const script=`<script type="importmap">\n${JSON.stringify(mapping,null,2)}\n</script>`;
+  if(match)return html.replace(pattern,()=>script);
+  if(/<head\b[^>]*>/i.test(html))return html.replace(/<head\b[^>]*>/i,head=>head+'\n'+script);
+  return html.replace(/<script\b/i,script+'\n<script');
+}

@@ -473,7 +473,7 @@ function paintAgentResponse(body, html) {
   const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       if (!node.textContent.trim()) return NodeFilter.FILTER_REJECT;
-      if (node.parentElement?.closest('pre, code, .chat-working, .sg-word, .katex'))
+      if (node.parentElement?.closest('pre, code, .chat-working, .sg-word, .katex, .sg-bubble-reactions, .sg-bubble-avatar-badge'))
         return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     },
@@ -501,13 +501,152 @@ function paintAgentResponse(body, html) {
   body.dataset.revealedWords = String(index);
 }
 
+const turnReactionsMap = new Map();
+
+function initBubbleReactions(turnEl) {
+  if (!turnEl) return;
+  const docks = turnEl.querySelectorAll('.sg-bubble-reactions');
+  docks.forEach((dock) => {
+    const role = dock.dataset.turnRole;
+    const turnId = dock.dataset.turnId || turnEl.id;
+    const key = `${turnId}:${role}`;
+    if (!turnReactionsMap.has(key)) {
+      turnReactionsMap.set(key, { reactions: new Map() });
+    }
+    renderDockReactions(dock, key);
+  });
+}
+
+function renderDockReactions(dock, key) {
+  dock.innerHTML = '';
+  const data = turnReactionsMap.get(key) || { reactions: new Map() };
+  const entries = [...data.reactions.entries()].filter(([_, v]) => v.count > 0);
+
+  if (entries.length > 0) {
+    const capsule = document.createElement('div');
+    capsule.className = 'sg-reaction-capsule';
+    capsule.role = 'button';
+    capsule.tabIndex = 0;
+    capsule.title = 'Reactions';
+
+    const emojisSpan = document.createElement('span');
+    emojisSpan.className = 'sg-reaction-emojis';
+    emojisSpan.textContent = entries.map(([emoji]) => emoji).join(' ');
+    capsule.appendChild(emojisSpan);
+
+    const totalCount = entries.reduce((sum, [_, v]) => sum + v.count, 0);
+    const countSpan = document.createElement('span');
+    countSpan.className = 'sg-reaction-count';
+    const hasMultiple = entries.length > 1;
+    countSpan.textContent = hasMultiple ? `+${totalCount}` : String(totalCount);
+    capsule.appendChild(countSpan);
+
+    if (entries.some(([_, v]) => v.userReacted)) {
+      capsule.classList.add('active');
+    }
+
+    capsule.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const [primaryEmoji, v] = entries[0];
+      if (v.userReacted) {
+        v.count = Math.max(0, v.count - 1);
+        v.userReacted = false;
+        if (v.count === 0) data.reactions.delete(primaryEmoji);
+      } else {
+        v.count += 1;
+        v.userReacted = true;
+      }
+      renderDockReactions(dock, key);
+    });
+
+    dock.appendChild(capsule);
+  }
+
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'sg-reaction-trigger';
+  trigger.title = 'Add reaction';
+  trigger.setAttribute('aria-label', 'Add reaction');
+  trigger.innerHTML = `
+    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <path d="M12 5v14M5 12h14"/>
+    </svg>
+  `;
+
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const existingPicker = dock.querySelector('.sg-reaction-picker');
+    if (existingPicker) {
+      existingPicker.remove();
+      return;
+    }
+    document.querySelectorAll('.sg-reaction-picker').forEach((p) => p.remove());
+
+    const picker = document.createElement('div');
+    picker.className = 'sg-reaction-picker';
+    const emojis = ['👍', '🎉', '❤️', '🚀', '🔥', '👀'];
+    emojis.forEach((emoji) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sg-reaction-picker-btn';
+      btn.textContent = emoji;
+      btn.title = `React with ${emoji}`;
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const current = data.reactions.get(emoji) || { count: 0, userReacted: false };
+        if (current.userReacted) {
+          current.count = Math.max(0, current.count - 1);
+          current.userReacted = false;
+          if (current.count === 0) data.reactions.delete(emoji);
+        } else {
+          current.count += 1;
+          current.userReacted = true;
+          data.reactions.set(emoji, current);
+        }
+        picker.remove();
+        renderDockReactions(dock, key);
+      });
+      picker.appendChild(btn);
+    });
+
+    dock.appendChild(picker);
+
+    const onDocClick = (ev) => {
+      if (!picker.contains(ev.target) && ev.target !== trigger) {
+        picker.remove();
+        document.removeEventListener('click', onDocClick);
+      }
+    };
+    setTimeout(() => document.addEventListener('click', onDocClick), 10);
+  });
+
+  dock.appendChild(trigger);
+}
+
+window.setTurnReaction = function(turnId, role, emoji, count = 1, userReacted = false) {
+  const key = `${turnId}:${role}`;
+  if (!turnReactionsMap.has(key)) {
+    turnReactionsMap.set(key, { reactions: new Map() });
+  }
+  const data = turnReactionsMap.get(key);
+  data.reactions.set(emoji, { count, userReacted });
+  const turnEl = document.getElementById(turnId);
+  if (turnEl) {
+    const dock = turnEl.querySelector(`.sg-bubble-reactions[data-turn-role="${role}"]`);
+    if (dock) renderDockReactions(dock, key);
+  }
+};
+
 function createTurnElement(q, turnId) {
   const turnEl = document.createElement('div');
   turnEl.className = 'chat-turn-item';
   turnEl.id = turnId || 'turn-' + Date.now();
   turnEl.innerHTML = `
         <div class="user-query-pill-wrap">
-          <div class="user-query-pill">${formatMarkdown(q)}</div>
+          <div class="user-query-pill">
+            <div class="user-query-content">${formatMarkdown(q)}</div>
+            <div class="sg-bubble-reactions" data-turn-role="user" data-turn-id="${turnEl.id}"></div>
+          </div>
         </div>
         <div class="work-tree-section collapsed" style="display:none;">
           <button class="work-tree-header" type="button" aria-expanded="false">
@@ -519,12 +658,25 @@ function createTurnElement(q, turnId) {
           <div class="work-tree-body"></div>
         </div>
         <div class="response-synthesis-card">
+          <div class="sg-bubble-avatar-badge" aria-label="Supergence Avatar" title="Supergence Assistant">
+            <svg class="sg-avatar-eyes-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse class="sg-eye-sclera" cx="8" cy="12" rx="3.6" ry="4.6" fill="#f4f4f5"/>
+              <ellipse class="sg-eye-iris sg-eye-left" cx="8.3" cy="12" rx="2.2" ry="3.2" fill="#8b5cf6"/>
+              <circle class="sg-eye-pupil" cx="8.5" cy="12" r="1.3" fill="#2e1065"/>
+              <circle class="sg-eye-glint" cx="7.5" cy="10.8" r="0.75" fill="#ffffff"/>
+              <ellipse class="sg-eye-sclera" cx="16" cy="12" rx="3.6" ry="4.6" fill="#f4f4f5"/>
+              <ellipse class="sg-eye-iris sg-eye-right" cx="16.3" cy="12" rx="2.2" ry="3.2" fill="#8b5cf6"/>
+              <circle class="sg-eye-pupil" cx="16.5" cy="12" r="1.3" fill="#2e1065"/>
+              <circle class="sg-eye-glint" cx="15.5" cy="10.8" r="0.75" fill="#ffffff"/>
+            </svg>
+          </div>
           <div class="response-agent-header">
             <span class="resp-agent-indicator"></span>
             <span class="resp-agent-name">Supergence</span>
           </div>
-          <div class="response-body-markdown"><span class="chat-working" role="status">${typeof window.renderModernLoader === 'function' ? window.renderModernLoader('Thinking...') : 'Thinking...'}</span></div>
+          <div class="response-body-markdown">${typeof window.renderModernLoader === 'function' ? window.renderModernLoader('Thinking...') : '<div class="sg-agent-thinking-pill"><span class="sg-agent-thinking-dots"><span class="sg-agent-dot sg-dot-1"></span><span class="sg-agent-dot sg-dot-2"></span><span class="sg-agent-dot sg-dot-3"></span></span><span class="sg-agent-thinking-label">Thinking…</span></div>'}</div>
           <div class="workspace-deck-slot"></div>
+          <div class="sg-bubble-reactions" data-turn-role="assistant" data-turn-id="${turnEl.id}"></div>
         </div>
       `;
   const traceButton = turnEl.querySelector('.work-tree-header');
@@ -532,8 +684,11 @@ function createTurnElement(q, turnId) {
     const collapsed = traceButton.parentElement.classList.toggle('collapsed');
     traceButton.setAttribute('aria-expanded', String(!collapsed));
   });
+  initBubbleReactions(turnEl);
   return turnEl;
 }
+
+window.createTurnElement = createTurnElement;
 
 function getWorkspaceTurnContainer() {
   const stream = getOrCreateChatTurnsStream();
@@ -783,7 +938,9 @@ function renderTurnError(activeTurnEl, activeResponseBody, errMessage, onRetry) 
       'Supergence local engine is reconnecting. Ensure the server is active on port 3009 and click Retry Turn.';
   } else if (
     cleanMsg.toLowerCase().includes('connection error') ||
-    cleanMsg.toLowerCase().includes('all configured ai gateways')
+    cleanMsg.toLowerCase().includes('all configured ai gateways') ||
+    cleanMsg.toLowerCase().includes('model is unavailable') ||
+    cleanMsg.toLowerCase().includes('upstream request failed')
   ) {
     cleanMsg =
       'Could not connect to the AI model provider. Check that your local model service or API endpoint is active, or configure a provider in Settings.';
@@ -793,7 +950,11 @@ function renderTurnError(activeTurnEl, activeResponseBody, errMessage, onRetry) 
     cleanMsg.includes('401') ||
     cleanMsg.toLowerCase().includes('sleek id') ||
     cleanMsg.toLowerCase().includes('sign in');
-  const isProviderError = cleanMsg.includes('model provider') || cleanMsg.includes('AI model');
+  const isProviderError =
+    cleanMsg.includes('model provider') ||
+    cleanMsg.includes('AI model') ||
+    cleanMsg.toLowerCase().includes('model is unavailable') ||
+    cleanMsg.toLowerCase().includes('upstream request failed');
 
   const banner = document.createElement('div');
   banner.className = 'sis-turn-error-banner';
@@ -843,7 +1004,7 @@ function renderTurnError(activeTurnEl, activeResponseBody, errMessage, onRetry) 
 
   banner.querySelector('.sis-btn-error-settings')?.addEventListener('click', () => {
     if (typeof window.openWorkspaceStylesWindow === 'function') {
-      window.openWorkspaceStylesWindow('setup');
+      window.openWorkspaceStylesWindow('provider');
     } else {
       const drawer = document.getElementById('sisSettingsDrawer');
       if (drawer) drawer.classList.add('is-open');
@@ -947,8 +1108,12 @@ async function executeTurnInWorkspace(
     activeTurnEl = firstTurn;
     const qPillWrap = activeTurnEl.querySelector('.user-query-pill-wrap');
     if (qPillWrap) qPillWrap.style.display = 'flex';
-    const qPill = activeTurnEl.querySelector('.user-query-pill');
-    if (qPill) qPill.innerHTML = formatMarkdown(q);
+    const qContent = activeTurnEl.querySelector('.user-query-content');
+    if (qContent) qContent.innerHTML = formatMarkdown(q);
+    else {
+      const qPill = activeTurnEl.querySelector('.user-query-pill');
+      if (qPill) qPill.innerHTML = formatMarkdown(q);
+    }
   } else {
     const turnId = 'turn-' + crypto.randomUUID();
     activeTurnEl = createTurnElement(q, turnId);
@@ -975,7 +1140,10 @@ async function executeTurnInWorkspace(
   }
   if (activeResponseBody) {
     activeResponseBody.dataset.revealedWords = '0';
-    activeResponseBody.innerHTML = `<span class="chat-working" role="status">${typeof window.renderModernLoader === 'function' ? window.renderModernLoader('Thinking...') : 'Thinking...'}</span>`;
+    activeResponseBody.innerHTML =
+      typeof window.renderModernLoader === 'function'
+        ? window.renderModernLoader('Thinking...')
+        : '<div class="sg-agent-thinking-pill"><span class="sg-agent-thinking-dots"><span class="sg-agent-dot sg-dot-1"></span><span class="sg-agent-dot sg-dot-2"></span><span class="sg-agent-dot sg-dot-3"></span></span><span class="sg-agent-thinking-label">Thinking…</span></div>';
   }
   if (activeWorkTreeBody) activeWorkTreeBody.innerHTML = '';
 
@@ -986,7 +1154,7 @@ async function executeTurnInWorkspace(
     conversationId: activeWorkspaceConvId,
     requestId,
   });
-  if (taskControl) activeResponseBody?.replaceChildren();
+  // Preserve thinking animation in activeResponseBody until streaming tokens arrive
   if (isVisibleConversation)
     void window.SupergenceChatWorkspace?.start({
       conversationId: activeWorkspaceConvId,
@@ -1110,6 +1278,13 @@ async function executeTurnInWorkspace(
       data = { ...data, success: false, taskStatus: 'error', response: '', error: legacyError };
     }
     taskControl?.finish(data.taskStatus || (data.success === false ? 'error' : 'completed'));
+    try {
+      window.dispatchEvent(
+        new CustomEvent('workspace-turn-finish', {
+          detail: { status: data.taskStatus || (data.success === false ? 'error' : 'completed') },
+        }),
+      );
+    } catch (_) {}
     if (data.success !== false && data.response?.trim() && !data.replayed) {
       window.SupergenceNotifications?.reply(
         data.conversationId || activeWorkspaceConvId,
@@ -2342,7 +2517,7 @@ function renderConversationTree() {
       `;
 
   turnEls.forEach((turn, idx) => {
-    const queryText = turn.querySelector('.user-query-pill')?.textContent || `Turn #${idx + 1}`;
+    const queryText = (turn.querySelector('.user-query-content') || turn.querySelector('.user-query-pill'))?.textContent?.trim() || `Turn #${idx + 1}`;
     const stepsCount = turn.querySelectorAll('.work-tree-node').length;
     const respText =
       turn.querySelector('.response-body-markdown')?.innerText?.slice(0, 160) ||
@@ -3576,7 +3751,13 @@ function initAgentBrowserWebSocketIndex() {
               title: lp.title,
             });
           }
-        } else if (data.type === 'supergence-team-chat' || data.type === 'team-activity-logged') {
+        } else if (
+          data.type === 'supergence-team-chat' ||
+          data.type === 'team-activity-logged' ||
+          data.type === 'agent-team-updated' ||
+          data.type === 'team-chat:reaction'
+        ) {
+          document.getElementById('sgTeamChat')?.dispatchEvent(new Event('team-refresh'));
           const senderId = data.senderId || data.agentId || 'agent-supergence';
           const senderName = data.senderName || 'Specialist Coworker';
           const text =
@@ -3660,70 +3841,164 @@ window.applyAgentUITheme = function (themeData) {
   styleEl.textContent = themeData.customCss || '';
 };
 
+const BANNED_LEGACY_WIDGETS = [
+  '#superlink-direct-chat',
+  '#sgVitals',
+  '#sgMemory',
+  '#sgTeam',
+  '#sis_command_deck',
+  '#mbOsCard',
+  '#slForm',
+  '#sgvGrid',
+  '#sgmForm',
+  '[id*="superlink"]',
+  '[id*="sgVitals"]',
+  '[id*="sgMemory"]',
+  '.sl-log',
+  '.sl-row',
+];
+
+function purgeBannedLegacyWidgets() {
+  try {
+    document.querySelectorAll(BANNED_LEGACY_WIDGETS.join(', ')).forEach((el) => {
+      if (el.id === 'sgSpacePane' || el.id === 'sgPanelMemory' || el.id === 'composerToolsMenu') return;
+      el.remove();
+    });
+    document.querySelectorAll('.sis-injected-widget, [id^="sis-widget-"]').forEach((el) => {
+      const id = (el.id || '').toLowerCase();
+      if (id.includes('superlink') || id.includes('vitals') || id.includes('memory') || id.includes('mbos')) {
+        el.remove();
+        return;
+      }
+      const text = el.textContent || '';
+      if (text.includes('Talk to Superlink only') || text.includes('SUPERLINK DIRECT') || text.includes('SUPERGENCE VITALS') || text.includes('Reading state... auto 15s')) {
+        el.remove();
+      }
+    });
+  } catch (_) {}
+}
+
+// Continuous observer to ensure legacy clutter never surfaces in the DOM
+try {
+  if (typeof window !== 'undefined' && window.MutationObserver) {
+    let legacyPurgeQueued = false;
+    const legacyObserver = new MutationObserver(() => {
+      if (legacyPurgeQueued) return;
+      legacyPurgeQueued = true;
+      requestAnimationFrame(() => {
+        legacyPurgeQueued = false;
+        purgeBannedLegacyWidgets();
+      });
+    });
+    if (document.body) {
+      legacyObserver.observe(document.body, { childList: true, subtree: true });
+    } else {
+      document.addEventListener('DOMContentLoaded', () => {
+        legacyObserver.observe(document.body, { childList: true, subtree: true });
+      });
+    }
+  }
+} catch (_) {}
+
+function ensureFloatingLayer() {
+  let layer = document.getElementById('sisFloatingLayer');
+  if (!layer) {
+    layer = document.createElement('div');
+    layer.id = 'sisFloatingLayer';
+    layer.className = 'sis-floating-layer';
+    layer.style.cssText =
+      'position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden;';
+    document.body.appendChild(layer);
+  }
+  return layer;
+}
+
 window.mountAgentUIWidget = function (widget) {
   if (!widget || !widget.id) return;
-  window.unmountAgentUIWidget(widget.id);
+  purgeBannedLegacyWidgets();
 
-  const targetSelector = widget.target || '#sisFloatingLayer';
-  let targetEl = document.querySelector(targetSelector);
-  if (!targetEl) {
-    targetEl = document.getElementById('sisFloatingLayer') || document.body;
+  const id = String(widget.id || '').trim();
+  const title = String(widget.title || '').trim();
+  const html = String(widget.html || '').trim();
+  const lowerAll = (id + ' ' + title + ' ' + html).toLowerCase();
+  // Strictly reject banned legacy clutter widgets
+  if (
+    lowerAll.includes('superlink') ||
+    lowerAll.includes('vitals') ||
+    lowerAll.includes('memory recall') ||
+    lowerAll.includes('sgmemory') ||
+    lowerAll.includes('mbos') ||
+    lowerAll.includes('command_deck') ||
+    lowerAll.includes('slform')
+  ) {
+    return;
   }
 
-  const container = document.createElement('div');
-  container.id = `sis-widget-${widget.id}`;
-  container.className = 'sis-injected-widget';
-  container.setAttribute('data-widget-id', widget.id);
-  container.style.cssText = `
-    position: relative;
-    margin: 8px 0;
-    padding: 12px 16px;
-    background: var(--bg-card, rgba(15, 23, 42, 0.85));
-    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-    border-radius: 8px;
-    color: var(--text-primary, #f8fafc);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    backdrop-filter: blur(8px);
-    transition: all 0.2s ease;
-  `;
+  // Handle Task Pulse specifically if it's the task_pulse widget
+  if (id === 'task_pulse') {
+    if (window.TaskPulse) {
+      const existing = document.getElementById('task-pulse');
+      if (existing) {
+        if (window.TaskPulseInstance) return;
+        window.TaskPulse.mount(existing);
+        return;
+      }
+    }
+  }
 
-  // Header with title and close button
-  const header = document.createElement('div');
-  header.style.cssText =
-    'display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:4px;';
-  header.innerHTML = `
-    <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--accent, #38bdf8);">${widget.title || widget.id}</span>
-    <button style="background:transparent; border:none; color:#94a3b8; cursor:pointer; font-size:14px; line-height:1;" title="Dismiss widget" onclick="window.unmountAgentUIWidget('${widget.id}')">&times;</button>
-  `;
-  container.appendChild(header);
-
-  // Widget body
-  const body = document.createElement('div');
-  body.className = 'sis-widget-body';
-  body.innerHTML = widget.html || '';
-  container.appendChild(body);
-
-  // Scoped CSS
+  // Inject or update CSS
   if (widget.css) {
-    const styleEl = document.createElement('style');
-    styleEl.id = `sis-widget-style-${widget.id}`;
+    let styleEl = document.getElementById(`sis-widget-style-${id}`);
+    if (!styleEl) {
+      styleEl = document.createElement('style');
+      styleEl.id = `sis-widget-style-${id}`;
+      document.head.appendChild(styleEl);
+    }
     styleEl.textContent = widget.css;
-    container.appendChild(styleEl);
   }
 
-  if (widget.position === 'prepend') {
-    targetEl.prepend(container);
-  } else {
-    targetEl.appendChild(container);
-  }
-
-  // Execute JS if provided
-  if (widget.js) {
+  // Determine target container
+  let container = null;
+  if (widget.target && widget.target !== '#sisFloatingLayer') {
     try {
-      const runFn = new Function('widget', 'container', widget.js);
-      runFn(widget, container);
-    } catch (e) {
-      console.warn(`[AgentWidget ${widget.id}] Script execution error:`, e);
+      container = document.querySelector(widget.target);
+    } catch (_) {}
+  }
+  if (!container) {
+    container = ensureFloatingLayer();
+  }
+
+  // Mount HTML container
+  let el = document.getElementById(`sis-widget-${id}`);
+  if (!el) {
+    el = document.createElement('div');
+    el.id = `sis-widget-${id}`;
+    el.className = 'sis-injected-widget';
+    el.style.pointerEvents = 'auto';
+    if (widget.position === 'prepend') {
+      container.prepend(el);
+    } else {
+      container.appendChild(el);
+    }
+  }
+
+  if (id === 'task_pulse' && window.TaskPulse?.templateHtml) {
+    el.innerHTML = window.TaskPulse.templateHtml;
+    window.TaskPulse.mount(el.querySelector('#task-pulse') || el);
+  } else if (widget.html) {
+    el.innerHTML = widget.html;
+    if (id === 'task_pulse' && window.TaskPulse) {
+      const tpEl = el.querySelector('#task-pulse') || document.getElementById('task-pulse');
+      if (tpEl) window.TaskPulse.mount(tpEl);
+    }
+  }
+
+  // Execute JS safely if provided
+  if (widget.js && id !== 'task_pulse') {
+    try {
+      new Function('widget', 'container', widget.js)(widget, el);
+    } catch (err) {
+      console.warn(`[AgentUI] Error executing widget script (${id}):`, err);
     }
   }
 };
@@ -3753,6 +4028,24 @@ window.handleAgentUISourceUpdate = function (data) {
 
 window.initAgentUIState = async function () {
   try {
+    purgeBannedLegacyWidgets();
+    ensureFloatingLayer();
+
+    // Ensure Task Pulse is initialized
+    if (window.TaskPulse && !document.getElementById('task-pulse')) {
+      const fl = ensureFloatingLayer();
+      let tpHost = document.getElementById('sis-widget-task_pulse');
+      if (!tpHost) {
+        tpHost = document.createElement('div');
+        tpHost.id = 'sis-widget-task_pulse';
+        tpHost.className = 'sis-injected-widget';
+        tpHost.style.pointerEvents = 'auto';
+        fl.appendChild(tpHost);
+      }
+      tpHost.innerHTML = window.TaskPulse.templateHtml;
+      window.TaskPulse.mount(tpHost.querySelector('#task-pulse') || tpHost);
+    }
+
     const res = await fetch('/api/ui/state');
     if (!res.ok) return;
     const state = await res.json();
@@ -3761,9 +4054,9 @@ window.initAgentUIState = async function () {
         window.applyAgentUITheme(state);
       }
       if (Array.isArray(state.widgets)) {
-        for (const w of state.widgets) {
+        state.widgets.forEach((w) => {
           window.mountAgentUIWidget(w);
-        }
+        });
       }
     }
   } catch (err) {
@@ -4981,7 +5274,7 @@ window.loadHeroArtifact = function (art) {
       freshIframe.style.display = 'block';
       freshIframe.setAttribute(
         'sandbox',
-        'allow-scripts allow-forms allow-downloads allow-pointer-lock',
+        'allow-scripts allow-forms allow-downloads allow-pointer-lock allow-same-origin',
       );
       freshIframe.allow = 'fullscreen';
 
@@ -5949,7 +6242,7 @@ window.previewVaultArtifact = async function (filename, src, ext, category, titl
     if (iframe) {
       iframe.setAttribute(
         'sandbox',
-        'allow-scripts allow-forms allow-downloads allow-pointer-lock',
+        'allow-scripts allow-forms allow-downloads allow-pointer-lock allow-same-origin',
       );
       iframe.src = src;
       iframe.style.display = 'block';

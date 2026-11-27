@@ -1,1 +1,99 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"91bfb1408255ab6f52779982","tag":"1f828b6c641a5801693f3aaadcd43d08","data":"ea85152f06c10b203082709ed50b20cfd8c6df9122e78b51fe46629478b97b76d523a239b44f3eb5105623a5da768bd8e11ca260abe487c917a054998a350077dfe7fd28cb44a5fc8e51da286adef62d190e33b207b0b55089bfdde972a847b8ac85b07e33e4b9e03140d841b6bcfa8d4055bc71c2f044224944118c0da73b8faf6e732692e1329fbcdc52a1c0e07ccd2038fd7196234766ba57bb73d11670e88f9816cd3b17b6846560a1eb4b56d6f96c605f5a3e1d5e114bb6d2faa3d47fc25af419b51db6ca26ae1c98a6eaf95e43cc6f13621ae275bf4a876be8ac230f20415c6319a1b4a0a3991b0a6404c37a7f6501416cb05f21b0030428bf3c831621c5c05850b94f476e17fbc4cc433a1ac793e06264631bd47597ae4d284e0a4919c69c7a73e460a859b2fdd864b9851afa45964b332d241b0434027fafa59d339b46c855fa9378829e8db07f286482025d9697122a023a88e1d129627eb4748463e0e4746f85bfcf84b63ae16b6105c0814743d5cf2422b4ad1737fe568dd3507a697f5a8d9a5ddccfec406950048af8d060b2b03727dda41ffddf2c54690532879b06c739a229f24ffa5f3c9cefcc6c08f252e32a122c62437d73f469f7cdb7b868543121267e19b08a9d02918bd85309049da0f7dcdc7f3e19b28664dd45f8504284fb80eae8df19f962843eb9d405b36ba506aa5bbbea7109a441d9492dac98a63a7902efdd05a6ba1fb951268ef12143ded93d06a188d9e9b8562a421341ede0e036007d0e8e942d71f7b4587d13907eac1154dbd37507c2ebc8c8b5392e2baab5b7876da979cd4309213c52648ecaaef02c892bf9cd444b50bdc25ea6a49d99851572957719c3e2ed4cf2a4555d1fc903e2aed6ff9107ff67dd9367d722f7aa44d8406fee36817c087d9be04a016fc56a0b7ed995842abbe91bef7a9f3a150bab4d0c67994345bdbd39dcb59d63a30be1e4bdf73086da84149529d47acef7b72cc74b1fcb625709688c68002a666629b034cf2f1a5a23bdc52af627d339bf13f3b3e3b8281c18d5e8833acb094f1006a10933c27ed76c7d5e0505ecbb0508065e755a9ee41270cb8fefc3f488073e6d91e0e2eebef27fa4aa03efcc8fed101190305b4d189ffacf8f644eeeaeb421979517f8f53de9f3f3c07e0b4b9d5cc89c66b70c9c0ec2d9556e58a6f424cc930b6b0a119c4c7a938a896895f235f1a2d5a8234628270b4f205ca7b00ec9f4b68c5d8bec138a3638de35664cc380fd6724d95ffe8e4d58ea263a4c6c8c0c4181543a4102ab871d3fde87a09ddfef205c05ff1a453fe65549273dcb00899362573b0ab5ec4ac5a7a55a7dfd1fe217677984cc6c91b1efd2bd9630129dc9f5a99a57cd30b158e2242674ed7c97bcc9d09713ba58b20379713db5b764c6d0950d0678f0aaac9f60c2045108bc8a0d4bf30f0f55ada6a8b9f9b081c2ae925cbd08d1ac98383a2d3c901ff1a5078cb189a51e3913b230c9e4392d72fddfb955c228fa333b1c60b57e8d6d3b7f629688d70ac2bba7b173bbd7e205fc7d3c28c70ccc7a054be80563061840b0c87247913e15ff46bc3b237c08953fbe82944876bc120ad9a87998ba36d01203a26774009a4045d57f63a138155e14d4a55e815efd719dd4e255f11cbfd9bff54c259050b76e18c32219abed3e528ef2a5db390a86da223caf0d4e005773918205cb3c1479441426254cd31c738cb13c1266196dd5a2dcf86fdaa4a284cbfb09383dcd4127a5d51d64f1b0f7de33003b6065a6334c2578f2912b344138e726a261437e1a2b3ae5f883febf79aee000a7f78911122b4b720b0daa527a27ee331ace40395a6e9b9f0574629417fa7d23aefba3269b0413582efaf279be9acfcd4792c38b5971b304061122b728a3e2daa4265e8d1a375d07c6b7c4bd6718e6b3ba0af2d81617188cab0ef25f708f6cae20102bb46cfc64ebc9e079f698762491c8a9f0f7bcbc2137a07653a5212ed18a1703f53fece727ed407420ef9e04f4bf0a1fbbe8d53e97418935586b41acc8a0abe42c924fc56f80d661ccbf763e42f642d9371343224cdb847fb7c2213b406168c17e2514dca681dc7485e89fc9c7479cff4cbf167eee09ae0fbd0fa226ef34f41b8c7170de81024712623f1e6c00b284d078b75ab21341d862a13e4e01266c7adfc14ee009b36796c9a2f416b06f7a9686352ee2c846a12015e707fe078639b24c2b52a980b312b8e605ad53d90a6e59d2357f229f6f4a2642980d75bd0796ad163f50b157dcdf26b917b9a0a8da079a2d0b170588c860c3d6e76c991611c7708656d9b01b58b07492fa448046fb422e2a823bb849d537e9ece28b07b5ce5ecae35bdf4dfecd99a26ce3c1c86390b7787ecfff42e15ac241f307cea5dc5632b6caafc9cececf2163a186aad3bd95f42dc4a6b274b086aa2f99390d9088d1d2620632477ba19cad0f4d47cd8c619ae9e2a4ea6b71c3c8383c22496003c4a7904b3cbb9f49e546a38c4e66a57a5bf56fdab2a1ff1e331ee74eb71faa5aed5aeea05d52d679045ac0d21f4452a80acb7e31f86dab53fee83bd870bc1f158d9493bd5952ed245bf89c5614d885d28235e52f0dd84580ca1a0cf22a107a66e006f30c25ce99020da8fe939896bdf2661b9dde41d609bc28ba13cf2b69d0e203b2abed55d1259a34619fce3de19e8905ea396d4718661dc7a9c30dfcafaa62f7df0205603c74087017e90afe08361e88ced84b102e37d45203828ea87ab71a47b3242c096e719004dd5da599bc787bbeda94edaafbe662aa7a251db762ba5e4ee78e18b759d4b7c353de3ffecd33dc79ef03e7f004c4fc301a2ff10c16199b4b399459c9a0a1c228986281dea0e2cfe5ef5c2bf8a26ceb9689f2d52ee4b40e162ae5e56cb85ccbc6e9423aa797728c9ab2d3c5dbea311da79005b5c37a7d638179b9ac1a3bb984f8888e06593b6bc243f57cddfa20c7d622f9d5108db97e519d9f7010c5e54f6967ed11466be7cba2aeb42a8240fdda6899cfea01d931b21022b1c1a5635713c1b95124af6932cb5d6ac822fa20b6e8ef049377ad841dfd754225f9139469a01bbbeb1d876114461c23177b016bb5fc8394d84282c87dab76c8673e5b6abd0d9c84a9a80f8189854c9cafdab0c859164308986adcbce250c3e2d20554e07260e387f8d10f6f5e96323cb41b72eb73f3f3327a1d9759b884606287fc98fb7d2f66df6c36c5790377a9a2b2b6b410e612363d7fbc4b593b73cbe082afc791cfebd983e1f33d964a38f3d43432221972dc8cd8580e55fc616fc775d6ef06047c74ef9d50d8815fde71031e5d0428cd1d4037fe3150515d21799c2d99ffb0f90269b36dc9ec802bc39ca068633f309840f325ec5cb7935b1bdf8d32591ee0eaa94baf869e538f18c5f0811549669efac24eaaa976e3657b128fd7445f0432de0a515c4a83ef34fecdd263f1a07c089880c73b4d40f913ffa85f29f74afe0c6cb323b04fbc3562f26dbb99575cd151d7468a0402426e8f341c0f92223ce823042e486dc1054f9ca2cf7d9dc50ec8cd929f78f3104eb235600e485ffc5b07c8ff80699e92b64d70ac8439b3594cf469195df2484630d6775d6466a498dacc88dff0875d5854d016c7acccdb70e205ebebd582be592f263ac8873c949cf48343e372ce93630f26e904281ecedc6c88c4e26e40d019626e399e759485109ea23185aae104b9b088e77afa6dd81d44b64725fa808c2f1e5abd9048f478ef0b43c12bee691b67bb12c80a7d3af8758ab2179cebba7a3d02b40dcfe012e92a3976f0aadadefca4290b9b6f49dd99703ec9d0f8927f15efa028901e8a207918e5e55dba25c8078e95d88210d96da4aef379ff670065caed085a0792f917a14ac5ea906c6cd31d4f95979482c614525c559a34722ab3b81cc947241ae43b652c6921c8820a15a54b730dd49b99772a0d1020f58c00c36867660f45b6c83c9e07f2cbc007d9f47d55c3db1f364e8b8bb14726febcf7fa602b4f58e670ff250f0858e8a0b948ad7e4c1df49c0e732103508c4b18447f544f4250dc0336a52903fda11fde3654ab3439dd53ba507180f6eaf6b6f0e0c31d25abdb582002417be2544ef6edc4614e64c66aef207f5e179270cdeecc73389a2ce5d70bcaf4b9d7c3f83270d77c676e959bdcdada11ec975e652947df5d80e23a5e936521490f37b806e52cb68a913296b2ed29390e8b1f608625f209d26889ed29fcfdd80ca061bb1d72825c1ddabe94e2149bf85203815b0a41240cf99cb5b7b7132c2490f8f51e","t":1795243961314}
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const TRAJECTORY_DIR = process.env.SIS_DATA_DIR
+  ? path.join(path.resolve(process.env.SIS_DATA_DIR), 'trajectories')
+  : path.resolve(__dirname, '../../data/trajectories');
+
+if (!fs.existsSync(TRAJECTORY_DIR)) {
+  fs.mkdirSync(TRAJECTORY_DIR, { recursive: true });
+}
+
+export class TrajectoryLogger {
+  constructor(sessionId) {
+    this.sessionId = sessionId || `session_${Date.now()}`;
+    this.filePath = path.join(TRAJECTORY_DIR, `${this.sessionId}.jsonl`);
+    this.stepIndex = 0;
+  }
+
+  logStep({
+    state,
+    action,
+    observation,
+    reward,
+    metadata = {},
+    taskId = null,
+    runId = null,
+    model = null,
+    promptHash = null,
+    codeHash = null,
+    seed = null,
+  }) {
+    const entry = {
+      sessionId: this.sessionId,
+      taskId,
+      runId,
+      model,
+      promptHash,
+      codeHash,
+      seed,
+      nodeVersion: process.version,
+      step: this.stepIndex++,
+      timestamp: new Date().toISOString(),
+      state, // e.g., prompt, target file context, error messages
+      action, // e.g., tool call, generated patch, query
+      observation, // e.g., compiler stdout, test failure, linter output
+      reward, // deterministic float: 1.0 (pass), 0.0 (fail), or scalar
+      metadata,
+    };
+    fs.appendFileSync(this.filePath, JSON.stringify(entry) + '\n', 'utf8');
+    return entry;
+  }
+
+  exportPreferencePair(winningTrajectory, losingTrajectory) {
+    const dpoFile = path.join(TRAJECTORY_DIR, 'dpo_pairs.jsonl');
+    const winningList = Array.isArray(winningTrajectory) ? winningTrajectory : [winningTrajectory];
+    const losingList = Array.isArray(losingTrajectory) ? losingTrajectory : [losingTrajectory];
+    const winner = winningList.at(-1);
+    const loser = losingList.at(-1);
+    if (
+      !winner ||
+      !loser ||
+      winner.observation?.grade !== 'OBSERVED' ||
+      loser.observation?.grade !== 'OBSERVED' ||
+      !winner.runId ||
+      winner.runId !== loser.runId ||
+      !Number.isFinite(winner.reward) ||
+      !Number.isFinite(loser.reward) ||
+      winner.reward <= loser.reward
+    )
+      return null;
+
+    const pair = {
+      prompt:
+        winningList[0]?.state?.prompt || losingList[0]?.state?.prompt || 'Autonomous coding task',
+      chosen: winningList.map((t) => ({ action: t.action, observation: t.observation })),
+      rejected: losingList.map((t) => ({ action: t.action, observation: t.observation })),
+      timestamp: new Date().toISOString(),
+    };
+    fs.appendFileSync(dpoFile, JSON.stringify(pair) + '\n', 'utf8');
+    return pair;
+  }
+
+  getTrajectory() {
+    if (!fs.existsSync(this.filePath)) return [];
+    const lines = fs.readFileSync(this.filePath, 'utf8').trim().split('\n');
+    return lines
+      .filter(Boolean)
+      .map((line) => {
+        try {
+          return JSON.parse(line);
+        } catch {
+          return null;
+        }
+      })
+      .filter(Boolean);
+  }
+}

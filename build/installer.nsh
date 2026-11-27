@@ -10,16 +10,22 @@
   WriteRegStr HKCU "Software\Classes\Applications\Supergence.exe" "ApplicationCompany" "Supergence"
   WriteRegStr HKCU "Software\Classes\Applications\Supergence.exe\DefaultIcon" "" "$INSTDIR\Supergence.exe,0"
 
-  ; Initialize AppData structure for persistent user cognitive data
+  ; Initialize canonical C:\Supergence structure for persistent user cognitive data
+  CreateDirectory "C:\Supergence"
+  CreateDirectory "C:\Supergence\data"
+  CreateDirectory "C:\Supergence\data\conversations"
+  CreateDirectory "C:\Supergence\data\memory"
+  CreateDirectory "C:\Supergence\data\theories"
+  CreateDirectory "C:\Supergence\data\research"
+  CreateDirectory "C:\Supergence\data\rules"
+  CreateDirectory "C:\Supergence\data\skills"
+  CreateDirectory "C:\Supergence\data\tools\custom"
+  CreateDirectory "C:\Supergence\workspace"
+  CreateDirectory "C:\Supergence\workspace\chats"
+
+  ; Initialize AppData structure as secondary fallback
   CreateDirectory "$APPDATA\Supergence"
   CreateDirectory "$APPDATA\Supergence\data"
-  CreateDirectory "$APPDATA\Supergence\data\conversations"
-  CreateDirectory "$APPDATA\Supergence\data\memory"
-  CreateDirectory "$APPDATA\Supergence\data\theories"
-  CreateDirectory "$APPDATA\Supergence\data\research"
-  CreateDirectory "$APPDATA\Supergence\data\rules"
-  CreateDirectory "$APPDATA\Supergence\data\skills"
-  CreateDirectory "$APPDATA\Supergence\data\tools\custom"
   CreateDirectory "$APPDATA\Supergence\workspace"
 
   ; Refresh Windows Shell so shell:appsfolder updates immediately

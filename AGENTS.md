@@ -50,3 +50,51 @@ _Note on endpoints_: The `GET /api/state` endpoint can return large payloads tha
 - Avoid unnecessary commentary or noisy inline remarks between lines of code.
 - Keep functions focused and well-typed where appropriate.
 - Always run `npm run test:unit` and `npm run lint` before committing your changes.
+
+---
+
+## 5. Elite Coding Engine Architecture
+
+Supergence's coding pipeline uses a **closed-loop self-correction** architecture. The following modules in `server/coder/` power the system:
+
+| Module | Purpose |
+|--------|---------|
+| `repo-map-generator.js` | PageRank-ranked AST-based repository map for context grounding |
+| `diagnostic-verifier.js` | 3-tier verification cascade: Syntax → Semantic → Smoke Import |
+| `self-correction-loop.js` | Plan→Code→Verify→Fix cycle with model escalation (max 5 iterations) |
+| `context-condenser.js` | Prevents context-window exhaustion in long sessions |
+| `multi-agent-code-synthesis.js` | Architect/Dev/QA/Integrator multi-agent deliberation |
+| `prompt-compiler.js` | Compiles task + repo context + rules into optimal system prompts |
+| `impact-analyzer.js` | AST call-graph blast-radius & diff-aware test selection |
+| `git-checkpoint.js` | Atomic file/Git checkpointing & rollback on failure loops |
+| `best-of-n-reranker.js` | Parallel Best-of-N patch sampling & execution-based reranking |
+| `episodic-coding-memory.js` | CoALA Read-Before-Reason / Write-After-Act coding lesson recall |
+| `hypothesis-tree-search.js` | UCB1 MCTS-style hypothesis exploration & backtracking |
+| `contract-enforcer.js` | AST export/signature compatibility & runtime hazard scanner |
+| `mutation-tester.js` | Deterministic mutant injection & ContainerRunner mutation scoring |
+| `context-scanner.js` | 5-stage retrieval funnel (BM25 + TF-IDF + RRF) |
+| `diff-patcher.js` | Surgical exact-match editing with 40-line diff budget |
+| `tdd-harness.js` | Red-Green-Refactor TDD loop with trajectory logging |
+| `anti-slop.js` | Anti-pattern scanner that blocks unjustified lint suppressions |
+
+### Verification Order
+```
+Tier 1: Syntax      → Node --check / py_compile / tsc
+Tier 2: Semantic     → Duplicate identifiers, unreachable code, bracket matching
+Tier 3: Smoke Import → Dynamic import() to verify exports load
+Tier 4: Test Run     → node:test + node:assert/strict (AutonomousTestGenerator)
+Tier 5: Anti-Slop    → Banned pattern scan on every diff
+```
+
+### Anti-Slop Hard Gates
+These patterns cause **automatic rejection** unless accompanied by a 10+ character justification:
+`eslint-disable`, `noqa`, `@ts-ignore`, `@ts-expect-error`, `as any`, `eval()`, `new Function()`, empty `catch {}`, `if (false)`.
+
+---
+
+## 6. Context Engineering Rules
+
+- **Repository Map**: Always consult the PageRank-ranked repo map before coding. Files with high centrality (many importers/exporters) are the most critical to understand.
+- **Symbol-Level Retrieval**: Use AST-parsed symbols (functions, classes, exports) instead of reading entire files. This saves context window budget.
+- **Context Condensation**: In sessions longer than 10 turns, the ContextCondenser automatically compresses history while preserving active goals, failing tests, and recent file modifications.
+- **Stateless Sub-Tasks**: For large features, decompose into atomic sub-tasks. Each sub-task gets a fresh context with only the condensed state carried forward.

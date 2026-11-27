@@ -12,11 +12,6 @@ export async function load(url, context, nextLoad) {
   if (url.startsWith('file://')) {
     const filePath = fileURLToPath(url);
 
-    // Fast-path: Never intercept third-party node_modules
-    if (filePath.includes('node_modules')) {
-      return nextLoad(url, context);
-    }
-
     // Only process JavaScript and JSON application files
     if (
       filePath.endsWith('.js') ||
@@ -30,7 +25,7 @@ export async function load(url, context, nextLoad) {
           if (isEncryptedPayload(rawContent)) {
             const decryptedSource = decryptModule(rawContent);
             return {
-              format: 'module',
+              format: filePath.endsWith('.cjs') ? 'commonjs' : 'module',
               shortCircuit: true,
               source: decryptedSource,
             };

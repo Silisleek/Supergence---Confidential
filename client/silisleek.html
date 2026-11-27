@@ -6,6 +6,18 @@
     <meta name="description" content="Meet Supergence, an intelligent workspace by Silisleek." />
     <title>Supergence — Intelligence in motion</title>
     <link rel="icon" href="/images/silisleek/supergence-official.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#050608" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Supergence" />
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,6 +28,7 @@
     <link rel="stylesheet" href="/styles/silisleek-closing.css" />
     <link rel="stylesheet" href="/styles/silisleek-motion.css" />
     <link rel="stylesheet" href="/styles/silisleek-hero.css" />
+    <script src="/scripts/anti-inspect.js"></script>
     <script type="module" src="/scripts/silisleek-launch.js"></script>
   </head>
   <body>

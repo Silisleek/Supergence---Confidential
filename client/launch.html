@@ -9,9 +9,22 @@
       content="Supergence 1.0.0 is launched. An autonomous operating environment for research, software engineering, and creation with persistent vector memory and sovereign security."
     />
     <link rel="icon" type="image/png" href="/images/supergence-logo.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#050608" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Supergence" />
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
     <link rel="stylesheet" href="/styles/sleek-fonts.css" />
     <link rel="stylesheet" href="/styles/supergence-tokens.css" />
     <link rel="stylesheet" href="/styles/supergence-motion.css" />
+    <script src="/scripts/anti-inspect.js"></script>
     <style>
       :root {
         --sg-void: #050608;
@@ -499,6 +512,21 @@
           <a class="btn-secondary" href="/installer.html#cli">
             CLI
           </a>
+        </div>
+      </section>
+
+      <!-- Direct 1-Line CLI & Browser App Panel -->
+      <section class="launch-download-panel" style="margin-top: 16px; flex-direction: column; align-items: stretch; gap: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div class="download-text">
+            <h3>Terminal Quick-Start &amp; Browser App</h3>
+            <p>Paste into Windows PowerShell — Supergence starts and keeps running in your terminal. Or click the Install icon in the browser address bar to install as a desktop app.</p>
+          </div>
+          <a class="btn-secondary" href="/installer.html#pwa">Browser App Guide</a>
+        </div>
+        <div style="background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; font-family: var(--sg-font-mono); font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+          <code style="color: #f4f4f5;">irm https://silisleek.com/supergence/install.ps1 | iex</code>
+          <button type="button" class="btn-secondary" style="height: 28px; padding: 0 12px; font-size: 11px;" onclick="navigator.clipboard.writeText('irm https://silisleek.com/supergence/install.ps1 | iex'); this.textContent = 'Copied!'; setTimeout(() => this.textContent = 'Copy', 2000);">Copy</button>
         </div>
       </section>
 

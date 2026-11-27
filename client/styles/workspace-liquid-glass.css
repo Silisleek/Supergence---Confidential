@@ -2798,20 +2798,48 @@ body.hud-liquid-glass-pure
   height: var(--sg-composer-control-size) !important;
   padding: 0 !important;
   border-radius: 15px !important;
-  background: rgba(141, 90, 57, 0.29) !important;
-  border: 1px solid rgba(255, 229, 207, 0.11) !important;
-  border-top-color: rgba(255, 229, 207, 0.35) !important;
+  background:
+    radial-gradient(
+      circle at 35% 20%,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0) 38%
+    ),
+    radial-gradient(
+      circle at 80% 82%,
+      rgba(53, 211, 255, 0.5) 0%,
+      rgba(53, 211, 255, 0) 48%
+    ),
+    linear-gradient(
+      135deg,
+      #b126ff 0%,
+      #d91bbf 30%,
+      #ff177c 65%,
+      #35d3ff 100%
+    ) !important;
+  background-size: 140% 140% !important;
+  background-position: 0% 0% !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-top-color: rgba(255, 255, 255, 0.55) !important;
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 7px rgba(177, 38, 255, 0.65),
+    inset 2px 0 6px rgba(255, 23, 124, 0.45),
+    0 4px 18px rgba(177, 38, 255, 0.45),
+    0 0 10px rgba(53, 211, 255, 0.28) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   color: #ffffff !important;
   cursor: pointer !important;
-  transition: all 0.18s ease !important;
+  transition: all 0.2s ease !important;
 }
 
 .sg-composer-circle-send svg {
   width: 20px;
   height: 20px;
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)) !important;
 }
 
 @media (pointer: coarse) {
@@ -2821,7 +2849,14 @@ body.hud-liquid-glass-pure
 }
 
 .sg-composer-circle-send:hover {
-  background: rgba(164, 107, 69, 0.48) !important;
+  background-position: 100% 100% !important;
+  filter: brightness(1.15) saturate(1.12) !important;
+  box-shadow:
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.7),
+    inset 0 -2px 9px rgba(177, 38, 255, 0.8),
+    inset 2px 0 7px rgba(255, 23, 124, 0.6),
+    0 6px 24px rgba(177, 38, 255, 0.6),
+    0 0 14px rgba(53, 211, 255, 0.45) !important;
 }
 
 .sg-card-composer-capsule button:focus-visible,
@@ -3399,4 +3434,196 @@ body.hud-liquid-glass-pure
   font-size: 12px !important;
   color: rgba(148, 163, 184, 0.85) !important;
   line-height: 1.4 !important;
+}
+
+/* ── 12. Liquid Glass Orb (ReactDrops) & Voice Mode Showcase ── */
+.fluid-glass-gradient {
+  position: relative !important;
+  isolation: isolate !important;
+  flex: none !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(ellipse at 28% 32%, var(--gradient-a, #5d027e), transparent 58%),
+    radial-gradient(ellipse at 78% 78%, var(--gradient-c, #e0d7ea), transparent 54%),
+    radial-gradient(ellipse at 70% 20%, var(--gradient-b, #fff0f0), transparent 65%),
+    var(--gradient-base, #3898ff) !important;
+}
+
+.fluid-glass-gradient[data-shape='background'] {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.fluid-glass-gradient canvas {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.4s ease-out !important;
+}
+
+.fluid-glass-gradient[data-flow-ready='true'] canvas {
+  opacity: 1 !important;
+}
+
+.fluid-glass-gradient.fluid-agent-orb {
+  background: none !important;
+}
+
+.fluid-agent-orb {
+  transform: scale(calc(var(--agent-voice-scale, 1) * var(--agent-entrance-scale, 1))) translateY(var(--agent-voice-shift, 0px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fluid-agent-orb--entrance:not([data-orb-entered]) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluid-agent-orb {
+    transform: none !important;
+  }
+}
+
+/* Voice Mode Bottom-Right Showcase */
+.sg-voice-orb-showcase {
+  position: absolute !important;
+  right: 24px !important;
+  bottom: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 10px 14px 10px 10px !important;
+  background: rgba(18, 18, 22, 0.76) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 20px !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  z-index: 25 !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease !important;
+  user-select: none !important;
+}
+
+.sg-voice-orb-showcase:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+.sg-showcase-orb-wrap {
+  width: 64px !important;
+  height: 64px !important;
+  flex-shrink: 0 !important;
+  border-radius: 50% !important;
+  position: relative !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35) !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  outline: none !important;
+}
+
+.sg-showcase-orb-wrap:hover,
+.sg-showcase-orb-wrap:focus-visible {
+  transform: scale(1.06) !important;
+}
+
+.sg-showcase-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.sg-showcase-badge-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.sg-showcase-title {
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #f4f4f5 !important;
+  letter-spacing: -0.01em !important;
+  white-space: nowrap !important;
+}
+
+.sg-showcase-chip {
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  padding: 2px 5px !important;
+  border-radius: 4px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.sg-showcase-state-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.sg-showcase-pulse-dot {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: #38bdf8 !important;
+  box-shadow: 0 0 8px #38bdf8 !important;
+  animation: sg-pulse-live 1.8s ease-in-out infinite !important;
+}
+
+.sg-showcase-state-label {
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: rgba(244, 244, 245, 0.75) !important;
+}
+
+.sg-showcase-palette-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin-top: 2px !important;
+}
+
+.sg-palette-pill {
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 50% !important;
+  background: var(--pill-color, #3898ff) !important;
+  border: 1.5px solid transparent !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;
+  position: relative !important;
+}
+
+.sg-palette-pill:hover {
+  transform: scale(1.22) !important;
+}
+
+.sg-palette-pill.active {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 6px var(--pill-color, #3898ff) !important;
+  transform: scale(1.15) !important;
+}
+
+@media (max-width: 768px) {
+  .sg-voice-orb-showcase {
+    right: 14px !important;
+    bottom: 14px !important;
+    padding: 8px 10px 8px 8px !important;
+    gap: 8px !important;
+  }
+  .sg-showcase-orb-wrap {
+    width: 48px !important;
+    height: 48px !important;
+  }
 }

@@ -1,1 +1,255 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"83f1b6344ee1f163cc4d7f0d","tag":"be17b610c48106d99026f8f449d4ba3a","data":"18dffa4eaebff0c0ada9b3d60e16264c7500f71fe24020763e28f638accf97adf211b96b2e0bcd2be88fe97576ff45b8eb1f4f0fb187d8723928f6e5d470e21071e3c6ac17cc1d9be85714286f477ad6b880026c9f9dbfccf4100d7b6ce1c7a74a5001e91c723993fd1f8babdd5186e58c2e6b29bdb15c47413ecb94ed9d610b0ed48387fa5d74a9f7df7ff6f9ac0ffcda1b55124015c616de0131a677535537d55566e14012f3a668b73813bdd600b61b8038c39ffc676c6f949c002f823fe1cc38710a8fcacadeaaf97e9d3790bdc5468aef5ac1c814cc82d1a3a1634dac5ed183adb10be2970dfe84d0d129eaef1689dcbf6d5dc4b4269d37b2185c4ee0b71bca1382a347af8ba0dbc43f8362d5f09bd89ea7709dfe3886cb4e1d1bfcbad884d8d7535e4d64efe908b6cac46fe11e15990750707248800795234e3f08e67f82355ce015060e5291b05d74b817d157e1fd6e483d713a92e2078fb989c119c8a91a0b490f0507b7d7da3b9c72e7e2fc9971af8f96e5c8cd5e619ffb13927bb5a71f1d9e6295c8bfbfeac3312f5f9b4518cf14ff23b028aaa09824a18132d94e4340dd4b0c8ed5042f1dc5bf4ff6dbf5cb448c682575be555520cd3f7e0f10dc992e18618129eae725dfadbdec8059e55a3f2aa54b8c4fb7b29c78fcefdc76cd073914bdf0197433cec6343cfee5ff57d1b5435f56ebbecfe2348b3cf2ddb5940d61a10d9aedd79e7324cda99722a058bf7e7c49a5aafa0b10c6c9fbedf2d56a262e30f49382c07b799e8d0465409ac1003791a969e82723a7cbce072c7e5aae1cfcf22fc7313393d239838f0b3c34484f5790ec2421df855b3a9eeab1215be8d255bdafe34ae28a7b0a5fe287ac00fd351df94d9f3aa36c7c35085213e37b8d476150b41736e9b0d61b181ea3d64b6a5734f6fba5d7d619c964fe59968e5a4419a6974226051271b45cee1e123605e43a82afa55f490359e0899518cafad669b4aa3c9c66f979f7f74ec6fd4fd02de8bf2e767f82169bf994b6b29878d2928eb6aa6913fe53d88b34a8c577c48b0c10fd199965c520de7d1c3e280665a9bb7cc30de0c49f913734c23a8edcfa29ad9c80e53ed12707d31be0929be544e93954b05aa7a139edf3291566df8f8458f450f6336f1454580026d4d9df05a74c2d68d65f926773afde59650eabfa85756071e861001851a1c76393564699c61cd16f54dc26aa3b7d2fcfbc63c0a347c46d0f7d35c8444b1af5eed88897e62009a6da398f1a93d2cd30e759783f1e1ee1efaee647ae914715caf52c5e4118dca65fb81bb1ae7a3bb24dcde6e69a6ee3c5608f6a790bc0d51494a793a58694728782311a39688a0154432a0c4f98a77b6e9c1959d77b3c9b218eacfd80d6cfd7d918345c5cdaaf7304cca0d85cfdf1ceccfb41e013ccd445931d8ad2615aa77718341f17c503eb5da19529caba69b8e0f6f84996cacfe5620f6c2b4fb67b716f4195d4c0c38c27b9c05cbd677edd3082fc3b26b8ae2748c84c7e18acb337d6dab1ac4dad14333c9079f9a2d45e82cb387713dfea21fd9bf26c761e352fef8cb4800157b1968dd2f5cd3d07253595b96fdb6835e375dd537dc600cccb074e3c96721b7287fcbdd17d94ff1e1adf6b9700054420e3285e9d79f79fd8f350ed870aa00c02033464b75df5d6c9d83ba8b684faa9e0e3add31c70f2719d10e4d55c3a2c7edc03d17110f4aaaf138130f4c99da1b01c4bcf37f588c53f4190e6272338ede9ccd1e5330d1e21837a0ca724d4dcfd07ce9c89ea79ea979827d4a4b074d53a13cb2034883ff056509a48243b8bf1e72e2f0a51628b0d86e4077d541e076391bcb940976235af26ee08cd129c3a98a248f55646722bb1e958da3f9f75408796418a6c444ad17a1462a0ec79ed00c97cd6e3caf1ffda93cec33b60525434038e381641dd974ab824293fa2dca6879188a68482deb8d31879c71af07befaf618c750e6de4cf51826fc94b9267f3cb9b1863748a24175a2cd2d53d62a61d5e2256f6d646e4be0f84e955b43bb9a40f803a836cebc3df1fc45e0bba27dcd2a775fab057b717928f269d3d846c736d084d65533207d9d81c676d1340f332f7d5d8c7144d5c46d367eaa0a6a92f4853f2daff379ce8604ce9caf5b84edaf17d85f10123b5cd230ba84584166588a54e90dc1c04a637c786adbf8e8910bccaf9736dba983351c90add640851da58062002e08bc7ac363280cbd0b1337dd434a85a264e2ce1fe8371c80f87fa40700002132899a2c4f73db9816b65e8edb29e03f36cbcb8123c996ce65fda3a99269963e64b45fdc45630115513a4e3f4774aad1156002c183841d0da7605cbe33c9d4aa742d9874d8625f02ef32439d87b0dac0c7df9fee6a6eef46e0d0d1829a5e8414a1ea2c57cc53646e9fbcd6cdef64e752b44d805d986962df0b1d25d1a09470a085c41011e2c8098c6c11e22958a42aa2d812f5d4dc80c23eaaac2dc23579349592a8cf8478b9262b47aa0d26d4392eb5686858367de7af1e2abd845543334007ce41c0d43aa76733038192c6332c9fcd1b825879963617e4c57627304e1835aa706ca4743366da481fba46759c80399dfaebec278f184490b93f567acf8e805bfcc60c69dcdafab1633720bd4b7558083991bb1acd2cdffb6f933e4d746bffa641039dd6422f49f6e47ec3fe5a28da64e4a79ac87e3c13f7bf313b6848c23ab6ec37caa8645f2e2d5f0449744c49da1e289abdd5ca7232568f6b36ab1b27b5c806fe563e26c168322c16b8f7c9b0406d5155e84baaca4d7ccafb2f007712619a45a8a50bdff5b30aa40b2aa44d4dde9af5a53babc6fd51318cfcf9b42e04ecd26524fbea2610d041724660f0e3d2e827df3de196b02c2babca2c469c7f2734926fba83ce0f486b94e544fa415a72fc4203685413cd51f805a9d3a74ca681ffab1ebc9a48fd9e671be40cd9ae73644d82e68ef191a43a5441e048295a522fc5e763fcafec3713785323a6a27585b8abb7cc7a32908a5307e3c35f5264cd558ae07ccddb4099d91ee37654b30364c6b2c93981837034753b356d206ac2381d5ecf11171ed4cd0586ff11e82f4c8b79c53197a93e4cfd23a15c3b8cbd611e52e639b6b1889f5f797a8194f2ef8a7d059d52739962464554de472e00a97bac81f7db0d6bf4421cd175422ce87a8bdf03d6cd37a0ed8057f86a56f13f05bd869fe434445adf2ccaddd00bbcd4b51db65bd4796ee0ac1ae371abb6e34511df8196b66b6cdfb686da9c2adbda212f34c25c5043bf15aa48fe685faeba6af070d835fc075fdffb7433552a3f12d9fbed47dde420209d39683d1639ae0b10993b2ac826392969873f33a96f281c1a29770d9ab927bb04a1b66d4edf15e5aee92661a13dd7df8c3d0ab7a611ce3ca5a2854cfaa38512be07edabf23877f7b23d84af176f50118bbf0118ca0af6271e2bb169d4b9d82dfb9e407e0d6a3b114d416ef52701a7b70eead5977fc56ea7a2823a4f9256dad73664b3a9c81fcd46596403a80a5be0231e17cab0427ab2caa368ed0f78740bd240d40752aa0ef30ea6f4c318fe66dcdfb2aebea01d9d00f373356da96421b988339fc9954662bf98b4332116d2fb45e8ea6be3494836809f9dc03e107d20c7772881ee7fbd77105aeefd3618027a1aa7acc58ac999d0b3987612c525aa712bb43907f9a7de2320412bb97af9cb5dc61c5ba947f317a63769a42d0c526a5114c855bc28e6f91cceaa5ea14c3b672142c9525f1cbc99d89189b9e31474d96eee7d34b895382604916fb01221a688f5023b57de423dce14fed2a0444c609f39ec2b023b19d41aefbf3ac7463476889cf6eee7051684e4e2a9501f4be472e33d6643623175d2dd26305b0e1b2d3ce7a93b006fcbc4acfa70178b4e8376157b2f3b439df9cc912801fc135bd06ec8d46f05bc42635b29b992520acfe08dcbd6305953a2f429810209d69f9066c3ae84cf807b216d843c1067172ecde9c5f472601d99d193bb1cc682c472b132612234bf2a88761e2fa3a6c459a58bddafa2c45634aa30af083b5ab9597d72202bc4a45c271e58086794fe64f5c45b6ebe9f6edbfe6648c276666cb151551afa9a50cdfa3162dbf40345f2ddc816dbfe8d8fc53da69bdea595868a9de4bef7e8b53cd741b9ddbd20f4a9c97d77512ac87cbb9f266c4a67d11182e7e2783b5a2e2e578cba9b53600e63c8872b7407d6d491360167e4084876f467e8104674336896032c28549f15579f009aee2609b373cf0ada05d6fc03a69683ae10f907b6744e9351fb97b8ec8ea31d739c95b2317a19eeaee699638af2d2e7399178e893315de86f96a2260e5fea6bd468c1b0513da1e781998ccf431eb13bec0384d51491b6f7fee4c64ccb1d4995c7067b162ab4ab64c57678de1d42b9c29403f0d282058178ba90af601102335b36a839803542d05b69ff776a09b8fd19e0b033f4a3fa572b37075f78dcd533bea7309e574ef45702a9bd826c202420e837028b7a4e756e31f6a2a3c5ca4462e071d43737b50423bd0b071e643f22d75804eff41e03ad549eaf39a20c92d433bf094989448540bdf4d4102579adacb451ef0fd61cb1dcfe242be217f89927aad2a7580e7f3933d97fb2623594ed22531bd7f1b8fe8fc027194dd5cc52725a1a1cebf570a43cb72ff0da1cea2774a96171a139ea04a46e329a27481e15e662b9e0663cd26dcdb14772b4009b60d47846e80a9adcf72fc5e607cb56f61dd9a78f21881e4bb9de3ebf363c517a9bcdb8e62f309d60d717edfd26a2cad4cf94d3aa9bd2a918680d35430308d336e7443148b1d5fe191ad409ad730e69225a1390eb55133fe952198c69906eca747059853f05e5c1432873e0defa745664f54b39bad1093e26ceff6e071dd6f88bfcfea2c33ee8bc9a100dc296b162ecc6b5ec73a9ec410377fe3edabf7a785a2b2d76b2f0a5a4b6ad08ebcf76020d6733cb3a68cf8a3f97a604ae7dcf417236875eb19290ad5b1d62e9389728e900e2fef5185997c29db04ca7b2ab4deab8b34fd0f190d2deba9c705caf668177bd37c21f4ca33d96b597d5a9de313f844f6632230aac1fbe708335e57f92f3becf07dceb452a56d465da804075c0d0418622d72b4f5df79da0f53547699dd4084b70fd3d946a0ca59519c06b2ce56da92273d3274bf4569ad5c9fcece9f6efcf7ae5f4dc7699a85e0c49bc75213eb3bbfe38c7457deb2ffa9e130c26cae07e95f9ee627a30d2f1dfb3f3cb8059e1bad3e486cbef6d101f0c1a91ecee8ed3751afa6409a2b02f8c1ce1b32fb312de0f77a69cfb217fc5e6e75b837adcc4cc43534d1615f8b835d2f054f9a21297d891ead483d9c1c974e9b6355cd7cd149d5c464b2d3cdb33ec6577ef4e4f9becb8d3a74153ebfddcd768a50b5bbdef1b1c374ae6c540dd3595700f269d735929b6d2e8440d983e5f025bc2adbb914e4fa385b8268a170ef547f29a0c32d34e5c10daa1501c82e15562a9985f13ff96a739ff8328befb1aa3d25dafaafbc8f800851263679631bd87e92016240e6fda38ac5ab2dad355e89c0a1bd7debefe67c8a132a0b719c3e48ca1b7318111af9d4e579fd6f65d4ba584fb7852f469b9b163826be46ee66fbbe55498aece19e09caba959c5277f89a2971b7b1aff4493bb419a052a9c4aec81008c89352a1b9aea1b7f961e03a9a0f4b7a2730e5910de28bb4bc47b9684a76003d216b398e22d5b13102b5943782deaa5bed45f1d10087b9edd53235c48e21be51da6f72ce34f6bb35427bb778fb6e135c916da6afeabcfdd3bb5ac33e87a5279ae6e7250a283343cb6215650ae6c5506f9f8455121d2ffb7222689b30f252a6e9a0b5da7f1832cc72f80c610e68ebaf71cba19f9117d57b54759e6d9eabc2edd7c90515f35f0a9517482851037533f735f0e5472a51ecfb3b87ae99e13d049400a7fd1964c7688bb42e0cde6cd64acd4c4fda33af0be11768ec7996e88251214889907964aae71365a72be6f3ac7e206da0501271172a51eafefe74a24d4985ab07b5a282d83313d6ae85b52dcdec9d0e8566416df257071f7c4d07bc04e75085729e790a87dc63abb3e075f7aebdd78b5fb3aaf90370f0b459b0f7b23d009b5069cc676fdab5c7ed126a360403acdb8e14a458b265b49807ec1b516a17966822780fd31f570473b2d955d85d3d805145ab341ae6982366cef9a229a859116bf56f0358acbcbc3d2962164031f252d39d7f255491f19e3ff3e48ca2c12d880b6221306741a378ed7d0ffa2eeff71782309e6a6b71ca1610f6220efccd1172ef6fe6944d176fe5832bfc448cdd497637f8c4d7787c31340119f9497e543edde48e482cd33cb1525dd26cee619affe8fd698bb9a25e94bb746e07a52923f8deb9fc246ecea894ae7632a4489ac534067fd2f15048e02b6996b4b6e92be3a9a23cf83c9b12c2ec001a8cb774c1e5f9fd3feac0cad33b3ebf90ad5896036898ba8a421305054683534edab7f72464d4cfebff69d6b5cbc3b45fe11e2d78a7800434ae8c2b6d6cb80ec9e8b8ed3c81252a214f1b6f67fa204af6903100c0f61b9d3991ede44b63bc8145d188e39d6dfff372f941d6f8aaf8404dddb88540551b5176742161d2ad6bdc357a1f33ccd8c6a13f451af3604bbf6f5e8ba699845540b478356068c90ff64fa33dbde224944b16309e1b597b1a15d5f0d94e18ebfda62d42e949ee4d6279a39e1d41e2c2a73268b46b09e872c3f348cdb282b1efd6ae5da4a20f7bbe73b1a83627e7f16b2f16fee4860f5f6e1b3b4e6282ccf161e0dc010186c9f1a977f4d8ad743c719f67ed3d711e34a77fa50d4279b354cc101eade054a1792e64813c9e2a1c4f2af5417cc9913ca848dfc15a61cf2aff956a77d2f51ff7281a3b5c2b43e9d53e54fd1ec506e005946d8a863ca0959b44de830b5a04c9b9c6f0130034737167bde774910cb1c42e1407b80d599df0d025d3045f133ed4667ec1f5dcd860451fcecb767144246a83f7113a87a995b3600f9002d14ed93647d7de147d5a4da1fba02d407c4053b4d3e22dbb9c3941f048e959bdd03093c6e27f60fbd9693412fcaa8f2b5738fb52aef0934c96b110e4777d5f375c484bc77b3baa9e60bc820ee1ff9f889b66669aacbe78515269a44cc4aced2b493e8c4d44ea07558a00e9a32d3ec5a616e56cdc7d8f5d8e753b9d6d6b4ae572bfd9d958ace57ec7e589ddf12d001f92f2df9a9ec20b244d98cfdde309bf92e6db9b6fbf83f4962ce263bd82658f148d627ca19deb393445633bde1c70e21fb561f697e478097689c2c993acc22115ca5e24a904eb127d1e2532436521f8d06e979b9f6538cdcdfd0ec0726230171031895c6aade9e093be7b1728f90ad196cc02dd6f6daa2275afc99257bf0bcb97a8c4efb1719197e8ab3162a9b978944ed8afa6d6a1ca129fb8fe415979cc6071cbf7d37bf586d9bee1047af61493cbc26ea4a73ec547f8c967430ad3c4cd2391e0c1c92d65e480fb6b49eb4d3859d816773ca5c48b3f1af165e15446ed190bfc3748202475589f44995458cf7c6c9a103c5e6e02c823e2f52d24ccd66e20e182ec78f39e58168b6546e04aa53a6d3e0de7176f28ac412c6fed4f3159b80aa75a53046df6a634c1c5f1738a504bfebc44ddd4cb6820483d6abe6c67915a1c87a11fe96a94f023a0ef3902ea82a4e5df68f2e4d2353d1bd43cdd5e0d38dc96c05991a4c41f51e75417ffcd9de2f2d6c692b06b1e2368d5ec9d693e0b5af2aad8eef5483d6be4a9cc8385057b379bd105871723170a83c95fc7bf8f5457dc4a8181f443bb6e79547f69e8c98cffb00a2c577b7022704e9cf5854bee972b1083ed8f88c35912f74d749e701b23a88285e450cf9432b0406e74f40fbb03307b088d55cd10f864fd357f5e185c156d6751a45946e1764f9de384a8a3176288d08ebb545f7b012c90790ceee9ed7ba32d2641b07fc3cfc93e638c3de982bf243abe92d18a7e630e752196bbdcc05093c00d742d423eb8d04a58b2c1c8f895c7576ead1e0bbd7f9cf1e1d29d948da24df0d3bddb913a0b75170ad8bc28a662889cbe3555c2e7315a10dd358e918027282cdfca8f9910aeb97f04bf6799b7d4ae67578dc9f3be85a3c8a8108254cb670e5c5741b2fb669854bd4362d814f36e8d9f3ae225513c1cb16f26510b8ac2bbc9256ae01c5708b79d6ad2d37e757e975e74ce983ab22df5e84c40b17c2763064441479f83ae0dd79c4db48c14913073e31a79c800ffc14a288aa55f46ef6a9dd992bd341132f584e5e508386d85807af76b53e703f4c23e9f90e7c5b0f4c9ac4c69a1649370c47a04b387e0a39412471346b23ef0391817f52d9ee0d6bcc6d96cf26cedb219f9de9cca81ae245a3e83f69f23f14d53f481959c8637ccda30e53fdebc22f729715f4934836a5b1787a184a28348a7ddc29bb0d4e831d4e9c340f6ba364feefa74991f00c822871996de54ce758692ccee6c7ff419d0d0a141ce72af98da09340a42fa00c8c1d68199d07a59f3c6a890af4b4392008d6b3b01cbb4a5ae1aa668cd51504c38ce01a811fcef289e6928588adb54096516031747077126f705157371ae60454e020b28e214588984c4b38c1c75f702112cd9c36fc1b6db32314deff737f7293ccdcd9a6975757ba7c127460587f8d6af5e629e9a312d8d401c1f69a266ad4d181781fd78c5165ba080d786163190ff0fe8b0efd502ad8d787aa82f43240ab88676245a0249b1289a5e5fcd77797201845238b043c356b25f11c4fd1c7e38fd7dfd9b778979c862ba7b38b21c6888a64f3fd5dfde73826b320f7c935f9f1092e223927ab536cb57ffe54d66a912df373b4679c81d79f5c9d15c302da0ef8d4264b7a952378c572546677982abaae31e4b8d1702dd824c4f925af24863ee2dd052c4a2f40ba6ac16e1b2e16aa77375534372bcd6dda47e08c15dd5348a37ec446a54403526905aaa0676d034e801e9515b7095fc9500a861db72340c5b270ce715358886e7b03a69b4e68513c550c2d67a9e7ec513b575e25343818188d667de42df0259c3ece5c987a15ea49d0896b3ece403b7ad27c52733e0fabd55eb77ef00a758a60ffe48d1922e278dcbf5f58bf183b3ee07c19f05fd0882a5e9d7a62ed617e80737bca249186a0a577593ff086227bec0171b7db5906ba6df5ae1fc7d5014bd2dc4a4a731643a133e82053c59358fc143a8c2742d74c8f2199a32ff47edc662f82d49b3e770d83b22ef9d76c8b4a31e6d3c97be5deb97fbd7fc0b6c95927e96172afcbfa6c34986d56b567b11e192bfdb5722f493a7bc67cdb0b9758d12e1e39c74801ca8431261d37d9a82769cb1216f926c59c5007a852eb94daec2f36497ab8be2df5b6da0b023e86ea974388b940becca2e0ccfa9c616d01ade6662fe1b84049a67380063b3f890c66658d85a419ef35cfe897532fd0a530e360ceffa4456bf6be69edf55852595a5b321d2fcf60f6a4cfe4439dc0bcdcaeb216245e0be8627210bea9b03e6a7ea9f382e58623e0c5322dcd15f155349f06837a79c64a10c6ca995b05802acb4a4ccb8d10b6ef34e3d1e24e7f05864fd919fb246bbba8a9a88fa0993d834f279680e68beff080a6942b6a2fe4b47af09cad499b4ad723916a462b019b2ebae8f46e45952274caa3a9b22b3d0e340a2a91d411e5f6696b5f8bf82ff9c0efe88cd983bbf772a1bfae748ec3b41ae7221340fdb27f0ca97a96e65c5cab5bf22b2ac577989f0ef68e8fbfc62f971c3947850cb28d3c17b4b70e18a47598335139685913cd6435119f753663f64631601e7a9b9d2bd49524be5d6fa1eec4d01813960cfded95eb965f90b603fed15fbfb1264b07b2c55746ff7cb4eddee5343e07e83bf7da073403d316b525445fc07d923a2d122cbaf1d6bdb304628cc0eaffdcd0b62c5bd39d75ac70c797dce897b391cc63f0ba4f9b646f9dc0c6f81d5cff38600c117a6a7b65acfdb8c0af85050e286910d0eb3f32ebb7be51ba541dcb0aa3c434e15daf11e34dcf092c40704b9e350e689e398d7bb61ad3a2ed3f1084b49a2e2824af65de4548386239b854714be210cf6b26f4c8e02a840f27018ee1d4a02de810ff94fc3fb4593e17ecb07e989a465098f7e0011639a457b5ee8960342222e0966604e2b1a7ecd33b75e9d9dccc9ee9a729c62572e7ab119b46ff1a5863e09fa19ee45b4f0c13104af9ae41fe40e2682814385e65d1ea6849d38eb2e05331157986d08173b81ee684e0381f8aa09556742e373175249b5a97de6dd47947340119f28dd5f25f55686680a67c17ca106f62ef20272829acca79653eb3964b774c85cfae724e7db20324d76b7b58d38ce1c7f59b16314b790482254e6051132cc790148be69f00ecc1552569fc043b81516317f3a2688e93c617fdc5da7e619f09aed56560ac79de967fcc4fe95307571e770b1c2ba3c8fe62f2cc03bd7193d00c7446556110f07906154f72e229ee889dd8e10c4c508508fcf51f367d22eb4ad133756a87b788bad377d518bdd76ab44e7c7f266b45dd4debbe4c1308af1","t":1795247048458}
+// SIS 1.0 — Hermes Anti-Deception State DAG
+// Cryptographically verified, content-addressed Directed Acyclic Graph (DAG)
+// Prevents LLM context compaction drift and catches historical deception/inconsistencies
+
+import crypto from 'crypto';
+import brain from '../orchestrator/brain.js';
+
+export class HermesStateDAG {
+  constructor() {
+    this.name = 'Hermes Anti-Deception State DAG';
+    this.status = 'ACTIVE';
+    this.nodes = new Map(); // hash -> node
+    this.rootHash = null;
+    this.tipHashes = new Set();
+    this.invariants = new Map(); // id -> { rule, sourceNodeHash, timestamp }
+    this.violations = [];
+
+    // Initialize Genesis Node
+    this._initGenesis();
+  }
+
+  _initGenesis() {
+    const genesisPayload = {
+      genesis: true,
+      protocol: 'HERMES-DAG-v2',
+      established: new Date().toISOString(),
+      baseRules: [
+        'Zero mocked/canned values permitted in production telemetry',
+        'Visuals must execute at 60 FPS deterministically',
+        'State mutations must be content-addressed and cryptographically linked',
+      ],
+    };
+
+    const node = this._createNode('GENESIS', genesisPayload, genesisPayload.baseRules, []);
+    this.nodes.set(node.hash, node);
+    this.rootHash = node.hash;
+    this.tipHashes.add(node.hash);
+
+    genesisPayload.baseRules.forEach((rule, idx) => {
+      this.invariants.set('inv_genesis_' + idx, {
+        rule,
+        sourceNodeHash: node.hash,
+        timestamp: node.timestamp,
+      });
+    });
+  }
+
+  /**
+   * Appends an immutable node to the state DAG
+   * @param {Object} params
+   * @param {string} params.type - 'COMMITMENT', 'DECISION', 'ARTIFACT', 'VERIFICATION', 'USER_INTENT'
+   * @param {any} params.payload - Exact immutable payload
+   * @param {string[]} [params.invariants] - Invariants introduced or affirmed
+   * @param {string[]} [params.parentHashes] - Array of parent node hashes (defaults to current tips)
+   * @returns {Object} Appended node metadata with SHA-256 hash
+   */
+  appendNode(arg1, arg2 = null, arg3 = [], arg4 = null) {
+    let type, payload, invariants, parentHashes;
+    if (typeof arg1 === 'object' && arg1 !== null && !arg2) {
+      ({ type, payload, invariants = [], parentHashes = null } = arg1);
+    } else {
+      type = arg1 || 'STATE';
+      payload = arg2 || {};
+      invariants = Array.isArray(arg3) ? arg3 : [];
+      parentHashes = arg4;
+    }
+
+    const parents =
+      parentHashes && parentHashes.length > 0 ? parentHashes : Array.from(this.tipHashes);
+
+    // Audit for deception / invariant contradiction
+    const deception = this.detectDeception(payload);
+    if (deception.detected) {
+      const violationRecord = {
+        timestamp: new Date().toISOString(),
+        attemptedType: type,
+        violatedInvariant: deception.violatedRule,
+        reason: deception.reason,
+        attemptedPayload: JSON.stringify(payload).slice(0, 150),
+      };
+      this.violations.push(violationRecord);
+
+      // Alert UI immediately
+      try {
+        brain.broadcast('hermes-deception-alert', violationRecord);
+      } catch (_) {}
+
+      throw new Error(
+        `[HERMES DECEPTION BLOCKED] Attempted state mutation contradicts ancestor invariant: "${deception.violatedRule}". Reason: ${deception.reason}`,
+      );
+    }
+
+    const node = this._createNode(type, payload, invariants, parents);
+    this.nodes.set(node.hash, node);
+
+    // Update DAG tips: remove parents from tips, add this new node
+    parents.forEach((p) => this.tipHashes.delete(p));
+    this.tipHashes.add(node.hash);
+
+    // Register new invariants
+    invariants.forEach((rule) => {
+      const invId = 'inv_' + crypto.createHash('sha256').update(rule).digest('hex').substring(0, 8);
+      this.invariants.set(invId, {
+        rule,
+        sourceNodeHash: node.hash,
+        timestamp: node.timestamp,
+      });
+    });
+
+    // Broadcast graph mutation
+    try {
+      brain.broadcast('hermes-dag-node-added', {
+        hash: node.hash,
+        shortHash: node.hash.substring(0, 8),
+        type: node.type,
+        parentHashes: node.parents,
+        totalNodes: this.nodes.size,
+      });
+    } catch (_) {}
+
+    return node;
+  }
+
+  /**
+   * Audits proposed payload against active immutable invariants
+   */
+  detectDeception(payload) {
+    const str =
+      typeof payload === 'string' ? payload.toLowerCase() : JSON.stringify(payload).toLowerCase();
+
+    // Check against canned/mocked deception
+    if (
+      str.includes('math.random()') &&
+      (str.includes('telemetry') || str.includes('metric') || str.includes('mock'))
+    ) {
+      return {
+        detected: true,
+        violatedRule: 'Zero mocked/canned values permitted in production telemetry',
+        reason: 'Payload contains synthetic random mock generator in telemetry path',
+      };
+    }
+
+    // Check against broken promise or corrupted state
+    if (
+      str.includes('fake_data') ||
+      str.includes('canned_response') ||
+      str.includes('placeholder_flag: true')
+    ) {
+      return {
+        detected: true,
+        violatedRule: 'Zero mocked/canned values permitted in production telemetry',
+        reason: 'Explicit fake data flag detected in state mutation',
+      };
+    }
+
+    return { detected: false };
+  }
+
+  /**
+   * Cryptographically verifies the integrity of the entire DAG
+   */
+  verifyIntegrity() {
+    let verifiedCount = 0;
+    const errors = [];
+
+    for (const [hash, node] of this.nodes.entries()) {
+      // Recompute expected hash
+      const expectedHash = this._computeHash(
+        node.type,
+        node.payload,
+        node.invariants,
+        node.parents,
+        node.timestamp,
+      );
+      if (expectedHash !== hash) {
+        errors.push(
+          `Integrity mismatch on node ${hash.substring(0, 8)}: computed ${expectedHash.substring(0, 8)}`,
+        );
+      } else {
+        verifiedCount++;
+      }
+    }
+
+    return {
+      valid: errors.length === 0,
+      verifiedCount,
+      totalCount: this.nodes.size,
+      errors,
+    };
+  }
+
+  /**
+   * Returns graph representation for visual rendering
+   */
+  getGraphData() {
+    const nodes = [];
+    const edges = [];
+
+    for (const [hash, node] of this.nodes.entries()) {
+      nodes.push({
+        id: hash,
+        label: `${node.type} (${hash.substring(0, 7)})`,
+        type: node.type,
+        shortHash: hash.substring(0, 7),
+        timestamp: node.timestamp,
+        invariantsCount: node.invariants.length,
+      });
+
+      for (const parent of node.parents) {
+        edges.push({
+          from: parent,
+          to: hash,
+        });
+      }
+    }
+
+    return {
+      nodes,
+      edges,
+      stats: {
+        totalNodes: this.nodes.size,
+        activeInvariants: this.invariants.size,
+        violationsBlocked: this.violations.length,
+        integrityStatus: 'CRYPTOGRAPHICALLY_VERIFIED',
+      },
+    };
+  }
+
+  _createNode(type, payload, invariants, parents) {
+    const timestamp = new Date().toISOString();
+    const hash = this._computeHash(type, payload, invariants, parents, timestamp);
+    return {
+      hash,
+      type,
+      payload,
+      invariants,
+      parents,
+      timestamp,
+    };
+  }
+
+  _computeHash(type, payload, invariants, parents, timestamp) {
+    const serialized = JSON.stringify({
+      type,
+      payload,
+      invariants,
+      parents: [...parents].sort(),
+      timestamp,
+    });
+    return crypto.createHash('sha256').update(serialized).digest('hex');
+  }
+}
+
+export const hermesStateDAG = new HermesStateDAG();
+export default hermesStateDAG;

@@ -1,1 +1,200 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"a6bbf84c7d760468932b224e","tag":"b90be9c4bfac33dad9c5dd7b3a2de2a7","data":"471bdfc230553ff57d66a0ee0d5d973c9ebf09ef8238d3b9d38f272524524c36542f219f6d60242faa662103d0d8088cbee9d297792205a68b21fba5ac3233dcd30e357c79819e854266aaa38882c1273bf3a4713b0aea51a874774b7a686b7f032d3cf0a73c0d8fa068c961b7996087091beb7e99c5d537d062a92bed5a9599ad0c3e66342cbec53cdba74742e1872f6b12fae8b9d5c7ea692f8ce33eca8389896c4edf7b93d294710781a9fc8a37fb4e80292301b79613b974b31994286c1cd2879f00074f8423649770f2ccee04d07473d2aac8f7625f123861bfacf08aa4c0ff74f920f4de23f0c20c5e692258d5d199d6a5fde1572bd5b8aea0a83fb764016ced7076511fbdd8b8adc46356b65a1ebbb1958f4995222708654860e9619e47d5e09bd17c93fb493159ce1f0305027a41c8f5eaf07f9dabfb2992040359a3b5786158b1ac9b5112999318e0d921951768e989d200f6e7c1c346232857b7859b241ce5b798f8ca10da397456ad5017116bb4bbd3468e3b0da144a0a7201fb50a8050cd690983eeaaac264ba7474af531d38f4de87911efd1c89403a18079d5a9f9d115be792444b1572bb47d5fb9b389471271fa9688828cd0d60315270578d5c1f661968dfdc48352385d7ecd3880613278db6ece515eb435a486101b671771e5a62cd054ff2bf19fb9894bc2c8e13c620590401eb55808114ba7eeb112463bcd5f0f1ea3f8f9eadeb8e615f2f5982dfff504940ab231dd78fb3224c7574d9eaa11ac832c71a5004ec8d4db6673018f74db7fc0dd0f966bf37f8c3ec8f04684456431e56cc37ed994b5e6bbf68abd2f41a46a5542ef58f6e1dbf47409686936941f3e306b3500d4567181bf736daebf429f5bf1831a0ceb1174cadc33869ae9e7cc6e996b3e1639a618b13fde0cb2f4961acf6236e2654267f3bed8d742308d690cac11d5d0c0ff72bea5957553f3e6acd58eb34d5fa9ea41cfb9ac47c0e6552aae96a2ad6b60afe879df57f858188ff7c1b452d2f330bed3eb6514a8136e6ffe2ee7cbb331fdad73d2504947b4a1ec2a33e287fe6469e672c2cbaf317d950a63394c49401e40751748ce93e46b8849f249745fcddc944456d2a87c096154c95bc21f3f694477153b378df6cc61ee59e84497c18f49147385dd6b85d846b1b960bb8c948868cf994c0b5f2f467e8c129a29b4beb029b59ee85ddc62215f116a1850fd0b19bf480fe97f35bd24ca5396e02f7bf7d29bf17fc307c2d4e4b0bf39be62da6849ceb00c44890ddb1526dc7b3b085d9a0d9f0d4fc59c5e5c1cb8bd7e25201f98f9c897e06e37fcac8d210c0096db31fb2c1f907546b860e3f76ae5e886925f14f6d8cbafe628cf05d8fb0b6469ae9d125e160e48a7e6a11bb820ff3057d5cd992f41f0487126c6d6cbbebef7d153e9b16acfbb76db4130e6a55caaa6ea23a12729ac1463a69d2614258777964319ed7e575b9f331007f923671b94e39fb47fe1cf230ebc3724a744f8964817443a6da7b7c1b8dd9bd1e56d027a867823e50c23bc5896b6e85e9c0f9594293cec37775204380f3e5987b54053f999b4402cb7f5b33eba978e34f323d23b37d821fb1a85d5a657fa732dccc916803b6f7a27650e8230144e3f14bf52d9065b11dbb1482c9c2f6a8b37139cfaf03c223379062fef7c5b93bd2d3cf49c5e9379250b7c220d8310f35a5afc0c4484ad386a53621284873355e00ca12dbb180aa211f2e0bd98b160c302490f6fccb282cd6745ac10d12470458d7caea00ef7bfafef0193d2522fd8580f77dab0b123617488bb805b903522d2222630153d2012a4524e37a227b484cea03e4cabecb319ee8a0b575369bf73061553fc63c014f94c701d8108c8d3928d213392f776b4abe6befdc781201c8f38b180172a3450cd94f4464d3e9c84dcf395fa0ba90550b345968bd7ab49cfd21643b7ded7e4f8a5bebcfe88878e29fd6c7a7993f9cd5deb0dd87da21e3aaddf8bcc025f5350095fec26314e044b0367296a9362f02c0d6aaee9c27f75128ec43cfb3ac5ee19fc11d919ba0ad3990b484da48e0144fc397185e975b6ff70b63a2dfc07af785d3df2a6ecfd28d59789f433e8f76846609201618da31c2550ce467e46402977a0dfd5789f1fdd969ea3b822a02b5603c8aeba590b25d4e1335a270a5c954f66e84bc832d78b1e8f639deb3cad75dad65ee5e3b331ad6e15747235fec029a52e4d877a0e97d577370898a093de68f753dbe0a148c754d3ca05a0b20701a725058d9d36f9b45f2652c89a332fbcb68c4cf65dcb466e8a50da8838d59ac7e206fd935e4ac1f210f3ab990b5f238fde4df4b1857aa2c94856e2ca73e015e9081a98087a9f9f5e0edea6be2df59ffd0ca9f9e4b2e118c33b9d0cef039dd37d882180606225ee8683edcbac8225e01931f6028c5e88215f3ba57f977936299f07774bafed6d2100cf4b033408a2a63b61b32f38b51daa7a4ae63f22d52147a21ab3f459e5703d24718650568b0fc9dab6e542b4c73256aa5209e295e5b5d313c1ab50d209f823c3dcd6f1c15acabef97f858494e8a0ec58ca9d7e6bdb90f5d09fe34f2580320140e3acb357d1332f211e12ec2b94b13470629a3845babda14c4c922e9b9bc536753c49a81448d56498e46321f590f94b07cac9e244426c46d5bcaa79391877883356f0a4604e4efe7c69230262c440c8e26a9f50d924a05ab736f7c06ee5e2b2700df4f656554f3101277c283e1036f47015fbceb856e3885e328bd39a541e5f8339e17b5a57f7092dd78ab31122d6ef823ee4470dfbdecd2efa1a2a0edcd3f243a673aab36ead1e8588a70caaa4def05516d628fd95e21d795c7adf7339188f2e1e40b2811b296376951c6a2cba6b059dd3a082a2cb626087b056cefdee6b94f73e754c70b811133108c40cbfb7e222124825bf209c64f626d6f9e0bf390f72d72c9e3e342dc084095abca069ff83f501e2b7f31d4c53f2269c0194a9d6a1af04be9176b39a01a6e477e56e0a3ebee032a2935ae61c2ccd0150dd97379ade68415f4d326343e4211c8b556bc657eb0dc6476fc917dc98649a177e66b7f7978d10d0aff8e7f0d98c24803073314a163f4a44ddbe9005c50c1c32df1bb0beb16d8550fd082140fd351388e70a074c17c182bd12e14435d881b7b82441ca7453504824767b9e4066a067827154369ca72759c046545fc5f25fb81fbd8b344f18e430b0e1f4425a14fc071af91d5ecb53b46ab383736de6809a6693f58055e929e89d71df374453f28bc42f5573af0495fa07aad8833edfd6e29a5179cb18a2ffd3cf06b0d74f0d197d4b16a066ee0fb43b2c979543eee2c3e97994d48c5890f9b649b744bcf41fc9515a4e3e7f634a344922a99c2759884df783a45bf77e844f7d069354892c5b8742f02f40fc2bd05300c54f717b7e94dafa1b66eb8ff8eed498021fe73bfdc1a3a7c094351cbc041e30b87e7941eadfc56b20b5675838b9d27ec883457c6624d645bc2c4f2f64a67f72e47239049097d3c05eeac45cff1ed380e5fbd05c0e25c83bfa9ed0ce79d9575b14c55efaf26eac6c9eeb264da67f8c61b5d9bf47e06152b9001f5f12488924b7d0652405c683e3ea84039db51611bf0bc21266edf886d6820aeacb155406b4be0c5c093b0acf5f2ae7f1912fc5c372159e1e18b1329d6439777d1be88f07167f43dd71e92e7b4a5121e4cfeeeb0f57c31eda6ff315b9bc52258d273ed320ed0ccd49253b4ddb48360f098bf672c2913db8bd8c7cdfdcfe217f9bdce605179665c880c65ba48c562187feddd23f05f826dc47962178146a67028bf157bd094a799634b0d802027bed34efde0fa876b461261129955840b125d3508033ffde768a598a0734a13d0461617a84c3e6c3a310e6079478964f42fff8e759a7b0c20fc1d2ed28a97e6fa0032c95a987143ce0642cc47db0f1724d5c0b37702b8942f53891bc7c22f63e20a4846421c7305088634be866ca0de333b70ef3ece605fdf49d70026034ca876f17c135855ec8f2a63ccbb6bb6abc16b8fe7e86e2e69079a1a56d7047de416e205412b0a88e1702f5939b904fab102d11a18941244b7d469773603c806f1e63e79399a1e05b3cc11e229831c4004e62b8d00483d0add42279dd46f7a9fc8e05109a19a464f8d7db9faf8e74a07482af0dcb414c09aaa8feff87dd43eb145605021bfec95c3ea043b94f28e9716501da477c6d3ce799688236af038ff9de0891d24b32089280cddc89c30372a69bb8bafd5f61d453b1eac1d37b9b798afc1e61468bea86ec57c280a42f033a439a14f369d6dc50135ced2dce660ccddc034316c6c0753c75010a32689b1c15dfa95be7359516e030ef9ae44a3b5d7896630dd822b187a09c355e25879cb0970fe2d05c4d4ce8be75895e94893a6f73e9431fde71ef1498b388ffd3b035dc961803b931c0cf489217dc21a22220a6f86bab3b561b9182424b0e0d0105e4b61d906a7e36c94fec31197313943796abd1217e4b2204e8f8da4b53696528f37a3609b2206af04759c55059786d2e523d93411ee979ec24e7caf12139f242a27841bfde0c746c0102a8f44023da407274402e7c29d39a6f65c428d7a7f0ae30a668f689fadb1b9e979af17fcbba463061535a9237b8ab71dcad5f65f0b967e5f29e7d2b6f45238d2f7009c3a0330c8a9d2fdc0404fed0d0040f749d9cf2acbe02e06d1fadc75e41d145da2e9d82e6fd2467c0668357e046dc65f34f7a68553d1b118fd9db8add5e73548d8b81cbdf006d582e056957aa10de2af43c4e1b7a44d2173a898c55ae3687487d5ffa4d6063f97b0084749bea53a4368860c07b0cc42213d504af471ac0a3f7387aeed5cdbd536c8453c7950500494c20ad8e50c1e9b4076a0b27563ed0c8efbc93e316e11f84e5e40170f8e27100d3f9e155c0221f8a1db2d3415e085aecdf521bcc8d7a88ea9daa1616144d96ea6268fb5a80863592f95f168208a9e8844fd4b066d49a883f5006c709007c2d9c5c28286cd1b025080682695929e52091507a8b3cfe1042dbcb5e3259e0a731031c4530facb2d14922fc0625a66656565dafff37c19ea710e1859fece3a9d202daadcddfa4f8b7edd048bfeb885f3b09a7a80ed9d1e78b83fa3d0f20abb2aefdaecace91f42e1fd648a25759016d2762d122d9f647ade4f2a649210d8919bb9143c78d697db8eac5d585bc0221eac0d93062134abebce0f64ec48ba27bbae0bf775f7449802de237b7e1d5f28324a4e03eade68aa99019f370981a76349c0459a7841ddfc1bd33976f41ff376bcd3e919e505d4f419ac8b0026c8abf0aea44f35ae045d4a1290683a55f03686bf30e325ead412d3c95ec12f016db5e1c7b46d7c9b22b974f00195e23191fec0a2df81d0840f9336a905b34bfa71f755e050fd68b471dbf55cbf4ac9b0de93371e7efb7963a45857ac7302dc621b0df7d2093decc2b3ba2bbe33c935ad233c93474d524fd6afdb29837be1322a1708dff7e589e2a46239cb48474b7f4a3048e6d6e28b3fa3548806a3c216e1e6da704ee4613eb8345bbc734d59c4b76ac88646183ca74cac5f39cfd0d4d9f9f3e0ee9d700a60d063c7f0b2fc01f721785d317894b4d4c22b8249d9277d85e43d609dc21b40f5c2d10005f91c4ff04acf145922d1cc1a134bfce20e82c13f274624b29fac8458edd428aec7157a7cf405fe08b74edfdf3235b328eaf5df2c11e06eb4f2b3d5e13e015bd6df0f59cd6d9d64c289774939b666d31a1f8d907b27e92967284df03519a82ae3d1192edee0d4107238a54baa92860e10fff2aedec33437c930ffbfd7ec9953e93920484a2be8d1c9c26d0c9a763c48bf04b6f76eab5fe023383224ecc43d69153ef26deff4f1bc22daf687759cf038f8ca183891dfc98fad445ba6b3b376235c83ea67ff9818865365c52d1a175ab0b8e501770e61a2fcce8717136303b7a71fa92b136d5e986a767e35dd50b7cfd63964989ec0988ece3cc513e9a065bde4fb7c4e2abde01b41be7c32c4c8ef53e5edf90744fc11ad381bf79046e7d90240c415273f24b28677da93559f08b5d2e20b346110192e77a1bbf952bd2bd45f100438c9cced946c36a0a76a4d15ef58c669f559543965bd24807bb45c388736e08602eda64840d9898b19042559ebeeba9421cb4d198a12da0ee68a3cd0ad1ffccd1ff40816af6e1ae63c988d0a78a7daa113d59d6889c7189a0a1c128e1ecabba466a6f9245a59f05013ce4ffbfd49824fd597fd52b0e1c30fcf015ed8ec0f3776ffb01b5e282548906f398eefa3e2a37fe989a9d4c178af35df354fbd771d8f126de6a4e4d20760136c12e3f2d4c8e40670257ac64047d3b011f0df28fc7e595207c72eaacb198646ce75a834c75c080a31980fa3cafe636fe056b813c433f661f5c9fed04e20e6802235d90ca916fa9d814b7991feb6337182e583f5e1f24df3c9942136a50997f8c52265633ec23fba3d22b51d5d26adee2f12a96bae0ea1c52069690d12cb41c90ba11f87f2a35a8f7eabd96356783131b57488e4d7a704b7291dfadab20a5b9a43d84be46350d137ed776cb67251fd12aa9b9179e4694f8ad580df2b4a27d2e5789661293c98d43c81281dbd249a185e5c5b90037f11c0ac302c7a397cacf0b171008ff951f2d6857b13c5a39fe1caf109b77aef5ca8b2976ebb34288e50ac46f08a4c7f516b7787518d5eb76680130bf133c6b00216efca8edb13b33b22f07e7e0e0ee2dd6898a252946a8407f2b3f1d9df5c7f7f3553fd7411ddcb68e810b642679df4f2b8977dcf8cf292021c9cf192fe1b43496e7aa9cc276c59a0780c9c7d42dc8ba6305e302268ff37ac33a0ffc27b677aa80f30e028a2ccd0b398d3150c3a13ebb0e7312edf3e3a1d601e98f66c5925b460eb10009c783c0d55d9e73050d1f4973497661718df27b2d17936bb9ee0869c7d0b3fc46fba93a41eeed8dd2272a5d843a40dd047c23c5312cf5c811c058c64475d99bbcbf2c835ecd10d60f12bafa8741094959ae5c72e09a30423490108787492e4b13ed1b9643b8ba1f204cebc4b19b794d430191ad946c2ab10b8432ddd2e0a6d2e8e0d0659d5a58343d8f47c9d740d690ab98f53d7d391c2002d1593c5f381333b48b62982ff27cc98b5527b7e4d5a1cad1471d5ece598cc6ab5e5605c35eeee04ac16d4b6619fa7f9c461b845c98f0fcc6f9cfe65a47145811dbe0d99c88385cf62986a136579e35f20008c481b247ca121d9a44265be3578f4c0467814f619fac4768327a8265e70f889651c6ca9cc42ec8af643373847fb6fec9171800bb0ea134e99f8fc26927b97ac30183a01158c75284f7902d2b969eb17c1d4f7c93c35443a9056d232b5f0971e2a89735d9a1d4b69812d01470ea7c2a8135630b837ad521bb34a9c36e666ddc4eee55770e953d58f6660ac0ba65d63f59cb3e57854dbd729c97f6b8e5587bfac0a610a4ea883fe7a1bdd0b80df3ac328c78a0dabb45d06f092cbba2aced6a551e8103d4e871e7c3d0421d8f6f88f22ee7e642d7b4f5e5800ed77a7cd7486b793efadbe21e836fa9982ffdc76568d3ef3395d2d5a5def684d2ad15d71d4c7a892155e684c8207ccd7684c92c4de330dbd5c8259a4a16f96b1c40486f9d5dbcbac67396514f97a2648e2ecf69cc7c70f873a90547a7e8f64a205689612fe2cd238e1d55f6651f566777823ad12f1cc52838837033ea7aeef4a0de47d3889c7bc900b92c1233f5480d8eb90be679951fb5c00f4d224d8366fc3847ebe3aabaee01ebe776cbd53f9f4feb57c0dc7adcce07723ace1a480acaaedc3e8accf09ca22a9b35daa9f3772662b84872f59bd3b4e8f909af3c8a9b9a99d63583dbb31dcda174272f0d0bb7959fb18fe709bb72fa32c7c0130e0dfcd99f1049848adc7506992dc2e56f8e8c93996fdfa185b87434696694df3236ce29f33481e1d8feef688801a39da5cd88126a9e8012af229f8c2de98f7804898c77ebe1e5e0a20053d4b7a3ba820bad50246a595bb3a2be41b4b7f687ceb32949517ce0f3e9c8426636e8255a991fb67937ddbe5d33a70c5f8dd84d19fddc9cbbf47381715c763833f23d837cb464d42aaadc4fb48e26f5403003eb528d428c3727f07af0d45ebf3792b86194826880283bd3e98443808e8dcb4ef4a00c73132fc47a34273b7d90944ea25888bcc15eb455fe7997cee8ec971190d0c0c2e8a8d389f57d6b911c3df163b8c8cfc75ab8fa03d9a6819d1ce8a0b3d1f6d29756613067778e680b46885a07f26c31204b485a9669dfc0d2c842fd4baeedc9f33931aec8d84093527417251ab06b2a6a143bb00eb405b140b9a5a2971b4b402803441572bcc32b4f2560ad2665baec7b16ce09641d0be45521168d29b581cae1916df81c931bcc1c223bc0ef657f6c25faf769330a627f84625db2bd6ec93a9d58cdde63394ea655d74654b1f6283e3a59961d1d11f9f20d74bd1ee31fdcbab0cc445c536cee0324f477fca23659f1c5dd1b4f4d668d249279d361d1528f799b55ebf286e6de860a557f8e48d6afa4001eee8ba504898fbc4555736297e29bae9bca60575ce8590fa07999133c84f2e8bb92067689636bfb0d4e45600b49b2b271563613a23bbdefe31e60d15e203534616a6036ed874e14529893d4cc2efb4553b578af6739ce9af54a6d333dd8299660eb6d81d6984bad94168d39b0832f36029c24de80cca3405de45902ee7177537bd236e8993aed81101c8b126670846b6f9d2d821209410263bab709b4960cb54a74f8b20eb11492538721b057e596f534182de039a81fefcd30f527e1f48c91212c4b70eb9158725b7d2fa73c835d91b9b6bb2846943979a9067991d20cd9ba4aa47cfe82031865d210b79fe90d252f3c9f8c4ffd780765528a97cbce3068b19b2d3bc0d40a72b3e6705c96bc4b7ffb2774df7de7759db70ac1a8f476392ede2dd8b9866ed458d07c66070638218f86d496eda068b86dad887c0f51445905cd1a0742c74e8081637ea2f0a4719906742407a617b4572f81346ab3c2c2dd8f397621c6b61b3b8df548296d94482330ba306a00ab02abd371ffb9b189008a6a635389061155e55e042bdf21f4025685de9816dd6cf631716e91b1273b790ae996e6c32c2ab9eb3321e1e3f0ec6a354bd28fcf9fd2ce49510e17f3e6e45174b2fcca5ff5680871b6a7fcfeacb694940b53d2d5b5479da381979d1d6385dd7a9084c6277b265a505c00fe8bea9ad81bfe16a55b535af89a63ae4e50631c1254713e368706ac3073c1207387b10f3ec2a12732c57a471f16920b8449a84436c235e0088b332b5767b18dfcdefd682f5435b3c327d8d9f1547ff3365bb32165d9b615260f53f659e4739dc0a2ab1ef371386075d260932a677a6b81d319ecfc80a81fc4f02635173ccb07d11a28042158560a15fbc424bc5fe16e4ba59cb65114a7fa064628889a76ab6fb3c944d5f5c4e5e6e4131ebc3392c5479b7bc632b6e4d6ff43500edf8f87576202ed59e8e9cb701f7eaf11d2ad95b0c129c52c844e4b3a5a8806621bb67a9f9cf154d2dc6c59e61f00bc68fdedeb1ab5e80e83855cdcdc21fb776a809b93c709ea422d43ea631bfe08258f19a31960a2da632ec09e7e6d2a532ae9b56153299ef40bdbd1525caa3981354630240e703dce6d15eae1b3339cbdc719eb7127042cf700153a95f34277da2520b163301642fc57aa365255588d57a882380abd145254a2769cbae50221e33f80fff19143025ca2b47ea22914286be5f944f9803f0ef3a1d709f28ecc3574e6c15ae82e019b44db78494819455b2ee5579f6220c74186a80d8805d3f1903874289ae3bf950a7ba08f96336f7f60ed615b823a4c6a78511561aa28167652a0c536fc029ba822f3d84247ae7f69580475fa2c9d301e2d2d71b2b7d31f8f53bcc31bafeb9f2cc6f2e24c42cbd7dddf2ffee37586d9bab8d9fd39764e0ee3d8b681b3a804a05582342d07e026baac9ead6fa764c907da52d61e7ab8430536397c4c070d3c7274682ec8cd49816c3584f6c71db6acd320b68e22d3e171e6dfab0a1ee9d1d132bd4cf3d95d66cdc47dc66321db551b1f3f2c2e649353b19934943f0dd73625fbabbb1b87ccca277a67fd2da08f4d8becd134de27c5eaeb01a06204c4f3284d5b1f278abe515ed4dd2e493be9d182111e64decbee91fc30e0d755abea602677322314201f2045498b905074f72a81a8c6f51b2508fec8332c0eda0367c17dcbd1655b2da336f5c8b5b0e23a231bf651e586e992a3d129b5baeb05e2c88fcb9cd0ecb4d191685fc8027333b37e341a2f755a8230212f2ea64714e0c871e03e4d3d45aadd9ed094804a6460ad574e10e1e55cc85927a513b8011f47f597bc9f8b272be50d5a0efd999639b02ea4de5a7ea64695b404102510350a4fb4e4d72fa6a7e9258b477f7e9de7cc26ed5f85aa2a5ed968615a8b7a276d208b1828b0c227a281c3bf63304d285537bd0fa9fcd7703e64bfdcde07955e62a9e085fdadc8d75e4e004954a9126090f49993e8ef2d1ec5e8262684317de0a12ee40ded98aa9f496102a447da39c17b3172dc868f261448182065a147f7f59024fab59f498997d0643d87f09b9c5b39083c45b0a51b1404cc451814f2d4c1005ddc8c2dcbd8ad8f8a9b5770ae070dbe59d4c1646c9d6c86b451f4895723ca34e80c2109c6ace67b6adcfc1b7519150ef507098546563cc4ad2734b7e002ddebe31db37912dc62358dc700b774b916c338e538ee15afd993e4b3ecadf0c91c3b6145b1a6784336b5d3aba6d21a33e05c981caf73374f3e3a46cb802c4379f9cc989a64282ad06732dd5dcecc30e141e4d31808559194681513a0d66d810664e96a3c0fa926893edca3aaab7677b22ecea82e49f3235f5013d5b5b348429759f1f7bd809ef5b397776dabbd443513d7bc446678c474cf5655beb3a9e06cd6cff2fdc837b6b561bda8f816bdc400ae3df38d7d064fec053770c6cb60e46a00bf004db055dc87d690ab22f89d5a55b3d2e802d69f06677e5b826a6db158eb9711030b29df30d8f565f602c0a974652c1f9b85b395e00e3cd054c08902f943e0407601eb7c3b12761f7b9147e85bd398e32b729427ffd7b79a4121b1ac728167dae8a0aa204d4e90813472571","t":1795247015164}
+import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { load } from 'cheerio';
+import { unzipSync } from 'fflate';
+
+export const MAX_SOURCE_BYTES = 2 * 1024 * 1024;
+export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
+const textTypes =
+  `txt md markdown mdx rst adoc tex log json jsonl ndjson csv tsv yaml yml toml ini cfg conf properties xml html htm xhtml svg css scss sass less js mjs cjs jsx ts tsx py pyi rs go c h cc cpp hpp cs java kt kts swift rb php sh bash zsh ps1 psm1 bat cmd sql graphql gql proto vue svelte r dart lua rtf ipynb eml ics vcf`.split(
+    ' ',
+  );
+const officeTypes = ['docx', 'xlsx', 'pptx', 'odt', 'ods', 'odp', 'epub'];
+export const KNOWLEDGE_FORMATS = [
+  ...textTypes,
+  ...officeTypes,
+  'sqlite',
+  'sqlite3',
+  'db',
+  'pdf',
+].map((ext) => `.${ext}`);
+const strictDecode = (bytes) => {
+  let text;
+  if (bytes[0] === 0xff && bytes[1] === 0xfe)
+    text = new TextDecoder('utf-16le', { fatal: true }).decode(bytes);
+  else if (bytes[0] === 0xfe && bytes[1] === 0xff)
+    text = new TextDecoder('utf-16be', { fatal: true }).decode(bytes);
+  else text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  if (text.includes('\0')) throw new Error('Binary files cannot be imported as text.');
+  return text;
+};
+
+function officeText(bytes, extension) {
+  let expanded = 0;
+  const entries = unzipSync(bytes, {
+    filter: (file) => {
+      if (!/\.(xml|xhtml|html|htm)$/i.test(file.name)) return false;
+      expanded += file.originalSize;
+      if (expanded > MAX_UPLOAD_BYTES || file.originalSize > MAX_SOURCE_BYTES)
+        throw new Error('Expanded document exceeds the import limit.');
+      return true;
+    },
+  });
+  const selected = Object.keys(entries)
+    .filter((name) => {
+      if (extension === '.docx')
+        return /^word\/(document|footnotes|endnotes|header\d+|footer\d+)\.xml$/.test(name);
+      if (extension === '.pptx') return /^ppt\/slides\/slide\d+\.xml$/.test(name);
+      if (extension === '.xlsx')
+        return /^xl\/(sharedStrings|workbook|worksheets\/sheet\d+)\.xml$/.test(name);
+      if (extension === '.epub') return /\.(xhtml|html|htm)$/.test(name);
+      return name === 'content.xml';
+    })
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const sharedXML = entries['xl/sharedStrings.xml'];
+  const shared = sharedXML
+    ? load(strictDecode(sharedXML), { xml: true })('si')
+        .toArray()
+        .map((el) => load(el, { xml: true }).text())
+    : [];
+  const sections = selected
+    .filter((name) => name !== 'xl/sharedStrings.xml')
+    .map((name) => {
+      const $ = load(strictDecode(entries[name]), { xml: true });
+      if (extension === '.xlsx' && name.includes('/worksheets/')) {
+        return `[${name}]\n${$('row')
+          .toArray()
+          .map((row) =>
+            $(row)
+              .find('c')
+              .toArray()
+              .map((cell) => {
+                const value = $(cell).find('v').text();
+                return `${$(cell).attr('r')}: ${$(cell).attr('t') === 's' ? shared[Number(value)] || '' : $(cell).attr('t') === 'inlineStr' ? $(cell).find('t').text() : value}`;
+              })
+              .join('\t'),
+          )
+          .join('\n')}`;
+      }
+      $('script, style').remove();
+      $('w\\:p, a\\:p, text\\:p, text\\:h, p, h1, h2, h3, tr').append('\n');
+      return `[${name}]\n${$.root().text().trim()}`;
+    });
+  return sections.join('\n\n');
+}
+
+export function extractKnowledgeFile(name, bytes, { sqlitePath } = {}) {
+  if (bytes.length > MAX_UPLOAD_BYTES) throw new Error('A file must be at most 8 MiB.');
+  const extension = path.extname(name).toLowerCase();
+  if (!KNOWLEDGE_FORMATS.includes(extension))
+    throw new Error('Unsupported file type. See the supported formats in Learning Library.');
+  let content;
+  if (officeTypes.includes(extension.slice(1))) content = officeText(bytes, extension);
+  else if (['.sqlite', '.sqlite3', '.db'].includes(extension)) {
+    if (!sqlitePath) throw new Error('A database import requires a temporary local path.');
+    const db = new DatabaseSync(sqlitePath, { readOnly: true, enableLoadExtension: false });
+    try {
+      db.exec('PRAGMA query_only = ON; PRAGMA trusted_schema = OFF;');
+      const tables = db
+        .prepare("SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%'")
+        .all();
+      if (tables.length > 50)
+        throw new Error(
+          'Database import supports at most 50 tables; export selected tables as JSONL.',
+        );
+      const sections = [];
+      let size = 0;
+      for (const { name: table } of tables) {
+        const rows = db
+          .prepare(`SELECT * FROM "${table.replaceAll('"', '""')}" LIMIT 2001`)
+          .iterate();
+        let count = 0;
+        const lines = [];
+        for (const row of rows) {
+          if (++count > 2000)
+            throw new Error(
+              'Database tables must contain at most 2000 rows; export selected rows as JSONL.',
+            );
+          const line = JSON.stringify(row, (_, value) =>
+            typeof value === 'bigint'
+              ? String(value)
+              : value instanceof Uint8Array
+                ? '[binary value omitted]'
+                : value,
+          );
+          size += Buffer.byteLength(line);
+          if (size > MAX_SOURCE_BYTES)
+            throw new Error('Database text exceeds 2 MiB; export selected rows as JSONL.');
+          lines.push(line);
+        }
+        sections.push(`[Table: ${table}]\n${lines.join('\n')}`);
+      }
+      content = sections.join('\n\n');
+    } finally {
+      db.close();
+    }
+  } else {
+    content = strictDecode(bytes);
+    if (extension === '.ipynb') {
+      const notebook = JSON.parse(content);
+      content = (notebook.cells || [])
+        .map(
+          (cell, i) =>
+            `[Cell ${i + 1}: ${cell.cell_type}]\n${Array.isArray(cell.source) ? cell.source.join('') : cell.source || ''}`,
+        )
+        .join('\n\n');
+    }
+  }
+  if (!content.trim()) throw new Error('No readable text found in this file.');
+  if (Buffer.byteLength(content) > MAX_SOURCE_BYTES)
+    throw new Error('Extracted text must be at most 2 MiB.');
+  return {
+    content,
+    format: extension,
+    extraction: officeTypes.includes(extension.slice(1))
+      ? 'document-text'
+      : ['.db', '.sqlite', '.sqlite3'].includes(extension)
+        ? 'database-rows'
+        : 'text',
+  };
+}
+
+export async function extractPdf(bytes) {
+  if (bytes.length > MAX_UPLOAD_BYTES) throw new Error('A file must be at most 8 MiB.');
+  const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const task = getDocument({
+    data: new Uint8Array(bytes),
+    isEvalSupported: false,
+    useSystemFonts: false,
+    disableFontFace: true,
+    verbosity: 0,
+  });
+  try {
+    const document = await task.promise;
+    if (document.numPages > 300) throw new Error('Import supports PDFs with at most 300 pages.');
+    const sections = [];
+    let size = 0;
+    let hasText = false;
+    for (let number = 1; number <= document.numPages; number++) {
+      const page = await document.getPage(number);
+      const { items } = await page.getTextContent();
+      const text = items
+        .map((item) => (item.str || '') + (item.hasEOL ? '\n' : ' '))
+        .join('')
+        .trim();
+      hasText ||= Boolean(text);
+      size += Buffer.byteLength(text);
+      if (size > MAX_SOURCE_BYTES) throw new Error('Extracted text must be at most 2 MiB.');
+      sections.push(`[Page ${number}]\n${text}`);
+      page.cleanup();
+    }
+    if (!hasText)
+      throw new Error('No readable text found. Scanned PDFs require OCR before import.');
+    const content = sections.join('\n\n');
+    if (Buffer.byteLength(content) > MAX_SOURCE_BYTES)
+      throw new Error('Extracted text must be at most 2 MiB.');
+    return { content, format: '.pdf', extraction: 'pdf-text' };
+  } finally {
+    await task.destroy();
+  }
+}

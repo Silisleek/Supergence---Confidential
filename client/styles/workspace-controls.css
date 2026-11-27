@@ -1068,15 +1068,46 @@
 
 #sgActiveConversationCard .sg-composer-circle-send {
   align-self: end;
-  width: 36px !important;
-  height: 36px !important;
-  border-radius: 13px !important;
-  background: #60483d !important;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%);
+  background:
+    radial-gradient(
+      circle at 35% 20%,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0) 38%
+    ),
+    radial-gradient(
+      circle at 80% 82%,
+      rgba(53, 211, 255, 0.5) 0%,
+      rgba(53, 211, 255, 0) 48%
+    ),
+    linear-gradient(
+      135deg,
+      #b126ff 0%,
+      #d91bbf 30%,
+      #ff177c 65%,
+      #35d3ff 100%
+    ) !important;
+  background-size: 140% 140% !important;
+  background-position: 0% 0% !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-top-color: rgba(255, 255, 255, 0.55) !important;
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 7px rgba(177, 38, 255, 0.65),
+    inset 2px 0 6px rgba(255, 23, 124, 0.45),
+    0 4px 18px rgba(177, 38, 255, 0.45),
+    0 0 10px rgba(53, 211, 255, 0.28) !important;
+  color: #ffffff !important;
 }
 
 #sgActiveConversationCard .sg-composer-circle-send:hover {
-  background: #795b4a !important;
+  background-position: 100% 100% !important;
+  filter: brightness(1.15) saturate(1.12) !important;
+  box-shadow:
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.7),
+    inset 0 -2px 9px rgba(177, 38, 255, 0.8),
+    inset 2px 0 7px rgba(255, 23, 124, 0.6),
+    0 6px 24px rgba(177, 38, 255, 0.6),
+    0 0 14px rgba(53, 211, 255, 0.45) !important;
 }
 #sgActiveConversationCard .sg-card-composer-capsule {
   position: relative;
@@ -1144,6 +1175,9 @@
 #sgActiveConversationCard .sg-composer-circle-send svg {
   width: 22px;
   height: 22px;
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)) !important;
 }
 
 /* Compact controls for generated-file previews. */
@@ -1665,172 +1699,1309 @@ body.hud-liquid-glass-pure
 
 #sgPanelTeam {
   padding: 0 !important;
+  height: 100% !important;
 }
+
 .sg-team-chat {
   display: flex;
   flex-direction: column;
+  height: 100%;
   min-height: 100%;
-  gap: 14px;
-  padding: 22px;
-  background: #0c0c0e;
+  gap: 10px;
+  padding: 16px 18px 14px;
+  background: #08090c;
   color: #f0eff1;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
 }
+
 .sg-team-heading {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: none;
 }
+
+.sg-team-heading-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
 .sg-team-heading h2 {
   margin: 0;
-  font: 600 17px/1.3 var(--font-ui, system-ui, sans-serif);
+  font: 600 15px/1.3 var(--sg-font-heading, "Instrument Sans", sans-serif);
+  letter-spacing: -0.02em;
+  color: #ede0d4;
 }
+
 .sg-team-heading p {
-  margin: 5px 0 0;
-  color: #aaa8ad;
-  font-size: 12px;
-}
-#sgPanelTeam .sg-team-refresh {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  border-radius: 7px;
-  color: #dedcde;
-  background: #242427;
-  cursor: pointer;
-}
-#sgPanelTeam .sg-team-refresh:hover {
-  background: #343438;
-}
-.sg-team-status {
-  min-height: 16px;
-  color: #aaa8ad;
-  font-size: 11px;
-}
-.sg-team-status[data-error='true'] {
-  color: #e6a39d;
-}
-.sg-team-messages {
-  display: grid;
-  align-content: start;
-  gap: 16px;
-  flex: 1;
-  min-height: 220px;
-  max-height: 60vh;
-  overflow: auto;
-}
-.sg-team-empty {
   margin: 0;
-  padding: 24px 0;
-  max-width: 36ch;
-  color: #aaa8ad;
-  font-size: 13px;
-  line-height: 1.55;
+  color: #8b939e;
+  font-size: 11.5px;
 }
-.sg-team-message {
-  min-width: 0;
-  padding: 0 0 2px;
-}
-.sg-team-byline {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px;
-  color: #aaa8ad;
-  font-size: 11px;
-}
-.sg-team-byline strong {
-  color: #f0eff1;
-  font-size: 12px;
-  font-weight: 600;
-}
-.sg-team-message-text {
-  margin-top: 5px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  color: #dddadd;
-  font-size: 13px;
-  line-height: 1.55;
-}
-.sg-team-working {
-  color: #c6a89b;
-}
-.sg-team-activity {
-  color: #aaa8ad;
-  font-size: 12px;
-  line-height: 1.8;
-}
-.sg-team-activity summary {
-  cursor: pointer;
-  color: #dddadd;
-}
-.sg-team-compose {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 12px;
-  background: #202023;
-}
-.sg-team-compose label {
-  grid-column: 1 / -1;
+
+.sg-team-heading-actions {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #aaa8ad;
-  font-size: 12px;
 }
-#sgPanelTeam .sg-team-compose select {
-  max-width: 100%;
-  padding: 5px 7px;
-  border: 0;
-  border-radius: 6px;
-  background: #303034;
-  color: #f0eff1;
-  font: inherit;
+
+.sg-team-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid rgba(221, 184, 146, 0.32);
+  border-radius: 9999px;
+  background: rgba(221, 184, 146, 0.08);
+  color: #ede0d4;
+  font-family: var(--sg-font-ui, "Instrument Sans", sans-serif);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
-#sgPanelTeam .sg-team-compose textarea {
-  min-width: 0;
-  resize: vertical;
-  min-height: 42px;
-  max-height: 150px;
-  padding: 6px;
-  border: 0;
+
+.sg-team-add-btn:hover {
+  background: rgba(221, 184, 146, 0.18);
+  border-color: rgba(221, 184, 146, 0.5);
+  color: #ffffff;
+  transform: translateY(-0.5px);
+}
+
+.sg-team-add-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+#sgPanelTeam .sg-team-refresh {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
-  background: transparent;
-  color: #f0eff1;
-  font: 13px/1.5 var(--font-ui, system-ui, sans-serif);
+  color: #ede0d4;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: all 150ms ease;
 }
-#sgPanelTeam .sg-team-compose textarea:focus,
-#sgPanelTeam .sg-team-compose textarea:focus-visible {
-  outline: none;
-  background: #2a2a2e;
+
+#sgPanelTeam .sg-team-refresh:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(221, 184, 146, 0.3);
+  color: #ffffff;
 }
-#sgPanelTeam .sg-team-compose button {
-  align-self: end;
-  min-height: 32px;
-  padding: 0 12px;
+
+.sg-team-scope-switcher {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: #050608;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 9999px;
+  width: fit-content;
+  flex: none;
+}
+
+.sg-team-scope-btn {
   border: 0;
-  border-radius: 7px;
-  background: #60483d;
-  color: #fff;
+  background: transparent;
+  color: #8b939e;
+  font-family: var(--sg-font-ui, "Instrument Sans", sans-serif);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3.5px 11px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.sg-team-scope-btn:hover {
+  color: #ede0d4;
+}
+
+.sg-team-scope-btn.active {
+  background: #ede0d4;
+  color: #08090c;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.sg-team-pills-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  align-items: center;
+  flex: none;
+}
+
+.sg-team-pills-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.sg-team-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.03);
+  color: #c4c2cb;
+  font-family: var(--sg-font-ui, "Instrument Sans", sans-serif);
+  font-size: 11px;
+  padding: 3.5px 10px;
+  border-radius: 9999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 150ms ease;
+}
+
+.sg-team-pill:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ede0d4;
+}
+
+.sg-team-pill.active {
+  background: rgba(221, 184, 146, 0.15);
+  border-color: rgba(221, 184, 146, 0.35);
+  color: #ede0d4;
+  font-weight: 600;
+}
+
+.sg-team-pill-avatar {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.sg-team-status {
+  min-height: 16px;
+  color: #8b939e;
+  font-size: 11px;
+  flex: none;
+}
+
+.sg-team-status[data-error='true'] {
+  color: #fca5a5;
+}
+
+.sg-team-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1 1 0;
+  min-height: 180px;
+  overflow-y: auto;
+  padding-right: 4px;
+  padding-top: 10px;
+  padding-bottom: 14px;
+  scrollbar-gutter: stable;
+}
+
+.sg-team-empty {
+  margin: auto;
+  padding: 32px 0;
+  max-width: 40ch;
+  text-align: center;
+  color: #8b939e;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   TEAM CHAT BUBBLES MATCHING CANONICAL CHAT
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.sg-team-message {
+  min-width: 0;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* User Prompt Bubble: Right-aligned pill */
+body.sis-workspace-ui #sgTeamChat .user-query-pill-wrap.sg-team-user-wrap,
+#sgTeamChat .user-query-pill-wrap.sg-team-user-wrap {
+  display: flex !important;
+  justify-content: flex-end !important;
+  width: 100% !important;
+  margin: 4px 0 16px 0 !important;
+  position: relative !important;
+}
+
+body.sis-workspace-ui #sgTeamChat .user-query-pill.sg-team-user-bubble,
+#sgTeamChat .user-query-pill.sg-team-user-bubble {
+  position: relative !important;
+  width: fit-content !important;
+  max-width: min(88%, 62ch) !important;
+  background: #e2e2e5 !important;
+  color: #18181b !important;
+  font-family: var(--sg-font-ui, "Instrument Sans", -apple-system, sans-serif) !important;
+  font-size: 13.5px !important;
+  font-weight: 450 !important;
+  line-height: 1.5 !important;
+  letter-spacing: -0.01em !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  padding: 11px 18px 14px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12) !important;
+  word-break: break-word !important;
+  transition: transform 150ms ease, box-shadow 150ms ease !important;
+}
+
+body.sis-workspace-ui #sgTeamChat .user-query-pill.sg-team-user-bubble:hover,
+#sgTeamChat .user-query-pill.sg-team-user-bubble:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Assistant / Agent Response Bubble: Left-aligned charcoal card */
+body.sis-workspace-ui #sgTeamChat .response-synthesis-card.sg-team-bubble,
+#sgTeamChat .response-synthesis-card.sg-team-bubble {
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  width: fit-content !important;
+  max-width: min(92%, 68ch) !important;
+  min-width: 150px !important;
+  background: #252528 !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 18px !important;
+  padding: 13px 18px 16px !important;
+  color: #f4f4f5 !important;
+  font-family: var(--sg-font-ui, "Instrument Sans", -apple-system, sans-serif) !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  letter-spacing: -0.01em !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28) !important;
+  word-break: break-word !important;
+  margin: 12px auto 18px 0 !important;
+  align-self: flex-start !important;
+  transition: box-shadow 150ms ease, border-color 150ms ease !important;
+}
+
+body.sis-workspace-ui #sgTeamChat .response-synthesis-card.sg-team-bubble:hover,
+#sgTeamChat .response-synthesis-card.sg-team-bubble:hover {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Mascot Profile Picture in Perched Avatar Badge */
+#sgTeamChat .sg-bubble-avatar-badge {
+  position: absolute !important;
+  top: -13px !important;
+  left: 14px !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: #1c1c1f !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.16) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45) !important;
+  z-index: 5 !important;
+  overflow: hidden !important;
+  user-select: none !important;
+  animation: sg-avatar-badge-float 3.2s ease-in-out infinite alternate !important;
+}
+
+#sgTeamChat .sg-bubble-avatar-badge .sg-agent-pfp {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  display: block !important;
+}
+
+#sgTeamChat .sg-bubble-avatar-badge .sg-avatar-fallback-icon {
+  width: 16px !important;
+  height: 16px !important;
+  color: #a78bfa !important;
+}
+
+/* Bubble Headers & Meta */
+#sgTeamChat .sg-bubble-header,
+#sgTeamChat .response-agent-header.sg-team-agent-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin-bottom: 6px !important;
+  font-size: 11.5px !important;
+}
+
+#sgTeamChat .sg-bubble-sender-meta {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+}
+
+#sgTeamChat .sg-user-avatar-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  color: #18181b !important;
+  background: rgba(0, 0, 0, 0.08) !important;
+  padding: 1px 7px !important;
+  border-radius: 9999px !important;
+}
+
+#sgTeamChat .resp-agent-indicator {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: #10b981 !important;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.6) !important;
+  display: inline-block !important;
+}
+
+#sgTeamChat .resp-agent-indicator.active {
+  background: #38bdf8 !important;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.7) !important;
+  animation: sg-pulse-dot 1.4s infinite !important;
+}
+
+#sgTeamChat .resp-agent-name {
+  color: #ede0d4 !important;
+  font-family: var(--sg-font-heading, "Instrument Sans", sans-serif) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+#sgTeamChat .sg-agent-role-badge {
+  font-size: 10px !important;
+  color: #a1a1aa !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 4px !important;
+  padding: 1px 6px !important;
+  white-space: nowrap !important;
+  font-weight: 450 !important;
+}
+
+#sgTeamChat .sg-team-target-badge {
+  font-size: 10px !important;
+  color: #ddb892 !important;
+  background: rgba(221, 184, 146, 0.09) !important;
+  border: 1px solid rgba(221, 184, 146, 0.22) !important;
+  border-radius: 4px !important;
+  padding: 1px 5px !important;
+  white-space: nowrap !important;
+}
+
+#sgTeamChat .sg-bubble-header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+#sgTeamChat .sg-team-time {
+  font-family: var(--sg-font-mono, monospace) !important;
+  font-size: 10px !important;
+  color: #71717a !important;
+}
+
+#sgTeamChat .user-query-pill .sg-team-time {
+  color: #71717a !important;
+}
+
+#sgTeamChat .sg-bubble-action-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  padding: 2px 6px !important;
+  font-family: var(--sg-font-ui, sans-serif) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #8b939e !important;
+  cursor: pointer !important;
+  opacity: 0 !important;
+  transition: opacity 140ms ease, background 140ms ease, color 140ms ease !important;
+}
+
+#sgTeamChat :is(.user-query-pill, .response-synthesis-card):hover .sg-bubble-action-btn,
+#sgTeamChat .sg-bubble-action-btn:focus-visible {
+  opacity: 0.8 !important;
+}
+
+#sgTeamChat .sg-bubble-action-btn:hover {
+  opacity: 1 !important;
+  color: #ede0d4 !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+#sgTeamChat .user-query-pill .sg-bubble-action-btn:hover {
+  color: #18181b !important;
+  background: rgba(0, 0, 0, 0.09) !important;
+}
+
+/* Quoted Reply Block */
+#sgTeamChat .sg-reply-quote {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  padding: 5px 10px !important;
+  margin: 4px 0 8px 0 !important;
+  border-left: 3px solid #8b5cf6 !important;
+  border-radius: 0 6px 6px 0 !important;
+  cursor: pointer !important;
+  transition: background 140ms ease !important;
+  text-align: left !important;
+}
+
+#sgTeamChat .response-synthesis-card .sg-reply-quote {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #a1a1aa !important;
+}
+
+#sgTeamChat .response-synthesis-card .sg-reply-quote:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+#sgTeamChat .user-query-pill .sg-reply-quote {
+  background: rgba(0, 0, 0, 0.06) !important;
+  color: #3f3f46 !important;
+  border-left-color: #7c3aed !important;
+}
+
+#sgTeamChat .user-query-pill .sg-reply-quote:hover {
+  background: rgba(0, 0, 0, 0.1) !important;
+}
+
+#sgTeamChat .sg-reply-quote-sender {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #a78bfa !important;
+}
+
+#sgTeamChat .user-query-pill .sg-reply-quote-sender {
+  color: #6d28d9 !important;
+}
+
+#sgTeamChat .sg-reply-quote-text {
+  font-size: 11.5px !important;
+  line-height: 1.35 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  max-width: 48ch !important;
+}
+
+/* Mention Highlighting */
+#sgTeamChat .sg-mention-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 1px 6px !important;
+  margin: 0 2px !important;
+  border-radius: 4px !important;
+  font-weight: 600 !important;
+  font-size: 0.92em !important;
+  text-decoration: none !important;
+  vertical-align: baseline !important;
+}
+
+#sgTeamChat .response-synthesis-card .sg-mention-pill {
+  background: rgba(139, 92, 246, 0.18) !important;
+  color: #c4b5fd !important;
+  border: 1px solid rgba(139, 92, 246, 0.35) !important;
+}
+
+#sgTeamChat .user-query-pill .sg-mention-pill {
+  background: rgba(109, 40, 217, 0.14) !important;
+  color: #5b21b6 !important;
+  border: 1px solid rgba(109, 40, 217, 0.28) !important;
+}
+
+/* Tool execution details */
+#sgTeamChat .sg-team-activity {
+  color: #8b939e;
+  font-size: 11.5px;
+  line-height: 1.6;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 6px;
+  margin-top: 6px;
+}
+
+#sgTeamChat .sg-team-activity summary {
+  cursor: pointer;
+  color: #ede0d4;
+  font-weight: 500;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   TEAM COMPOSER MATCHING CHAT WINDOW LIQUID GLASS CAPSULE & BRAND SYSTEM
+   ───────────────────────────────────────────────────────────────────────────── */
+
+#sgTeamChat .sg-card-composer-wrap.workspace-composer-wrap.sg-team-composer-wrap,
+body.sis-workspace-ui #sgTeamChat .workspace-composer-wrap {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  margin-top: auto !important;
+  padding: 4px 6px 14px !important;
+  background: transparent !important;
+  flex: none !important;
+  box-sizing: border-box !important;
+}
+
+/* Reply Preview Bar above capsule */
+#sgTeamChat .sg-reply-preview-bar[hidden] {
+  display: none !important;
+}
+
+#sgTeamChat .sg-reply-preview-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 6px 12px !important;
+  background: rgba(139, 92, 246, 0.12) !important;
+  border: 1px solid rgba(139, 92, 246, 0.28) !important;
+  border-radius: 12px !important;
+  margin-bottom: 8px !important;
+  font-size: 12px !important;
+  color: #ede0d4 !important;
+  backdrop-filter: blur(10px) !important;
+  animation: sg-blur-reveal 160ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+#sgTeamChat .sg-reply-preview-info {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+#sgTeamChat .sg-reply-icon-svg {
+  color: #a78bfa !important;
+  flex: none !important;
+}
+
+#sgTeamChat .sg-reply-cancel-btn {
+  background: transparent !important;
+  border: 0 !important;
+  color: #8b939e !important;
+  display: grid !important;
+  place-items: center !important;
+  cursor: pointer !important;
+  padding: 3px !important;
+  border-radius: 50% !important;
+  transition: all 120ms ease !important;
+}
+
+#sgTeamChat .sg-reply-cancel-btn:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* The Liquid Glass Capsule matching Chat Window (.sg-card-composer-capsule) */
+#sgTeamChat .sg-card-composer-capsule.workspace-composer-inner.sg-team-composer-inner {
+  position: relative !important;
+  isolation: isolate !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  min-height: 54px !important;
+  box-sizing: border-box !important;
+  border-radius: 28px !important;
+  padding: 6px 8px 6px 14px !important;
+  gap: 10px !important;
+  background: linear-gradient(150deg, rgba(255, 242, 232, 0.13), rgba(255, 239, 225, 0.07)), rgba(24, 22, 22, 0.68) !important;
+  border: 1px solid rgba(255, 247, 240, 0.23) !important;
+  border-top-color: rgba(255, 247, 240, 0.42) !important;
+  backdrop-filter: blur(18px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(130%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 247, 240, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 10px 28px rgba(0, 0, 0, 0.32) !important;
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+#sgTeamChat .sg-card-composer-capsule::before {
+  position: absolute !important;
+  z-index: -1 !important;
+  inset: 5px !important;
+  border-radius: 23px !important;
+  background: linear-gradient(160deg, rgb(65 65 68 / 35%), rgb(42 42 45 / 55%)) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%), inset 0 0 0 1px rgb(255 255 255 / 8%) !important;
+  content: '' !important;
+  pointer-events: none !important;
+}
+
+#sgTeamChat .sg-card-composer-capsule.workspace-composer-inner.sg-team-composer-inner:focus-within {
+  background: linear-gradient(145deg, rgba(255, 242, 232, 0.18), rgba(255, 239, 225, 0.1)), rgba(28, 25, 25, 0.76) !important;
+  border-color: rgba(255, 247, 240, 0.55) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 247, 240, 0.18), 0 0 0 1px rgba(221, 184, 146, 0.28), 0 12px 34px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Context / Plus button inside capsule */
+#sgTeamChat .sg-composer-context-button.sg-team-context-btn {
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #ede0d4 !important;
+  display: grid !important;
+  place-items: center !important;
+  cursor: pointer !important;
+  transition: all 160ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+  padding: 0 !important;
+}
+
+#sgTeamChat .sg-composer-context-button.sg-team-context-btn:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  transform: scale(1.05) !important;
+}
+
+/* Team Textarea */
+#sgTeamChat .sg-capsule-input.workspace-textarea.sg-team-textarea {
+  flex: 1 !important;
+  min-width: 0 !important;
+  min-height: 28px !important;
+  max-height: 168px !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: none !important;
+  color: #f4f4f5 !important;
+  font-family: var(--sg-font-ui, "Instrument Sans", sans-serif) !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  padding: 4px 2px !important;
+  resize: none !important;
+  box-sizing: border-box !important;
+}
+
+#sgTeamChat .sg-capsule-input.workspace-textarea.sg-team-textarea::placeholder {
+  color: #a1a1aa !important;
+  font-weight: 400 !important;
+}
+
+/* Chromatic Spectrum Circle Send Button matching Chat Window */
+#sgTeamChat .sg-composer-circle-send.workspace-send-btn.sg-team-send-btn {
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-top-color: rgba(255, 255, 255, 0.55) !important;
+  background:
+    radial-gradient(circle at 35% 20%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 38%),
+    radial-gradient(circle at 80% 82%, rgba(53, 211, 255, 0.5) 0%, rgba(53, 211, 255, 0) 48%),
+    linear-gradient(135deg, #b126ff 0%, #d91bbf 30%, #ff177c 65%, #35d3ff 100%) !important;
+  background-size: 140% 140% !important;
+  background-position: 0% 0% !important;
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 7px rgba(177, 38, 255, 0.65),
+    inset 2px 0 6px rgba(255, 23, 124, 0.45),
+    0 4px 18px rgba(177, 38, 255, 0.45),
+    0 0 10px rgba(53, 211, 255, 0.28) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #ffffff !important;
+  cursor: pointer !important;
+  transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+  padding: 0 !important;
+}
+
+#sgTeamChat .sg-composer-circle-send svg {
+  width: 20px !important;
+  height: 20px !important;
+  stroke: #ffffff !important;
+  color: #ffffff !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45)) !important;
+  transition: transform 180ms ease !important;
+}
+
+#sgTeamChat .sg-composer-circle-send:hover:not(:disabled) {
+  background-position: 100% 100% !important;
+  filter: brightness(1.16) saturate(1.15) !important;
+  transform: scale(1.08) !important;
+  box-shadow:
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.7),
+    inset 0 -2px 9px rgba(177, 38, 255, 0.8),
+    inset 2px 0 7px rgba(255, 23, 124, 0.6),
+    0 6px 26px rgba(177, 38, 255, 0.65),
+    0 0 16px rgba(53, 211, 255, 0.5) !important;
+}
+
+#sgTeamChat .sg-composer-circle-send:hover:not(:disabled) svg {
+  transform: translateX(-1px) translateY(1px) !important;
+}
+
+#sgTeamChat .sg-composer-circle-send:disabled {
+  opacity: 0.38 !important;
+  cursor: not-allowed !important;
+  filter: grayscale(0.5) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+#sgTeamChat .sg-composer-circle-send.is-ready {
+  opacity: 1 !important;
+  filter: none !important;
+  animation: sg-chromatic-pulse 2.8s ease-in-out infinite !important;
+}
+
+@keyframes sg-chromatic-pulse {
+  0%, 100% {
+    box-shadow: 0 4px 18px rgba(177, 38, 255, 0.45), 0 0 10px rgba(53, 211, 255, 0.28);
+  }
+  50% {
+    box-shadow: 0 6px 24px rgba(255, 23, 124, 0.6), 0 0 16px rgba(177, 38, 255, 0.5);
+  }
+}
+
+/* Mention Autocomplete Popup */
+#sgTeamChat .sg-mention-autocomplete-popup[hidden] {
+  display: none !important;
+}
+
+#sgTeamChat .sg-mention-autocomplete-popup {
+  position: absolute !important;
+  bottom: calc(100% + 8px) !important;
+  left: 12px !important;
+  right: 12px !important;
+  max-height: 240px !important;
+  overflow-y: auto !important;
+  z-index: 80 !important;
+  padding: 6px !important;
+  background: rgba(18, 20, 26, 0.97) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(20px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  animation: sg-blur-reveal 140ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+#sgTeamChat .sg-mention-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 7px 10px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  transition: background 120ms ease !important;
+}
+
+#sgTeamChat .sg-mention-item:hover,
+#sgTeamChat .sg-mention-item.selected {
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+
+#sgTeamChat .sg-mention-avatar {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  flex: none !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+#sgTeamChat .sg-mention-details {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  gap: 1px !important;
+}
+
+#sgTeamChat .sg-mention-name {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: #ede0d4 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+#sgTeamChat .sg-mention-role {
+  font-size: 10.5px !important;
+  color: #8b939e !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Floating Team Context Actions Menu */
+#sgTeamChat .sg-team-context-menu {
+  position: absolute !important;
+  bottom: calc(100% + 8px) !important;
+  left: 14px !important;
+  z-index: 80 !important;
+  min-width: 210px !important;
+  padding: 6px !important;
+  background: rgba(22, 24, 30, 0.94) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(20px) !important;
+  animation: sg-blur-reveal 150ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+#sgTeamChat .sg-team-context-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  padding: 8px 12px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  color: #ede0d4 !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  text-align: left !important;
+  transition: all 120ms ease !important;
+}
+
+#sgTeamChat .sg-team-context-item:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+#sgTeamChat .sg-team-context-item svg {
+  color: #ddb892 !important;
+  flex: none !important;
+}
+
+/* Toolbar Row Underneath Capsule (.sg-composer-tools.shell-composer-toolbar) */
+#sgTeamChat .sg-composer-tools.shell-composer-toolbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin-top: 8px !important;
+  padding: 0 4px !important;
+}
+
+#sgTeamChat .shell-composer-leading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  position: relative !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+
+/* Recipient Luxury Pill matching .sg-composer-model-pill */
+#sgTeamChat .sg-composer-model-pill.composer-agent-select.sg-team-recipient-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  height: 32px !important;
+  max-width: none !important;
+  width: auto !important;
+  padding: 0 12px 0 6px !important;
+  background: rgba(162, 137, 124, 0.12) !important;
+  border: 1px solid rgba(255, 247, 240, 0.12) !important;
+  border-top-color: rgba(255, 247, 240, 0.28) !important;
+  border-radius: 16px !important;
+  color: #ede0d4 !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  transition: all 160ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+  white-space: nowrap !important;
+}
+
+#sgTeamChat .sg-composer-model-pill.composer-agent-select.sg-team-recipient-pill:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border-color: rgba(221, 184, 146, 0.35) !important;
+  transform: translateY(-1px) !important;
+}
+
+#sgTeamChat .sg-recipient-avatar {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  flex: none !important;
+}
+
+#sgTeamChat .sg-model-name-text.sg-recipient-name {
+  max-width: 170px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+#sgTeamChat .sg-composer-model-chevron {
+  color: #8b939e !important;
+  transition: transform 160ms ease !important;
+  flex: none !important;
+}
+
+#sgTeamChat .sg-composer-model-pill:hover .sg-composer-model-chevron {
+  color: #ede0d4 !important;
+}
+
+/* Recipient Selector Popover (Kokonut UI team-selector) */
+#sgTeamChat .sg-team-recipient-popup {
+  position: absolute !important;
+  bottom: calc(100% + 10px) !important;
+  left: 0 !important;
+  z-index: 80 !important;
+  width: 290px !important;
+  max-height: 320px !important;
+  background: rgba(18, 20, 26, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(24px) saturate(140%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  animation: sg-blur-reveal 160ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+#sgTeamChat .sg-team-recipient-popup[hidden] {
+  display: none !important;
+}
+
+#sgTeamChat .sg-recipient-popup-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 10px 14px 6px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+#sgTeamChat .sg-recipient-popup-title {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: #ede0d4 !important;
+  letter-spacing: 0.02em !important;
+}
+
+#sgTeamChat .sg-recipient-popup-count {
+  font-size: 10.5px !important;
+  color: #8b939e !important;
+}
+
+#sgTeamChat .sg-recipient-popup-search-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 12px !important;
+  background: rgba(0, 0, 0, 0.25) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  color: #8b939e !important;
+}
+
+#sgTeamChat .sg-recipient-popup-search {
+  flex: 1 !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: none !important;
+  color: #ede0d4 !important;
+  font-size: 12px !important;
+  font-family: inherit !important;
+}
+
+#sgTeamChat .sg-recipient-popup-search::placeholder {
+  color: #71717a !important;
+}
+
+#sgTeamChat .sg-recipient-popup-list {
+  max-height: 230px !important;
+  overflow-y: auto !important;
+  padding: 6px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+#sgTeamChat .sg-recipient-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 7px 10px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  transition: all 120ms ease !important;
+  outline: none !important;
+}
+
+#sgTeamChat .sg-recipient-row:hover,
+#sgTeamChat .sg-recipient-row:focus-visible,
+#sgTeamChat .sg-recipient-row.selected {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+#sgTeamChat .sg-recipient-row.selected {
+  border-left: 2px solid #ddb892 !important;
+}
+
+#sgTeamChat .sg-recipient-row-pfp {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  flex: none !important;
+}
+
+#sgTeamChat .sg-recipient-row-info {
+  flex: 1 !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1px !important;
+}
+
+#sgTeamChat .sg-recipient-row-name {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #ede0d4 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+#sgTeamChat .sg-recipient-row-role {
+  font-size: 10px !important;
+  color: #8b939e !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+#sgTeamChat .sg-recipient-row-check {
+  font-size: 12px !important;
+  font-weight: bold !important;
+  color: #ddb892 !important;
+  flex: none !important;
+}
+
+/* Actions in Toolbar */
+#sgTeamChat .workspace-composer-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#sgTeamChat .shell-icon-button {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #8b939e !important;
+  display: grid !important;
+  place-items: center !important;
+  cursor: pointer !important;
+  transition: all 140ms ease !important;
+  padding: 0 !important;
+  position: relative !important;
+}
+
+#sgTeamChat .shell-icon-button:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ede0d4 !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  transform: translateY(-1px) !important;
+}
+
+#sgTeamChat .shell-dictate.active,
+#sgTeamChat .shell-dictate.listening {
+  background: rgba(239, 68, 68, 0.2) !important;
+  border-color: rgba(239, 68, 68, 0.5) !important;
+  color: #ef4444 !important;
+  animation: sg-pulse-dot 1.2s infinite ease-in-out !important;
+}
+
+/* Modern Composer Hint */
+#sgTeamChat .shell-composer-hint.sg-team-composer-hint {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 6px 4px 0 !important;
+  color: #71717a !important;
+  font-size: 10.5px !important;
+  line-height: 1.4 !important;
+}
+
+#sgTeamChat .shell-composer-hint kbd {
+  font: inherit !important;
+  padding: 1px 4px !important;
+  border-radius: 4px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #a1a1aa !important;
+}
+
+@keyframes sg-blur-reveal {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   CREATE TEAMMATE DIALOG
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.sg-create-agent-dialog {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: #12141a;
+  color: #ede0d4;
+  padding: 24px;
+  max-width: 440px;
+  width: 90%;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+.sg-create-agent-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+}
+
+.sg-create-agent-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sg-create-agent-form h3 {
+  margin: 0;
+  font: 600 16px/1.3 var(--sg-font-heading, "Instrument Sans", sans-serif);
+  color: #ede0d4;
+}
+
+.sg-create-agent-form p {
+  margin: 0;
   font-size: 12px;
+  color: #8b939e;
+  line-height: 1.45;
+}
+
+.sg-create-agent-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sg-create-agent-field label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #c4c2cb;
+}
+
+.sg-create-agent-field :is(input, select) {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ede0d4;
+  font-family: var(--sg-font-ui, "Instrument Sans", sans-serif);
+  font-size: 13px;
+  outline: none;
+}
+
+.sg-create-agent-field :is(input, select):focus {
+  border-color: rgba(221, 184, 146, 0.4);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.sg-create-agent-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.sg-create-agent-error {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  font-size: 12px;
+}
+
+.sg-create-agent-cancel {
+  border: 0;
+  background: transparent;
+  color: #8b939e;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 8px;
   cursor: pointer;
 }
-#sgPanelTeam .sg-team-compose button:disabled {
-  opacity: 0.5;
-  cursor: default;
+
+.sg-create-agent-cancel:hover {
+  color: #ede0d4;
 }
+
+.sg-create-agent-submit {
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background: linear-gradient(to top, #5c3a24, rgb(139 90 58 / 85%));
+  color: #f7f4f1;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 6px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.sg-create-agent-submit:hover {
+  filter: brightness(1.1);
+}
+
+.sg-create-agent-submit:active {
+  filter: brightness(0.95);
+}
+
 #sgPanelTeam :is(button, select):focus-visible {
   outline: 2px solid #e8bea6;
   outline-offset: 2px;
 }
+
 @media (max-width: 600px) {
   .sg-team-chat {
-    padding: 16px;
+    padding: 12px 14px;
   }
 }
 
@@ -1879,4 +3050,743 @@ body.hud-liquid-glass-pure
     transform: none !important;
   }
   .sg-space-thumb { transition: none !important; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   CANONICAL CHAT BUBBLES & REACTION BADGES
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* User Prompt Bubble: Crisp off-white bubble, right-aligned, dark charcoal text */
+body.sis-workspace-ui .user-query-pill-wrap,
+#sgCardMessages .user-query-pill-wrap {
+  display: flex !important;
+  justify-content: flex-end !important;
+  width: 100% !important;
+  margin: 0 0 22px 0 !important;
+  position: relative !important;
+}
+
+body.sis-workspace-ui .user-query-pill,
+#sgCardMessages .user-query-pill {
+  position: relative !important;
+  width: fit-content !important;
+  max-width: min(88%, 62ch) !important;
+  background: #e2e2e5 !important;
+  color: #18181b !important;
+  font-family: var(--sg-font-ui, "Instrument Sans", -apple-system, sans-serif) !important;
+  font-size: 14.5px !important;
+  font-weight: 450 !important;
+  line-height: 1.5 !important;
+  letter-spacing: -0.01em !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  padding: 13px 20px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12) !important;
+  backdrop-filter: none !important;
+  word-break: break-word !important;
+  transition: transform 150ms ease, box-shadow 150ms ease !important;
+}
+
+body.sis-workspace-ui .user-query-pill:hover,
+#sgCardMessages .user-query-pill:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18) !important;
+}
+
+body.sis-workspace-ui .user-query-pill :is(p, span:not(.sg-reaction-count):not(.sg-reaction-emojis), div:not(.sg-reaction-capsule):not(.sg-bubble-reactions):not(.sg-reaction-picker), strong, em),
+#sgCardMessages .user-query-pill :is(p, span:not(.sg-reaction-count):not(.sg-reaction-emojis), div:not(.sg-reaction-capsule):not(.sg-bubble-reactions):not(.sg-reaction-picker), strong, em) {
+  color: #18181b !important;
+}
+
+body.sis-workspace-ui .user-query-pill p,
+#sgCardMessages .user-query-pill p {
+  margin: 0 0 8px !important;
+}
+
+body.sis-workspace-ui .user-query-pill p:last-child,
+#sgCardMessages .user-query-pill p:last-child {
+  margin-bottom: 0 !important;
+}
+
+body.sis-workspace-ui .user-query-pill code,
+#sgCardMessages .user-query-pill code {
+  background: rgba(0, 0, 0, 0.08) !important;
+  color: #09090b !important;
+  border: 0 !important;
+  padding: 2px 6px !important;
+  border-radius: 5px !important;
+  font-family: var(--sg-font-mono, monospace) !important;
+  font-size: 13px !important;
+}
+
+body.sis-workspace-ui .user-query-pill pre,
+#sgCardMessages .user-query-pill pre {
+  background: #18181b !important;
+  color: #f4f4f5 !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  padding: 12px 16px !important;
+  margin: 10px 0 !important;
+  overflow-x: auto !important;
+}
+
+body.sis-workspace-ui .user-query-pill pre code,
+#sgCardMessages .user-query-pill pre code {
+  background: transparent !important;
+  color: #f4f4f5 !important;
+}
+
+/* Assistant Response Bubble: Dark charcoal/slate card, left-aligned, crisp white text */
+body.sis-workspace-ui .response-synthesis-card:not([hidden]),
+#sgCardMessages .response-synthesis-card:not([hidden]) {
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  width: fit-content !important;
+  max-width: min(92%, 70ch) !important;
+  min-width: 120px !important;
+  background: #252528 !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 18px !important;
+  padding: 15px 22px !important;
+  color: #f4f4f5 !important;
+  font-family: var(--sg-font-ui, "Instrument Sans", -apple-system, sans-serif) !important;
+  font-size: 14.5px !important;
+  line-height: 1.55 !important;
+  letter-spacing: -0.01em !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28) !important;
+  backdrop-filter: none !important;
+  word-break: break-word !important;
+  margin: 16px auto 26px 0 !important;
+  align-self: flex-start !important;
+  transition: box-shadow 150ms ease, border-color 150ms ease !important;
+}
+
+body.sis-workspace-ui .response-synthesis-card:hover,
+#sgCardMessages .response-synthesis-card:hover {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Circular Avatar Badge perched at top-left of the assistant bubble */
+.sg-bubble-avatar-badge {
+  position: absolute !important;
+  top: -14px !important;
+  left: 16px !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: #1c1c1f !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.14) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45) !important;
+  z-index: 5 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  animation: sg-avatar-badge-float 3.2s ease-in-out infinite alternate !important;
+}
+
+@keyframes sg-avatar-badge-float {
+  0% {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  }
+  100% {
+    transform: translateY(-1.5px);
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
+  }
+}
+
+.sg-bubble-avatar-badge svg {
+  width: 18px !important;
+  height: 18px !important;
+  display: block !important;
+}
+
+/* Organic Mascot Eye Blink and Pupil Tracking */
+.sg-avatar-eyes-svg .sg-eye-sclera {
+  transform-origin: 50% 50% !important;
+  animation: sg-avatar-eye-blink 4.2s infinite ease-in-out !important;
+}
+
+@keyframes sg-avatar-eye-blink {
+  0%, 46%, 50%, 100% {
+    transform: scaleY(1);
+  }
+  48% {
+    transform: scaleY(0.12);
+  }
+}
+
+.sg-avatar-eyes-svg .sg-eye-iris,
+.sg-avatar-eyes-svg .sg-eye-pupil,
+.sg-avatar-eyes-svg .sg-eye-glint {
+  transform-origin: center !important;
+  animation: sg-avatar-pupil-shift 5s ease-in-out infinite alternate !important;
+}
+
+@keyframes sg-avatar-pupil-shift {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(0.8px, -0.4px);
+  }
+  60% {
+    transform: translate(-0.8px, 0.3px);
+  }
+  85% {
+    transform: translate(0.4px, 0.5px);
+  }
+}
+
+/* Floating Reaction Badges docked on bubble bottom borders */
+.sg-bubble-reactions {
+  position: absolute !important;
+  bottom: -12px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  z-index: 6 !important;
+  user-select: none !important;
+}
+
+/* User query bubble reaction docked on bottom-left */
+.user-query-pill .sg-bubble-reactions {
+  left: 16px !important;
+  right: auto !important;
+}
+
+/* Assistant response bubble reaction docked on bottom-right */
+.response-synthesis-card .sg-bubble-reactions {
+  right: 20px !important;
+  left: auto !important;
+}
+
+/* Capsule Pill */
+.sg-reaction-capsule {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  background: #1c1c1f !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 9999px !important;
+  padding: 3px 10px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #a1a1aa !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4) !important;
+  cursor: pointer !important;
+  line-height: 1.3 !important;
+  transition: background 150ms ease, transform 150ms ease, color 150ms ease, border-color 150ms ease !important;
+}
+
+.sg-reaction-capsule:hover {
+  background: #27272a !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #f4f4f5 !important;
+  transform: translateY(-1px) !important;
+}
+
+.sg-reaction-capsule.active {
+  background: #2b2b30 !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  color: #f4f4f5 !important;
+}
+
+.sg-reaction-emojis {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  font-size: 13px !important;
+}
+
+.sg-reaction-count {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: inherit !important;
+  font-family: var(--sg-font-ui, sans-serif) !important;
+}
+
+/* Trigger Button (+) to add a reaction */
+.sg-reaction-trigger {
+  opacity: 0;
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 50% !important;
+  background: #1c1c1f !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #a1a1aa !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+  transition: opacity 150ms ease, background 150ms ease, transform 150ms ease, color 150ms ease !important;
+}
+
+:is(.user-query-pill, .response-synthesis-card):hover .sg-reaction-trigger,
+.sg-reaction-trigger:focus-visible,
+.sg-bubble-reactions:has(.sg-reaction-picker) .sg-reaction-trigger {
+  opacity: 1 !important;
+}
+
+.sg-reaction-trigger:hover {
+  background: #27272a !important;
+  color: #f4f4f5 !important;
+  transform: scale(1.08) !important;
+}
+
+/* Emoji Picker Palette */
+.sg-reaction-picker {
+  position: absolute !important;
+  bottom: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  background: #18181b !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 9999px !important;
+  padding: 4px 8px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5) !important;
+  z-index: 10 !important;
+  animation: sg-picker-pop 150ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+.sg-reaction-picker-btn {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 4px 6px !important;
+  font-size: 15px !important;
+  cursor: pointer !important;
+  border-radius: 6px !important;
+  transition: transform 120ms ease, background 120ms ease !important;
+  line-height: 1 !important;
+}
+
+.sg-reaction-picker-btn:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  transform: scale(1.2) !important;
+}
+
+@keyframes sg-picker-pop {
+  from { opacity: 0; transform: translateY(4px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Capsule modifier for empty / thinking state */
+body.sis-workspace-ui .response-synthesis-card:has(.sg-agent-thinking-pill),
+body.sis-workspace-ui .response-synthesis-card:has(.response-body-markdown:empty) {
+  padding: 10px 20px !important;
+  border-radius: 9999px !important;
+  min-height: 44px !important;
+  width: fit-content !important;
+  min-width: 140px !important;
+}
+
+/* Breathing Aurora Wave Animation on empty response container */
+.response-body-markdown:empty {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-width: 80px !important;
+  height: 22px !important;
+  position: relative !important;
+}
+
+.response-body-markdown:empty::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 56px !important;
+  height: 7px !important;
+  border-radius: 9999px !important;
+  background: linear-gradient(
+    90deg,
+    rgba(53, 211, 255, 0.25) 0%,
+    rgba(177, 38, 255, 0.75) 45%,
+    rgba(255, 23, 124, 0.75) 70%,
+    rgba(53, 211, 255, 0.25) 100%
+  ) !important;
+  background-size: 200% 100% !important;
+  animation: sg-empty-shimmer 1.8s ease-in-out infinite, sg-empty-breathe 2.4s ease-in-out infinite alternate !important;
+  box-shadow: 0 0 14px rgba(177, 38, 255, 0.45) !important;
+}
+
+@keyframes sg-empty-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: -100% 50%;
+  }
+}
+
+@keyframes sg-empty-breathe {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.95);
+    filter: drop-shadow(0 0 4px rgba(53, 211, 255, 0.3));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 12px rgba(255, 23, 124, 0.6));
+  }
+}
+
+/* Subtle intelligent glance animation for avatar eyes */
+.sg-avatar-eyes-svg .sg-eye-left,
+.sg-avatar-eyes-svg .sg-eye-right {
+  animation: sg-eye-glance 4.5s ease-in-out infinite alternate !important;
+  transform-origin: center !important;
+}
+
+@keyframes sg-eye-glance {
+  0%, 70% {
+    transform: translate(0, 0);
+  }
+  80% {
+    transform: translate(0.7px, -0.4px);
+  }
+  90% {
+    transform: translate(-0.6px, 0.3px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* ── Animated Agent Empty Response Thinking Pill ── */
+.sg-agent-thinking-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 2px 2px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 9999px !important;
+  user-select: none !important;
+  vertical-align: middle !important;
+}
+
+.sg-agent-thinking-dots {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.sg-agent-dot {
+  width: 7.5px !important;
+  height: 7.5px !important;
+  border-radius: 50% !important;
+  display: inline-block !important;
+  animation: sg-dot-bounce 1.4s infinite ease-in-out both !important;
+}
+
+.sg-agent-dot.sg-dot-1 {
+  background: #35d3ff !important;
+  box-shadow: 0 0 8px rgba(53, 211, 255, 0.7) !important;
+  animation-delay: -0.32s !important;
+}
+
+.sg-agent-dot.sg-dot-2 {
+  background: #ff177c !important;
+  box-shadow: 0 0 8px rgba(255, 23, 124, 0.7) !important;
+  animation-delay: -0.16s !important;
+}
+
+.sg-agent-dot.sg-dot-3 {
+  background: #b126ff !important;
+  box-shadow: 0 0 8px rgba(177, 38, 255, 0.7) !important;
+  animation-delay: 0s !important;
+}
+
+@keyframes sg-dot-bounce {
+  0%, 80%, 100% {
+    transform: scale(0.65) translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: scale(1.15) translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.sg-agent-thinking-label {
+  font-family: var(--sg-font-ui, "Instrument Sans", -apple-system, sans-serif) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  color: rgba(244, 244, 245, 0.75) !important;
+  animation: sg-label-pulse 2.2s ease-in-out infinite alternate !important;
+}
+
+@keyframes sg-label-pulse {
+  0% {
+    opacity: 0.55;
+    color: rgba(244, 244, 245, 0.55);
+  }
+  100% {
+    opacity: 1;
+    color: rgba(244, 244, 245, 0.95);
+  }
+}
+
+/* Fluid aurora light beam sweep across the bubble */
+.sg-agent-shimmer-sweep {
+  position: absolute !important;
+  top: 0 !important;
+  left: -150% !important;
+  width: 150% !important;
+  height: 100% !important;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(53, 211, 255, 0.08) 35%,
+    rgba(177, 38, 255, 0.15) 50%,
+    rgba(255, 23, 124, 0.08) 65%,
+    transparent 100%
+  ) !important;
+  animation: sg-sweep-travel 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+  pointer-events: none !important;
+}
+
+@keyframes sg-sweep-travel {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+/* Fallback: when response-body-markdown is empty, automatically render thinking wave */
+.response-body-markdown:empty {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 24px !important;
+  min-width: 110px !important;
+  position: relative !important;
+}
+
+.response-body-markdown:empty::before {
+  content: '' !important;
+  display: inline-flex !important;
+  width: 44px !important;
+  height: 8px !important;
+  background: radial-gradient(circle 3.5px at 4px 4px, #35d3ff 100%, transparent 0),
+              radial-gradient(circle 3.5px at 22px 4px, #ff177c 100%, transparent 0),
+              radial-gradient(circle 3.5px at 40px 4px, #b126ff 100%, transparent 0) !important;
+  background-size: 44px 8px !important;
+  background-repeat: no-repeat !important;
+  animation: sg-dot-bounce 1.4s infinite ease-in-out both !important;
+}
+
+.response-body-markdown:empty::after {
+  content: 'Thinking…' !important;
+  font-family: var(--sg-font-ui, "Instrument Sans", -apple-system, sans-serif) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: rgba(244, 244, 245, 0.7) !important;
+  animation: sg-label-pulse 2.2s ease-in-out infinite alternate !important;
+}
+
+/* ── Animated Empty Response Placeholder & Skeleton ── */
+.sg-response-empty-shimmer {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-width: 220px !important;
+  max-width: 480px !important;
+  padding: 2px 0 6px 0 !important;
+  user-select: none !important;
+}
+
+.sg-empty-header-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+}
+
+.sg-empty-beacon-dot {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: #b126ff !important;
+  box-shadow: 0 0 10px #b126ff, 0 0 4px #35d3ff !important;
+  animation: sg-beacon-breathe 1.8s ease-in-out infinite alternate !important;
+}
+
+@keyframes sg-beacon-breathe {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.6;
+    background: #b126ff;
+    box-shadow: 0 0 6px #b126ff;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 1;
+    background: #35d3ff;
+    box-shadow: 0 0 14px #35d3ff, 0 0 6px #b126ff;
+  }
+}
+
+.sg-empty-text-label {
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: rgba(244, 244, 245, 0.75) !important;
+  letter-spacing: -0.01em !important;
+}
+
+.sg-response-skeleton {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+.sg-skeleton-line {
+  height: 10px !important;
+  border-radius: 6px !important;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.12) 30%,
+    rgba(177, 38, 255, 0.22) 50%,
+    rgba(53, 211, 255, 0.16) 70%,
+    rgba(255, 255, 255, 0.05) 100%
+  ) !important;
+  background-size: 250% 100% !important;
+  animation: sg-shimmer-flow 2s infinite ease-in-out !important;
+}
+
+.sg-skeleton-line.sg-sk-1 {
+  width: 82% !important;
+  animation-delay: 0s !important;
+}
+
+.sg-skeleton-line.sg-sk-2 {
+  width: 95% !important;
+  animation-delay: 0.18s !important;
+}
+
+.sg-skeleton-line.sg-sk-3 {
+  width: 64% !important;
+  animation-delay: 0.36s !important;
+}
+
+@keyframes sg-shimmer-flow {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* ── Animated Empty Chat Space Hero ── */
+.sg-chat-empty-hero {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  min-height: 280px !important;
+  margin: auto !important;
+  text-align: center !important;
+  user-select: none !important;
+  position: relative !important;
+  transition: opacity 0.25s ease, transform 0.25s ease !important;
+}
+
+.sg-empty-ambient-orb {
+  position: absolute !important;
+  width: 140px !important;
+  height: 140px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, rgba(177, 38, 255, 0.35) 0%, rgba(53, 211, 255, 0.2) 50%, transparent 70%) !important;
+  filter: blur(32px) !important;
+  animation: sg-ambient-float 4s ease-in-out infinite alternate !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+@keyframes sg-ambient-float {
+  0% {
+    transform: scale(0.9) translateY(0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.15) translateY(-8px);
+    opacity: 0.85;
+  }
+}
+
+.sg-empty-hero-title {
+  font-family: var(--sg-font-display, "Instrument Serif", serif) !important;
+  font-size: 32px !important;
+  font-weight: 400 !important;
+  color: #f4f4f5 !important;
+  letter-spacing: -0.02em !important;
+  margin: 0 0 8px 0 !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.sg-empty-hero-desc {
+  font-family: inherit !important;
+  font-size: 13.5px !important;
+  color: rgba(244, 244, 245, 0.6) !important;
+  max-width: 360px !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-empty-beacon-dot,
+  .sg-empty-ambient-orb {
+    animation: none !important;
+  }
+  .sg-skeleton-line {
+    animation: none !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+  }
+}
+
+/* Permanent suppression of unwanted legacy clutter widgets */
+#superlink-direct-chat,
+#sgVitals,
+#sgMemory,
+#sgTeam,
+#sis_command_deck,
+#mbOsCard,
+#slForm,
+#sgvGrid,
+#sgmForm,
+.sl-log,
+.sl-row,
+[id*="superlink"],
+[id*="sgVitals"],
+[id*="sgMemory"],
+#sis-widget-superlink-direct-chat,
+#sis-widget-sgVitals,
+#sis-widget-sgMemory {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  top: -9999px !important;
+  left: -9999px !important;
 }

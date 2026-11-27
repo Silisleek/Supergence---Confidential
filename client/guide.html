@@ -9,9 +9,22 @@
       content="Supergence is an AI workspace that can research unfamiliar tasks, learn new workflows, and create useful results with its browser, files and terminal."
     />
     <link rel="icon" type="image/png" href="/images/supergence-logo.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#050608" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Supergence" />
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
     <link rel="stylesheet" href="/styles/supergence-tokens.css" />
     <link rel="stylesheet" href="/styles/supergence-guide.css" />
     <link rel="stylesheet" href="/styles/supergence-motion.css" />
+    <script src="/scripts/anti-inspect.js"></script>
     <script type="module" src="/scripts/supergence-guide.js"></script>
   </head>
   <body class="sis-workspace-ui sg-guide">

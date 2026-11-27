@@ -1,1 +1,45 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"414f4fa507be66044552e37e","tag":"871a666e63d0734ebcf49cb1697ecca2","data":"31a5eb159232e2dd9a991286fa89968fea6447e34f73a5f729ff4875160e6693c0bdb0a0d8b9bb746a42ae82ba7b9b8ede2bfbaa7b0dd4d7de65aa38b5b39cbe2a8f057246c80099b33c38924699d08617a2cfc925e804b85c2901580ad3eedb2a36b4a278edd7d151c06cde10523121af7a22ecf6b345cb4e230bcd7f0aebb1ab462cf130b1222519a7e0374917fc136ae5927f59e912aed36a4d2e642df5e82eb190b9644a1fb6c6031307778fb6cb167084c537dfa8a853072b5b9014970f40db756708bc2dacb3539c8ce14f350aa8c10ad52e5da9c41dd0eca98b55edeae8bae0154437619f4f56fe124caff3bd7a8cfb504a5a401160c45c151700e8fecefc5cb0de38685088b59fade4dd761c7fb4ef115c446975931b50158b96f6defe76ef293723db5f195a92fb910900ddd002a7b771118890b65f9df3074da18c2fceb3aca55fc808525925e920b13188cbd9445cba5be4fc0528e8d4fdd755fd52cbc162ce331df6e46235d7ae2eec4fbca03de1229fb9d9c2eea30f0dcb5b712e87872975c5ecbdda2e0d3162ad1a860c851c14d41179aff57598ea01ce2b8c635f5abdb891414e00c9fb8ba683a646751ed47f384cf88fb2c7fd5a86a7be26b7c43f24c0b7d7c18341647d202c5ea43c93a48a26f3bb294bbbb6b488b8018a8412d4f2004e74ddc66647e8d752266c26cf979faf4f40b90371fd59c076a489db2842671f931c202550cb552eaf13ff3dc6e1d55685296163c8c68061493230dc5a714d94376f7627c010b1101813857c8b30e342b4cc8b733de14c43ba0e57689bcda48904c47df70c73e582d0f21a3d2f3a514f785be6b95fe3ccd0d7ec8f9d1fe4b142b620a5e7d8d593d27f5c3151b01b7ed2405643b6f592a5ebfce5b542408b600966e36c58c8c34e69f8bb8d3fcfc65c2d00137846847534a6a5a369b3a6b26a4b4a56e2578673af153a3f4eda0ec73baad8a97178c799929de80642b074d864c5215345acadabcc8911bcea10439234bf14247b0070a0e33236241173e4709e1b176865639516ed3408a4f8af1f498208554d7513b22b821627c993e32ec6721e44f4ee72a59fc303e0e2e37974415c4bcc75a25b1f8f339467ad4c24736b8ef27b2a2909e6de2b70580d21500d3faa88e75beb348789afdee65176fa16cbb67c3377b136921c0a0e32a302a7ee25d5515fa90134c5d3651f54d0afdd4eb4224d2db302b65615752517b43cd2dff69c6894fdf868cd624f79f521818d5e813805a58bc649f89bf0de51a450b0df6f84d04f75f97f0c3cdab6a245fc266cebf156f9fcc12edf77736e767011708d8e947c532c1d95f9395e2d369a7453809aa3b390103b26b18c47a7489460f49bf5ab2fef0519e82b12df5be1b07650617655388c07f8b74b72ae20b6c41c5bff2a2a466b6adbd78b0f1ccf1557014fc761b2c5241f73a09904918919df739e92e83d11bfe2b63bedf463bc1689e44fbf7147cf9c3d4566a631c0dd8a716adbced7f2d6fec18da6c8fcbfaa8321115c8c53702b7b46c11546a6d2931aee1241dbfd865570c28f7877729a3455230b6248d83c701d2aee412860fc64f6be0e6cdabf3a3fc288afb623701d0117368cab4d7b4f61434cd51b81d812a82beddaf9a782c8310ac4eb70fddf9c3f25679a6ab751df8c863ae1c0ab49caf3e6f47c84c9062af0e3f64203ea5ac12dcd31fafbc8fe88e92a8e41cf30839b53c777472e6db60f5a45f316ff30620527f0b409364d1c31be742d2cd6e0ac0f5223cf17ab963bed455d56f1cc786c654fb4cb596989af8297dc1d33ba9acb51cae11addbe0377482f1578cbfe2d8a8806084c309211f80eba529f826977370f7868f271890cc3972cee6b602a1f98a31ff3e74d61103d218ef76084d311bb8bada025ae6eaee62b43c7b9a3d0632b408df1604f90f8529996f93d4309d975114161e6370c122564e32d956780dc0816e4a295ca3fd2ef26bd4622cac40fc881e072c5c9b0667345cbd98227a9085863db5ad07c5aee9dd5e264f5d92729f4a78fd8721aee0d08f47bd1c665502fa02f4aaa2e565b25c6a86e3894990559edd824044a2b245f23ef96a593df2752b1d3028e6468700ae11f01bdc92424f398da638c56e06bf6f5555b57ae96eae81964bfe46ccf2c5f394270a1051091b366f368e6448c0367c6c12364e58d794357a37b5a52333d83fd72bef61923e69235f9437e9d192d34a7e06dc716d7ffaae7d08564d71559c400c6aebd38085993129682c4bd4620e68ec905905e4620191989e48653abe35923f31d9a3007d81891a4eb4930e6e053b7f0badd","t":1795247048695}
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import workspace from '../workspace/manager.js';
+import { callAI } from '../api/openrouter.js';
+import brain from '../orchestrator/brain.js';
+import { ProactiveSuggestions } from '../services/proactiveSuggestions.js';
+
+export async function registerProactiveSuggestionRoutes(app, busy) {
+  const directory =
+    process.env.SIS_DATA_DIR || fileURLToPath(new URL('../../data', import.meta.url));
+  const service = await new ProactiveSuggestions({
+    directory: path.resolve(directory),
+    workspace: workspace.root,
+    complete: callAI,
+    busy,
+    broadcast: (event, data) => brain.broadcast?.(event, data),
+  }).init();
+  app.get('/api/proactive-suggestions', (_req, res) => res.json(service.snapshot()));
+  app.patch('/api/proactive-suggestions/settings', async (req, res) => {
+    try {
+      res.json(await service.update(req.body));
+    } catch (error) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+  app.post('/api/proactive-suggestions/check', async (_req, res) => {
+    try {
+      res.json(await service.check());
+    } catch (error) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+  app.post('/api/proactive-suggestions/activity', (req, res) => {
+    service.recordActivity(req.body);
+    res.json({ recorded: service.state.settings.enabled && service.state.settings.activity });
+  });
+  app.post('/api/proactive-suggestions/read', async (req, res) => {
+    try {
+      res.json(await service.markRead(req.body.id));
+    } catch (error) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+  return service;
+}

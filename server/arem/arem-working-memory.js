@@ -1,1 +1,106 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"a37c43ae0f23842482d55177","tag":"45f1ea46a7154f9fc5ea0792f5a29bf3","data":"eb55f2d8af92d95bb92889b0d9bd189ef992499b8f88bfad1e7a6d8a46b9e69a540f881bea674118fa366b5fd019f122e11630ec8954d951f7491948bd29469be00bcb2ec77e45e32d1f3904d77a1162edf389989609b40b992c82ab3527824b3588fba0562e56f29ace2973b6cc99e32bb834874fe78b450419dbf9a833ca82820eed65b0e110ed9af9435a6a1715e0f756c03dc0d342725e4e028100ee90f82c77720ecca8acedfc7c0ecb6713fb0618fb33c5ca830f4e73c6a99b4164e91e04f37e52ecd034cdf71e5395bb39aefc6822d669c07278e7f2302b29ba42d81486d4442ba7098b487e339b09e769588490532df8371c36cb9eb1cd5dce4121f8f16c70fd236af274811b3ae8a774e31f1bdac25b83b7e5d0f234ff326c12b5223becab090fb87a73c48955d69dc845d3cbb00d870d7dd14ba3955f7ec9f8156c6b7b6d1d66ac0fccb4e737f23c3d1bc7bd9d71f4a6bfcc0e81732d11f9fea5009ea3bc38308b59c0bb8a82964d908ce03e755a1e6fd6e8ef2596153d8a6e0b48c624cab2c886c50e9201e763aae7ebb66ef083e018df2c1e431f61c441fbe2da41571f73aea57080160057d22f518c30543f883eeb660c9242f107cd82633ef35cbb95fcbf8b2c7337c75ba362e1fef13b9bf5dbd7f398dd18c79683ef919ac3815c17995ff367966d8226fc0b65c6cfef7cf98e2d4264a9101fcb2f3d85c9e824a08c6ffc730310c738c112b8d4a5162da1b13bc83c798d902751647dc1424aa00379c4a0bfcaaa36141ab41554f4a56aa5dc5d0ac480d93cc80217d4b07ab0be06e164409086eeceb9c453a389c3e5ae89569e947240d82cb18f6827cc4f78ca9a419937ace348bab40ed78082c677fbcdf736964b43d9ad5141a19a6174c98527fc93d01419f982b172482b4f820212e6391ba8b35c96290b217a13b1532d8c61aec8e61a16a2b9d887e0d461f3b857c96f5803b6a3ab0f045ae6d7221913d82b0b5245c92d009b0c4498362a01a1a03bbcae96353144b23cb1f850385a433ac27c6a06b81374039aadb759ee54848289888f18ab24001068e045ab550395cab8a81cca21ff81932adecd1a111c1d9f1a5bcaf89bba93f9b20d54ff6cf644019f637e816b8d856d5f023f3eb297c7740457e81e6219420017e6c543dd05740e1041f93ef7866bd2148ced49d5deaadf3d2362753318544499883db6c84654c8d52eda4c65808ae8370e5589ee3c2dfab8d0308ec8ec3da71e803ba885c0b4aadb9b86fc0732fce70df0a50b11dcd62cfd81a2a7419109f249fde4b8841f1cdb132eb460acfd98d7ec1aeec5ac6671fabb59aeb2e3190484c36ac51685c15378251c2e8662fca958c0d60f0bdc036eef9999267a96c9fd8a0fd83f42a45f580871fad349d6dafccb4397b150e77e3660a500d3c6442fdae5f6ee94274261feaa9b422fbfa4064a21e87da4d938eac7223ceea46c51f8ba8ffef5be9643039905ca639cd4dc6c1df6533fee0b7092fd2bf2251dff2fcd43e83d033da69f11261c0ceff96f618b1ee11070d57bc98a25681b865f69ff070d9b923599d5da989f9828626a35d14c27742116e54358c8b5c61cbd0c7e3f5c7fa2260739772c2f0c97018ce8a3ebd60424ed85b96ec5a67b1bca95fc57f6899f711d7aa740d580000a0c304fc7e34baad34a88c761c544909800e6dedffe2b4aa19fc07ad682eacca2d50f14abefb38db9aa60bbd2c943ceaea73d98e645968056d0400b294edce45030e404d5829fb4b244cf94cc5509a0efbbb3d0e5126a86b99f0000dfb57a6ab7b87f0f03f20a39ef3a226a73c78e903a224ff9e73b76dbb165733188539e8348e1f09210148358cdd7ce63a065e970febe96158d6ca64bafe0f877d7ee716dd108d33c21a8e53c199e379b097051c96deb37e10d5b3f0a8a7a8de8b47c9dd2f08b2e924a5e4c97a762c3120b9f4d56e0cadfb4dd4a110a41f6ed3be082048c7dec5f5dea4ddf8a8cfd02e16c442d1abe00f1e46401239c0d8db75be96f0d15d1f7e2db9aa62b61e14a0fe3018ba981a111e5be58d35ecda92cd5820b955cb360dbc3019f881206c02105ab902b1f7c5946dd7d387860efbc04d02c0376b72ce5d608b278d7c6fbf9be3ee1d392811da9d394684c267de57c33d185ddc9b18eaeaec4b4142c0b81104f1f377c57b069edba13eff408f585014a2663c18fda8d712853fd57e19f173f7af3e63139f49def0bdc5c95377b61900964c8c41faa6f80a02629ca7cb59924c44a14d1e3550ec9b1c59fb49782984a16952b70a2aee4a6775c0da9e1831b164f2ec9732016e67fc889e206fb4884444ec1375b8c8cc2d3e5f729ab39d6a5c75c83da5b383d431a5b49a8802cccd6d34235fd232ecfdf6230777021c94003b87a415b5606fe3d8d67644f11ee0adda23a66a6ebbc271d03e94f2db502d8d8d7726335aa0f3e295b82a9db3ef1da8ff5c3aad77311e3938748c8e51092a5f6cefa7b96e09e019e5e4d430a850307a4347397b5c92e6f07f321982ed4858f794eb462110ec3c341e86f7004373e779898fd4f75a3b27bdae49fb8c4698ee9c698abb902df5f86ba091a61a02523d227aa601baa78c5e4e92835220f35f8ad4493afeaa48d3d23daebf1fcb467946d48c130f2c53552e071ad6ab4acd7e35d0ea66fc867f316c05a533ca786c0fe2e8e693626adad0ac28f870c5336014e6203f1c979f97e2e002b6cf679eb2280806c9774aa0c80336af213e641d65aca8833892c29def40419ead3bb1ab85198a93624f1abac1eac9bbbc8f8348a9a71b96151b38b8e1aa78df7148fa43ee8dc562910ee7e77bc0e8b5d968f7b1788a391fabdb4ec51347f78c18f89eff48437e1ad3732a3560857f17a43b8ed2561cd600942ddce5d30fc803d6695cc1976f63f4a6d7b6ead6930ad33878b5c619640cb1d44c238e072b40a0ad2c83c130ddbdbc81dd55687efc5fc0916220cd8cf7d4057fd0c3a9104ecf514cb848ac8a164c40b542d27e5fe821f0df5bbfdd8d7f6a3dbc313ef7788a9b7d778485818cb162b9f224e0d2854570a0b724dfe0951b9a13dd1375d31bad87ceb899023d30076a494ae89f4e554f7e80c59aa583c86ec84fad121bc7b1440a4663e6173bb9fd0f72ebeb8fe427891dad39004b4a0277bd8efe5dea8457e0748bc7cd0391eedb1ecf26b03c6024d55c2027f02a5cb67f165c1ec86b3d38fa11fcdb835fd289fe36b451bfb233f936db92e6c86a5fbc281937141014f22c22248312f2107dcfa7da057a862c2aa8811c9e31c42f46088c359cb61fc2dddb49ee2e6947ecf613da8e4cd1d96ac2358359f93b3ed25efa24c540f7ac93d33d158348b99f8d0eb8cb1d8aa9dce9bb01ff7383a95ae04e1cc3e7ed95f05eb2e6f6dc8171fabced386e6718429c448ca3b5d6a96cf5c2a70c10bade8a366e641e2830f8e016db9bd5b7967eb46fb460026f35979b92a215b96ba48317f4bdf8805d9447e111be4e0b9b6e02600eacda13c4d23fe2e36ac76abe6d4092d452b594782e5d8eba140751be6579bd5a23bfc9e02a456a064cd8d781fb2e4c4e49f57b79c6118eef2e5c5e32f6d1a305420ef5ca5d3e55ae854fd4ce28f96e340165e30128e27f5f2d0dd679f2b20fd794906501756e12490bfa8f78f20bb5ec1bfab5215c18037347ffb94ff299dcf9876e9fc42a5755fd093f8855b0e326c070888b2e66841a0cc5b96170b76e1e7feb53d43855124218c76cd0cd9eac2190f21c7f6ee249b0ab7a220e52e959c069bbb7739851a355b051c5b061dea3e5aa4abd94f735959fb7e975b0423d9d34364df1d210f7b6c6bcf3cefa9f4b435f334dbd38e3fff19e85c7cd56da0457a7d894a3ade6188cc10fbc22fd6b5cae84eaa7720d9f4a44676bcb56868835c70038bcc430bdade83495736666d5f4a8a1814a802bebfd56ff0b15a73c3201b7c7006c92614feb53ed71a4244b3a1905137d89a9755c44ee8f1d76da6f1eddee890ba7d71d398bf048997e45618004fe84066354c69f57d9ff18d7ce2f76fc10aad1aee2b0f1f97332e5b38c8e71b3b31a58943e41ee59abe070366d7813e4f8758602d0278965a8d40984c4e56b9b38b00363ec64f1b532c209d5b89e9ebe869494b95f4d146473535906b092055e41431e6fb215d6480cf6b24b681276c0df06bd4f9312b69bb88b840e1f91d2de0b578345cfaab435dca344150cd4c06967e27cad13187cebb7cf08692176946f7c3270225190bffead88ff14065d907c32ad1eb8127a7b0b83e0a74f4f85bc7806edfe575ad273b1236b3dd0ce4b04f0e6648282faeee3faf0f5b294008a9d6caca7bddc54aa6cc5ff947083d1cfc1c3f3c5e774b18a70bffa7d51969187bdc7af3b7f20efbb0bc7ec6964452f5f306f599b6ec8e02961415aa39394ca77c5b6a96cff0ffe98fdae81f4ae8063b90eb40a1a2daf9c2d197b5055726b8f10ff980fe925fda617fff7cea5179a4c43e20f9d7e66704ea508b3d988fd311eb049c50f23237f57d744fe94f8c06e006470f78c593cb8ba2e760ccadd1e352bbcbbb444e5967dc1be6f8e66f43e86576f45fe21e7b9d5db092a1f7dba884022672134e6fd55b8e257a57993c8a8cd76c1f823aea4d74e9633dfe25c88dbb972bf97c75594c9c72df37d9934cf430ec8eeb1246281c975612dd6c73ee92a2cae97cb0730c5d578ed14ac625584e1a0a3eb4443d922bba009e8f44b082be41a9c466f2bd7ad7ff2063b402290ce792d6ff3bb410fbe32a4b3bde053adea53ceeeb058b6c81fbbe9ccae646214867085465d0179ccf4fae75d040a5c996e880dcf0032d6feb7b67c24fb4d208a64a7311ea36d2d42be6d133b30892e0134de53fd907a57d6cb8f75b5af1ddd99d98d79c75d8e25732a411f013dcaefdbd1971fad9748c49f77303427aa6f343a0db68d67ffc1fefd00168eb0f3103e88878b6201314601dd3ee17c92e8d4c9a8aa5a761aa18cf9529f30e9ea265701df732f452d68f03466b15cedfdb18113f27bc0ae00f141f1825777c534597d1a09d4e0fd80d47806a649809d7732e7d25b7513e6fed0b73a4a658c145de24a1f2cbf2569c6d994fd5cdd978e8287970459e488f558eb9de9a95727a6c83c84153ce11b0a4685c15ffeb587bf3885e75d1bfdcef5d73f6d7418b8659e935a60a622d676451d441a4c3d2c6b77ab04baa347a09fc8b2dd9823a1708dfa3b0e993a5379faf","t":1795247178912}
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { DatabaseSync } from 'node:sqlite';
+import store from './arem-memory-store.js';
+
+const scopes = new Set(['short-term', 'chat', 'long-term']);
+const rulesBudget = 12000;
+const scopedRequest =
+  /^(?:please\s+)?(?:(short[- ]term|per[- ]chat|chat|long[- ]term) rule\s*:|(?:remember|for)\s+(this (?:turn|chat)|all (?:chats|conversations))\s*:)\s*([\s\S]+)$/i;
+
+export function isTurnRule(text) {
+  const match = scopedRequest.exec(String(text || '').trim());
+  return Boolean(match && /^(?:short[- ]term|this turn)$/i.test(match[1] || match[2]));
+}
+
+export class AremWorkingMemory {
+  constructor(filename = path.join(store.baseDir, 'working-memory.sqlite')) {
+    this.filename = filename;
+    this.shortTerm = new Map();
+  }
+
+  database() {
+    if (!this.db) {
+      this.db = new DatabaseSync(this.filename);
+      this.db.exec(`PRAGMA busy_timeout = 3000;
+        CREATE TABLE IF NOT EXISTS rules (
+          id TEXT PRIMARY KEY, scope TEXT NOT NULL, chat TEXT NOT NULL,
+          text TEXT NOT NULL, saved INTEGER NOT NULL
+        );`);
+    }
+    return this.db;
+  }
+
+  capture(query, chat, turn) {
+    const match = scopedRequest.exec(query.trim());
+    if (!match) return null;
+    const requested = (match[1] || match[2]).toLowerCase().replace(' ', '-');
+    const scope = ['short-term', 'this-turn'].includes(requested)
+      ? 'short-term'
+      : ['chat', 'per-chat', 'this-chat'].includes(requested)
+        ? 'chat'
+        : 'long-term';
+    return this.saveRule({ scope, text: match[3], chat, turn });
+  }
+
+  saveRule({ scope, text, chat, turn }) {
+    if (!scopes.has(scope) || typeof text !== 'string' || !text.trim() || text.length > 2000)
+      throw new Error('Provide a rule of up to 2,000 characters and a valid AREM scope.');
+    if (scope !== 'long-term' && !chat) throw new Error('Chat ID required.');
+    if (scope === 'short-term' && !turn) throw new Error('Turn ID required for a short-term rule.');
+    text = text.trim();
+    const owner = scope === 'long-term' ? '' : chat;
+    const id = createHash('sha256')
+      .update(JSON.stringify([scope, owner, text]))
+      .digest('hex')
+      .slice(0, 24);
+    const rule = { id, scope, text, saved: Date.now() };
+    if (scope === 'short-term') {
+      this.shortTerm.set(JSON.stringify([chat, turn]), rule);
+      return rule;
+    }
+    const db = this.database();
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      const { size } = db
+        .prepare(
+          'SELECT COALESCE(SUM(length(text)), 0) AS size FROM rules WHERE scope = ? AND chat = ? AND id != ?',
+        )
+        .get(scope, owner, id);
+      if (size + text.length > rulesBudget)
+        throw new Error('This rule scope is full. Remove an old rule before adding another.');
+      db.prepare('INSERT OR REPLACE INTO rules VALUES (?, ?, ?, ?, ?)').run(
+        id,
+        scope,
+        owner,
+        text,
+        rule.saved,
+      );
+      db.exec('COMMIT');
+      return rule;
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+  }
+
+  rules(chat, turn) {
+    const rules = this.database()
+      .prepare(
+        "SELECT id, scope, text, saved FROM rules WHERE scope = 'long-term' OR (scope = 'chat' AND chat = ?) ORDER BY saved, rowid",
+      )
+      .all(chat || '');
+    const temporary = this.shortTerm.get(JSON.stringify([chat, turn]));
+    return temporary ? [...rules, temporary] : rules;
+  }
+
+  clearTurn(chat, turn) {
+    this.shortTerm.delete(JSON.stringify([chat, turn]));
+  }
+
+  removeRule(id) {
+    return this.database().prepare('DELETE FROM rules WHERE id = ?').run(id).changes > 0;
+  }
+}
+
+export const aremWorkingMemory = new AremWorkingMemory();

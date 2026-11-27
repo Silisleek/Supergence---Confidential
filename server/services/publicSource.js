@@ -1,1 +1,91 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"14fd16cea5b9772d0c8aac0c","tag":"61f64e67e3335730efa681994da0dd20","data":"8944d2803dc75d77447d797dcb29f3879b294c0b9fb8fa8cdae3bc976c37c310f7c064050639c5056ed932554e3cb8ea060b9097d77232e622ef65f40497cf3b83b074c721351f9732b1296ed00068ad1800cbe0c4a09437f12293331aca0550d844255c7fb61f76a8eceef11925485d673e8ca0fb3fc536a0a6568d529ecd56b428698914fbb4f14edd5e649890555064608c35e3f8110833302917179f27b2fe7363d64ef19777901cac3a820c45b747b2ac5b9330890554323a6feeb67c8a88603817081e2e7baa42d4baf8fa5a1806098ed9e27a1bfef5e7cf949ec27410f81881a7eea7639fc4c55f7e6cbedec36ca2e9ce7d550ed4bb8d55c1b0dca6fab77db1905187c7af0bb1fe4646d3ad4bc4c0596046426ca3e4fea12eb20fefc6c0ca82955055fe44f36571f8a2b05ce08f4855f2274028dd6004c1ef00c2617c0036152e89d0d66861e74caaecd6519080705caff1cb8304a963c235f0ad01170720e414d07c8d6b1061eff26d4ab041b7bf7448f916f751c9fe4d50cc3b1022883a8e4fc6ab0a95f9cc83b772ec4b99f3b29a8d41e2a260f19ee630d54d882431b8d7c23c60efd6c0a988b781e6f864ff321ceeeb8b0947fe81db5db5b5409d0f3a40d9e768b9590605d425aa6d08b638c5b0d55a3db81b9c945eda3283a8e8bf954079a79a65dec7931d0ee815281585dd9b744de84895d8984518bb56a03d6cf135fafe222819c89825b0abd42847073337e17c9a3b240f3a331ce84a71aaa7d796f4bc5ea3e162edfbac3f4add165cc65ec595f5a9c18b58dc2836a056bdbc58c05f148966b4956c1b1261be32f9df6ace87aa73daf1a57599f54e2c0ce53ce842b5928c4a33f760658df0d22c27f0f90b356f4391c83ed18bb0bf462bd686f19ca73325bba13eae9f5c3428a4aed59c9640a988465159ca954535fe7abba608229634dc3d632b358c5c79d338c730c7577a7e0c22ca65aeed63724ee3e7823a56c0616c956529fd55f38edcd07b155736a9514326cfb16cecb52454dfce5940363b6673bfd547e4c6dbf1bf34131ed15db231b6b4198896a3d9b5d2ebd67e15b012df565a6d4825d0d3e4f942457723fc73a2e4b0ab1e9178c398f66ec6de4893eaa8297331f9ca6075766fa9b9eb9850b091af1faf379aa8d12b6651e274b3d71b1c580adcea5f77e2de4d168c489741774474f61c8584eaa6bb226befafb77bc54507be30534f30b63199a534328ee3a61827bf97261e75f9090b76966c0950c9a45430283ae8b953d4fbccbe67828de8f2f61bc3fc9be0a0a9ddc5f3b86519bb56b6d5b0e1f764f1fa08ae919a3da6a6a1192eed14e0d3222ec4023b66824587a2a52f74e0e38290c755d5613cf00c74832f4abceb09c6dbddf3e9fbc2924052ca839c767ed13a4022f0d03fa3e390c6e1df72e0341fb402dddc72490fa0909d5e47335d9d5695dd1dfda775007b05ac91220c4f843b3090ad80fe42eefe0774a497a092ab2de2a0992d9ec191158729bf26000e4d8594065beaf1b951584cb56ac9963e883957a341c637300b9a9dab479b02bbe42fc1142830238be207745ab3d5194e244c0728c7420888957462f1d3172e6527bb66c968603176bb20bc42a6c81c0a37d4bd1064f903294505fd5f9e309146eac99526af7df13b32eced030b6a966c3178284a28aa3ae9e9c23a585d3c60d7bb482e8d54b05f38ea1893b9d82d1dc7382419ad09a4a8919a523fabc842a20569fd731beb2701f6248452ae6824b52c350073a54c8919a44e3afdf452e3aef74572a60c3227aea016032f02d2772bee6a7319c264c01f0557cb654888a646d94dd234840c33c9e27e4c1a8529acace2b1fa80f9c64e0494cd5dcaacdce50395876108ff96a7f986458f82e8377b39799abbeff9cf7af9ba546bf08697bd8b7eafb7df32049dbe2cd0eb3f58c97ea79d49ca9cbc839faada52fe77f5511623f270c0e4e3e69b9b5f5b94bd28699e286695f84494c31a6fe30b97ebecac33dc46109aa38cb9ad8512c60666f113e91f8f844390e6fbedb95cc1da1a7b0494f057fd6e5eddfdcd4ca5fef30aa5fc1361492ca8b20d6e86e93afc7705fc01e5108ed283a8fe9b5450a8fa0580d0d54996d4955a5914fbdc3d6c17d2819535450b68be077b373ae1000852f7eb09012556c7989d9ee2dfaf0313ca3d6ad4da1b931df9aa01d8bfe8e492e61f1a8dfdbd89e274cd5a92445d59363d0a50e0560db6a8c8a39d17cdde35cdb46730b97c52636cb796f31cf97caf0e6c06b9d5c70cf16038e6f3ec663c433f7e65ecec9fc8c13d165011a58d5481cee1d763fe54172a3c1c4c092665637f304b1273307e3ee974c9ad12f21c40c99f0e600af4e3f402505c96f205b4d6b69bd847b7d4fdaca94c3eaf6d4d381acd278af1a2ad72a22f35cbfe46c589bc9d7ad57d1d6a35285d7c4a1ef300f557808fedbfc266bd13b061387753ffa07480f7bc692582f9fe132c72e6726dfac0a7e6e5e857d1af079fc5dfccf0c67dc19b76bf0c080c079258d2fc5e3d5b02e93bbfc6ad7443513062d9a481b99d54cd3a5faed7e244c418e9c49dadc9df9b134b3793bb262dcd261a20c086e6d7dc9a4c00a7171ac75085ae15b21a20297f6059e7d347e6277103c8a4a11a1fb5f2f9458dcb8d869ea280b1e5bebc8cdbccd1aa1a53b7cb716568cc24da262c9b4a8701e07655a8c4ecb2111368193bf9a26f28c3a1201e3fa6cc67653ae26a289f99e8e6a820e6cb928264bd0d8054e4253960a17608e2aae50d75417b71a1d8982ebd8ef9c4f1583f06da87b927a1fedb46411acf83a3cf6021baea454a4734aca61b4e238f55e3680cf9b1a63ea5d3bca51484d8b0a8951d09636fcc70bf75112878da2d28b9a72a6668c48292499290dfe006cd554a57b29ed18b24d5675b9bc7eecb40ef1dafd7d15753e28f3de93253291c1d10b7ee708136c4c1092e48623e8a258763528acf66cf3e4905057f54084c4029d1317056857aa43db9c16a3649625fc12f6b61fca43e333762938c0b91aec39b785a6163f95930cf10c691dc1582bd362ce258fd6257904cacd9ae39becc9371ac191819bc141e8397c77298c65aad41880d4bf0f211d47d842e345ff80b82886d25c56844f1ea2cbbb785627ed49cb8388884ebfa2f1f7e190a4c1bb51d5d2c51068763c3976f13b561d7346c19738b1fa94e01474a0a239645984cb85d716518d892d618fba88af316a8c3cce47560b23c7d185b00f62c06acfd0a06a12fe05c5713d10eb2e24f65da3d5b308e3181338fdc889d9ddb70beb7ddc0f5be347e043ac2ea7f9f237f7d34c75c78b263bdea1b6f1b69566b7fbee4346c8651877e437d2ac5b8fbbabd7afb0b58eaedd97cb0a0e6ff0fd844b55ddd6a255e0025d1da3093424df5d0fb4afac086517fc13699f01cc7c112175aae7d5e418c46ad9646f797e4bd35765e9dad948ee86bb8e73371f21a2c085afeb6527082ced4ee22ca505c14d9dd40a197fb0348166133a86d822331af5cb3bd88b6fd4901118b45ea975d4c58b5daf14d3e8ab2c4d05d8c3d947a8e4a7016561791df22a6a4c9f09868d5c5772a7a01c61c9422096fac73f85abb4ac592d5a11aa39321afce211a36d7c963322a40d8182a8bb86c676cae7687ea6e6b9ef5e656f22026042d25f65333652561902a543e03bdeb8736e5d7c95b8ca6e7d6c345881d18e191a3f75d1108243b72392896f3c9e357d918fa4ce640836d40aae20003e7f1de1009a1f3d980bd9e85d365dea9e4ff195eeae81b28cc6db498ef7341b644471d2242115ae9bf21886eb3230542268ff7e1a002a7279fda888841f0a2b8465db3c96cb910fef3fd86a60a23192bf7bfc4a01aa09140c2824e633e05cb0883d5f5c0b55a7d25e65a7d027ed5dfed8515ec72495fe9401cc9a97c400f8cff768b33ff9cd9d92300c0a27e00ac22d730cb55a51efe2ac3015fc2a6d64e7db28b1ed839bd6aac4d779c62ddfa416aa60271534542764603a5c698f4421137b6c2a6864b4f0fef4af79945e3f1dd208b4422da9f5baeb57a24dc265cb2ba89e9eb854a732cfb5009a9f8666d039dc60ddff13005a07cd6f7555a7aae585101cae85891d856bc727dd2784b375e1c1f896dec25c77a1b5a4ef243de76c5816a310f657649ef22fb5ab41ddb1fe34201062347453abb35c02931252c07e3aba79d27157f247e2ce1e6c9711bd232759a18814e6ce3e7abe7151b4930a92e45974c9a8a530ec88c1395746ae41984a824d7450908ce5839be8b5451084626a2099a5d29e284158596e5352a80c1bf3986dc3a5b0f7f5cc9bddee3fe6a6d2e2c2bbb08af8f6cfee509a2ce86d0ec589884a948bca12c70c2eca9642f241149086b1fc2cafcb2f789dc77e30b4cd39183339ec865a09dfe53e171acdd79657f246f8900e76efb6989c7c1e287000c2b581a5d76ef9c9a3abb78bb32565db5e1c6802f15ae92f018334835694f6686400738a9c929687d06855832589da6d3239dcd1989672f012098b9ad37ebf65c7124395d1247839ba05763140e603fc5ae3ed5d1754df81c081eef03cc4c41cd122ab8f3ce9ff6a56bb1e3cc659a3ab4f5610ec3f8e35b3c29e32dee936253da194e2a26a261bdef1c73b1c475c7a7d43e1e830472c7f0966d43c600e32854f029d965f138586cd72aa8b88045b2a7552327187dccbfb1d0da7b31290a7959d9019cf8bb48f95668a7695eb97cd3059650c4f6e7c80e6c1e0378d33c91294d3563567629dd501c39d3481262d01081a56eb992c5fb00c9b2d1f8c30ea5dee8c55307768aa38f0be6bff7b3416b19bb4caefc27e02f4ac918a5f4f1fce07175dd1d6b57523200b73261c261631d5510c29198623792b5d4","t":1795247015225}
+import http from 'node:http';
+import https from 'node:https';
+import { lookup } from 'node:dns/promises';
+import { isIP } from 'node:net';
+import { assertSafeExternalUrl, isPrivateOrReservedIP } from '../security/ssrf-guard.js';
+
+export async function publicAddresses(hostname, resolve = lookup) {
+  const host = hostname.replace(/^\[|\]$/g, '');
+  const resolved = isIP(host)
+    ? [{ address: host, family: isIP(host) }]
+    : await resolve(host, { all: true, verbatim: true });
+  const addresses = resolved.map(({ address }) => {
+    const canonical =
+      isIP(address) === 6 ? new URL(`http://[${address}]`).hostname.slice(1, -1) : address;
+    return { address: canonical, family: isIP(canonical) };
+  });
+  if (
+    !addresses.length ||
+    addresses.some(
+      ({ address, family }) =>
+        !family ||
+        isPrivateOrReservedIP(address) ||
+        (family === 6 && (!/^[23][0-9a-f]{3}:/.test(address) || /^2001:(db8|0):/.test(address))),
+    )
+  )
+    throw new Error('Source resolves to a private or reserved address.');
+  return addresses;
+}
+
+export async function fetchPublicSource(input, { resolve = lookup, maxBytes = 1024 * 1024 } = {}) {
+  let url = assertSafeExternalUrl(input);
+  for (let hop = 0; hop <= 3; hop++) {
+    const addresses = await publicAddresses(url.hostname, resolve);
+    const address = addresses.find((entry) => entry.family === 4) || addresses[0];
+    const response = await new Promise((resolveResponse, reject) => {
+      const transport = url.protocol === 'https:' ? https : http;
+      const request = transport.get(
+        url,
+        {
+          headers: {
+            'User-Agent': 'Supergence/1.0 source-reader',
+            Accept: 'text/html,text/plain,application/json;q=0.8',
+          },
+          signal: AbortSignal.timeout(15000),
+          lookup: (_host, options, callback) =>
+            options.all
+              ? callback(null, [address])
+              : callback(null, address.address, address.family),
+        },
+        (incoming) => {
+          const status = incoming.statusCode || 0;
+          const location = incoming.headers.location;
+          if (status >= 300 && status < 400 && location) {
+            incoming.destroy();
+            resolveResponse({ status, location });
+            return;
+          }
+          const contentType = String(incoming.headers['content-type'] || '');
+          if (contentType && !/^(text\/|application\/(json|xml|xhtml\+xml))/i.test(contentType)) {
+            incoming.destroy();
+            reject(new Error('Source is not a supported text document.'));
+            return;
+          }
+          let bytes = 0;
+          const parts = [];
+          incoming.on('data', (part) => {
+            bytes += part.length;
+            if (bytes > maxBytes) {
+              incoming.destroy(new Error('Source exceeds the bounded reading limit.'));
+              return;
+            }
+            parts.push(part);
+          });
+          incoming.on('error', reject);
+          incoming.on('end', () =>
+            resolveResponse({
+              status,
+              contentType,
+              content: Buffer.concat(parts).toString('utf8'),
+              url: url.href,
+            }),
+          );
+        },
+      );
+      request.on('error', reject);
+    });
+    if (!response.location) return response;
+    if (hop === 3) throw new Error('Source redirected too many times.');
+    url = assertSafeExternalUrl(new URL(response.location, url).href);
+  }
+}

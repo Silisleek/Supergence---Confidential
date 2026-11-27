@@ -1,1 +1,124 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"d4a503ec93eb856c6760e476","tag":"84ee43d51ff1e4c612a577961ff908f1","data":"8ba48f44e0b30ded53813c7771c55a1f9310b7bc5f89ecef83c91b2234d4d2fc325117a4c46f6dde7ad6e2536b4bc0d81e53504dc6c3bc39a2a8e897e9c9b665e0c7a6217e1733ae8e741360273a4ea5e8c2289454053c8b58b9b95928bf73d83ae60b4b72b039b5bdc5f5b905d2f1725c157c890933f96bf5f6488c6052315bab96724b9b36e4ef7343515ea6272530e684b2a25c86d1e7925d12e3600e81f115bdb9beb852577b929d5197ba10edb9c6c12f169b6a2904471f8cbf26252a18f6ef5ebef7adb4e777d59deea422e5a570cf267258e1d5afd11aabccff08d7aef14181a3ccc8a8a70e36a56d56d92861b92b21d0a79c752ee9af4a5786ccc3aa8a61816615d4cfc113940888787fc7fe64141e7bc0e4d8d39bfa413df6ae6eed16101cbe0b03d527b152c3c55e08e384ad3a9ac934b4189a2ee21bbccc728381657da2f57f0973aaee602800db42f2c24c3176ea2cfe56863a71c8b7859a7d4e3c14726e6255435402089bd499d07aea8c65ee8ecf99cc8ae3b5ce4d5098f218a3e32d95282770a19eacf17c98e7d5773ebef6470bc835b5b0d514297592890fc5da0e8f4fa6df6cfe099a755c42d6e91ddb2124d7eb8d2297d4078bdd4571764a43f59507a9f0d86df77e519e72e047d52bd2b63ebedc69ded451a003b7b64b5846f55920d73a1d071115b59749cc5974675600f8da9b269c568b6ec35b1a2906bbecc7351f264db33be9659505083c160d280df634b1835a798c34714ea017abc111233832350f9196ec5bc18100ca9f73d2afafa95e38fcb0befe1198a8e5e4fb74b7af37bf1aadae42c2184e470d45fef1014cefb0fc8921e034e0fa96b61f03955cad210850b2555ab51223910d8b11c50d945aad75c9213c38cc59d1df3485ab597c1154567ff28165e1a78cc65c21c6698e3adba097a653b27518fead7b1661344c14293e64488c56b5ba641dc84f6d4f0f42feb613b2b1c146edd183ee7cc6bea312ef8ccaa9eb529e434cf7313b9659cb3c713a894782d769c02fc754bde1ff107bb2a5133a5295dde91083186cfee0804799f060eeec9a541ce7ce7c9296f47c35c99f81656dfcfaa12324f7cbf109614dd815de863247cc9a89b10143217650ff6508cec03e2e72c1784df6bcaafa7a1044336e51b3fb31af1c65e538ef86dcfa7653d6f70e4163d2bb2694f0a933d93d1a2a7cec292d85a4f5ece742d3c5c82c81a3d6ad7d40c60baeebe918ec8f319c78cdc35c485494312911bf71fa2fdce54f960357bfda2b5988c89c1bf7d759f669dc6c58ccf6fba06faaa32ea7a0c78bf247d700ae42c6b6efe7e882178a10493ba2f2315533476105fcfc81018fa5d18b701c7763d430d7b4a949d306aae98abb7eacd8f60a9084a5f808c91a84fbc066a1c8fa7d31f156116a5d10c2bd328a74309173cb08e1757ede669fa8628698ccd09bcde4cf9a1cbda420a4078716e8cac72d30b0f391b1ee65880c40124932f61402b588802cea494122775ee10a5eb6d88665beb10d07f8cd7b225cb2a8ebfe58d5875ca53fca7cc393a7674e568ca4cc1e6c788de8a02d8c6fdd029a83cd19dd69b6c587e3f10072e1f6b15ff353c60b0c723b77571a4042cca11373262307ad52e4353f6aee56ea303a7ee873c26d738716fb4f9fba4abd5f46011560f64146b84fdea4db1e54aef19c8e34a39f8a241486171c20028ff298667fbc0350cc718660dc785b6a1bd273821c7c1aee343c5332f1400ad97ccfba8402c6f9dcc2ac38b7dd4a11ffe5652d8792a9bc348d3315ae64b50e60535f1283ffd44456c276c2723476112e99728ebca55899da4dc5757809db2c0603a86272cc9767dae69b5d988aad6e135b470ed872f4bca9dfffe6a08af6349bce3969159d1891a2817bbbdf67946b688aed09e3c0e75c716480636b866a3a12d69376938ed24ab692d1d81d622cfba3d3f1b86b3c6758dd1f7d6ec38430ced9b2016b731af3d0c90d30441e58eefbaabb94e14397002f87a5cdd80b5899b1c074a66ecab4c8df6b36ffbfdbaded2af8142b32ec8c720328290a380bfb6e569635c5c5fc9bcf6103a7f83e93dc4c3f4d8dc858498d28bb6e1187342a646fe8e63e77890c8913ba6f311500c44fe707683757f372b55ed618fc2d7e255e1ecaa20ca63e883b5188df2e155e77244b43f8c783ca70c5524bfa6b34e8318842027e607eee9ea816755088511dc7ba5dc2ac7a3763bb874a2387a2d8894b4b96f564fec9186b87b92b3427d15f276d8da42284ddc59dddda204337fe51b65a1a14ba80e0d1a4ab736b","t":1795247048668}
+import conversations from '../services/agentConversations.js';
+
+export function registerAgentConversationRoutes(app) {
+  const route = (method, url, handler) =>
+    app[method](url, async (req, res) => {
+      try {
+        res.json({ success: true, ...(await handler(req)) });
+      } catch (error) {
+        res
+          .status(/already waiting/.test(error.message) ? 409 : 400)
+          .json({ success: false, error: error.message });
+      }
+    });
+  route('get', '/api/team-chat', (req) => {
+    const convId = String(req.query.conversationId || '').trim();
+    const thread = convId ? conversations.team(convId) : null;
+    return {
+      thread,
+      allMessages: conversations.getAllTeamMessages({
+        limit: 200,
+        agentId: req.query.agentId || null,
+      }),
+    };
+  });
+  route('get', '/api/team-chat/all', (req) => ({
+    allMessages: conversations.getAllTeamMessages({
+      limit: 200,
+      agentId: req.query.agentId || null,
+    }),
+  }));
+  route('post', '/api/team-chat/reactions', async (req) => {
+    const messageId = req.body?.messageId;
+    const emoji = req.body?.emoji;
+    const actorId = req.body?.actorId || req.body?.userId || req.body?.agentId || 'user';
+    return conversations.toggleReaction(messageId, emoji, actorId);
+  });
+  route('post', '/api/team-chat/messages', async (req) => {
+    const conversationId = String(req.body?.conversationId || 'team-global').trim();
+    let targetAgentId = req.body?.targetAgentId;
+    const content = typeof req.body?.content === 'string' ? req.body.content.trim() : '';
+    const replyTo = req.body?.replyTo || null;
+
+    // Mentions routing: always resolve explicit @mentions in message text
+    const roster = await conversations.roster();
+    const mentionMatches = [...content.matchAll(/@([a-zA-Z0-9_-]+)/g)].map((m) => m[1].toLowerCase());
+    const mentionedAgents = [];
+
+    if (mentionMatches.includes('all') || mentionMatches.includes('team')) {
+      targetAgentId = 'all';
+    } else if (mentionMatches.length > 0) {
+      for (const m of mentionMatches) {
+        const match = roster.find(
+          (a) =>
+            a.id.toLowerCase() === m ||
+            a.name.toLowerCase() === m ||
+            (a.name.toLowerCase().startsWith('super') && a.name.slice(5).toLowerCase() === m),
+        );
+        if (match && !mentionedAgents.some((a) => a.id === match.id)) {
+          mentionedAgents.push(match);
+        }
+      }
+      if (
+        mentionedAgents.length === 1 &&
+        (!targetAgentId || targetAgentId === 'all' || targetAgentId === 'broadcast' || targetAgentId === 'team')
+      ) {
+        targetAgentId = mentionedAgents[0].id;
+      }
+    }
+
+    if (mentionedAgents.length > 1) {
+      const outcome = await conversations.consultTeamParallel(conversationId, {
+        content,
+        targetAgentIds: mentionedAgents.map((a) => a.id),
+        replyTo,
+      });
+      return { thread: outcome.thread, broadcast: true, results: outcome.results };
+    }
+
+    if (targetAgentId === 'all' || targetAgentId === 'broadcast' || targetAgentId === 'team') {
+      const { default: agentTeamManager } = await import('../services/agentTeam.js');
+      const wantsMulti = /@(?:all|team)\b|\b(?:everyone|all agents|whole team)\b/i.test(content);
+      const matched = agentTeamManager.matchAgentsForMessage(content, wantsMulti ? 3 : 1);
+      if (matched.length > 1) {
+        const outcome = await conversations.consultTeamParallel(conversationId, {
+          content,
+          targetAgentIds: matched.map((a) => a.id),
+          replyTo,
+        });
+        return { thread: outcome.thread, broadcast: true, results: outcome.results };
+      }
+      const resolvedTarget = matched[0]?.id || 'agent-cs';
+      const thread = await conversations.sendTeam(conversationId, {
+        content,
+        targetAgentId: resolvedTarget,
+        replyTo,
+      });
+      return { thread, broadcast: true, agent: matched[0] || null };
+    }
+
+    return {
+      thread: await conversations.sendTeam(conversationId, {
+        content,
+        targetAgentId,
+        replyTo,
+      }),
+    };
+  });
+  route('get', '/api/agent-conversations', () => ({ threads: conversations.list() }));
+  route('post', '/api/agent-conversations', async (req) => ({
+    thread: await conversations.create({ agentIds: req.body?.agentIds, title: req.body?.title }),
+  }));
+  route('get', '/api/agent-conversations/:id', (req) => ({
+    thread: conversations.get(req.params.id),
+  }));
+  route('delete', '/api/agent-conversations/:id', (req) => conversations.remove(req.params.id));
+  // Sender identity is always user on the public UI route. Agent identity comes only from tools.
+  route('post', '/api/agent-conversations/:id/messages', async (req) => ({
+    thread: await conversations.send(req.params.id, {
+      content: req.body?.content,
+      targetAgentId: req.body?.targetAgentId,
+      senderAgentId: 'user',
+    }),
+  }));
+}

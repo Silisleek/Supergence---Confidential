@@ -1,1 +1,90 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"27265eacf9bf0b628ee66e3b","tag":"c165b2a3296fa61118980c461b662e57","data":"819df78e0e527361ce70b397c3e5c6ca7b4edfa312d610223bdb222c1f4422cb788f6e4542a6e7cf2e345e8de93961529905239fe97f85bce262a7bc1345dd4861e9a69b87e4b2955c9c2250b2dcc70f9cb5ae268759107cd147c15db9bb6aedf5cfc690e59cadd5d9879b80952d3c2500086847e6cb35d70526bb9a8061c2f7cc7aa788655e1a0454a90d1c18b649c6b394f6ff487b3af20a792e6b020aa2e24336e16383be23ba1bdde8d92fef317d9ec3647176136dbaa46e8f0e1eb6c8164c4b2e82fe03330b82279ed9ed9d92dfadc31d57fff709872255ee3b25a23353de07e78940cd55f18d4167198b98416580ee766e89993ab5f3082b8e1b3da122cc1e16bc3cb9f663eade74ebdb9c1d0dff8edef70c3c63fac4a941a6916f7fef8c7b62190011d6e72bf8e72911f13700c3bc8bc398fba4cdb9882431e7dbfffa016f2a3d6a764b25791e6c516c3c82c10ba4d391f3d4d5996da81cfb6ec1031ad902e0aba427a4c6b3eccff7fad3569585014d5621b77627d9bc6aaaa062692b248c15dc0f3b24b8a1017cd17e2be390d1a117323b3cc3af64c8fc3f7cf50e71af44f324747c03611f224d4b8b0d1346971d24e86b307fcb9a4ddcae9e6f15db8cad16ef33c067ab372e7891d1320905a3296583d21306ac3f496114a80b10a4eea93410c458698bb05fa000ed08abb32f4b36901d478d5fc0482d1c9be740cd0cd6fe8cdf21c75c7f98a7b2ca3488f67db127ca658373b9e92cdf31637ee9c7018a6948c31d97eaaaf3182761d4b3461c99c7b94f10a3ddfcd147746dd7b1174a25b3c4cc092d629f85cbe999b34a26f7dc2b4aa12292d5097a194b4721635f31120bd681b7fd72ce90747fd11d782fbc46c51f3ba8896cd6b6a3924f31371a01bf67cbd1d2fbe93f4782bc78334d06b1e9dc42581c59c1dae79b933943ec981140a6dcbc9f21afa4aedd939c42fcb5df447e894660201db6b51a624f495db3f2920dd119d5a93487434a9fa62e1881dd9ae7aa24e03e716348fe4268ee88c86eb8a3f2e3b573a1a6543bde063717f40db9e5c54475d2e0418f10fc1b6730e8f327a594fe99258047fffcbb0fa13272524558b157e7615d243d1b8fcb3196af03ec317cfd2cdd287ac523648f2284b214a7922bae5df1f7b671e11dbf8353ec441c3f9293c09180485b233abdc973cc1f80bbe81dd6820d4e1a185a832af4e33a48cda107aab7a93632a5a06a316367621cd8fcaa156cb8a5602434ce130ef914c4f7c2856f15d993ffc6118d73ec16498dd14a590fca32dbe028c97d2ee5813c542121c8ddb0a3a926f9ccad27c861fffe237026583c18ce4f7e4609dd3f89ffb9df910f79f4d5f7ba4ebfcf5be5f9aab4761819cdf06f69298d80aabae21e261de29d2c35e0dbbdcccbaa99add9f17b25b312452a6207a093d1f821e9f69f968a114f425890c54464f07ae919d1af4b837c568827748a9f8a472b1fbdec1d28d62b78722b3695079dacd34c00d5dcf0b527ee8f9d052d81b76b0686a9d6f5221e6069e70174091470c277e3182de65e43f8c70cd230acc1c09665c666527f602ffb1ce434466fabddd2234aaf75247b2b7b5c1dc468bafff845b48a6ec7bc49408cd8067cc0a58bdc356f30a9cf6cb0c902a4033fdf56835b99a0b7047eb2f970a3a8cdbb28dff7bb8e9e341672654cde929f014bec29e5c45721e5dba9e7a545727b61f499f6fa7fc6531a02f4309bae641b982a1d04b0f4bcbb66758b7d89c7898b71d8b242dd9cf4004c03f250cd4bf8fb5b0ac2535f2f166ec68473fd85e68fd85e5c478730991838239a00dea052f04a79e1a7aa568979e8794d6bed5fc5f75687be81bc2fcb049f0fadb967a3d7ce3396c3303185ea752c5fabc5f9fb4630eb75a33ece04c88c7647f7c89f5b2316db932f20068d52a6592b26bc6a6124940eabe00b26eaa45f1ea9cb63462770e9501d4d2b3d8aa8d805f70fca6e43ef537d1cb301f0ca085d9fd2c283f37ecd67f2fb514595c9ac7cb4792c9f655e5843ed661ed4dc046375b675fa47ef0ada1656a938e50ea731c1d95ec05f5afce79a0625c856428134adb31ce2a19794a347b2f672ac6a610ec9f93400a30abfd0cfb76ebe40445f2112238a94a2a027ec46d90dfb5a7488bb824335bccaa8e92ea14be86855059b34f45927213f65c6b661b1bfebfdf9d9ed399bad0924574eae561c8dcce1f955cbef830e917bbad87dac13222b8533816649614d9edad256718f9131716faa7b199f1e9c63449c48646f88b166a7f6524c0835a1190cb9ed461dd62f1705b9fa0b24419c445dcf2a8f85e6f5432065d3ca39ebe13b3a288110b88ca7cc618db70efa5d510a5dc78ca4dccb4bda47173d2bc4792ffb2dd9cc79cf71fd018867747d18ec7f75ced597612e9ed0f526f09c16f5d97e65f668b7792bdd5fba86ca298a36d5c0e48a7316cc48ccd3051a29c61632f755294bb1cf0d6cc1173957d1552ea1210a9881c2cd6f3d523481695c769015168e1da14293347be727d96713cccfa485163ae659cff31a26ec1e9ef6febb7d110fb6081ac53afebecfb54e1f7e98a3e2d42137d86299838013be05ef18cd41e6b1044d9310a086fcf61c52d631010666301061abb9b3da83d4f1ea07c30b93f2dac0759ff39362e2afabecf20c63f4ac76880ef342b573a9f0f9650a62259c35f2bbbc46a8d4142684539576ff0b5f1d3e62410cc9de174a5b893a1a047b6edadb38ec9ba7097dc8b049baa25b9d6bcc6b8412fb6975d0e5c9fc578bce5b92eee5c4554466915bc7122c3c98412a7466b3de892ddd1abb08dc8ce08ee86fd8ca97b7fa1878378503356acf9025ad598267c2e8ae47cf774c8e9c9f88b4d6b838f8dc08fab3ca27bc94c763d5bae0be4752698e8e1f236c481d77482ad012dee88fc7a3ecc2d06edc22635e79da56e90418b6831ce27a81e2ba5136b6dbe4ef26d96d6faa2de9e6837a2cd9514ca667adf19c00a67ef7b8c12aae8060b5dfb0afe3cca8063cde35f9f59146f864ab30bc5e5cb3e6c670cc06ed58833a51b9e32d633897ba2ae5ec21c489cbfd10a9dce0a3499cfbd83898a3ac2aa21ca7153880363a0a6e0500c82986d33e554536ef248c6a4f44248ed1e009d15fe384848c27cb95aa289b2b071f9e7fb95b8924a67ce329b1d1f3151e94b2e5c7651978b58d12edb1a83c0597024818fae05588657bb34053dc3d02694fb926c3c6bb3a1925be2a8267a4bf3d49e7b6fdadf61643d2c4039f6f34c4cbd91f6d53e31d4c5b0488d9618a37809b58d52668b6227c8def8248c1a2a0a0df39cd07e2cd477b68bce2ecee0e5dd1ce17ddf37bf91347003beaa0b38f3f79dbd416fd514e54259c5bd97abed53b1a82a84eedc43536fdc2e46a674f960469520136b4a0016fc6fe46f8c240dd4c2df6e9b383f1aad22d8f9a7809dc2a38a71b5d42435b84ac1e1e186278e590b21bb05ce3e7ca60f078b49e04650b6ea2eb0ea6d3e2383986d36bd12d7719da5c4196cffd8c6aff113da9c92d42391b27cc18665b341afa07784efb5b8882865e76b5410e17df88be644e4a21deb5bfcc084baad35b0dd3a3a60254df073e451ae8aa6c91e10eb266f02b868cbd70fa34b98311b84f28845c74f0a4713b08a6a49a287ce43f5ec039b9c2cd49f873c8b28e64c5b6263f89f832cda749aca8b3845d310dd3d616f6e9568fd9b1b3202593c2ab6e0ad1156f7c150c65fc9f25eceb48e5c72e94c357f2f238d596db1905b97f5fd8db4dbfc1945d5bf5b555f7fc259e5ac4fe44d4bcd6e593396c3f77aa73d3a7753ad4a880d126c20f4c3cdc3039b57b70aebe4a5a213446dff6ab56647459dea0aa55af001737cae951794ac98d6f82cd9cbff8132f79b2474b533f6e944966ef0879c1b4b60a125d38814d02309218a9dbfec3c70f70ae68047bb9ed1cbd3ed7a106d043717efb85dad8776bdcdf6fd1cb5bc726bcf3774e712f85e5e95d6f5e98fcf7ee2098abdbd546eb29d3c15fecb1a654d7b95aa2b0174b7d1c06b8661f51d0dddf64d561b9b0ee2c1de70bc16a4cf64efc7a16250483910ea09d18b5637600c4b9c6bf822f40e8cd6d4a23599c781a1163eaca309591b69cc8177d528eed385ffa3914e1e723921798f724ebc6a221e853febb863ba30b6651058899b8598093e003e0f8f33c5803d4d1d3a2458a2bad3eaf676bf9d5","t":1795247180519}
+import { taskLearning } from '../services/taskLearning.js';
+import library from '../services/learningLibrary.js';
+
+export class InternetLearningEngine {
+  constructor() {
+    this.name = 'Cross-domain Source Learning';
+    this.intervalId = null;
+  }
+  setBroadcast(fn) {
+    this.broadcast = fn;
+    taskLearning.listeners.add((snapshot) =>
+      fn('internet-learning-status', {
+        status: snapshot.running ? 'studying' : 'updated',
+        studies: snapshot.studies.map(({ id, topic, status }) => ({ id, topic, status })),
+      }),
+    );
+  }
+  setBrain(brain) {
+    this.brain = brain;
+  }
+  async initialize() {
+    return { initialized: true, state: this.getStatus() };
+  }
+  start(intervalMs = 4 * 60 * 1000) {
+    if (this.intervalId) return;
+    this.intervalId = setInterval(
+      () =>
+        this.runAutonomousCycle().catch((error) => console.warn('[SourceLearning]', error.message)),
+      intervalMs,
+    );
+    this.intervalId.unref();
+  }
+  stop() {
+    clearInterval(this.intervalId);
+    this.intervalId = null;
+  }
+  generateCurriculumQueries() {
+    return taskLearning.state.studies
+      .filter((study) => study.status === 'queued')
+      .map((study) => ({
+        domain: study.plan?.taskFamily || 'unclassified',
+        query: study.topic,
+        topic: study.topic,
+      }));
+  }
+  async runAutonomousCycle(topic) {
+    if (topic) taskLearning.enqueue({ topic });
+    await taskLearning.drain();
+    return this.getStatus();
+  }
+  async learnOnDemand(text) {
+    return library.search(String(text || '').slice(0, 4000));
+  }
+  getRecentLearnedKnowledge(limit = 4) {
+    return taskLearning
+      .snapshot()
+      .studies.filter((study) => study.status === 'studied')
+      .slice(0, limit)
+      .map((study) => ({
+        topic: study.topic,
+        domain: study.plan.taskFamily,
+        timestamp: Date.parse(study.completedAt),
+        sourcesCount:
+          study.sources?.filter((source) => source.fetchStatus >= 200 && source.fetchStatus < 300)
+            .length || 0,
+      }));
+  }
+  getStatus() {
+    const studies = taskLearning.state.studies;
+    const learned = this.getRecentLearnedKnowledge(50);
+    return {
+      enabled: Boolean(this.intervalId),
+      isSearching: taskLearning.running,
+      lastLearnedTopic: learned[0]?.topic || null,
+      totalSearches: studies.some(
+        (study) => study.sources?.length && !Array.isArray(study.searchQueries),
+      )
+        ? null
+        : studies.reduce((sum, study) => sum + (study.searchQueries?.length || 0), 0),
+      totalLearnings: studies.filter((study) => study.status === 'studied').length,
+      rulesFormulated: 0,
+      lastCycleAt: learned[0]?.timestamp || null,
+      recentTopics: learned.slice(0, 5),
+      state: { learnedTopics: learned },
+      limitation:
+        'Only explicitly queued studies use the network. Sources become cited references, never mandatory operating rules or proof of mastery.',
+    };
+  }
+}
+export default new InternetLearningEngine();

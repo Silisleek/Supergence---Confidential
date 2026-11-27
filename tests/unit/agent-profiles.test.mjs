@@ -12,7 +12,7 @@ test('agent names and supplied mascots persist while preserving roster identity'
       { id: 'agent-cs', name: 'Computer Science', role: 'Engineer', tasksCompleted: 0 },
     ];
     const store = new AgentProfiles({ directory });
-    assert.equal(store.list(roster)[0].name, 'Superake');
+    assert.equal(store.list(roster)[0].name, 'Superbit');
     const changed = store.update('agent-cs', { name: 'Atlas', mascot: 'superbit' }, roster);
     assert.equal(changed.id, roster[0].id);
     assert.equal(changed.role, 'Engineer');

@@ -1,1 +1,250 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"c59f9b90fae4d06e49376be3","tag":"e8ee2f22d3b203d4b9c79f931ca4f8cd","data":"543b0da411a9ce317e0aa02800a40a7882f4f2889863c8d388146a5632c8b9a929c0afae3f16da0cb06722ab41bc6396dabb65b1537aff71dc7266be2efeb5dd73c984c2dbf9b61e94a93f73234c4b2220956bd9b912bf7e5cb3eed5a8bce5be80ec249c073b33425f8d1a74357e71371367fbe66dba81569becb1072abe578643fdeebc65b1a30e7b45e7dc8e5007d85bf628c346083bf6855369e9de3190c597d54eb0befb58fd8643929ecbdd38092edf7273117eda6190fc0e8aa9437f8edb508f77896a20066a8ecc3d094242d59b059a5d4d472ecf14123f425722de6c70a7b4e7d3352126372d92ab93109dd63cde449812591c252cb66b596a364a1937305d3b6f14015d548c9c12e933ca19d95a71578b07821b0ff1453674f15e666526908d8f1eed276e2f5194778c0d2eb96e484e2b53021b1b144e99c0cd37ccef1cb47acfbb9039dd718f27329e290b19c922199d1c0b1e9a2b446a62aa696f64cdd679318f8fe29e4c704ea333aff9e11e2ccb0d53f2b5bbe45b38eaad2edebacc6ce4948b90b482622318465e895901f8ac043b70f936a168e3e3179403c75f3488cb14f81a5b2f82cce1986aa4f5bf92019184193e9cf6d3bff92c546062f89e541a610735a1232c41a162ffca49b457999f19cda15a3ffd4749cbc02f0cc30874e8f1a2a43f55da3096cc49f4b2d06020aed19ce804c5f893590800773bdc3951bce6c86d48165175a43b3dd8a6a0ac649bc193e1f1303d2d90ceff2bddd24eef971814be8a552e105b54b0ca8a3ac20d71a72ed7e3cfd2da181f01ee8606244491b4a7112c21027bd709df768ec46ca9911e70c1a239a2c2f519f14cc866a60aa42b4cfc1fe1496a0d8ec361cfa0eae5a81e916e704a8dc7b77082e17d99c553980a1020a3b8dda0b2f6f37d5502fbfc7f243a30372457aaa9c8f7b8edbfd9b03283be71b0e56d7462ba70ce6738fe34c9118186ea7000658b6293e3ac7498ae113774a37d2253b7346c2370c7034e228082a27217af0515d1bf7220a8194c27b0463d6f8b00e0211def25986d64abdc8605378257effae517bc65472cc7287c62ee21a684adb22309d2f332e7ca6137dc15c5bf9c5285d86747b7027756a3f2f29fcc1faa1524b6ee57dbad57ba2d2f561614dbaccdaa448d144b761480800f2abe63a592ad5de5d7126401ed76fc0d3103aa51be9dc8a94cb9217dfcad502836d748cce54f107373736df93d6b2cf87bd0d4e5b1301421ee2079a939b7a585b17ae6db31fe355824cadf3518b51c6e976028a6b245e27005bbf5ae5441cb282c31ade870622595d0738cd418d7daa5b502f21a67e2773ea451dadded943dd722696e8a58e623a10998e33b54a4ab87cea37fb461ece6f0c1c81a5e3bff693d6545015d4a49f6304c8928ec8a51960ad6c72cc804a05d322b6e87f70b5bfafc9330523a76b84f8913dea95d7365a37b4adc82b8c51e0008adc081f1394e4ec7b48d2818fc8d2db74d06c1844bdaf43241a32d1ae9e24a249bc1bb110b45c0a762ac705c5ef723e3f16c323c6d483386926fd49a334b9eebfc13288b89604ca8b6cd91f101e858da999497cbee599fa95acc01127d5797addf40a2244a29bc46870fe4027492b4c57a4c1c7cf1f353356821c0c7ba9b749b4bcb79c479701c887c18a9203cf93a84acaf2427d7ddeafdac3512d7ad768397829fd867aaf580da8382c8bc60f53ef068b04a0d86c3a7816f206f569461cac02b6f800a87f4eedf03ff3ad922e07bb330b33d0d7741db566e209f9d08290a30086809376360f465a005e3ef81d078ebca04205f8a8e9843f892ca92f87ff800932b3542e0b174427412292d7b000deef75b95aee063f36ae3b5f85561edacb0d833d3d1fc3bd870352c99f9b56becf33b2f162318c243dd8a2293d759b4461ef6bf92711cb656610a7d4bf7be3f6a3c643b54f422b1eb4a06fc464ca032daa431099f2bf33ed90db574f058998ae4c0d453923ac1bfa2350dbe2d5c60fb4b1ced4ea34f78e67c3c68a32b8e573091c28e67d260c871155346423692c9d91df0d77975af91b7f001233c7eb225e2b3eecea932122d29682cb55af2a3011ec08d6c634dda624d77db64bd2e83bcac7279336dc8a4e0f287422595c1d84d22409907378f826ff2580330b21616dfee35f5fbc5b3377f9cc0839343e6ca241fb1bdb37a27236ee32829ea51b50d2acd225722ac0bff0a1f4d75e0345350e08fcd26bb47d6e00143aca3ae6849de04afe28ea11a0d86e7b39284fde79c8636aac82bda67ea3ea3670ac5e416e8bc9d519a91e0956912522d351769f48e6ac5ac7db92a02627cc1492aaaffe799bba411831d0287bad1135de74262c201562ea92a7ca417e43ba96ce3814e37d66041866bb79bc4460e3f3d48147348c0eca88da1848bd12e32b1760671ecd63e6617606732464b6e9cca0859b8b41c37f13e76451d073fbb263226ae7b140b31b3a1c2817172f0ed3179f741acd9a578d3c72b633547b4775b745629c3247c9eeb93cc8807f8edd165cbed3c2d4533313bbd1fe7515368b603ef7c9c6e3837092956342e63948905843c84c4e25ab3e63e9a67b23bcea9e45c001a89948982788d898f1968b24359a03ff76962ccd27cf484acec362a19e89b2803da67ccc30afee9d1f930b86f36ccb27b097d6644f74d53eeb50664dc28de5d845f2bc6e91fbb322483f772e7951c8981da6a669d616f2f893e8080045a64670e9424b839f7a5a1f87f29c69c39556e4e5a26f3b8be54e5ce4f070b5e310f69773edb8e4ff52d3d30c3c9c5a33f5b6a9776c2429cf18ae47ab39ef86d75b5f88a30e2daf93dd24c1afd5b192bf87bf86855cfd0e22bf833c006c28e5fb66e8b9c7ec8b43ff6fa624b6080045887e1227857fa67460c8950d0934e3282ea16ddd24c686f2d69e090c3958260643434e7e6e7a85a4ba8e06d06988eef166a93aee7ed1a6e58ef8c577d6cdac380af5b8b6d972c380972b9c8c2cbcd90a33419b32c97060288f4debae09194f1fa10bb2fcc072ebde77bc13d8ac6e6f57e4fbca0b16a57d2f351189579588d44fe2fbaee4214c18c7b36ad1ad98edb0cbd112cc0b973ddc2820517cce80867c644c54e3574a5384ec569196c567c587bea511ba5734604ca2362c172024c706dfd4e5e7bae3990598374d02e41acafa9301ca8fc6d305366175bd68d7831d985fa94499c99c6837d0e65274016ef67b5605635c8ca445a7f6b2cd2b6ee7125ee1a4eb786c1bea05b239bc3fdc52727f3e081617a9e7f617bbb0dbe16788be3dd7fb23add540d4c5d19b3df4f5e8bb975293939fec36ac235c6c7b06c86212f5ff6ba68f492f3280091947e4520e50f941241ea14cefb825b3cd043984de8f35e07cec55c0ca9f502f7d1d8f3932b8c1c288f0b1ed4ed051e53bbfe8df4b19f8f9190b009a1ac0baad79b2ab672ca7a7e1fad8e7f14c941ce4c6b80bf8667a0f9e12c19077b2ca2906dadeb75616aee1053ecb959e5c6ab5bae7155a9fe650385bef570421d6bf4ceb19d52a5a9e03bc171ce8585bba0d4540b46d07027a324324bcca463dfe3dac9fbacd294964c4c0328033a871517850be2c7f397759ab5d2768328b8f06a5469d5e13538c91996f71d1ad3c28b316eb005bf939c52e3e6cea3263de174eb1042ce81710abf3e5a04ac9fe0bc3ad67d35c17eda69a3bed8a0cadff1233a4cd32e45a8ef90b4192a13786e61630a71b9de4b09844c182b00ca99baaaf8735e66dca72d6a3f097095a3e7bab7d1611838e621c75f1d6462b0c7a5cad26d3ec7525c4e776a38a2c9e04c5c3aa78d94c4a3716e31842f3d0222936dd8b2887af28ade7891b8d4538c094dd9d7531d550d53a71a68e49a4a29ea79081833e4114b08bc220369c4e330a01e83b34b469e9f205e3a1d0fe1d4327a7d822da352bee71e94471851dd415a0303e3cff5969d87ccaa1f636cbde3ed505a47d4dc931614f270af13fd2e17b1410b41870df6b9692ad39f8042fee05567ba15bdac4089e0b3f48f961dfe63b0d30b688488e0a8e6be629a5022bcaa2246a4cf152c8241faf223c701555fdbb0e26e100d27c4c7c2f7ce6c2aa1198eede8785ab36206c251484d0a69db3668256291123a2a55d5fbc3a357dafd0ce3d9286d3e84faf36c9419474c5aadf75b6029bbd4668526726bc22db86bdcac022c5b2316b36c240cd4b91416f32795fc41b53972feec31ca2a951b27e6a48b851388adf49c61148e6762ec1b036cc9fa7764ffd59721598c721594b80f39ad75e2e5311cb91d6e324ae218c4bb664e880c8b3dffc47ad61d71a9d2de62d0e6acada1ca6f7d900cf379e783ba3a36569e3019f2bdec66fa0797ee999f7173c9a3213e9250e3b32e1a85b73e1eb7e245f8b70dc769131485922f443f017f2561995e6001a8cd1dd95c1f51897e3ee3e55a0f3ae76145ed5661fb30372349d21c1c45456c952c7be2a9f3efa4fe5136e52d45c7b04661853c3bd9a21a28cc27bd4e751ed430e7911574ed69d12b2e9eead2a0c7fc8e54cbdd44a0dbc111154e261bc2717371bbf0cc43acac9cfd29f9adf8a5517bb886f0bbdee68252e16a3d6dacd97bbac33f78ec55080e7efab00863875256cd6a75c424f55828f167487b19d12ea26a3e41fea97ba8d6543f18dd3b8f850823032af018ea5e9c6bb94bbb40b30aa182b190ecba58840f5539b86e17f630bc8550e3be94e8a22777178c391a0bd7d335423f674551ca9fbe3a5f8768fb357b5ff4f10280f6759d032e52137cf8bcddb8e53605218509dfe130eb26ee3f58c325a16fcf9996079d47a1f474bc3317690d17b2f79b7d9da0c1e039a3a0453e79ef6be007b6f638e62dad92a63ed2f4c3744f3ef1995d85e3063b0b784e0c2ba0d02c01c272fc65767eab967ce79658b295d2a235ffb9d2d8a97c974347a70aa80b84c5236328bbad87f1976875e74b4945d6234acb9df2c1c5cc8311a28fb11aa51433c25ae3bb60f228b176f280e097fc73e8bf33eec1756811e36c86e8e3efd81d8158d0e3bddf175a5457762eb12d275a9c1c97a210051be2aa4646a8fc899f72d87129119c39cd4bb550ae7d08d08cf4e3fa3d5f65dfeacea507bff5ef6a4d64fec252edf46e0217d7630057955f32330772aee71f1b2a7451ff3dba6a0a0085d26d3b97226a916977984d6359dd8f89773bcc42443b2dd3ca47d04869f70e323769808ec381d34bba4f6d2bf96a6cdc14e11436cda40a3be8193c682e594a6508675aa0b1f0dfbf5d8db0683cbae3e5cf5ba67224c15158423bf8ccbef071ba4ec28ec96317bea3bdcab0e5ae23df0564b488fe5f5960f2ec0f0ff6c1b91598a61268365644f86cc28f1d4989d06123288c30b23429f99d2b4424af075ed4257ca2b1f319a803d51a82da78cee5d91627d830a118afd9b6f8cf4590f6150e45df631e17f9997d9b5bb7cb7fccb91a97b90824455d41cedd00f6e9ede8d352b4dbc867e40acad6b13fc0f30f27586ad2c31e86fb312b921f0b1c6ef89d4aaa7b5a5a5358244ab68cd7365966c4f6b85d6e769a2b3af40de6dd32fa8f10972c8379fa6e973eb28051940361719eb4c28043d38b9b6801310edd1429a75b4a60ddafb9c629fac46655bf998f90e23d0358c1dc6592c8218e51fba18d5d74b9f40bc372db484c5c32759caaefd5412836b78729be9254800b67f94b8f4c51bafd52cdfbe4069a04605d3664b93e2729ba5987e20a284077cd9ed208ee9a679e4794c02643db3cb008409fa444b1c37c8f88e2f3143579bbe6f8d2c3f4930f2eab3ed2ba51790ffe82677b549001d848dd82310c8d5f16178b54423d05c1eecccc6a463306690eb91a6d7331308adff0506bd9494c8b746fff54b78e73366e8eafef24675ba8a4498f457d459032c07a63a302111fed2beb5a7837700dfe04de59aca2147f50022736825ba26b8159b3152bec85522166f383c9270bab8d18599654a518bebab7c9906abe46b5f1940fc60a3e2f3b5e56226fdaaf998b5c635fbbb17470869a363f3e51b55855f6f46d757c6f7d6a78b201df28d8d4120a6eddb6842864bb5b31e80cebdee0a4f9459736950165c59be4db87bcab908f188f5a02025f21376f4f26641f0483f520a7fc73be553b0cd19de179125824f5ceca51eb5687dd90e8bb966330cbf8b3ab8fb23fc8b2ad435a1c9c0935184de1d23e46688eb2db4f936560640c0401edce54e4375c079768fa0aa767ec505c9163c1e31febb40eb9f3ab1c23338f3e8f337e92ac057574e3f0ec3a13a103e6a176037da507ebd8e7fa5fa90d7668422d148faaf214cd085a8ac7c2c5e418b2cad17a42ed019f1adf04796a8313abb47002f0e1bff833455882be75d53de21b3656627cc927ef1ec1a35b64b4620faefd065b9a27c8c05319a3d592a4bbc641bbde91a6388dbe2da3be41818f8c7654f0038c99819d7ff415c7c2699f192687d146e8546451d9d0d1895f1d6b165f779a680a168f7cd2ad18ab587851bc31903190570d37512f1c1a31544484e3d13677a9aab268a4978e0cf7542fcaca5f7bca99f2e119fed82ef09d8e8241d1160c0e3faaec4d546c33c3bbea180003cf4a62914a39acaf15cda0662d41fb2ebedc619ea6b180240f446d0352e26fffde7017ead95535065b6484e5f7cb4a16526920012558715e2cc213aa0348e973c361ff4f7c7851595d5835c7b47ece0e07737d46bd7cc5c9d1d5621714632448da02549c1a1d2dc0696bdc578ab172390dcee47b4ca7e91634eb6eca1bb6bc3660ab7ae06c0f7d291ceda63b36f1666ae4782104a61b58d684adf1da0934cbd16d5bf32fc72a1bd5b21082d0baa9560dc86f7f14b704cffe7ff18e25beb6ec433e879949f7cba60d0140f38da1721338f5b5486b28cdfd584b699f9486e667278e1898cba040a07e634b69a5470fe1058efa973769f98c7be6dac67c3b5f5a1987b949485d4700f1c4570c93c16a59c2c29a612f38dc2a5aa0fd82ff625a141702302379b6240968458ee38e6cf375b0c428ece45ecf3c1b2bc2fc7431997cdd3e02dbb2ed1bd18107a3ae1760bd9d7571512a3e1b7afccf86cffa617f5048989a2df2687a801d48e6f07241abfba29aca4221d96de32764f42161d62fc47d357cc2263b6f804bfbee31bad9a36f68c3ed4d9ce810ac7923ba159a5e11da525d172559a20ddaacd66e105f887aaf6a3781f3d13d3aaa3c4173c95d3ec39614fe99761fe0ea5e1a4999df85c8376844cffe1b90bd101e198a3743b37a4b28de4f37d441ed707caeaefd0ae787255d3af1662d81dfeb1b80234bfa785d51a376b13fcc0780b054e0dbfabdda6db90801ed838f2184bc07133894891916ad2ffa9d3ac434c21ec93dfae35c4683b620ec7e366cdeabd3bbe5a24406d24d95b234cb16ea8b33fc523590b099193063f6988501401a28f939ef689bf6419741a3563b71ceada17bc268828cc50c72e086dad6f9540b2f66e67b415eab3b6534e0000dec12e26188b3292fb1a91bfa9b9ec834c79b2b38348a7816053f50bb4f37b28bbc838e81e33bcce270fd8acd8b13adb6eaca7ba40dc77bef1d19eaccc963f62f1dadaf636e49d0162f9ced5c4025ec1fcc153e0e2fe4a2b83aea3f7b407a2646cfe653f4d150257f768dca3d68ee12a340","t":1795247015012}
+import fs from 'node:fs';
+import path from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { evolutionSettings } from './evolutionSettings.js';
+import { actionMonitor } from '../security/action-monitor.js';
+import { PREBUILT_CONNECTORS, CONNECTOR_CATEGORIES } from './composioCatalog.js';
+
+export class ComposioBridge {
+  constructor({ settings = evolutionSettings, monitor = actionMonitor, request = fetch } = {}) {
+    this.settings = settings;
+    this.monitor = monitor;
+    this.request = request;
+    this.file = path.join(settings.directory, 'connector-requests.json');
+    this.pending = [];
+    try {
+      this.pending = JSON.parse(fs.readFileSync(this.file, 'utf8'));
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+    for (const item of this.pending) if (item.status === 'executing') item.status = 'uncertain';
+  }
+  save() {
+    fs.writeFileSync(`${this.file}.tmp`, JSON.stringify(this.pending, null, 2), { mode: 0o600 });
+    fs.renameSync(`${this.file}.tmp`, this.file);
+  }
+  async api(suffix, body) {
+    const key = this.settings.composioKey();
+    if (!key) throw new Error('Add a Composio project API key in Evolution settings.');
+    const response = await this.request(`https://backend.composio.dev/api/v3.1${suffix}`, {
+      method: body === undefined ? 'GET' : 'POST',
+      headers: { 'x-api-key': key, 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(45000),
+      redirect: 'error',
+    });
+    if (!response.ok)
+      throw new Error(
+        `Composio HTTP ${response.status}. Check the configured session, account, and toolkit permissions.`,
+      );
+    const result = await response.json();
+    if (result.error)
+      throw new Error('Composio returned an execution error; inspect the provider dashboard.');
+    return result;
+  }
+  sessionPath() {
+    const id = this.settings.value.composio.sessionId;
+    if (!id) throw new Error('Create or enter a Composio session first.');
+    return `/tool_router/session/${encodeURIComponent(id)}`;
+  }
+  getStatus() {
+    const c = this.settings.value.composio || {};
+    const key = this.settings.composioKey();
+    const toolkits = Array.isArray(c.toolkits) ? c.toolkits : [];
+    const pendingCount = this.pending.filter((item) => item.status === 'pending').length;
+    return {
+      configured: Boolean(key),
+      hasSession: Boolean(c.sessionId),
+      userId: c.userId || '',
+      sessionId: c.sessionId || '',
+      toolkits,
+      connectedAppsCount: toolkits.length,
+      pendingCount,
+      totalCatalogCount: 1540,
+    };
+  }
+  getCatalog({ category = 'All', search = '' } = {}) {
+    const status = this.getStatus();
+    const activeToolkits = new Set(status.toolkits);
+    const q = (search || '').trim().toLowerCase();
+
+    const filtered = PREBUILT_CONNECTORS.filter((app) => {
+      if (category === 'Connected') {
+        if (!activeToolkits.has(app.slug)) return false;
+      } else if (category && category !== 'All' && app.category !== category) {
+        return false;
+      }
+      if (q) {
+        return (
+          app.name.toLowerCase().includes(q) ||
+          app.slug.toLowerCase().includes(q) ||
+          app.description.toLowerCase().includes(q) ||
+          app.category.toLowerCase().includes(q)
+        );
+      }
+      return true;
+    }).map((app) => ({
+      ...app,
+      connected: activeToolkits.has(app.slug),
+    }));
+
+    return {
+      categories: CONNECTOR_CATEGORIES,
+      totalCount: 1540,
+      apps: filtered,
+      activeToolkits: status.toolkits,
+      configured: status.configured,
+    };
+  }
+  async connectApp(slug) {
+    if (typeof slug !== 'string' || !/^[a-z0-9_]+$/.test(slug)) {
+      throw new Error('Invalid app slug.');
+    }
+    const current = this.settings.value.composio?.toolkits || [];
+    if (!current.includes(slug)) {
+      const updated = [...current, slug];
+      this.settings.update({ composio: { toolkits: updated } });
+    }
+    // If key and user are present, refresh session and initiate connection link
+    const c = this.settings.value.composio;
+    let redirectUrl = null;
+    if (this.settings.composioKey() && c.userId) {
+      try {
+        await this.connect();
+        const sessionId = this.settings.value.composio.sessionId;
+        if (sessionId) {
+          const authRes = await this.api(
+            `/tool_router/session/${encodeURIComponent(sessionId)}/execute`,
+            {
+              tool_slug: 'COMPOSIO_MANAGE_CONNECTIONS',
+              arguments: { toolkits: [slug] },
+            },
+          );
+          redirectUrl = authRes?.data?.results?.[slug]?.redirect_url || null;
+        }
+      } catch (err) {
+        // Stored preference is saved even if session refresh is deferred
+        return { success: true, app: slug, connected: true, sessionError: err.message };
+      }
+    }
+    return { success: true, app: slug, connected: true, redirectUrl };
+  }
+  async disconnectApp(slug) {
+    if (typeof slug !== 'string') throw new Error('Invalid app slug.');
+    const current = this.settings.value.composio?.toolkits || [];
+    const updated = current.filter((s) => s !== slug);
+    this.settings.update({ composio: { toolkits: updated } });
+    if (this.settings.composioKey() && this.settings.value.composio.userId && updated.length > 0) {
+      try {
+        await this.connect();
+      } catch (_) {}
+    }
+    return { success: true, app: slug, connected: false };
+  }
+  async connect() {
+    const c = this.settings.value.composio;
+    if (!c.userId || !c.toolkits.length)
+      throw new Error('Set a user ID and an explicit toolkit allowlist first.');
+    const result = await this.api('/tool_router/session', {
+      user_id: c.userId,
+      toolkits: { enable: c.toolkits },
+      instant: false,
+      workbench: { enable: false },
+      proxy_execute: { enable: false },
+    });
+    const id = result.session_id || result.id;
+    if (!id) throw new Error('Composio did not return a session ID.');
+    this.settings.update({ composio: { sessionId: id } });
+    return { sessionId: id };
+  }
+  async discover() {
+    return this.api(`${this.sessionPath()}/tools`);
+  }
+  requestAction({ tool, arguments: args = {} }) {
+    if (
+      typeof tool !== 'string' ||
+      !/^[A-Z][A-Z0-9_]{1,150}$/.test(tool) ||
+      tool.startsWith('COMPOSIO_')
+    )
+      throw new Error(
+        'Select an app tool from the discovered session schemas; meta tools are disabled.',
+      );
+    if (
+      !args ||
+      typeof args !== 'object' ||
+      Array.isArray(args) ||
+      JSON.stringify(args).length > 50000
+    )
+      throw new Error('Supply tool arguments as an object at most 50 KB.');
+    const sessionId = this.settings.value.composio.sessionId;
+    if (!sessionId) throw new Error('Configure a Composio session first.');
+    if (this.pending.filter((item) => item.status === 'pending').length >= 20)
+      throw new Error('Review pending connector requests first.');
+    const item = {
+      id: randomUUID(),
+      tool,
+      arguments: args,
+      sessionId,
+      status: 'pending',
+      createdAt: new Date().toISOString(),
+    };
+    this.pending.unshift(item);
+    this.save();
+    this.monitor.record(
+      'composio_request',
+      'awaiting-user',
+      {
+        risk: 'high',
+        findings: ['External account action requires review of exact tool and arguments.'],
+      },
+      { requestId: item.id },
+    );
+    return {
+      id: item.id,
+      status: item.status,
+      message: 'User must review the exact connector action in Evolution Studio.',
+    };
+  }
+  async decide(id, allow) {
+    const item = this.pending.find((item) => item.id === id);
+    if (!item || item.status !== 'pending')
+      throw new Error('Connector request is no longer pending.');
+    if (item.sessionId !== this.settings.value.composio.sessionId)
+      throw new Error('Session changed; request a fresh action.');
+    if (!allow) {
+      item.status = 'rejected';
+      this.save();
+      return item;
+    }
+    item.status = 'executing';
+    this.save();
+    try {
+      item.result = await this.api(`${this.sessionPath()}/execute`, {
+        tool_slug: item.tool,
+        arguments: item.arguments,
+      });
+      item.status = item.result.result_type === 'completed' ? 'completed' : 'needs-attention';
+    } catch (error) {
+      item.status = 'uncertain';
+      item.error = error.message;
+    }
+    item.finishedAt = new Date().toISOString();
+    this.save();
+    this.monitor.record(
+      'composio_execute',
+      item.status,
+      {
+        risk: 'high',
+        findings: [
+          'User reviewed this external account action. Uncertain actions are never retried automatically.',
+        ],
+      },
+      { requestId: id },
+    );
+    return item;
+  }
+  snapshot() {
+    return this.pending.slice(0, 40);
+  }
+}
+export const composioBridge = new ComposioBridge();

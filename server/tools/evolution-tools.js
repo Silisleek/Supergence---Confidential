@@ -1,1 +1,116 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"70226ec816e1ca69fe1a83d0","tag":"ee113a32a6f0b25c1057a6c7a3ae5b2a","data":"875fb9887d4ea54e3ed3711d8b7e89ace5df8f4c0f138e0bc423b3c1b926fca616a573afa0d41694ff72bdff5f6989276e7fe7369bf6034062d4aee9b4f123562d1117c1759338addf78e37ce886b3e9623a7404f44442fef95cb0f670228ee1cf259f3910f72947b6d494f9ba0a02a51a6838ada920ac7bc36888c115bc178c253d4554beec58b7ec7c092221af7235c9b54eec726814cde9cace6fc81d0dbb44eeb6eb4cbb22ffb31f965ed7662df616f630a0a7463cc799ef3c885d02ff68b748543fb9843b3bccb98e80d24e04dddf7abee9da25dbb7889582eedb96d0246482a71ffb0ff3a80b935498f70c8c91109f95f6f2904a55a839f5d8a60932ac2acac78b1755f0ddb3ad1f0dd8e31808bd645cba5829045d4b5eff348679c714d01e2292add086c882331d6a1576d54926c991bbfeb8d32bda4fe15a4d2e323b2273e97d089b79c0e25c0589a04275a21c2bd9a28b551a342133cb2734051e9357585afc0cfe2a6bfc27afe206d68c8251820905e74be1a5152a666febd7fce55fec3247b40f2beda037afd9caa223741bbc1e7e3721ecd917d55be8fef100b7fb2c9b367e3cd3aca1258695037898b59419b1a59980801db35794b2dd660319b7c702ab6ebb53d407896766c720db22891787b5e151a75b11f967db85a7035c5a28d2420d1bf5787a35a4c8c82babf841057f45705e36877baaa0717bb1a2599cf8d0b5f639e2c30882f54f43ca9bd163728b084db239ea8fdde3b10871b9bdbddd79f81baffdaa7d0278771cad783b8f2ae3977b2f18c9fbadee202da3dbe3b1c3af52b66225e80d4e902158041817670d7365ec29e0d58b06a616173776c6e0e074e80c9725a62689dc035d1e1176c0dfb253865a5772ef7d31ae7af231b7a37b073db6abd9d4b3e7066854747d026b79bdaafcbdcef453aad70bf2c84dfd4d195612ca7ef41f28fc93ae29dec6a986e711eb9f5e68ca791e5c8bad95fb5100d1adb0a7b63bd90dff5c7f27ec79a72dc10819f99dd67f160801bee2e6c93ee734222735edfc53f6ee5c84626543e53ca125235fae6966576cd91698d5f61e02be6e309b77406911ccae415c350453e902b700239885d5217548701b52d25494ff32570ce87cacab5094374a7a14e9b393ba9ce03795a841751e45b4fac5ed7a13a12c3831d025242c504e8f724a36d83dac62c0e1468d53f96b67c29bff3ff70eb63584c630732ffd5457fa4af36e5d5f8cc2e6b6208cad0d2e109b3da5b80eab9823e3d3f51ecc9b26feee405473db6731e6384f747ba12d258138ded75aac97d0601f46dfa496b8ad3f47dedd0df204376d4ecaa788eea3be119eced4cca433864b59955aee8d46c2e0c29650327fa903380bd76092e99c97d6589998fb165b43094d37d921e42a21156c64df635ecc8a593b788c6819542e52b5eae162ec8a1c6aecbf9cc34b07ca83da0a5c81f6c77a95659ff15d7092ffeb8967fdb240ddb455a05ea52508e82f534dbcb6f31cd41316f9a56e111380b148fad32a7c24cbcf067ff37500961d9326fdc93511a5f019dddeac0f0a190fc7174a9c04b6cfc25e84e3fc6d6891a4d57c1b70d15c3c766eec802717c7257f3a6d0842f031c82cb851d5e0037b2e760da9745d001ee78e4dfcaae8386af9b4d8ba57e461c1c2789f34e29c0b87293e34e76f270ae973e53d4d677f427e664a2754a137a542551239be3042b55616947e5d9b428dd74717b56ac91b959639505db00bce14b67a0b13ab08a8c6044864a789f9564c50f0adb79f5638ac0fb1ae651bbbfadb9a095aa1a6ee3a635cf9a4e293071d43f0d23e9046b5828b5cbb222e6e81420c19251d476b61eac555188b86b5e61d65d3d99a377eb6e7f183d4e605ad9aeb019a8f328182f88aaa4a3bebb92b5fe2a0ffb82bd18dcfcc1a465e3c281666d34afe29213ce5f4f945b3f1b6bc8654fad61fb3d00f07a873f0451959cebf03847d629fcb760cae54f0df4c21b3afea647041c21dbefa83f4a2342f82cc3d27b7395e96f40405148ba3f572a3bc78f3fd97da87f82f594ae1d78e3f669761b0e131d773810e6833e7d168cbcf1d08b4b038a6c2486ab2a45623dad927994bf5c8cb7475ecddda78670aab66d560fa01bef687b6eb9d026ed7ca93267513a97c53b66a12325abf5d84f8e35447ae83d6a3fb14e13af8f4c2681b54eb10e98b8e0b70be363137d6db8f10e67e721690d5dc2f96d32b09b9d27eab2c1df3e6381f887ccf9a70c8f19d4116b7ae3927e287a44ca4741739c190e5cbfe5030fcb2c5e522642347e0d14e0beefda1fd209f1e4a6f5d13051ed2e8b21aa6533cdcbbd2fadbd4f4847b2b724a8ba749c4cab40ab74789c6c88fd49aa42636f84cbd80fd5e1a645c387fd6fd1450fcd636d1784628d3868a1a3b033ac82c2832b0444aa17597597c07e329bd547cc23c7cf1f02dc0291f5fc0b26cfbbeef55d79a70710a14f5f502b1a6c280e4e8f9f02143af080471912c3f8f6968eb2c1cf13e5539f74fa468a69c9fe9aa433900424d467849f72069ad4b761d1eacf497d7a395127b0800559735d18b2355876329ed0ef61944c4ab1369b2eee0f12ea2b1fe9a0b24670a55d3fafcb5dd1d976f348ab951298b38eb8b34a3741135ace49e91ad78e0066e9a5f14d5ec91eacd660ffeceb6c4aa19a70b60d286aa68241fe448d689e559ebec9eb44f699cada8c5790d804ff14b27d8416bd5b1c26ff6b11f178bd49c9531e26a29525b10a0470f2f2942ba455921a99b2fbee5119233d55788991f05c350b6e89a4f7a1afaa13012399fd818ece2110f16abca241e1b9feafc276888babe4f12ed7abffd8b034562e372cc9480b049d9113f5f10e90f5d2cccc333d0dbdcaae4ab6d607e5a3188dcc3f41a878d4622a61a0c119d4bf7a20a15626c90319cccb13a466677c461f8df79b6facfd615965df5add45add7852c53055583845a423093e50ef37499fb04ce2253ebd262aa472488db7188617250c6b2ac78742507d9cb9004ae19e4ea0e43e81763480c345589032c424ad9a46570c65b60468d45bcbf6dfcab4efa42574f1f8cf867e9764abb069cd67df696d62531cfdaba34f2d3e403afb1ef59e5810be8a3313b4d0aa5d7162bde23911228feb6a0cdd4a3221a842a311e14eba494393f8152395a2a036c891fc739b225f542b21e6783f94b28b9d9a3ec8677aed5276451c5f8c4acc47db926482dd133b834670556b68c8442cd62348e4af2edc313e58f2295a8d27b4a5e29832b6d85cdfc39f0d6e86e87bf1fd6514c736d374e2ede9d27a2b9feca74381c545dd0b41a5a0135634fbeab7c075e57067092567bf4fe5637b9874adfe5585665cc7aaddb916438e7b5eb5da0f6dffe164028e8d600d3978bc8ffcdba8d34853dceb724078cb3130f830720f58d93803b6c892594ec619f39f0cb5389fa56d7664994d1ba6a125c40a7bea1dd1aceb8a8645e76175b9e29c6f60755f798abb0af184cc68938e741efc9d1b45a4e0f74f5c27e816f946824c09ced1555b8fc1ba0ee0a11d13afb836c5f093179f1fc13414de002faf2fe7b4cc983ed60e94379b908110145b6e488d0b99ae4e86c1357ec93682abc888c5cf7147190b9ec41854cef8685645e2777e3662e3968e55acd10e024d3d6dee2787879bc78f236b3b7212c590abd5cfa34528e66d557c3fa77c9d4bb4b5d645a68226416d42be68ea91272cf7c9ee145947f0181b46bd7c5f54921a2d2107683b4220232cbd3ebfa9fef26b12afee5c30fba23ea69c789cb6581aafd85cc7cb1e36af18068c09aa34f1e9960f4f6f8772d0469a035035b898254a176023cf1277695a1e8307b080d14d66bc83002a836cd46cb273b4eacbddc3d5d9b25f5a86a193090ec5de20c8edf26888c01ef2ea50bfb66760b32d9bde0d98ce8df05a325f5eb6ae49f854ad19394bfdc4843a7168b186335c141541281b05e9452c7457544a48f134ad0b2e69c4d0d429f293654be4c528ac7f9a22d8b2c2593b9f54b3db9cec3b6d27d1d6cd976fc4b28d4ea330181556d5239bd6f6bc5548da5570842dc9312a1fe65afde80b696ecc97658e00cd8bbc5b0a26781da26ead2c1e3d896ad8f9b55d07be0b7925e7fc1e7645bed76e44e26ad0f736e45341e2d52bab41766d7931888f427e69af2459fc2f26c517a3c8ad824bb69dc87aaa804996d03439354a3ca2ab4a40f28c54d6f30c12cc69c4ac573010142f89e7560daad1ae7844ee703f57744105d2780a71fa464bcfd58fc805d3039d60e38349f085600511abe2e6d50603fbedb9e8ec2d3a5905ad6900637487a2c8f46c67f75b3295205802132056f06746929179a4709bdfca328c93d18ffbc1274b4a63b262c636305c83bd302c54c4a41d33d46c1d0d832a766c0bfc2826897a7a6e3ea3ae0f889de975634cbac41332e28ad3a6a8dd1157893052d9b4dfca67593bf4afe6ddbc0fe0b25c8445194494b34f2a4111e3ebd64173f249b133b45a4276ec4b51f5ee1a860a194698a3afa79428bc41864418afe92e041287a8648a29e663a83a26ce874809bf10b4003ebbed42852446ed4400ceb59d833b024d72c9108f26ff1e5cb84b9a3833fd661cb5b341aaae8c20e77258241913b1a843dc74bd6e494513a14f4f55775023b7fe63ee67079abf3982c8a7900f73cc955525d9f56b874846bc0c202d40f94f8592ed138e3fbd9bc0335c20fde3b8f4889fca517bb43afe49613cbba96eb2894ec3d7538aa699fc92367cbad324714f05c9595cd7739fa029338f3f4b15db0ee6312f24f6b5dca54282e81dc5bc56f0a5a0e9bf2d78c2d35ca242274dc27d10e96aaa92c556639f21f9f11a613bb1e312afa698e839afe802084e61365ff82a4b7c60b02096c1522d3b68c5a60f8759da1fdc40273a6fe108a1cc360e4b15b7c8c16ca851dfc62f02c75f0295ba68a276fd4b62f87dddcc15db3b441285af0a7f29feffc1a0309ceb50d6adec0929e6f32acad9ba7fe1c29ed1c204d51b4e42a01454b8defd86f38d8349cf414cc6d555aada15c6f3e8dbd4cc68e4440ecb885c61047a5a53cbe362ce6bcbc5e7599e5bf62356566c6b5a91091ace5b704c2b9051e700710e17558108d903d05c38b188ee51c8faa89b9f07f7811e3b46bde651c8350d0bb4a8f5336dcdc1300b88cad553a7254eeb938d88d56329094f547ef78240986c61873ea12a411a02f7dd28978553d2c383cbe0ff59e52e343ad7b2fc249010d014043d816a06c4291c925a0ac45ecd7de1688e8e82a76e6b301c6cf2279e3a6aa66303c3c1d4afaeef7cb6a96546b786d4d0240635c0ba8f034f43a485feacc727c30bf96de9de4f84323cd93ee456e067cc5a7dc5b507213a20e4daf724fb8f590dd15842bf643a4d81ab6afe1d9ae5d337d60b41d168774593fef028d6ec75724227d989f7b8ee8a73f4c06b5c49da5e9773915e19f8d64f8a281d430d473c707f93f980be87b6d751b3e517e6655cf885aabbd26aa151840f2aa263cfd89de8cfdd4cae7c0ca6baf333750875d8a0698a3b579c96e4f457d4994ea1e5c48e32f332e6c22e3c7c9febe9c202a85830e2e26cd3073b3bd583a679bc6d4a887de4e70466322a0d69adb7f34d81e57fa16ab1c675bda8ecfc20c8af7b189fe208894d53e87ff444fef3849f8fcc047e7dc0bff5d9b69940ba4f07bd848224b9ac67dae9b05f49721c3235665707bc1679fdecd7ce9af8529200591d92fa118949bef3dcf6e89aba626ddcf93d3052987e31d40c727481cabd1157362f81c1de3586556e895fb2648cbb8bf026420fcefed5355df992df90abf869e47898e38ac3f7608e20704610d91696ac600bba11d06071e51a63418bf1a071c2794207a31b55492fa8a1fea5f6f78fb21ddca5a16727fb8bd501a32a3a2976c4973ae9f8f1c21d701fd795c54646b429069342113bf334048b38a3485e828f108ff1195a4b505114b1895143967e28b1f63325934ee34ddacfffa0c0d7b699231d64e28b2999852cae9d3b7e98968e80098026919e494ec80aa584bca07da091083de24a68da7355620e6ae0d4f0036e67b8657da8d065acbdf0d10197ba326b13199d2d66e01a623abd95e46b6bdbd3ee15e33c339cf0ba9b19c4cb85f953902775099c156d2e55c0a7474ccafa0a316c32b00ce225d1a4424e43cebcbffeb1f923ebdcacf6c76c241d4a5f0b3c9c16ffab1e28ee9d88f4b6f78be733f1fe8c86645125e3fbb7381900416ad8359555d3214e126b70441b3fbbbfb3","t":1795243961294}
+import { evolutionEngine as engine } from '../services/evolutionEngine.js';
+import { composioBridge } from '../services/composioBridge.js';
+
+const proposalSchema = {
+  type: 'object',
+  properties: {
+    title: { type: 'string' },
+    rationale: { type: 'string' },
+    kind: { type: 'string', enum: ['project', 'app', 'tool', 'architecture', 'rule', 'idea'] },
+    files: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: { path: { type: 'string' }, content: { type: 'string' } },
+        required: ['path', 'content'],
+      },
+    },
+    tests: { type: 'array', items: { type: 'string' } },
+    browser: {
+      type: 'object',
+      properties: {
+        entry: { type: 'string' },
+        checks: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              selector: { type: 'string' },
+              text: { type: 'string' },
+              click: { type: 'boolean' },
+            },
+            required: ['selector'],
+          },
+        },
+      },
+      required: ['entry', 'checks'],
+    },
+    rule: { type: 'string' },
+    toolEntry: {
+      type: 'string',
+      description:
+        'For kind=tool, included server/extensions/name.mjs exporting default {name,description,parameters,execute}.',
+    },
+  },
+  required: ['title', 'rationale', 'kind'],
+};
+export const evolutionTools = {
+  propose_evolution: {
+    name: 'propose_evolution',
+    description:
+      'Stage real multi-file changes for user review. Targets: client/, server/extensions/, workspace/projects/, docs/. Include Node regression tests and an HTML preview with browser assertions for UI. No live files are changed. For rules supply kind=rule and rule. Architecture source changes outside these roots require manual review.',
+    parameters: proposalSchema,
+    execute: (args) => engine.create(args),
+  },
+  revise_evolution: {
+    name: 'revise_evolution',
+    description:
+      'Fix a failed draft with replacement files and test plans. Invalidates previous verification; respects repair budget. Never applies the draft.',
+    parameters: {
+      type: 'object',
+      properties: { id: { type: 'string' }, proposal: proposalSchema },
+      required: ['id', 'proposal'],
+    },
+    execute: ({ id, proposal }) => engine.revise(id, proposal),
+  },
+  inspect_evolution: {
+    name: 'inspect_evolution',
+    description:
+      'Read staged changes, actual verification evidence, or the current proposal queue.',
+    parameters: { id: 'string' },
+    execute: ({ id } = {}) => (id ? engine.detail(id) : engine.snapshot()),
+  },
+  verify_evolution: {
+    name: 'verify_evolution',
+    description:
+      'Run non-executing syntax/security validation. Local project tests require user consent in Evolution Studio. Read failures, revise files, and retry within budget. Passing checks never applies changes.',
+    parameters: { id: 'string' },
+    required: ['id'],
+    execute: ({ id }) => engine.verify(id),
+  },
+  queue_research: {
+    name: 'queue_research',
+    description:
+      'Queue real research in the background while continuing conversation. Requires background research enabled in Evolution settings. Results and sources are retained; inspect_research returns progress.',
+    parameters: { topic: 'string' },
+    required: ['topic'],
+    execute: ({ topic }) => engine.queueResearch(topic),
+  },
+  inspect_research: {
+    name: 'inspect_research',
+    description: 'Read actual queued research status and retained results.',
+    parameters: {},
+    execute: () => ({ jobs: engine.state.jobs.slice(-10) }),
+  },
+  composio_discover: {
+    name: 'composio_discover',
+    description:
+      'Fetch actual app tool schemas from the user-configured Composio session. Requires project key and connected accounts. Does not claim an unconfigured connector is usable.',
+    parameters: {},
+    execute: () => composioBridge.discover(),
+  },
+  composio_request_action: {
+    name: 'composio_request_action',
+    description:
+      'Propose an external Composio app action for explicit user review. Discover schema first. Does not execute until the user accepts the exact arguments in Evolution Studio.',
+    parameters: {
+      type: 'object',
+      properties: {
+        tool: { type: 'string' },
+        arguments: { type: 'object', additionalProperties: true },
+      },
+      required: ['tool', 'arguments'],
+    },
+    execute: (args) => composioBridge.requestAction(args),
+  },
+};

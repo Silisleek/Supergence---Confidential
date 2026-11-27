@@ -1,1 +1,139 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"7c6d2e96c3ee6491655323fd","tag":"42a0eda92a1953c009b04e312debed0f","data":"351041ae26e2eec5e33f9557be201ca1e733685663c49681f248004614fb2de66dddfa303eeaacd8136fbfcbcb67721bd7bf06a7df83b0c5cf0d026f2babd4b49f2a7ee1b8a1dc9a810142c33302dd59f9fcb1dbda3e44f0546b0d376ef59263a6a73ab07b0255f32ea27d691560f27653eb1c94cffc9800fd9b80cb706f81a02c8d5e47c5830f2e6bc3bfb5ebe7cd200206ad872713283bc160273f775608be2fd3e2fe3d3dcf42138a041e1f6b2df545d6f25f76cde741390026b91207ae6aeb65f69cecfcf1f2c1fcdb935664b14f33545f639c30ce42d52bc2066e3e9a1043614d0b9053ba69a9dc1a83f21bcc17a78af35af81ee0b1b56cf59435ca07b98c46cb470abc78aa20ea0af6ae0a34816cd18f3f5ebf9a5dcfc390f7c8b0cf353101a57d18f3015a769ae9914669ef9b5134ef2d9d7fdcc11a704e3559071411ffc75ac12841c07711374d2e5b12a53b58d26fa22eda1c479f956b096da3ad001536670fc2c561d0d39b46d8f5d79056d1ca2f8bd3c9a3d8d887fb809792a5e60aaabcf04b7a0d369c8eb76215e02202cafd7e646533c90e4490769f294538f12e71f00c74b476cc7aa6eb87a3786f3ba9ebb649400cea4c4e4554919889dc66193b4bc54d8115a8a89c19a80e0744432b2b720610ef344c0152c45e60b84aa9e3af7c4ed5c71c00a5262090d1bb8a2bc6a6d36d7c183d1a7581caef097c11bec57da580799907a01931fd2d2206b15ba83cf01dab0293179d20775d20562c605d13ad21d389ac879da0cc96ecc847ea524b91b93004d06fa730289dad557cc90c500a3d2a870dd7e900bb172233fc6e3d9af4a447c77f95a4174f3064034cd04f800e34f3811981990330907ccce16458ce3493daaddaa316feb5e317b6a33d191b939fc20abcbc1f16ffa586ed91451fb0d6889d67acc197d96f8ca3b6f5624607e8c309ac03a7c659b3242d83bf35e9534ea32539e509d48a8f98d30a2dbbc4565495ca1ed9e2e9125875f61760babc2f055465be59838e957eb111e9c360c43beb4fd5442e24e20580d69ca04372845ca350677e00ffafb4de366452abf622f8dfb7a25fb393891157b3ef26e5ecc59d5b6a93dd04d8b9ee0945ce252c39a18cb34570c606e8216261b43eaefba07d7fb51c921c2334d340ed31bb00d2fa3b14583c7cccd3e549daf88b13a04e04348d69dfef60cac9f31e2d9f82af3cb055a9588cac19cf39ceba38f211ff6f03910a21f22e56d07081a090c325b36f5d6776bc64b51baf400fec4a23e35ae7817decd8c81af39f4cfd5edb778f639fbffdcf6caed5c06117c0aadfdd34f3d853ab7dcb7e1b5ad11cb71a28f5214e08c18af6821483cfeb61c780aed5784b609ceaa701c80349009fb188a7a79a15836b4cbd4633ffd93d81e2c4a06b7fb246272d09607f02a66a89e7a2082d359212b72a5341c3a5c38e7a4e8782c99bb93f2828503383d9724db2134eb5239012253d3f700ae5ba253b805098d470d5037f6c1b76bdc0edc7ccdd25509844e148a01ebdd924ac804cc91ae86965c4778d5b3902f40639fad69abe0fa840a8f112a5a0dd7177b8f0bb4f9e596f95ec41908d82520de585df7d264b0bf1c8f427f3e33501b144b97646a095df6b0af9c44ab5bbb36040c2a7896f24445ee1d4129e8d2dcc91fd4d883627deb03bc50d9a4d5a6ce939e5117d6239ff5efc23fbb5718fab21b0dac6a9d753969a41cacb00c36a3374e47eda684465443efdfbfb72ba6de675eacd60eb176b9fe317b6032d50d2f0502a93531dd31a8fb2b505b35c4a5f43d524a56e7a1bdcb33d224034ca9d19f8c871b925aa75922fe136157047aaecce711ab58785c736446dc1ff6e0c7f9493539c997fbd4027eb5855d5b5102a1caa1612326f9a0e293192277ba0ded7f4c538a9974d59313c53601fc0addf51d1a2872dfdaaf0e65889abe7bfebf277bd4d7b29c45568130ff310d2c406edc970c708a59d9626758b4850c3829fa80c1d59a2537e9900e517083694b866e2aee1c0e043f0c025f88665434dd8630d8b61e7fdb3b896fa71893103763ca4265e632503f5ad9a3802865efcd2e8d51bbcccb12b5c0b8f8ef099f7b7dfe183010c8537c6068dcd268600763cdec84dfe5fcf4d41a05a4d3ad3a60f0b38b41175fb5a904fa2d0513336820d9e5aac63cedb19b2baa795ab47f4dc2a45c19549070f60b455d36b91d90e60eeb66b1a5a2bef653995eeaa47a04b83928a2e2dc3561a449110bbe956275595b040e14c411896447d2adc73a7b637641ff91ab79e238fbc6747e762266ef6b427a9638dc29effc1ebd106e32980ed98a6c609d26d6671590404252b00477979a62fa8af79e8337c1ee78f417c429376437114c80d066cda28b558bb01d457c198eba6f82b34437be542acd0ca91cf7b37827704a1e3d462e230e3a5a7ceec17b43f366a174929e6493fb0f408bb228557c93df0853651af9e0304c6592c4f0cebb0869a5b5e6b95825133eeeeba5199d77e9c8b8041f141517690101af0e6df0b6d24750406981be016430caf8c8919d85ac405ff068f74de356149c2ad4e2a04f33942825ed102c057849859649119ec8344eb489860ac1a5fbb63794786c7a7dc98978091e0866a40f59f9fa14adca16d8779b9a89d383057acf1370af79a665431f62a1711c9761dc50f3ee1ace770daff975cb57e36d7b998b131ba86706e469b31b6ecee6729b05df2354e591a7e309c1a709a679242c1fdd2db74ada45cbd8ecf0be439bbd3d2e0bf5aba119315e1852290ea10e4d7fb291ba1c6ee3f1599505787b3f84890694ef402491dbae0e15f8f83ad010b1429748ad47dbd22238ec346a1c080441e8e9bfba418d8a7b762a22f68a7fa5a724e1486bbf9a3bde2feaacba6a19c8f7f062fa23715a4a51149dd987ee8cda6bd973b690a48fe6ece45f36ab0fcdc52d5a88aadc9eaf96fe5b45b4d311fb2d35e80a7077f62b2511a6b4546e3b23d69039a8f09c6834dfdcd767ebbbd7597598c427e9c7145a6601e09446048ceebe18f957d7ee090e0e32c28acd118b328671ab46cc5c2e45cd0322b72cf44aa4a1009ec78b7092d3acede14a5f079376eb294fcab82636136b2bc8f7636391f9da122d2316723ab8a70a4e6e836f9e7a4f8605e92db9e28037e1dc8422099dd2bf068460e774bb65b6f025d1432038eaceb93c90c47b7aa800dd3c36770ee12b3772086685da98eabee88f5e46fec676c96104501a84cbeac86ce5cae119631fd94888544927fac08dd86252fd5e5ac7579a15ca274f6482151d011aba2edd3c1484f2a828606902ce793fb5896b79f53c19f308645ff1d9f8ca91e856a54d305d5fd9d2614802c4a4241431639e9cfcaaf3aba0743c0335cfe265d5f87abef48713cb17d4128040cb97da894cd899c92d50da989edfa36a3a606cf04d222fe8102f6ff4b5a6d203ccb3bfa345386552972ec133d1be647e2e9697385e904c01aa745701df4a81fb73b243cdb13bc041ba45393b1eff6b58ac7d98bd36e0b4036d83ad9b5425afc71bd581d7764ee09a8313be9d3da8f9e274b44089b56fb10095957cb92988850c85e771429b2ca941853155e6c6d556bac7a4199dfbc76b6411bed9ad4943354a1992681eddedc548b26763d8619920b09b6fbd3e15f59e335030dbc7f0b190a76acbd41ccd4942f0405d00c4843341429af762bc23b99f7991270184d05f15184fb9fbc42e2b7c46f1d7b6300cb0995218202df1b5e8668b3e4f77af200b1901c2d4613681c9f16e95761b487fd4c286e35156c1150cb29d4b3253f8df156bb4f19bd0fccada50a2b2b6c15ef3e39b9abb442fcbeb32e96187456c54d480bc8285a79743e831dc0f58c5fc8325505aba05c7ee5d4e9a8b0b3ebc8cafe3ccf244aa6574a03c0b48a87074f8ae3599f4145ead81b500882d2165e4dde7881c2c8d6dad58f9480cd649af13cb8904827dd20f44998b2c8a19c704b2d89bb1bf504c2a9cbb1912e5d7dbd3971a53fea4d4b051299f38314d14d7def65979879bc3b1d12fc23d1338ab6467ac4d74c7ce809adb480fdd545930e1e4c352f98469d01a2e1455ce4af34fd3ef938be30384f44b003f1d9887b1c9d51914fa248785c5d733bbb74a9f3dbee29514a946fa9fe4c3d1f26becba6d9ff7c9cb657747155d37b39815d1b453326376a22ba55604487feafa5ba8011e26263c414cfa03f406b8e45e223c18a1c16108e51f8a7d2550cae7914b7b240f8a767673bd72a9f6a158f12a7eaf9c3fec6a5751bd3e54f88d294d974959d01e888474158bfa309c17faabe3c2076cfead74e9f3ce87092295339f0634c282522d9e3d7978f0633b4d692c41d8d0d6eaf3b4dc4389561bc26e29a775e29252713b3e35ccc9881394adf49f85eb7584624b2f43707fd8f93ff16c553a8a42e1a1cf47fb5228be79c05071e1b29f0b4562a34a5c4208b66851c96525d6d844a30f6b33c60c7c36285f3c744200ddee9e95737eafb80f306e1b57ab4f2540311a466c72c60468c917512b5358a0d192d3f72e80b0fb269d4df7256e0cf9f3ab4ea83dee0702506da9a78baa385e3acff27d92a0415d10b76c73042afe038fc78d489e9c4e2a383a1e02382f23e0a059e15a7f9056bef3f363a5cee04b0aa1f074d43a4b99b7802a4059e8e12c620cf4347535a61dffaf1654d2a5a680a1693ba1aa31e399595b512a66b5b5996cdabc0f65e33e494427f6e255e3d95f14e4f719f443a1c35c3779fe84b238d9f7b5c8da9f36d14b0fd32709d14511e97ac66478e81cb795b655781f533c9e7761922a869bcf7f15c47d5effe1417d73a85b276d9e0e332688f4e7c88c23c8e757649d6416a069222631ad765642a6e8a23591f34b864b49289774c5822f470d528ee64acc9890922e8117a591617ec6009c9add4e39eaea4f86190029698f9f1887b6fc4e26be6983c63c495e8c7051494210d3c4d12d9a7596454e85753addd4ea30367b6c15e6b7639af53a6968820184e050baa633f4e8188c256bd53e159bdaa62e1b23c826c1a3c1bc22d56841254bb2d046c561445163418442122f95f2d9e1eecac3501e62f9ecb5bfaa9c277c6a5394f60ea8e7724252b632a6087eecef8b2ae947d6c19bd666050b44a119234ec7ae75a2311bce76daa0f3c30bccea998f5c8b93acadc1678c69ffedbcd20bafd4f4ec702d82deccf7b15d0552d023f8109864270ea8a5f7e062c25bd587450d8027cc33005856270d4e5d7034b5c4bf917d80e765ce90927157e0b154ca3b95bdfdfcae98c94c68bd3f531054a774398a39fca727554e5034215830414e52db67956d4f8338d498fd57e356e6d5d18de63004114f358659dafc3de8959170963741393f57016307732a81438736553c58e0c2672de8e60ea802328397c5cce2783d4acdf3a745bf9286390369f5ba08d511a8296016bced8a66d60bd6e261c2a354e69c4b231ce87b4e264d568a305b8ce4909751e9e96a2886f0021d7b6bad812b6d31e758503d9b44c2adc0529d1658e2ba240a9f88ff8f93fd3c5eb2638a1f0f8fe160b53743fc548bb4fe886eb3787e8e4a7d3282e5c5caf4a07a8e4338ec9537a949def6d9503fbf2ec9c18f8c57d30f8eb4dd72a140ee1944f3d9e876ba0b60f045fb781a425263caef46919cefa518501f6dd178eca1def773a78de6b3d8a79e441c364237beffc52bee2449dab5af08927b93c9c7e36c110909655e22563a2db143718073d45807e1b3472757132bc7605b36028f00a49ca9b733d75d9ccde3fb05fbfa8ef17d115f3d271e39328ba4ff2f504723e1c0d9a2bebee091f4ae98dd4da402547f7f5f22e485e9c94759ec0401aa6d7f5a3dc4d175d922402c2f5b1f1d5f9d762b3b0f03fd08824989638844c0e809867729543cfc06b044ec0db47e67a01568dadfc21b8ae33fe26b2efcc5f3ed6acdece622bfdb4fba8c09183fdb35b793090c3b6c3e6541bb85e127a9fc6220d409e95fe1900fcbe8dda21600583b7917d81c8d02e6e901944751411926f3330a14b8c62cde86fa106638da7609dc8182dca6cfdd2f22d01dc50b384cb8eeeafb31e65ab3caa341f8b87e305652da21bcbd81c82400dbdfc5c1748d9bacb20fa3e10b30b8cde0384695482426a507245b2d9bf785a040addd457c390b0a323cd5325b7c0f579d52062c8d83d1bc86d64e62a69b44f48a1a928505e1fdcd7b3b50e073a2dc8e18edcd11f5095c8f972ade802256031d316a0812aa205bc69adac7cc24efc30e15925fe61dc98ec55fb39b35545de417dff6a95dca655be7c0f0633c9a97b2f7f2bc3a2cf171651b2f85bc9dd51e2a40c912a9bab6d7a0d033eb2e3329c85f4db29cbe2268716639453a1965cc0732592f50833883ac9c70229bfcf113236cf6573a38313d3eb170bf29873e004aa154444b53f183c69d66accc9e56c5ade710ed205364a67e62af11568c28d6d53465647a4cb4974f81abf8b23fc245fa91def17020c8db39c559ff79a0e06e68a6e3f130270208f2774c170b95cc9c4ccfc053f4897de5b2bb1989d598bbb7f8f3c8273b66103776f5750145cba8b4656fef5","t":1795247048771}
+/**
+ * Global Input Validation & Deep Sanitization Middleware
+ * Enforces strict input validation on all routes, queries, and bodies
+ * to prevent prototype pollution, path traversal, XSS, and injection attacks.
+ */
+
+const DANGEROUS_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+const TRAVERSAL_PATTERN = /(?:\.\.(?:[/\\]|%2f|%5c)|%2e%2e)/i;
+const SCRIPT_INJECTION_PATTERN =
+  /<(?:script|iframe|object|embed|svg\b[^>]*\bonload)\b|javascript\s*:|data\s*:\s*text\/html|on(?:load|error|click|mouseover)\s*=/i;
+const SLEEK_ID_PATTERN = /^[a-zA-Z0-9_\-.@+]{3,64}$/;
+
+/**
+ * Validates a Sleek ID format.
+ * Must be 4-48 characters: alphanumeric, dashes, underscores, and dots.
+ */
+export function validateSleekId(id) {
+  if (!id || typeof id !== 'string') return false;
+  const clean = id.trim();
+  return SLEEK_ID_PATTERN.test(clean);
+}
+
+/**
+ * Recursively scans an object for prototype pollution, null bytes, and traversal.
+ */
+function scanAndValidate(data, depth = 0, isCodeEndpoint = false) {
+  if (depth > 15) {
+    throw new Error('Input validation: Object nesting depth exceeded limit.');
+  }
+
+  if (data === null || data === undefined) return;
+
+  if (typeof data === 'string') {
+    if (data.includes('\0')) {
+      throw new Error('Input validation: Null byte detected in request data.');
+    }
+    // Check for traversal in query parameters or general inputs
+    if (TRAVERSAL_PATTERN.test(data) && !isCodeEndpoint) {
+      // Allow relative paths only if strictly alphanumeric/nested, but block directory escapes
+      if (data.includes('../') || data.includes('..\\') || data.includes('%2e%2e')) {
+        throw new Error('Input validation: Path traversal sequence detected.');
+      }
+    }
+    // Check for script injection in generic parameters
+    if (!isCodeEndpoint && SCRIPT_INJECTION_PATTERN.test(data)) {
+      throw new Error('Input validation: Potentially malicious script/event handler detected.');
+    }
+    return;
+  }
+
+  if (Array.isArray(data)) {
+    for (const item of data) {
+      scanAndValidate(item, depth + 1, isCodeEndpoint);
+    }
+    return;
+  }
+
+  if (typeof data === 'object') {
+    // Check if object prototype was tampered with or has dangerous own properties
+    for (const dangerous of DANGEROUS_KEYS) {
+      if (Object.prototype.hasOwnProperty.call(data, dangerous)) {
+        throw new Error(
+          `Input validation: Prototype pollution attempt detected via '${dangerous}'.`,
+        );
+      }
+    }
+
+    const propNames = Object.getOwnPropertyNames(data);
+    for (const prop of propNames) {
+      if (DANGEROUS_KEYS.has(prop)) {
+        throw new Error(`Input validation: Prototype pollution attempt detected via '${prop}'.`);
+      }
+    }
+
+    if (!Array.isArray(data)) {
+      const proto = Object.getPrototypeOf(data);
+      if (proto !== Object.prototype && proto !== null) {
+        throw new Error(
+          'Input validation: Prototype pollution attempt detected via modified prototype.',
+        );
+      }
+    }
+
+    for (const [key, val] of Object.entries(data)) {
+      if (DANGEROUS_KEYS.has(key)) {
+        throw new Error(`Input validation: Prototype pollution attempt detected via '${key}'.`);
+      }
+      if (TRAVERSAL_PATTERN.test(key)) {
+        throw new Error('Input validation: Invalid characters in property key.');
+      }
+      scanAndValidate(val, depth + 1, isCodeEndpoint);
+    }
+  }
+}
+
+/**
+ * Global Express input validation middleware.
+ */
+export function globalInputValidator(req, res, next) {
+  try {
+    const isCodeEndpoint =
+      /^\/api\/(?:workspace|coder|execution)(?:\/|$)/i.test(req.path) ||
+      /^\/api\/sis\/unified-turn(?:-stream)?\/?$/i.test(req.path) ||
+      /^\/api\/(?:chat|tools\/execute)\/?$/i.test(req.path) ||
+      /^\/api\/agent-conversations\/[^/]+\/messages\/?$/i.test(req.path) ||
+      (req.method === 'PUT' &&
+        /^\/api\/conversations\/[^/]+\/workspace\/file\/?$/i.test(req.path)) ||
+      /^\/api\/learning\/(?:sources(?:\/[^/]+(?:\/check)?)?|upload|search|studies(?:\/[^/]+\/experience)?)\/?$/i.test(
+        req.path,
+      );
+
+    // Validate query parameters
+    if (req.query && typeof req.query === 'object') {
+      scanAndValidate(req.query, 0, false);
+    }
+
+    // Validate URL route params
+    if (req.params && typeof req.params === 'object') {
+      scanAndValidate(req.params, 0, false);
+    }
+
+    // Validate request body
+    if (req.body && typeof req.body === 'object') {
+      scanAndValidate(req.body, 0, isCodeEndpoint);
+    }
+
+    next();
+  } catch (err) {
+    res.status(400).json({
+      error: 'Security Validation Error',
+      message: err.message,
+    });
+  }
+}
+
+export default {
+  validateSleekId,
+  globalInputValidator,
+};

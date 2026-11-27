@@ -1,1 +1,38 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"0aea92b9ad17885e4e49898a","tag":"35e248eee8e908f05f8530074b0c29c8","data":"357061e9f99b536a49b12c1aacaf3852bf919f36d8464fd4e4b86337d7b818d34375f22a190cd63aa5176557bba4b79d4fcdca6f4883bc5705149ae7b55767ed214178f1da7224b8fa6d4af5c197b9feac8b18cf4b6f7f9a6137563d30777a3c44b64da2fe4890fcfee1cca5b280356b47b45edf9fb5ad1674ae12db1ce156e15b1b9de6bfeb149ea4c10c7b174cd04bd76cadca9dbf036109b518395e327ee6340f8fabb81f2a9616b308454eb4ee5ec2dd1000aaeeb4adb5ae0b00092b2d11276fa0032fc9eaff2a3ad8bc52d4f73fa1483f15bd304bb2f53bd21735645ce2602d1551709151d40fd1be882e84ad3a5721fb59c231dcd0a73ae22d0c1a8fb50219423a8bdfe3ab0b8b038ef05c2c3155678bf8d5e9f6522df49e86a8eba59e67c03f2d5cd25a159b0f76dd95f1a9512d3773a1abf8d02cd97aac3d6e0babf7f1953f21807b79f8573b2208bf8c04d655e7a0cbd9256816f617fe542c90ea87dbaa0c507ea7ed2faa3cb147eacdc8d323e941e0fd0c3bef3706556e8690967eec573956d9a5387d2d8e7032d31452189e79cea89bd89d71973867f11eb1c08c719ba9c82d4404a8dc616b2d4d80a8d8b34b83e0725740571960088ddab6d19ed54ec34841ad0675a5826f678e5f35819fd220ac16d08fc580c8bb6ff67d92d3c7b3f75ecef2bf70becee3d19ccd54cab7ce5183f8b5beafb80110d97dff9bf80af6bc90114fd56fc2172eda4cd31d8752a86e341bdec576e8b55e32e180f899e86263a00da184713c626b6714565630a6f85f7a05bee69c375a87f702133540c181c3032216efd39c744083958e9486bbf7ba2c0380284edbfdf8d6161fc1a37dd23e2deec8c52d4a258d4bb47dcf0857bc8f0c01b33bf6eab65ed046da716514d51eed785a30668229020144d6f3e3a99e3f84726dc5d49237e04ef77c67848349b6c22ddd75976b9d1dea66959fa0a1b071c2ecdf62853fec5522979d308a39a80be430a35fbb768efe4c2dbd7330b81ec7b6110cef6e45281ce57251139b9b8879469285604073854c98e952c68109ad0154d785cca41b782c752cb4311d8761d7910e3d9e04f52d5105ac086d3d0e4f09c8d79a1d1eacdb1db8ab995f5b21d1a5200074f3d4bcab574fb8c80cbd9eb1a10c6c9123d1dd9347b4629595c537835a3f2521fa75b22f7c9623fa73447632c6bc558f62eac9b210db4418a435a6220a92bb8f4860a8047a37f68f2845de5a1a270721ba4ad221b1791662236e4583fd3f680fd74fd7532bbd366dfbe998255ef2855948142e979358a26ee9ac543a5cbd7842b5cecdd54584395d487f5df9c5e1cdaa8dd75fc1d60c15dcb8a7b8dec3bb3735ee28198f00f1f1f56616437b0e25a32f62805cad797fc7829ae04ccafadee8bb3ded8c527caf58baafdb6aa9f4fc6d1d8e6df14031b7a0fb535d7862c3049d02d3be66f0e47915ab4bf0d69ce2416e2248f490e9bdcb3a1ae69462915810dc2dc316083f2c68125a6c9f4ddb927b5b04c803779f0dfe474f9fe58a214f1f8e8d4882b3536bf779f3d2d9fb19f1b5bfc18f0e08f120de39c91c4d61e3bdf37e74e0f17d2ce820ce6db7443bee6851f166c86ae4887c12ca55ce088480609d48fbe207efe06530c22b7522a9ffb152c525e29f94c7bbea29c2a4df20cce6bdb001da7373f7195fc8dce66e4a9c596b200d62dbe6570d2dd9cfbd724f815341b0d4e823eb2398910d73c5af9adf5fccca680013a288289ba325b5f6580b85ca4d1d3d5364f36dd21d7b9e7f80441093996c83a5ce4d9853e10188bc2a8b668095a1c11c4eed71821fcc5e395dfb2589cf452b96f5b260e4dcb2921eb1dda39c1f99384a13d8b06ae046629882976cb3723c6995cc1aa6647ab2f71326df9661f347e744d52474ef827a751c045bb89ddc91e17b3a004851923fed44b8d992693d1955ae83259e9c719d46651fe56a8702ab4e2f5351a57272334983532df13c02dcbd30515ed610e27e08a97e254b1086f0962c1c10ca5b3e83e37821953e99a58c2e8df377ac6b58a5d8b3b9bc045cae30242882e47b45163fbc702814ee8caf16b6f1f8704dc69d","t":1795243961326}
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const repository = fileURLToPath(new URL('../../', import.meta.url));
+
+export function workspaceEnvironment(workspaceRoot) {
+  const packages = {};
+  for (const name of ['three', 'esbuild', 'playwright-core']) {
+    try {
+      let directory = path.dirname(require.resolve(name));
+      while (directory !== path.dirname(directory)) {
+        const manifest = path.join(directory, 'package.json');
+        if (fs.existsSync(manifest)) {
+          const info = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+          if (info.name === name) {
+            packages[name] = { version: info.version, directory };
+            break;
+          }
+        }
+        directory = path.dirname(directory);
+      }
+    } catch {
+      packages[name] = { available: false };
+    }
+  }
+  return {
+    repository,
+    workspace: workspaceRoot,
+    platform: process.platform,
+    shell: process.platform === 'win32' ? 'cmd.exe' : '/bin/sh',
+    node: { version: process.version, executable: process.execPath },
+    packages,
+    note: 'Observed installed packages. Node resolves parent node_modules directories; projects need not duplicate them. Commands execute in the supplied cwd, or the workspace root. Prefer explicit cwd to cd chains. Browser operation still requires an actual Chrome check.',
+  };
+}

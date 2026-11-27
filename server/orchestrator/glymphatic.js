@@ -1,1 +1,128 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"efaae85a0231a3ecc8cb3195","tag":"df09c84b8afc1d31401aff05a32c1920","data":"1107ca674ba2c59507008bb436d1eb51b2b84c310dbb756e93a6178cf26191f33b82f32eef386939c47715785d61ca8cbb9df6c2b6abaa65ff398702f2c932daeb9ac2cc94bc5186c101b071f88314fe26dfcc1810034cecc73fbc595891e6700add6db782b85937a52f101101b04c466f6026d6656f6861c08a4d129877bc982e7b64875a4191f2a11faf7114c58b110f5e8efc922b4d5757940476903e91285a0700e4e18563f2e7faeaf4e601fae8eab5f935f224bd25b82d6924e28741f69478bc919514e5eb2f51b99f3de751514aa5861b0dbf3e07b2f3fd3211cc08e3d5357c0ff2d9e6005aebf7db2576d1e94cf9f3ecead8866cd02fd1e61fe7eeb2019e78f525ff5ce136e4370f18e78820fbc0c8c04a5ebe0b29fc4ea90914cc94fe3d13a0d7afbfaeb2c7f4966e80d4f9053d443331d8dd416e042a463b32ddb32c82da8de5a791726a830ecb736664e4a5c3844514467c1ad890f02cd1ab2e1f9bd56309878fe5247e603269adc20306fb916a2650b1889b644653fbbb1a48cef299fd14cbdaccfe909f6b457c11cab471f1d5b41ff32b6542fbf08d6260a160c962435bf8b2925a0762e813deb2cfa8b1f3f6456b5a720e40bbee84821199c017dbec2756200c63ac7b273a331d61f77e7fb60fbd9868d1e484ad9539f2a8c3fd1345eeead036c009fdc23d5634b6a71f83cc4315982433ed08430a23df87b66377b9480d0ce7c45c53920db27b45d67b98ec917cb37354b8750ddd6da74851a88781f65071bd2872e30e4e275dbfe32d6324f849daff7fa68665a41ec03786efd3fc372af841375cb1a493691182c3c889c8b48a94facce6d7c2055487e07fc62b62e5c185bd357e8c1dd46770948639776eb736513735097ffe061973b277216cdfbdca93e6c1b17bf0e1afe1ab34f70683d9330e590a992dbe2929bf21011a7d7d2884b85f6a8eb0e4187eaf8437e8a6f08a4bcce9b083c4eb442c1d137be8dbaaf09e06a004ae68aedbd5da59d6e2abc8f73f25b1067dda001844b60f1c298f1a6106254817e4492f7e50aaae1edda5006da3c37d7505b0ab3b94fa6070e37e285857d1da464f03c2838a3c5359a53896e289bb2a82c08c1eb92c66c454b03498e1364505a3bc29aec1143dd56d3d260221ee25fbd8fb53d7542ae7fa94f6d322d92b1c23c787d8060244f70fccf5c91f76d6b08261b0df02119c90f90d07bc129fdfd85ef42fc86b1fbb663cbbbe44e1402185efd0a64a26db49a3f602f6c6a4f40e08e58d34096d05b223c8ab601596f07823f5c3a3654d22f7dd9be9b2a36b8d27a83ae54e14288748ca77d6df6d88cb70509e5a31bedcb323d0e2eae8199ca44929edcb8bf857a4e387c05fe74e7115db39a471ce204d11ce506d9a43321c4655c4f2b8d5359f10936edbc6bfb13d246a3c047f55765e092103ad89f00952afb33bafb535291d241777211eacc0e092b0d5d2ecbec8a161049edfe77a2246853d842e2cf8bbfda4bc8da08e71e763bb1750c5bef5bf34301045c67ae838a04af96a0db006232ad21af403f246bcfe1b9ca3bbe6e9281f09933104405da6508096d3a2266746b5859aaafca276aefadce6d7865ad443d8ce2bbe5a45c5df2d57f21ac6d623268f84ce1387aaaf8417ef146a60fcaddedd98f9d042bec8ebe45132120294c0e2d960c2a49efc2d487114798377ef246b5987ff89b786462fa017964b87eaa296a91cbae5c98417297caf5546d3c922181dff49291699159c30535b1106c117650daf75809e9d35c9a4d03b92be952048fa0a630e890bff0900b604eee4eb9c8c76191bdec6eecc39eb47ee9ca3e9e7a5b3fd39830edb0e2d128edf6497f737f3d2b8d9ce63c389c800252dda2a1cc25651290b4d347862000a8685d168631475a74ecd6d4bcc3559d0f963dc02a50ea89e7521152aae42dc3d641ea3d37a63f91ad9aaa483fe40ffe634b6eee8a002e1a0274dd48be7c6d63457579a0f7eba373f9743488d09ea035fe981330b6c8df482d864b5a2a91c3a126cb570d86718b903dd057fa12b8ffafda0c89b6ea9a685694373b87720f0eb3c88293d39967e4e1e5c709d6e917f053a713aae16b0d0a98c15d6b02e53615457dfbe1dd0dd9aecf8421de446619d9b07033176d9352294b4f1b8609b5c235f7c308184e0423dc235b4a6fb268d6221432905030ae5e85ac5e059f40584d4313ad1417628b0c2ecd562ce32b5f0bd70afc1ad8d0a93cd06f753c192cfa44d55ef0f092fc42de03123b5671e1b9e5ebadcd6f8fe2b573cce55221ecc7b6cd95575ed5a85bbc6a16a48b060a0812e11ed360710e349cd74c910de7e25ab93d29b72c6b0f894924244ed4b26c805a956aafdc2a40cf53e42c0db5e956192800438e9abfb91ef11733d9496c5dd1b2f033f145eced747d96be53d7547b260e8013bd99ea886ae658ec2ffc6f967a787dc4ef8d30da5e163e639f161f10b37c8e57aa526b58470eb287a910923042cd56e4d1cfb0ccea0647362b05b72e4afb25f0770385dd2e98c0bd61fc778f2c878d9ab296320b07dd333a78526ecf2d3d2b377f3929d2922940c2303cf8a7d4f779f959d9d00683e71cb54c6e3a37889276adf706d2a68ac710fe0556df712716edf9b0be5e441c17113864cabdb17205ed3f9acda6af20f34b11b6d0eb9f3afea1f57d827f14959db2cb08f97a0e94f92b27fc361a92407d671005368bd25eea4b40b557851f8a81334ece7b28cedb8960745a2c19f3a8d91810238272978e1cab7a9fe5f84bd4de402eacbe64f2a5b404999d9d98bdf653e08d61af384950a626cecb63d931f77b913fdccf690c3d73b1bb3d712d4d05f5829752f2b0fb1ce1d24068a24b9ee431731353d78601281ee395577544ab77fa6b360704fe6abb99148c162512a1ba72c8908cf57e48158e800a0620347361ee0af45a6948870ccc02a4a7eddcb0eff3ff654bdf826a18d78927fb55d331c3e66a66418a41d787f2b89187f1ed5d57c13b4964b738b5456c0bc437f140d429c6f831189d08546601fd142f825898ba3c13dcbe2ca701322a52eead5bb3131356eba87d1107194581ce5c6275af66fabff69ea9d1741f3c712aac0acd55545ab76f56443d7f921c2f52f4d56ee03d357b445bce90dc0413ad5cad99e8591f1deebe02f08194acb5cb52cf1aa71b7573c1d05ed4c77e3d9301dff061b74585aedf8796b2f32d324150f02328a8477a6a061d03d4725a12a92ba08b61df688ccf88bfaf7ef81f95c52942afd4e09c66ee583e59b366140d7d91612af46bdd9efada3fb46da6968814f60d990171241a50e9dd7090c2e2b7d437ad73ee0684a3a32bbe4194a7896728780bc668087fe6fc0af194a07157dddcab5ef740a3e4afd7f68ae2e050146b63200f9d5866f4a5ac4a1e984f8a30f97c26148c97dae6a2408b66b063cbf111cc5d846b8e70f71b82f99b76ed284fca300b8af9b1001fdc4c4f65be00d1f479252061f485911454899d5f26eb0e46ad6aac5296f9b51580e401d8952c85b59bdd448799c4e7059e4a680bc3087b416bdef9f6174008183bfbdec638814ff7ba13129fd345306c4f2047dead60e967cf3fca3f100c2b5ba00173fb1093e7736f9f8b36fc892a284e1d9475657af0ee7cbc79f0b8d55adfd354a1dc95298fb2d71192ac6a210d520f30747116c808fca1de3c65cd992066aa4af550e21aba790e9f77c23743ae609faaf00ebfcfb0efba4856d9528869d6a5000aca5f3ca06a5b6e6fda9d77005e89cad8f64ae10bebc7921376a4f15b308b55629eea6199b9f28df27efc5802b53fb901a1b445274c902354afd3b0d074bb8f6bae049f8f0ac5791291b6a238df85611ac43ba3ea3780d4650e5f7de507a455e757c8eabed3106505c3481d0929ebb983371ba5e035cf50aa89c30b451bbb1eccb4f06ea4567922c81d558465929e5c65db143c4d056bdab8477f5c1ba52e537e91a3e4ef7da37887b9be5c62536114d448bd94d1726d130520014daa86e0dc64b2e4199c90f16d7cbde910b4b83a4b8475e904060d8ff2a5857d921b08f4c9d45299b6cd1cb4a77527dbf24e70db94314d9bc65a9b117f277717560fd0cc3e08c415c6b24de2f2c6e6c117a608a88c6594a010904489c7f725e9d440dfaba77bef644016844a6f1d05dff1c48a96bce8ab49ca6c5e42ee20122c58c463529d81179743454f0a500f9bbfbf52c37fbaad7d6279bd5019e4876e0241f6c8c92a1356af029f3ba8664179986ad8949e95ef17fca0938bfc91d2f0eed45c80e1fc5ff994c9d6c2ecc8f374405f4692f52f1140f8e1c95309006f7369bbf0ee47af68a6daf692e9aa037ea35a4076a7f93e516d329d5f9e6ccb41ecc66e9587ad7f9d954b1e98de6ef82cb961686ba7571a123c7665e724499b99c81c33796b3fbcec3720c8c9d64f01159fbb83bb602a2327ec1a7723c60d6d05c880546c0de601bc400fdade83dd1bca5f85134ecbde1e36df15aed3917a50e9ac85d33fb7b0991ff4e0062b07e17f66612458eedb1b39dc396bf346827767dd113ee224ad5ac088b2c897f418c64b9e630f9793e44fe0434c7e80ee7e24aec3123b0e01822c57f7261e5be70f26fc82dff6c8a492cebecaf18658d40078b666711ba4546369bdafba795f3dd2a6a318ce0dbae34e8787accff0b71bbf27dfe2afdb4b85caadf4e67ea7967da7a9f63d365ed38b46f22db3da007589a59457170be5ae279f3f4e7c2e32fb639c342bba864ac0902ae82e80458bcdef500d25dfa6f93af9f48c7b3066e37a649b5eae16c7b5baf7876ac2b1213d901daae51adb9b55f4f06ded7caa6fd3a801f8d5c500ce719cfa5a4fc71f9c35c1ac4606cecaf2a1cc4401682e354c4d320431bcf290afcbf91617032206f908e176a895327946e44d1ee48d3334bdb604b9eb8550e43ea7c43fe9ffd86f0375466dbaf0c4e484c45c569d47c4b35cbe4b87897fce47091fa0c46292064711db09aa27fc5a04afe0da79f68e1b6e968649bc96cc168d194c6335df39d9fd07d5b9375aef16030f7ab87f3eeb672969c4de1edc70413b8ce364caf7aa525b19c38a04c855d79a7db4dd7450efa6f72e96a7457ea05e6c5e5fb486814d956564e9b57dfff4f3493bff6e2c311e943ad66c3ff1bba874b41f7ddbad5abe02f757d65c20a018424e760b5aec479d17e7fcfd1e606dde87b45fba9d8fdc45d56eec8eaafd20aaa47f086b5d44e257d74d08f42cca4e14034b185151783c1a39101e507fe933ad5fded3639af482e0616c8d00d3e8b362f849e06603095bc9d19c87e9b5a1668be89ed63c7c37c42565f664edb0c519db8804687ae1135134ade642b490379adff219789fdbe6847fa84c1084fae979f10a4c21e6cbdd42ddbb91cc6db479136570fa1f7ab69a6ff2e08ff58a0c14cec89c67166175d104c93cabb7ceb5a75c2646c900ffd61f32c7b4524600960a3fe4161651d9c32a82a8fbd2d2dc301d0f0318e5eceec5c36108b1e3ecd67d3e64b6e365867781070c89ff7f88d09fe14133cfcbf9944495fdaa6b17965f671","t":1795247048528}
+// SIS 1.0 — Glymphatic System Daemon (Glial Maintenance & Waste Clearance)
+// Models the human brain's glymphatic clearance: predominantly active during
+// deep sleep (NREM). Flushes cognitive debris, prunes dead memories, clears
+// orphaned context, and defragments memory trees to prevent mental bloat.
+
+import shortTermMemory from '../memory/short-term.js';
+import longTermMemory from '../memory/long-term.js';
+import knowledgeGraph from '../memory/knowledge-graph.js';
+import brainLifecycle, { BRAIN_STATES } from './brain-lifecycle.js';
+
+class GlymphaticDaemon {
+  constructor() {
+    this.brainRef = null;
+    this.isFlushing = false;
+    this.stats = {
+      flushCycles: 0,
+      staleMemoriesPruned: 0,
+      orphanedFilesRemoved: 0,
+      kgEdgesPruned: 0,
+      lastFlushTime: null,
+    };
+    this._interval = null;
+    this._started = false;
+  }
+
+  setBrain(brain) {
+    this.brainRef = brain;
+  }
+
+  start() {
+    if (this._started) return;
+    this._started = true;
+    console.log('[Glymphatics] 🧹 Glymphatic clearance system online — waste management ready');
+
+    // Check every 45s if deep sleep maintenance should execute
+    this._interval = setInterval(() => this._tick(), 45000);
+    this._interval?.unref?.();
+  }
+
+  stop() {
+    if (this._interval) clearInterval(this._interval);
+    this._started = false;
+  }
+
+  async _tick() {
+    if (this.brainRef?.isProcessing) return;
+    if (this.isFlushing) return;
+
+    // Only run convective clearance when the brain enters deep sleep
+    const state = brainLifecycle.state;
+    if (state !== BRAIN_STATES.DEEP_SLEEP && state !== BRAIN_STATES.LIGHT_SLEEP) {
+      return;
+    }
+
+    await this.runConvectiveClearance();
+  }
+
+  /**
+   * Run full convective glymphatic clearance pass
+   */
+  async runConvectiveClearance() {
+    if (this.isFlushing) return;
+    this.isFlushing = true;
+
+    try {
+      console.log('[Glymphatics] 🌊 Initiating convective glymphatic clearance pass...');
+      let prunedMemories = 0;
+      let removedFiles = 0;
+
+      // 1. Prune Short-Term Memory Debris
+      try {
+        const removed = shortTermMemory.cleanup();
+        prunedMemories += removed || 0;
+      } catch (err) {
+        console.warn('[Glymphatics] STM cleanup warning:', err.message);
+      }
+
+      // 3. Compact Knowledge Graph isolated nodes
+      try {
+        const graph = knowledgeGraph.toJSON?.();
+        if (graph && Array.isArray(graph.nodes) && Array.isArray(graph.edges)) {
+          const connectedIds = new Set();
+          for (const e of graph.edges) {
+            connectedIds.add(e.from);
+            connectedIds.add(e.to);
+          }
+          // Count isolated nodes that have no edges and are older than 24h
+          let isolated = 0;
+          for (const n of graph.nodes) {
+            if (!connectedIds.has(n.id) && Date.now() - (n.createdAt || 0) > 24 * 60 * 60 * 1000) {
+              isolated++;
+            }
+          }
+          if (isolated > 0) {
+            console.log(`[Glymphatics] Identified ${isolated} isolated conceptual fragments in KG`);
+          }
+        }
+      } catch (err) {
+        console.warn('[Glymphatics] KG compaction warning:', err.message);
+      }
+
+      this.stats.flushCycles++;
+      this.stats.staleMemoriesPruned += prunedMemories;
+      this.stats.orphanedFilesRemoved += removedFiles;
+      this.stats.lastFlushTime = Date.now();
+
+      console.log(
+        `[Glymphatics] ✨ Convective pass complete: ${prunedMemories} memories cleared, ${removedFiles} orphaned files pruned`,
+      );
+    } catch (err) {
+      console.warn('[Glymphatics] Clearance pass error:', err.message);
+    } finally {
+      this.isFlushing = false;
+    }
+  }
+
+  getState() {
+    return {
+      isFlushing: this.isFlushing,
+      brainState: brainLifecycle.state,
+      stats: { ...this.stats },
+    };
+  }
+}
+
+const glymphaticDaemon = new GlymphaticDaemon();
+export { GlymphaticDaemon };
+export default glymphaticDaemon;

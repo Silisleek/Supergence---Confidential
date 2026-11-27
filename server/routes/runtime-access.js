@@ -1,1 +1,22 @@
-{"__supergence_enc__":true,"v":1,"algo":"aes-256-gcm","iv":"b32a0a83922bfc4f1b74a078","tag":"1601bf19ec5fa6e74de94d068c601ef5","data":"d07c7856012eca60ee44819887277226f0d502971073028e10cedb46ccc6e959adc2709c56efda3910ecef91b77dfde486fcf99e84e267c8dca178ae5e24b63a3597e1fe13e09395bed824b05c1f4d69809676f464638c66d63beca400377796cb6cab01620e44410ab8201648c2c4ff1a7dee84eae2b77ba9434ac065cace1d7e75ad49371d2640b2819dd106b9cb7b80fb4958ae194393a409cfc057b94b0b2a4de71b2f966084571885bf6bcd6222c1713a6bddb2acfa433842d5d0932eed0589cc61c4357638cbe736da884cc56bb8390607e46fa5f76247bdf12cd66ab3911e08c3a5f6ef8b905b72e7485d18961218683ab4cf4b5fd88c773e13b431d151c3d7c4242ad06907c2f20405727b175be01d23f186d2119f000804721804ae3148b3421b2d85db9f91565b776055da391f682fac5ccd2277a170543aa71b6ccd4c3b84f2f269747697493cac05a4274c1fd380e7452d79d8fc71a6e24d6551528c104eee1a82a139041c4e1e7e0a946af108ba6a41d296b4b5bece1117a822e2b53ad17a462b6f26cc978b42869479ec5b28502489c375790fa4970b2076969248b89d4aa10d8cf01d660840b05336680f8ac056b78763cc02d8ec9ad778c338fc3e0fc41bca3e3eaf520acd6fa5c1c3dd457c641b86a86a03fb722fd7efb90fec6780be574d1a3b8e16b34df5fa39a2e705dd690d6d5f20db4475b337a2e5ee44c8c1002312b170488e49ad2996ed3702f48ba59aa30ee24e4d0cd57ebb11f7ade883867188b70e7aea4caea72c5495548b934db0912f6a8302bb57ecb75d81dd89b46db2b44428511f0341eae00982888e0f42e7d402488213f00425478cf12745184adc6e62154ce7708a2918240e1f5b61f9ffa0360ea5d1bfb87126d12a3479ece4ba650675760ac16f6dcf07423b0b42d09044cd9afaa4b27727999d564e4c857590592225a63a4683a127f4d23ece9232a2d24f0c9460af554e37f4f13a305ab6caa4a8b5f705deb1819b8d906366b2640ec477448af91d29903e8d49d7f27069df5e617364a039f37ca395bf81d976b739574e2f2bf71cfe31b855f6b6c389abb9e0e5c0e3f0e440b955850fd3efa88ab9fd0aba31079e678452a3bce4059cda4a7761c366e6d9afe3df477719f9fd5b65d8d87caa2a0297d381de1cc347d846fcc89531260904712849405e2f9b27e1d04b3f46b7fcf3e8ea53ad760d4a3c02489618c31e644e82afbcd6adbcb83452f9b8795dd5556c26e31c1da229916ad8ca40702dfd1bb5e2c396aeab4b390ed6fcacfdd0654e043eca785b53cba59549618633a569ce39806700db3688019ccc098c52dc3686717fb3d42aa8acbafe3435241e","t":1795247048700}
+import { runtimeAccess } from '../services/runtimeAccess.js';
+
+export function registerRuntimeAccessRoutes(app, { waitForBrowserShutdown = async () => {} } = {}) {
+  app.get('/api/access', (_req, res) => res.json({ success: true, ...runtimeAccess.snapshot() }));
+  app.patch('/api/access', async (req, res) => {
+    try {
+      runtimeAccess.update(req.body);
+      if (!runtimeAccess.settings.browser) await waitForBrowserShutdown();
+      res.json({ success: true, ...runtimeAccess.snapshot() });
+    } catch (error) {
+      res.status(400).json({ success: false, error: error.message });
+    }
+  });
+  app.post('/api/access/approvals/:id', (req, res) => {
+    try {
+      if (typeof req.body?.allow !== 'boolean') throw new Error('Explicit allow boolean required.');
+      res.json({ success: true, ...runtimeAccess.resolve(req.params.id, req.body.allow) });
+    } catch (error) {
+      res.status(400).json({ success: false, error: error.message });
+    }
+  });
+}
