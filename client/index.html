@@ -9,7 +9,20 @@
       name="description"
       content="Supergence — Unified Superintelligent AI System powered by the SIS System."
     />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#050608" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Supergence" />
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
     <script src="/scripts/reload-guard.js"></script>
+    <script src="/scripts/anti-inspect.js"></script>
 
     <link rel="stylesheet" href="/styles/sleek-fonts.css" />
     <link rel="stylesheet" href="/vendor/katex/katex.min.css" />
@@ -47,6 +60,7 @@
     <link rel="stylesheet" href="/styles/workspace-mascot.css" />
     <link rel="stylesheet" href="/styles/workspace-liquid-glass.css?v=word-stagger-2" />
     <link rel="stylesheet" href="/styles/supergence-modern.css?v=20261121f" />
+    <link rel="stylesheet" href="/styles/task-pulse.css?v=20261123-pulse-learn" />
     <link rel="icon" type="image/png" href="/images/supergence-logo.png" />
   </head>
 
@@ -2636,12 +2650,21 @@
       </div>
     </div>
 
+    <!-- Floating Agent UI Layer -->
+    <div
+      id="sisFloatingLayer"
+      class="sis-floating-layer"
+      style="position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden;"
+    ></div>
+
     <script src="/scripts/modern-loader.js?v=20261114e"></script>
     <script src="/scripts/workspace-task-status.js?v=status-stagger"></script>
     <script src="/vendor/dompurify/purify.min.js"></script>
+    <script src="/scripts/liquid-glass-orb.js?v=showcase-1"></script>
     <script src="/scripts/workspace-liquid-glass.js?v=voice-morph-1"></script>
     <script src="/scripts/workspace-conversation-sidebar.js"></script>
     <script src="/scripts/appearing-text.js?v=20261121b"></script>
+    <script src="/scripts/task-pulse.js?v=20261123-pulse-learn"></script>
     <script src="/scripts/workspace-controller.js?v=past-chats-1"></script>
 
     <script src="/scripts/feature-catalog.js"></script>
@@ -2779,7 +2802,7 @@
       <div class="shell-shortcut-row"><span>Close a panel or menu</span><kbd>Esc</kbd></div>
       <button type="button" id="sleekSignOut">Sign out of Sleek ID</button>
     </dialog>
-    <script src="/scripts/chat-artifacts.js"></script>
+    <script type="module" src="/scripts/chat-artifacts.js"></script>
     <script src="/scripts/workspace-result-summary.js"></script>
     <script src="/scripts/workspace-browser.js?v=20261115c"></script>
     <script src="/scripts/workspace-learning.js"></script>
@@ -2802,13 +2825,15 @@
     <script src="/scripts/workspace-superbox.js?v=1"></script>
     <link rel="stylesheet" href="/styles/model-switcher.css" />
     <link rel="stylesheet" href="/styles/supergence-glass.css?v=component-appearance" />
-    <link rel="stylesheet" href="/styles/workspace-controls.css?v=20261121k" />
+    <link rel="stylesheet" href="/styles/workspace-controls.css?v=20261123-clean" />
     <link rel="stylesheet" href="/styles/supergence-setup.css?v=20261121i" />
     <script>
       (function () {
+        if (!location.search.includes('hotreload=1')) return;
         const host = location.hostname;
         if (host !== '127.0.0.1' && host !== 'localhost') return;
         const seen = new Map();
+        let inFlight = false;
         const local = (url) => {
           try { return new URL(url, location.href).origin === location.origin; }
           catch { return false; }
@@ -2822,26 +2847,32 @@
           return String(hash);
         }
         async function tick() {
-          let reload = false;
-          for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
-            if (!local(link.href)) continue;
-            const key = link.href.split('?')[0];
-            const hash = await stamp(key);
-            if (seen.has(key) && seen.get(key) !== hash) link.href = key + '?t=' + Date.now();
-            seen.set(key, hash);
+          if (inFlight) return;
+          inFlight = true;
+          try {
+            let reload = false;
+            for (const link of document.querySelectorAll('link[rel="stylesheet"]')) {
+              if (!local(link.href)) continue;
+              const key = link.href.split('?')[0];
+              const hash = await stamp(key);
+              if (seen.has(key) && seen.get(key) !== hash) link.href = key + '?t=' + Date.now();
+              seen.set(key, hash);
+            }
+            for (const script of document.querySelectorAll('script[src]')) {
+              if (!local(script.src) || !script.src.includes('/scripts/')) continue;
+              const key = script.src.split('?')[0];
+              const hash = await stamp(key);
+              if (seen.has(key) && seen.get(key) !== hash) reload = true;
+              seen.set(key, hash);
+            }
+            const page = await stamp(location.href.split('#')[0]);
+            if (seen.has('page') && seen.get('page') !== page) reload = true;
+            seen.set('page', page);
+            const field = document.querySelector('textarea');
+            if (reload && !(field && document.activeElement === field && field.value)) location.reload();
+          } finally {
+            inFlight = false;
           }
-          for (const script of document.querySelectorAll('script[src]')) {
-            if (!local(script.src) || !script.src.includes('/scripts/')) continue;
-            const key = script.src.split('?')[0];
-            const hash = await stamp(key);
-            if (seen.has(key) && seen.get(key) !== hash) reload = true;
-            seen.set(key, hash);
-          }
-          const page = await stamp(location.href.split('#')[0]);
-          if (seen.has('page') && seen.get('page') !== page) reload = true;
-          seen.set('page', page);
-          const field = document.querySelector('textarea');
-          if (reload && !(field && document.activeElement === field && field.value)) location.reload();
         }
         setInterval(() => { tick().catch(() => {}); }, 1200);
       })();

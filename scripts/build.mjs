@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import esbuild from 'esbuild';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const publicDirectory = path.join(root, '.cache', 'vite-public');
@@ -12,17 +13,31 @@ if (path.relative(root, publicDirectory) !== path.join('.cache', 'vite-public'))
 await fs.rm(publicDirectory, { recursive: true, force: true });
 await fs.mkdir(path.join(publicDirectory, 'scripts'), { recursive: true });
 await fs.copyFile(path.join(root, 'client', 'Styles.md'), path.join(publicDirectory, 'Styles.md'));
+await fs.copyFile(path.join(root, 'client', 'manifest.json'), path.join(publicDirectory, 'manifest.json'));
+await fs.copyFile(path.join(root, 'client', 'sw.js'), path.join(publicDirectory, 'sw.js'));
 const clientScriptsDir = path.join(root, 'client', 'scripts');
 const clientScripts = await fs.readdir(clientScriptsDir);
 for (const script of clientScripts) {
   if (script.endsWith('.js')) {
-    await fs.copyFile(
-      path.join(clientScriptsDir, script),
-      path.join(publicDirectory, 'scripts', script),
-    );
+    const srcPath = path.join(clientScriptsDir, script);
+    const destPath = path.join(publicDirectory, 'scripts', script);
+    const code = await fs.readFile(srcPath, 'utf8');
+    try {
+      const minified = await esbuild.transform(code, {
+        minify: true,
+        sourcemap: false,
+        legalComments: 'none',
+        drop: ['debugger'],
+        target: 'es2022',
+      });
+      await fs.writeFile(destPath, minified.code, 'utf8');
+    } catch (e) {
+      console.warn(`[Build] Minification fallback for ${script}:`, e.message);
+      await fs.copyFile(srcPath, destPath);
+    }
   }
 }
-for (const directory of ['fonts', 'images', 'vendor']) {
+for (const directory of ['fonts', 'images', 'styles', 'vendor']) {
   await fs.cp(path.join(root, 'client', directory), path.join(publicDirectory, directory), {
     recursive: true,
   });
@@ -40,6 +55,22 @@ for (const directory of ['build', 'examples/jsm']) {
   );
 }
 
+// Strictly purge all source maps to prevent reverse-engineering
+async function removeSourceMaps(dir) {
+  try {
+    const entries = await fs.readdir(dir, { withFileTypes: true });
+    for (const entry of entries) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        await removeSourceMaps(full);
+      } else if (entry.name.endsWith('.map')) {
+        await fs.unlink(full);
+      }
+    }
+  } catch (_) {}
+}
+await removeSourceMaps(publicDirectory);
+
 const result = spawnSync(process.execPath, ['node_modules/vite/bin/vite.js', 'build'], {
   cwd: root,
   stdio: 'inherit',
@@ -47,8 +78,19 @@ const result = spawnSync(process.execPath, ['node_modules/vite/bin/vite.js', 'bu
 if (result.error) throw result.error;
 process.exitCode = result.status ?? 1;
 if (process.exitCode === 0) {
-  for (const page of ['index', 'guide', 'silisleek', 'installer', 'launch']) {
-    const html = await fs.readFile(path.join(root, 'dist', `${page}.html`), 'utf8');
+  for (const page of [
+    'index',
+    'guide',
+    'silisleek',
+    'silisleek-supergence',
+    'installer',
+    'launch',
+  ]) {
+    const htmlPath = path.join(root, 'dist', `${page}.html`);
+    let html = await fs.readFile(htmlPath, 'utf8');
+    // Strip HTML comments cleanly without breaking inline script/style content
+    html = html.replace(/<!--[\s\S]*?-->/g, '');
+    await fs.writeFile(htmlPath, html, 'utf8');
     for (const match of html.matchAll(/<script\b[^>]*\bsrc="(\/scripts\/[^"?#]+)[^"]*"/g)) {
       const asset = path.join(root, 'dist', match[1].slice(1));
       try {

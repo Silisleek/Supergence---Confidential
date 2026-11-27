@@ -32,7 +32,8 @@
     trigger.disabled = true;
     trigger.textContent = 'Preparing files…';
     try {
-      const { zipSync } = await import('/vendor/three/examples/jsm/libs/fflate.module.js');
+      const fflateModuleUrl = '/vendor/three/examples/jsm/libs/fflate.module.js';
+      const { zipSync } = await import(/* @vite-ignore */ fflateModuleUrl);
       const files = Object.create(null);
       let totalBytes = 0;
       for (const card of slot.querySelectorAll('.chat-artifact')) {
@@ -422,7 +423,7 @@
         frame.title = artifact.title || filename;
         frame.setAttribute(
           'sandbox',
-          'allow-scripts allow-forms allow-downloads allow-pointer-lock',
+          'allow-scripts allow-forms allow-downloads allow-pointer-lock allow-same-origin',
         );
         frame.allow = 'fullscreen';
       }
