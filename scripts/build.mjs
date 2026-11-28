@@ -15,6 +15,12 @@ await fs.mkdir(path.join(publicDirectory, 'scripts'), { recursive: true });
 await fs.copyFile(path.join(root, 'client', 'Styles.md'), path.join(publicDirectory, 'Styles.md'));
 await fs.copyFile(path.join(root, 'client', 'manifest.json'), path.join(publicDirectory, 'manifest.json'));
 await fs.copyFile(path.join(root, 'client', 'sw.js'), path.join(publicDirectory, 'sw.js'));
+for (const htmlFile of ['sleek-login.html', 'agent-browser-home.html']) {
+  const srcHtml = path.join(root, 'client', htmlFile);
+  try {
+    await fs.copyFile(srcHtml, path.join(publicDirectory, htmlFile));
+  } catch (_) {}
+}
 const clientScriptsDir = path.join(root, 'client', 'scripts');
 const clientScripts = await fs.readdir(clientScriptsDir);
 for (const script of clientScripts) {

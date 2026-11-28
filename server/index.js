@@ -269,9 +269,13 @@ app.use('/__project-preview', projectPreview.serve);
 app.use(localBoundary);
 app.use(sessionAuth.middleware);
 app.use(express.json({ limit: '50mb' }));
+function resolveBundledHtml(filename) {
+  const distFile = path.join(__dirname, '../dist', filename);
+  return fs.existsSync(distFile) ? distFile : path.join(__dirname, '../client', filename);
+}
 app.get(['/sleek-login', '/setup', '/onboarding'], (_req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  res.sendFile(path.join(__dirname, '../client/sleek-login.html'));
+  res.sendFile(resolveBundledHtml('sleek-login.html'));
 });
 app.get(
   [
@@ -4391,7 +4395,7 @@ app.get('/api/hermes/search', (req, res) => {
 
 // ─── Agent Personal Browser Swarm Routes (ChatGPT Dots & Grokbot Virtual Cursors) ───
 app.get(['/browser-home', '/agent-browser-home', '/agent-home'], (req, res) => {
-  res.sendFile(path.join(__dirname, '../client/agent-browser-home.html'));
+  res.sendFile(resolveBundledHtml('agent-browser-home.html'));
 });
 
 app.get('/api/browser/agents', (req, res) => {
