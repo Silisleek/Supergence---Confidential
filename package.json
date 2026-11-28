@@ -138,7 +138,9 @@
     "asar": true,
     "asarUnpack": [
       "package.json",
+      "dist/**/*",
       "server/**/*",
+      "resources/**/*",
       "node_modules/**/*",
       "scripts/anti-slop.js"
     ],
