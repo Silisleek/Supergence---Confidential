@@ -171,6 +171,52 @@ export class AstParser {
       tree.delete();
     }
   }
+
+  /**
+   * Fast Tree-sitter AST syntax check (<1ms, no subprocess).
+   * @param {string} sourceCode
+   * @param {string} [language='javascript']
+   * @returns {{ valid: boolean, errors: Array<{ line: number, column: number, message: string }> }}
+   */
+  static checkSyntax(sourceCode = '', language = 'javascript') {
+    const parser = parsers.get(languageAliases[language.toLowerCase()] || language.toLowerCase());
+    if (typeof sourceCode !== 'string' || !parser) {
+      return { valid: true, errors: [] };
+    }
+    const tree = parser.parse((offset) => sourceCode.slice(offset, offset + 4096));
+    if (!tree) return { valid: true, errors: [] };
+    try {
+      if (!tree.rootNode.hasError) {
+        return { valid: true, errors: [] };
+      }
+      const errors = [];
+      const visit = (node) => {
+        if (errors.length >= 10) return;
+        if (node.type === 'ERROR' || node.isMissing) {
+          errors.push({
+            line: node.startPosition.row + 1,
+            column: node.startPosition.column + 1,
+            message: node.isMissing
+              ? `Missing syntax token near "${node.parent?.type || 'statement'}"`
+              : `Syntax error near "${node.text.slice(0, 40).replace(/\s+/g, ' ')}"`,
+          });
+          return;
+        }
+        if (node.hasError) {
+          for (const child of node.children) {
+            visit(child);
+          }
+        }
+      };
+      visit(tree.rootNode);
+      return {
+        valid: false,
+        errors: errors.length ? errors : [{ line: 1, column: 1, message: 'AST parse error' }],
+      };
+    } finally {
+      tree.delete();
+    }
+  }
 }
 
 export default AstParser;

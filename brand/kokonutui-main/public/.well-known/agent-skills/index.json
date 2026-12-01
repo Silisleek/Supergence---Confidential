@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "install-kokonutui-component",
+      "type": "skill-md",
+      "description": "Find and install a KokonutUI React component into a project using the shadcn CLI, and read its source and documentation.",
+      "url": "https://kokonutui.com/.well-known/agent-skills/install-component/SKILL.md",
+      "digest": "sha256:632137440a6ba404eb731b307cfc4152dce78314cfb4b04549724e30d46dce47"
+    }
+  ]
+}

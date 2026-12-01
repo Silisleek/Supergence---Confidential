@@ -50,6 +50,16 @@ function formatChatMarkdown(text) {
   return safe;
 }
 
+function escapeHtml(str) {
+  if (str == null) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
 /**
  * Supergence SIS 1.0: Modern Pastel Studio Controller & 3D Universe Engine
  * Completely redesigned from scratch to match user's custom layout.
@@ -1062,8 +1072,8 @@ export function initAgentChats() {
           .map(
             (s) => `
           <div class="sis-step-chip">
-            <span class="sis-step-icon">${s.icon || '✓'}</span>
-            <span class="sis-step-title">${s.title || s.subsystem || 'Completed step'}</span>
+            <span class="sis-step-icon">${escapeHtml(s.icon || '✓')}</span>
+            <span class="sis-step-title">${escapeHtml(s.title || s.subsystem || 'Completed step')}</span>
           </div>
         `,
           )
@@ -1088,9 +1098,9 @@ export function initAgentChats() {
             <div class="sis-chat-artifact-card">
               <div class="sis-artifact-left">
                 <span>⚡</span>
-                <span class="sis-artifact-name">${fn}</span>
+                <span class="sis-artifact-name">${escapeHtml(fn)}</span>
               </div>
-              <button type="button" class="sis-artifact-btn" onclick="previewFile('${encodeURIComponent(fn)}')">
+              <button type="button" class="sis-artifact-btn" data-preview-path="${escapeHtml(fn)}">
                 Preview Code
               </button>
             </div>
@@ -1134,6 +1144,12 @@ export function initAgentChats() {
         ${artifactsHtml}
         ${memoryPillHtml}
       `;
+      assistantBubble.querySelectorAll('.sis-artifact-btn[data-preview-path]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = btn.dataset.previewPath;
+          if (p) window.previewFile(encodeURIComponent(p));
+        });
+      });
       stream.appendChild(assistantBubble);
       if (scrollContainer) scrollContainer.scrollTop = scrollContainer.scrollHeight;
       playChime(880, 'sine');
@@ -1369,12 +1385,12 @@ async function loadRealFilesDrawer() {
         const path = f.path || f.name;
         const sizeStr = f.size ? `${(f.size / 1024).toFixed(1)} KB` : '';
         return `
-        <div class="sis-agent-roster-row" style="cursor: pointer;" onclick="previewFile('${encodeURIComponent(path)}')">
+        <div class="sis-agent-roster-row" style="cursor: pointer;" data-preview-path="${escapeHtml(path)}">
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="font-size: 14px;">📄</span>
             <div style="display: flex; flex-direction: column;">
-              <span style="font-size: 12.5px; color: #f1f5f9; font-weight: 500;">${name}</span>
-              ${sizeStr ? `<span style="font-size: 10.5px; color: #64748b;">${sizeStr}</span>` : ''}
+              <span style="font-size: 12.5px; color: #f1f5f9; font-weight: 500;">${escapeHtml(name)}</span>
+              ${sizeStr ? `<span style="font-size: 10.5px; color: #64748b;">${escapeHtml(sizeStr)}</span>` : ''}
             </div>
           </div>
           <span style="font-size: 11px; color: var(--pastel-sky); font-weight: 500;">Open</span>
@@ -1382,9 +1398,15 @@ async function loadRealFilesDrawer() {
       `;
       })
       .join('');
+    container.querySelectorAll('.sis-agent-roster-row[data-preview-path]').forEach((row) => {
+      row.addEventListener('click', () => {
+        const p = row.dataset.previewPath;
+        if (p) window.previewFile(encodeURIComponent(p));
+      });
+    });
   } catch (e) {
     container.innerHTML =
-      '<div style="font-size: 12px; color: #fda4af;">Failed to load files: ' + e.message + '</div>';
+      '<div style="font-size: 12px; color: #fda4af;">Failed to load files: ' + escapeHtml(e.message) + '</div>';
   }
 }
 
@@ -1409,17 +1431,17 @@ async function loadRealTeamsDrawer() {
         (t) => `
       <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 12px; margin-bottom: 8px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-          <span style="font-weight: 600; color: #ffffff; font-size: 13px;">${t.name}</span>
+          <span style="font-weight: 600; color: #ffffff; font-size: 13px;">${escapeHtml(t.name)}</span>
           <span style="font-size: 10px; color: var(--pastel-lilac); background: var(--pastel-lilac-soft); padding: 2px 7px; border-radius: 999px;">${(t.agents || []).length} Agents</span>
         </div>
-        <div style="font-size: 11px; color: #94a3b8; margin-bottom: 8px;">${t.description || t.domain}</div>
+        <div style="font-size: 11px; color: #94a3b8; margin-bottom: 8px;">${escapeHtml(t.description || t.domain || '')}</div>
         <div style="display: flex; flex-direction: column; gap: 4px;">
           ${(t.agents || [])
             .map(
               (a) => `
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 8px; background: rgba(0,0,0,0.25); border-radius: 6px; cursor: pointer;" onclick="selectAgentFromTeams('${a.name || a.id}')">
-              <span style="font-size: 11.5px; color: #e2e8f0;">${a.avatar || '🤖'} ${a.name}</span>
-              <span style="font-size: 10px; color: #71717a;">${a.role}</span>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 5px 8px; background: rgba(0,0,0,0.25); border-radius: 6px; cursor: pointer;" data-agent-id="${escapeHtml(a.name || a.id)}">
+              <span style="font-size: 11.5px; color: #e2e8f0;">${escapeHtml(a.avatar || '🤖')} ${escapeHtml(a.name)}</span>
+              <span style="font-size: 10px; color: #71717a;">${escapeHtml(a.role || '')}</span>
             </div>
           `,
             )
@@ -1429,9 +1451,15 @@ async function loadRealTeamsDrawer() {
     `,
       )
       .join('');
+    container.querySelectorAll('[data-agent-id]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const id = el.dataset.agentId;
+        if (id) window.selectAgentFromTeams(id);
+      });
+    });
   } catch (e) {
     container.innerHTML =
-      '<div style="font-size: 12px; color: #fda4af;">Failed to load teams: ' + e.message + '</div>';
+      '<div style="font-size: 12px; color: #fda4af;">Failed to load teams: ' + escapeHtml(e.message) + '</div>';
   }
 }
 
@@ -1465,8 +1493,8 @@ async function loadRealMemoryDrawer() {
             const preview = p.preview || p.summary || '';
             return `
             <div style="padding: 8px 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px;">
-              <div style="font-size: 12px; font-weight: 600; color: var(--pastel-sky);">[[${title}]]</div>
-              ${preview ? `<div style="font-size: 11px; color: #94a3b8; margin-top: 3px;">${preview}</div>` : ''}
+              <div style="font-size: 12px; font-weight: 600; color: var(--pastel-sky);">[[${escapeHtml(title)}]]</div>
+              ${preview ? `<div style="font-size: 11px; color: #94a3b8; margin-top: 3px;">${escapeHtml(preview)}</div>` : ''}
             </div>
           `;
           })

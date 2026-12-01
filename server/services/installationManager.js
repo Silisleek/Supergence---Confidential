@@ -572,7 +572,8 @@ export class InstallationManager {
    */
   async performUpdate(options = {}) {
     const force = Boolean(options.force);
-    const shouldRestart = options.restart !== false;
+    const inProcess = Boolean(options.inProcess);
+    const shouldRestart = !inProcess && options.restart !== false;
     const existing = await this.detectExistingInstallation();
     const remote = await this.checkRemoteUpdate();
 
@@ -580,6 +581,7 @@ export class InstallationManager {
       // Already up to date, just ensure environment is migrated
       const migration = this.migrateEnvironment();
       return {
+        success: true,
         updated: false,
         alreadyUpToDate: true,
         currentVersion: existing.installedVersion,
@@ -593,8 +595,8 @@ export class InstallationManager {
     const wasRunning = existing.runningInstance.isRunning;
     const runningPort = existing.runningInstance.port || 3009;
 
-    // If running, stop before updating
-    if (wasRunning && existing.runningInstance.pid) {
+    // If running externally, stop before updating
+    if (!inProcess && wasRunning && existing.runningInstance.pid) {
       await this.stopRunningInstance(existing.runningInstance.pid, runningPort);
     }
 

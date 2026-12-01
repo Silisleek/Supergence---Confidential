@@ -18,13 +18,30 @@ temp-extract/
 
 # Environment & Sensitive Keys
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
 *.pem
 *.key
 *.cert
+*.pfx
+*.p12
+*.keystore
+*.kdbx
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+credentials.json
+credentials*.json
+secrets.json
+**/secrets.json
+service-account*.json
+*-service-account.json
+auth.json
+token.json
+tokens.json
+**/users.json
+**/*.bak
 
 # Runtime Logs & Databases
 logs/

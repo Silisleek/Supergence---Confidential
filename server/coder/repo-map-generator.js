@@ -103,13 +103,35 @@ export class RepoMapGenerator {
 
   _resolveImport(fromFile, importSource) {
     const dir = path.dirname(fromFile);
+    const ext = path.extname(fromFile).toLowerCase();
+
+    if (ext === '.py' && importSource.startsWith('.')) {
+      const match = importSource.match(/^(\.+)(.*)$/);
+      if (match) {
+        const upLevels = match[1].length - 1;
+        const relModule = match[2].replace(/\./g, '/');
+        const baseDir = path.resolve(dir, '../'.repeat(upLevels) || '.');
+        const pyCandidates = relModule
+          ? [`${relModule}.py`, path.join(relModule, '__init__.py')]
+          : ['__init__.py'];
+        for (const c of pyCandidates) {
+          const resolved = path.resolve(baseDir, c);
+          if (this.fileGraph.has(resolved) || fs.existsSync(resolved)) return resolved;
+        }
+      }
+    }
+
     const candidates = [
       importSource,
       importSource + '.js',
-      importSource + '.ts',
       importSource + '.mjs',
+      importSource + '.ts',
+      importSource + '.tsx',
+      importSource + '.jsx',
       path.join(importSource, 'index.js'),
+      path.join(importSource, 'index.mjs'),
       path.join(importSource, 'index.ts'),
+      path.join(importSource, 'index.tsx'),
     ];
     for (const c of candidates) {
       const resolved = path.resolve(dir, c);

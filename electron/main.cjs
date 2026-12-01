@@ -95,6 +95,11 @@ let startupWindow = null;
 let tray = null;
 let trayAutostartItem = null;
 let backendProcess = null;
+let backendGeneration = 0;
+let backendEverReady = false;
+let backendRestartCount = 0;
+let backendRestartTimer = null;
+const MAX_BACKEND_RESTARTS = 5;
 const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
 
 // Disallow remote debugging ports or inspector flags in production
@@ -203,8 +208,57 @@ function saveWindowState() {
   }
 }
 
+function clearBackendRestart() {
+  if (!backendRestartTimer) return;
+  clearTimeout(backendRestartTimer);
+  backendRestartTimer = null;
+}
+
+function scheduleBackendRestart() {
+  if (app.isQuitting) return;
+  if (backendRestartCount >= MAX_BACKEND_RESTARTS) {
+    writeDesktopLog('ERROR', '[Desktop] Backend restart limit reached.');
+    dialog.showErrorBox(
+      'Supergence stopped',
+      `The local service stopped and did not recover after ${MAX_BACKEND_RESTARTS} attempts.\n\nLogs: ${desktopLogPath}`,
+    );
+    return;
+  }
+  const delay = Math.min(30000, 1000 * 2 ** backendRestartCount);
+  backendRestartCount += 1;
+  writeDesktopLog(
+    'INFO',
+    `[Desktop] Restarting backend in ${delay}ms (attempt ${backendRestartCount}).`,
+  );
+  clearBackendRestart();
+  backendRestartTimer = setTimeout(async () => {
+    backendRestartTimer = null;
+    if (app.isQuitting) return;
+    const ok = await ensureBackendRunning();
+    if (!ok) {
+      scheduleBackendRestart();
+      return;
+    }
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      try {
+        loadApplication();
+      } catch (error) {
+        writeDesktopLog('ERROR', `[Desktop] Reload after restart failed: ${error.message}`);
+      }
+    }
+  }, delay);
+}
+
 // Start a dedicated backend; do not trust an unrelated local service on the port.
 async function ensureBackendRunning() {
+  const generation = ++backendGeneration;
+  if (backendProcess) {
+    const previous = backendProcess;
+    backendProcess = null;
+    try {
+      previous.kill('SIGTERM');
+    } catch (_) {}
+  }
   console.log('[Desktop] Starting internal SIS Express server...');
   initializeAppDataStorage();
   let serverScript = path.join(__dirname, '../server/index.js');
@@ -249,6 +303,7 @@ async function ensureBackendRunning() {
 
   lastBackendError = '';
   lastBackendExit = '';
+  let attemptReady = false;
 
   try {
     const execArgv = fs.existsSync(loaderScript)
@@ -274,9 +329,12 @@ async function ensureBackendRunning() {
     });
 
     backendProcess.on('exit', (code, signal) => {
+      if (generation !== backendGeneration) return;
       lastBackendExit = `code=${code}, signal=${signal || 'none'}`;
       writeDesktopLog('INFO', `[Desktop] Backend exited with code ${code}, signal ${signal}`);
       backendProcess = null;
+      if (app.isQuitting || !attemptReady) return;
+      scheduleBackendRestart();
     });
   } catch (err) {
     lastBackendError = err.message || String(err);
@@ -302,6 +360,9 @@ async function ensureBackendRunning() {
       )
         return;
       activeBackendPort = message.port;
+      attemptReady = true;
+      backendEverReady = true;
+      backendRestartCount = 0;
       finish(true);
     };
     const onExit = () => finish(false);
@@ -894,6 +955,7 @@ if (!gotTheLock) {
 // Cleanup on exit
 app.on('before-quit', () => {
   app.isQuitting = true;
+  clearBackendRestart();
   saveWindowState();
   if (backendProcess) {
     try {

@@ -111,8 +111,22 @@ export class EnterpriseVault {
   }
 
   _secretFor(meta) {
-    if (meta.keySource !== 'installation')
-      return `${process.env.SIS_MASTER_SECRET || 'SIS_ENTERPRISE_SECRET_KEY_999'}_${process.platform}_${process.arch}`;
+    if (meta.keySource !== 'installation') {
+      const configured = process.env.SIS_MASTER_SECRET;
+      if (!configured) {
+        const isProd =
+          process.env.NODE_ENV === 'production' || process.env.SIS_DESKTOP_SESSION === '1';
+        if (isProd) {
+          throw new Error(
+            'SIS_MASTER_SECRET is required to unlock legacy vault keyring entries in production.',
+          );
+        }
+        console.warn(
+          '[Vault] SIS_MASTER_SECRET is not set; using legacy development fallback for non-installation keyring.',
+        );
+      }
+      return `${configured || 'SIS_ENTERPRISE_SECRET_KEY_999'}_${process.platform}_${process.arch}`;
+    }
     let secret;
     try {
       secret = fs.readFileSync(this.installationSecretFile, 'utf8');

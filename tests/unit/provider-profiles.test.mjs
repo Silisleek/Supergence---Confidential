@@ -38,12 +38,47 @@ test('Multi-Provider Profiles: configure, list, hot-swap, and delete profiles', 
 
   const url = `http://127.0.0.1:${server.address().port}`;
 
-  // 1. Initial list of profiles
+  // 1. Initial list of profiles (fresh install without BASE_URL env must not leak configured-provider)
   const listRes = await fetch(`${url}/api/provider/profiles`);
   assert.equal(listRes.status, 200);
   const listData = await listRes.json();
   assert.ok(Array.isArray(listData.profiles), 'Should return profiles array');
   assert.ok(listData.active, 'Should return active profile');
+  if (!process.env.BASE_URL && !process.env.OPENROUTER_BASE_URL) {
+    assert.equal(
+      listData.profiles.some((p) => p.id === 'configured-provider'),
+      false,
+      'Fresh install should not expose unconfigured localhost:20128 provider',
+    );
+    assert.equal(listData.active.id, 'unconfigured');
+    assert.equal(listData.active.baseURL, '');
+    assert.equal(listData.active.model, '');
+    const statusRes = await fetch(`${url}/api/provider/status`);
+    assert.equal(statusRes.status, 200);
+    const statusData = await statusRes.json();
+    assert.equal(statusData.configured, false);
+    assert.equal(statusData.baseURL, '');
+    assert.equal(statusData.model, '');
+  }
+
+  // 1b. Saving a preset without an id reuses the matching default profile instead of duplicating
+  const dedupRes = await fetch(`${url}/api/provider/profiles`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: 'Ollama (Local Offline)',
+      baseURL: 'http://127.0.0.1:11434/v1',
+      model: 'llama3.2',
+      activate: true,
+    }),
+  });
+  assert.equal(dedupRes.status, 200);
+  const dedupData = await dedupRes.json();
+  assert.equal(
+    dedupData.profiles.filter((p) => p.baseURL === 'http://127.0.0.1:11434/v1' && p.model === 'llama3.2').length,
+    1,
+    'Should not duplicate existing Ollama profile when id is omitted',
+  );
 
   // 2. Add and activate a new local profile
   const addRes = await fetch(`${url}/api/provider/profiles`, {

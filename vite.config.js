@@ -1,5 +1,18 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
 import { fileURLToPath } from 'node:url';
+
+const clientDir = fileURLToPath(new URL('./client', import.meta.url));
+const htmlInputs = Object.fromEntries(
+  fs
+    .readdirSync(clientDir)
+    .filter((file) => file.endsWith('.html'))
+    .map((file) => {
+      const name = file.slice(0, -'.html'.length);
+      return [name === 'index' ? 'app' : name, path.join(clientDir, file)];
+    }),
+);
 
 export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), '');
@@ -76,16 +89,7 @@ export default defineConfig(({ mode, command }) => {
       sourcemap: false,
       minify: 'esbuild',
       rollupOptions: {
-        input: {
-          app: fileURLToPath(new URL('./client/index.html', import.meta.url)),
-          guide: fileURLToPath(new URL('./client/guide.html', import.meta.url)),
-          silisleek: fileURLToPath(new URL('./client/silisleek.html', import.meta.url)),
-          'silisleek-supergence': fileURLToPath(
-            new URL('./client/silisleek-supergence.html', import.meta.url),
-          ),
-          installer: fileURLToPath(new URL('./client/installer.html', import.meta.url)),
-          launch: fileURLToPath(new URL('./client/launch.html', import.meta.url)),
-        },
+        input: htmlInputs,
         external: [
           'three',
           'three/examples/jsm/controls/OrbitControls.js',

@@ -68,8 +68,9 @@
   approvals.id = 'workspaceApprovals';
   approvals.hidden = true;
   approvals.setAttribute('aria-label', 'Pending agent actions');
-  if (document.body.classList.contains('hud-liquid-glass-pure')) document.body.append(approvals);
-  else document.querySelector('.workspace-composer-wrap')?.prepend(approvals);
+  const composerWrap = document.querySelector('.workspace-composer-wrap');
+  if (composerWrap) composerWrap.prepend(approvals);
+  else document.body.append(approvals);
   async function api(url, method = 'GET', body) {
     const response = await fetch(url, {
       method,

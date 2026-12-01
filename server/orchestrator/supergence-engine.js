@@ -169,8 +169,8 @@ export class SupergenceEngine {
       hasProfile: Boolean(this.userProfile && this.userProfile.identity),
       profileSummary: this.userProfile
         ? {
-            name: this.userProfile.identity?.name || 'Akshan Sharma',
-            location: this.userProfile.identity?.location || 'Rajasthan, India',
+            name: this.userProfile.identity?.name || os.userInfo().username || 'User',
+            location: this.userProfile.identity?.location || 'Local Workspace',
             languages: this.userProfile.identity?.languages || ['English'],
             projectsCount: this.userProfile.projects?.projects?.length || 0,
             recommendationsCount: this.userProfile.recommendations?.proposals?.length || 0,
@@ -323,8 +323,8 @@ export class SupergenceEngine {
     const processPid = process.pid;
 
     const gatewayUrl =
-      process.env.BASE_URL || process.env.OPENROUTER_BASE_URL || 'http://127.0.0.1:20128/v1';
-    const activeModelName = process.env.DEFAULT_MODEL || 'opus-4.6';
+      process.env.BASE_URL || process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1';
+    const activeModelName = process.env.DEFAULT_MODEL || 'openai/gpt-4o-mini';
 
     // ─── TURN 2: NOVA-DEV REPORTS LIVE HOST TELEMETRY ───
     await this.emitTeamChat(
@@ -351,8 +351,8 @@ export class SupergenceEngine {
       250,
     );
 
-    const rawUser = os.userInfo().username || 'Akshan Sharma';
-    const formattedName = rawUser.toLowerCase().includes('akshan') ? 'Akshan Sharma' : rawUser;
+    const rawUser = os.userInfo().username || 'User';
+    const formattedName = rawUser;
 
     const gitOptions = {
       cwd: ROOT_DIR,
@@ -464,12 +464,28 @@ export class SupergenceEngine {
     );
 
     // ─── GENERATE THE 6 PERSISTENT JSON PROFILES ───
+    const configuredAliases = process.env.SIS_USER_ALIASES
+      ? process.env.SIS_USER_ALIASES.split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+      : [];
+    const configuredLanguages = process.env.SIS_USER_LANGUAGES
+      ? process.env.SIS_USER_LANGUAGES.split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+      : [];
     const userIdentity = {
       name: formattedName,
-      aliases: ['Akshan', 'Akshan Sharma', 'Creator', 'Admin'],
-      languages: ['English', 'Hindi'],
-      location: 'Rajasthan, India',
-      timezone: 'Asia/Kolkata (IST, UTC+5:30)',
+      aliases: configuredAliases.length > 0 ? configuredAliases : [formattedName, 'Creator', 'Admin'],
+      languages:
+        configuredLanguages.length > 0
+          ? configuredLanguages
+          : [Intl.DateTimeFormat().resolvedOptions().locale || 'en-US'],
+      location: process.env.SIS_USER_LOCATION || 'Local',
+      timezone:
+        process.env.SIS_USER_TIMEZONE ||
+        Intl.DateTimeFormat().resolvedOptions().timeZone ||
+        'UTC',
       system: {
         os: osDescription,
         architecture: arch,
@@ -735,7 +751,7 @@ export class SupergenceEngine {
         avatar: '⚡',
         badge: 'READY 24/7',
         color: '#10B981',
-        content: `**All duty stations confirmed. Supergence Autonomous Team is fully initialized and operational 24/7.**\n\nAkshan, we know your computer, we know your projects, and our team is actively coordinating in the background. You can prompt any dot, request a new project build, or simply let the autonomous loop co-create with you.\n\nHow would you like us to proceed?`,
+        content: `**All duty stations confirmed. Supergence Autonomous Team is fully initialized and operational 24/7.**\n\nYour workspace, projects, and specialist team are actively coordinating in the background. You can prompt any dot, request a new project build, or let the autonomous loop co-create with you.\n\nHow would you like us to proceed?`,
       },
       350,
     );

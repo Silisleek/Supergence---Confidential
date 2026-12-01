@@ -44,6 +44,7 @@ const configuredProfile = {
   name: 'Configured provider',
   ...startupProvider,
 };
+const hasEnvProvider = () => Boolean(process.env.BASE_URL || process.env.OPENROUTER_BASE_URL);
 function sameEndpoint(left, right) {
   try {
     return providerEndpoint(left) === providerEndpoint(right);
@@ -54,23 +55,63 @@ function sameEndpoint(left, right) {
 const sameProvider = (profile, config) =>
   sameEndpoint(profile.baseURL, config.baseURL) && profile.model === config.model;
 
+function normalizeModelList(list = [], primaryModel = '') {
+  const seen = new Set();
+  const result = [];
+  const push = (value) => {
+    if (typeof value !== 'string') return;
+    const trimmed = value.trim();
+    if (!trimmed || trimmed.length > 500 || seen.has(trimmed)) return;
+    seen.add(trimmed);
+    result.push(trimmed);
+  };
+  if (primaryModel) push(primaryModel);
+  if (Array.isArray(list)) {
+    for (const item of list) {
+      push(typeof item === 'string' ? item : item?.id || item?.name || '');
+    }
+  }
+  return result;
+}
+
+export async function detectProviderModels({ baseURL, apiKey, timeoutMs = 6000 } = {}) {
+  try {
+    const { endpoint } = validateProviderEndpoint(String(baseURL || '').trim());
+    const client = new OpenAI({
+      baseURL: endpoint,
+      apiKey: String(apiKey || '').trim() || 'local',
+      maxRetries: 0,
+      timeout: timeoutMs,
+    });
+    const list = await client.models.list();
+    const raw = Array.isArray(list?.data) ? list.data : Array.isArray(list?.models) ? list.models : [];
+    const models = normalizeModelList(raw.map((entry) => entry?.id || entry?.name || entry)).sort((a, b) =>
+      a.localeCompare(b),
+    );
+    return { models, detectedCount: models.length, error: null };
+  } catch (error) {
+    return { models: [], detectedCount: 0, error: error?.message || 'Model auto-detection unavailable.' };
+  }
+}
+
 export function registerProviderRoutes(app) {
   const file = path.join(evolutionSettings.directory, 'provider-check.json');
   const profilesFile = path.join(evolutionSettings.directory, 'provider-profiles.json');
 
   const loadProfiles = () => {
+    const prefix = hasEnvProvider() ? [configuredProfile] : [];
     try {
       if (fs.existsSync(profilesFile)) {
         const stored = JSON.parse(fs.readFileSync(profilesFile, 'utf8'));
         if (Array.isArray(stored))
           return [
-            configuredProfile,
+            ...prefix,
             ...stored.filter((p) => p?.id && p.id !== configuredProfile.id),
           ];
       }
     } catch {}
     return [
-      configuredProfile,
+      ...prefix,
       {
         id: 'openrouter',
         name: 'OpenRouter (Recommended)',
@@ -123,7 +164,16 @@ export function registerProviderRoutes(app) {
 
   const describeProfile = (record, selected) => {
     const { id, name, baseURL, model } = record;
-    const profile = { id, name, baseURL, model, editable: id !== configuredProfile.id };
+    const models = normalizeModelList(record.models, model);
+    const profile = {
+      id,
+      name,
+      baseURL,
+      model,
+      models,
+      modelsDetected: Boolean(record.modelsDetected),
+      editable: id !== configuredProfile.id,
+    };
     try {
       validateProviderEndpoint(baseURL);
     } catch (error) {
@@ -139,6 +189,15 @@ export function registerProviderRoutes(app) {
 
   const activeProfile = (profiles) => {
     const config = current();
+    if (!config.configured) {
+      return {
+        id: 'unconfigured',
+        name: 'No active provider',
+        baseURL: '',
+        model: '',
+        configured: false,
+      };
+    }
     return (
       (config.profileId
         ? profiles.find((p) => p.id === config.profileId && sameProvider(p, config))
@@ -188,8 +247,8 @@ export function registerProviderRoutes(app) {
     const isReady = check ? Boolean(check.passed) : Boolean(config.configured && config.model);
     return {
       configured: config.configured,
-      model: config.model,
-      baseURL: config.baseURL,
+      model: config.configured ? config.model : '',
+      baseURL: config.configured ? config.baseURL : '',
       ready: isReady,
       check,
     };
@@ -235,9 +294,36 @@ export function registerProviderRoutes(app) {
     res.json(describeProfiles(loadProfiles()));
   });
 
-  app.post('/api/provider/profiles', (req, res) => {
+  app.post('/api/provider/detect-models', async (req, res) => {
     try {
-      const { id, name, baseURL, model, apiKey, activate = true } = req.body || {};
+      const { baseURL, apiKey, profileId } = req.body || {};
+      if (typeof baseURL !== 'string' || !baseURL.trim()) {
+        return res.status(400).json({ success: false, error: 'Base URL is required.' });
+      }
+      const { endpoint } = validateProviderEndpoint(baseURL.trim());
+      const profiles = profileId ? loadProfiles() : [];
+      const profile = profiles.find((entry) => entry.id === profileId);
+      let resolvedKey = typeof apiKey === 'string' ? apiKey.trim() : '';
+      if (!resolvedKey && profile && sameEndpoint(profile.baseURL, endpoint)) {
+        try {
+          resolvedKey = profileKey(profile, activeProfile(profiles));
+        } catch {}
+      }
+      if (!resolvedKey) {
+        try {
+          resolvedKey = resolveProviderKey(endpoint, apiKey, { useActiveKey: profileId === undefined });
+        } catch {}
+      }
+      const detected = await detectProviderModels({ baseURL: endpoint, apiKey: resolvedKey });
+      res.json({ success: true, ...detected });
+    } catch (error) {
+      res.status(400).json({ success: false, error: error.message || 'Model detection failed.' });
+    }
+  });
+
+  app.post('/api/provider/profiles', async (req, res) => {
+    try {
+      const { id, name, baseURL, model, apiKey, models: suppliedModels, activate = true } = req.body || {};
       if (
         typeof baseURL !== 'string' ||
         typeof model !== 'string' ||
@@ -246,7 +332,7 @@ export function registerProviderRoutes(app) {
         baseURL.length > 500 ||
         model.length > 500
       ) {
-        return res.status(400).json({ error: 'Base URL and Model Name are required.' });
+        return res.status(400).json({ error: 'Base URL and Default Model ID are required.' });
       }
       const { endpoint, local } = validateProviderEndpoint(baseURL.trim());
       const url = new URL(endpoint);
@@ -260,15 +346,24 @@ export function registerProviderRoutes(app) {
         return res.status(400).json({ error: 'Invalid provider profile details.' });
       const profiles = loadProfiles();
       const selected = activeProfile(profiles);
-      const profileId = id || 'profile-' + randomUUID();
-      const profileName = name?.trim() || url.hostname;
+      const defaultModel = model.trim();
+      const matchedExisting =
+        !id &&
+        profiles.find(
+          (p) =>
+            p.id !== configuredProfile.id &&
+            sameProvider(p, { baseURL: endpoint, model: defaultModel }),
+        );
+      const profileId = id || matchedExisting?.id || 'profile-' + randomUUID();
+      const profileName = name?.trim() || matchedExisting?.name || url.hostname;
 
       const existingIdx = profiles.findIndex((p) => p.id === profileId);
+      const previousModels = existingIdx !== -1 ? profiles[existingIdx].models : [];
       const profileData = {
         id: profileId,
         name: profileName,
         baseURL: endpoint,
-        model: model.trim(),
+        model: defaultModel,
         hasKey: Boolean(apiKey || local),
         ...(apiKey ? { secret: evolutionSettings.encrypt(apiKey) } : {}),
       };
@@ -292,11 +387,27 @@ export function registerProviderRoutes(app) {
 
       if (!activate && selected.id === profileId)
         return res.status(400).json({ error: 'Use Save & Switch to update the active provider.' });
+
+      let detectionKey = effectiveKey;
+      if (!detectionKey) {
+        try {
+          detectionKey = profileKey(profileData, selected);
+        } catch {}
+      }
+      const detected = await detectProviderModels({ baseURL: endpoint, apiKey: detectionKey });
+      profileData.models = normalizeModelList(
+        [...(Array.isArray(suppliedModels) ? suppliedModels : []), ...(previousModels || []), ...detected.models],
+        defaultModel,
+      );
+      profileData.modelsDetected = detected.models.length > 0;
+
       saveProfiles(profiles);
       if (activate) activateProfile(profileData, effectiveKey);
 
       res.json({
         success: true,
+        detectedCount: detected.models.length,
+        detectionError: detected.error,
         ...describeProfiles(profiles),
       });
     } catch (err) {
@@ -304,13 +415,50 @@ export function registerProviderRoutes(app) {
     }
   });
 
-  app.post('/api/provider/profiles/switch', (req, res) => {
+  app.post('/api/provider/profiles/:id/models', (req, res) => {
     try {
-      const { id } = req.body || {};
+      const { id } = req.params;
+      const { model, activate = false } = req.body || {};
+      if (typeof model !== 'string' || !model.trim() || model.length > 500) {
+        return res.status(400).json({ error: 'A valid Model ID is required.' });
+      }
       const profiles = loadProfiles();
       const target = profiles.find((p) => p.id === id);
       if (!target) {
         return res.status(404).json({ error: `Provider profile "${id}" not found.` });
+      }
+      const trimmedModel = model.trim();
+      target.models = normalizeModelList([...(target.models || []), trimmedModel], target.model);
+      if (activate) {
+        target.model = trimmedModel;
+        const key = profileKey(target, activeProfile(profiles));
+        activateProfile(target, key);
+      }
+      saveProfiles(profiles);
+      res.json({
+        success: true,
+        ...describeProfiles(profiles),
+      });
+    } catch (err) {
+      res.status(400).json({ error: err.message || 'Failed to add model to provider profile.' });
+    }
+  });
+
+  app.post('/api/provider/profiles/switch', (req, res) => {
+    try {
+      const { id, model } = req.body || {};
+      const profiles = loadProfiles();
+      const target = profiles.find((p) => p.id === id);
+      if (!target) {
+        return res.status(404).json({ error: `Provider profile "${id}" not found.` });
+      }
+      if (typeof model === 'string' && model.trim()) {
+        const nextModel = model.trim();
+        target.model = nextModel;
+        target.models = normalizeModelList(target.models || [], nextModel);
+        if (target.id !== configuredProfile.id) {
+          saveProfiles(profiles);
+        }
       }
       const key = profileKey(target, activeProfile(profiles));
 
@@ -319,6 +467,7 @@ export function registerProviderRoutes(app) {
       res.json({
         success: true,
         active: describeProfile(target, target),
+        ...describeProfiles(profiles),
       });
     } catch (err) {
       res.status(400).json({ error: err.message || 'Failed to switch provider profile.' });

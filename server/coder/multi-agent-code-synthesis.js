@@ -7,6 +7,8 @@
 
 import { quickAI, PREMIUM_MODEL, DEFAULT_MODEL } from '../api/provider.js';
 import { SelfCorrectionLoop } from './self-correction-loop.js';
+import { ContractEnforcer } from './contract-enforcer.js';
+import { DiagnosticVerifier } from './diagnostic-verifier.js';
 
 const AGENT_PROMPTS = {
   architect: `You are the ARCHITECT agent. Your sole job is to decompose a coding task into modular contracts.
@@ -151,8 +153,11 @@ export class MultiAgentCodeSynthesis {
       filename,
     });
 
+    const hazardReport = ContractEnforcer.scanHazards(corrected.code);
+
     // ── Phase 5: ADVERSARIAL QA writes breaking tests ──
     let testCode = '';
+    let qaSyntaxValid = false;
     try {
       const qaPrompt = `${AGENT_PROMPTS.adversarialQA}\n\nCODE TO BREAK:\n\`\`\`${language}\n${corrected.code.slice(0, 4000)}\n\`\`\`\n\nFILENAME: ${filename}`;
       const qaResponse = await this.aiFn(qaPrompt, DEFAULT_MODEL);
@@ -161,7 +166,13 @@ export class MultiAgentCodeSynthesis {
         .replace(/^```[\w]*\n?/, '')
         .replace(/\n?```\s*$/, '')
         .trim();
-      results.phases.push({ agent: 'adversarialQA', success: true });
+      if (testCode) {
+        const qaCheck = await new DiagnosticVerifier().verify(testCode, 'javascript', `${filename}.test.mjs`, {
+          skipSmokeImport: true,
+        });
+        qaSyntaxValid = qaCheck.passed;
+      }
+      results.phases.push({ agent: 'adversarialQA', success: true, qaSyntaxValid });
     } catch (err) {
       results.phases.push({ agent: 'adversarialQA', success: false, error: err.message });
     }
@@ -170,6 +181,8 @@ export class MultiAgentCodeSynthesis {
       success: corrected.success,
       code: corrected.code,
       testCode,
+      qaSyntaxValid,
+      hazards: hazardReport.hazards,
       architecture,
       iterations: corrected.iterations,
       results,

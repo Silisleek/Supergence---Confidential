@@ -1403,7 +1403,12 @@ export class SisUnifiedSystem {
           try {
             await runtimeAccess.authorize(effectiveTool, tArgs);
           } catch (error) {
-            toolOutput = { error: error.message };
+            if (runtimeAccess.currentContext().signal?.aborted) throw error;
+            toolOutput = {
+              error: error.message,
+              notExecuted: true,
+              requiresApproval: /declined|expired|disabled/i.test(error.message),
+            };
             emitToolResult({
               id: interceptId,
               tool: effectiveTool,
@@ -1416,8 +1421,10 @@ export class SisUnifiedSystem {
               tArgs,
               interceptId,
               toolOutput,
-              sanitizedToolOutputStr: '',
-              authErrorMessage: `The action was not executed: ${error.message}`,
+              sanitizedToolOutputStr: JSON.stringify({
+                ...toolOutput,
+                guidance: `The tool "${effectiveTool}" was not executed (${error.message}). Do not retry "${effectiveTool}" in this turn. Complete the task using other available tools that do not require this blocked action, or explain clearly to the user if no alternative exists.`,
+              }),
             };
           }
 
@@ -2830,7 +2837,7 @@ ${isProjectBuild(effectiveQuery) ? projectCheckpoint([...savedToolCalls, ...tool
         } catch (_) {}
         if (!response || !response.trim()) {
           const activeUrl =
-            process.env.BASE_URL || process.env.OPENROUTER_BASE_URL || 'http://127.0.0.1:20128/v1';
+            process.env.BASE_URL || process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1';
           response = `Neural inference at ${activeUrl} did not return tokens. Please check that the model provider is active and running.`;
         }
         if (emitter?.onStreamToken) emitter.onStreamToken(response, response);

@@ -15,12 +15,6 @@ await fs.mkdir(path.join(publicDirectory, 'scripts'), { recursive: true });
 await fs.copyFile(path.join(root, 'client', 'Styles.md'), path.join(publicDirectory, 'Styles.md'));
 await fs.copyFile(path.join(root, 'client', 'manifest.json'), path.join(publicDirectory, 'manifest.json'));
 await fs.copyFile(path.join(root, 'client', 'sw.js'), path.join(publicDirectory, 'sw.js'));
-for (const htmlFile of ['sleek-login.html', 'agent-browser-home.html']) {
-  const srcHtml = path.join(root, 'client', htmlFile);
-  try {
-    await fs.copyFile(srcHtml, path.join(publicDirectory, htmlFile));
-  } catch (_) {}
-}
 const clientScriptsDir = path.join(root, 'client', 'scripts');
 const clientScripts = await fs.readdir(clientScriptsDir);
 for (const script of clientScripts) {
@@ -84,25 +78,28 @@ const result = spawnSync(process.execPath, ['node_modules/vite/bin/vite.js', 'bu
 if (result.error) throw result.error;
 process.exitCode = result.status ?? 1;
 if (process.exitCode === 0) {
-  for (const page of [
-    'index',
-    'guide',
-    'silisleek',
-    'silisleek-supergence',
-    'installer',
-    'launch',
-  ]) {
-    const htmlPath = path.join(root, 'dist', `${page}.html`);
-    let html = await fs.readFile(htmlPath, 'utf8');
+  const clientDir = path.join(root, 'client');
+  const htmlFiles = (await fs.readdir(clientDir)).filter((f) => f.endsWith('.html'));
+  for (const htmlFile of htmlFiles) {
+    const srcPath = path.join(clientDir, htmlFile);
+    const htmlPath = path.join(root, 'dist', htmlFile);
+    let html;
+    try {
+      html = await fs.readFile(htmlPath, 'utf8');
+    } catch (error) {
+      if (error?.code !== 'ENOENT') throw error;
+      html = await fs.readFile(srcPath, 'utf8');
+    }
     // Strip HTML comments cleanly without breaking inline script/style content
     html = html.replace(/<!--[\s\S]*?-->/g, '');
     await fs.writeFile(htmlPath, html, 'utf8');
-    for (const match of html.matchAll(/<script\b[^>]*\bsrc="(\/scripts\/[^"?#]+)[^"]*"/g)) {
-      const asset = path.join(root, 'dist', match[1].slice(1));
+    for (const match of html.matchAll(/<script\b[^>]*\bsrc="(\/?scripts\/[^"?#]+)[^"]*"/g)) {
+      const rel = match[1].startsWith('/') ? match[1].slice(1) : match[1];
+      const asset = path.join(root, 'dist', rel);
       try {
         await fs.access(asset);
       } catch {
-        throw new Error(`${page}.html references a missing production script: ${match[1]}`);
+        throw new Error(`${htmlFile} references a missing production script: ${match[1]}`);
       }
     }
   }

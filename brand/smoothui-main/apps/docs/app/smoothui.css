@@ -1,0 +1,611 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-brand: var(--color-brand);
+  --color-brand-secondary: var(--color-brand-secondary);
+  --color-brand-light: var(--color-brand-light);
+  --color-brand-lighter: var(--color-brand-lighter);
+  --color-on-brand: var(--color-on-brand);
+  --color-brand-ink: var(--color-brand-ink);
+  --color-amber-ink: var(--color-amber-ink);
+  --color-green-ink: var(--color-green-ink);
+  --color-blue-ink: var(--color-blue-ink);
+  --color-destructive-ink: var(--color-destructive-ink);
+  --color-destructive-fg: var(--color-destructive-fg);
+  --color-destructive-hover: var(--color-destructive-hover);
+  --color-destructive-top: var(--color-destructive-top);
+  --color-destructive-edge: var(--color-destructive-edge);
+  --color-btn-drop: var(--color-btn-drop);
+  --color-btn-sheen: var(--color-btn-sheen);
+  --color-thumb: var(--color-thumb);
+  --color-blue: var(--color-blue);
+  --color-blue-hover: var(--color-blue-hover);
+  --color-blue-fg: var(--color-blue-fg);
+  --color-amber: var(--color-amber);
+  --color-amber-hover: var(--color-amber-hover);
+  --color-amber-fg: var(--color-amber-fg);
+  --color-green: var(--color-green);
+  --color-green-hover: var(--color-green-hover);
+  --color-green-fg: var(--color-green-fg);
+  --color-smooth-50: var(--color-smooth-50);
+  --color-smooth-100: var(--color-smooth-100);
+  --color-smooth-200: var(--color-smooth-200);
+  --color-smooth-300: var(--color-smooth-300);
+  --color-smooth-400: var(--color-smooth-400);
+  --color-smooth-500: var(--color-smooth-500);
+  --color-smooth-600: var(--color-smooth-600);
+  --color-smooth-700: var(--color-smooth-700);
+  --color-smooth-800: var(--color-smooth-800);
+  --color-smooth-900: var(--color-smooth-900);
+  --color-smooth-950: var(--color-smooth-950);
+  --color-smooth-1000: var(--color-smooth-1000);
+  --color-border-illustration: var(--border-illustration);
+  --color-border: var(--color-border);
+  --color-sidebar-ring: var(--color-brand);
+  --color-sidebar-border: var(--color-sidebar-border);
+  --color-sidebar-accent-foreground: var(--color-smooth-900);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--color-smooth-1000);
+  --color-sidebar-primary: var(--color-brand);
+  --color-sidebar-foreground: var(--color-sidebar-foreground);
+  --color-sidebar: var(--color-sidebar);
+  --color-ring: var(--color-ring);
+  --color-input: var(--color-input);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--color-accent-foreground);
+  --color-accent: var(--color-accent);
+  /* Semantic roles. Each name points at the variable of the same name, and
+     that variable is defined once per mode in :root / .dark below. Utilities
+     (`bg-card`) and direct reads (`var(--color-card)`) therefore always agree. */
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-muted: var(--color-muted);
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-foreground: var(--color-secondary-foreground);
+  --color-popover-foreground: var(--color-popover-foreground);
+  --color-popover: var(--color-popover);
+  --color-card-foreground: var(--color-card-foreground);
+  --color-card: var(--color-card);
+  /* Status roles: fills for badges, alerts and toasts. */
+  --color-success: var(--color-success);
+  --color-success-foreground: var(--color-success-foreground);
+  --color-warning: var(--color-warning);
+  --color-warning-foreground: var(--color-warning-foreground);
+  --color-info: var(--color-info);
+  --color-info-foreground: var(--color-info-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  /* 2xl/3xl render Tailwind's defaults (16px, 24px) at the default radius and
+     follow the Theme Studio slider like the smaller steps. */
+  --radius-2xl: calc(var(--radius) + 6px);
+  --radius-3xl: calc(var(--radius) + 14px);
+}
+
+:root {
+  /* Self-referencing so a surface (the overlay scope) can re-point it. */
+  --color-accent: var(--color-brand);
+  --color-accent-foreground: var(--color-on-brand);
+  --color-brand: oklch(0.72 0.2 352.53);
+  --color-brand-secondary: oklch(0.66 0.21 354.31);
+  --color-brand-light: oklch(0.78 0.15 352.53);
+  --color-brand-lighter: oklch(0.85 0.1 352.53);
+  /* Foreground on brand fills. White on the brand pink is about 3:1 and is a
+     deliberate brand decision: the value is pinned, not an AA target. */
+  --color-on-brand: #fff;
+  /* Destructive fill family, same rendering as before the tokens existed. */
+  --color-destructive-fg: #fff;
+  --color-destructive-hover: color-mix(
+    in oklab,
+    var(--color-destructive) 85%,
+    black
+  );
+  --color-destructive-top: #fd4b4e;
+  --color-destructive-edge: #f61418;
+  /* Button drop shadow and inner sheen. */
+  --color-btn-drop: rgb(0 0 0 / 0.4);
+  --color-btn-sheen: rgb(255 255 255 / 0.2);
+  /* Switch and slider thumb surface. */
+  --color-thumb: #fff;
+  /* DS Button color families (decoupled `color` axis). Each: base / hover / fg.
+     Soft + outline tints are derived at use-site via color-mix. Every fg
+     clears 4.5:1 on its base: white needs L <= ~0.56, otherwise dark ink. */
+  --color-blue: oklch(0.56 0.2 256);
+  --color-blue-hover: oklch(0.5 0.2 256);
+  --color-blue-fg: #fff;
+  --color-amber: oklch(0.77 0.16 75);
+  --color-amber-hover: oklch(0.71 0.17 70);
+  --color-amber-fg: var(--color-smooth-1000);
+  --color-green: oklch(0.7 0.17 152);
+  --color-green-hover: oklch(0.64 0.18 152);
+  --color-green-fg: var(--color-smooth-1000);
+  /* Text-role inks: the coloured fills (brand, amber, green, blue,
+     destructive) are too light to be text on white. These darker tones carry
+     the same hue at 4.5:1 or more on the canvas, white and the soft 12% tint.
+     Use them for coloured TEXT; keep the fill tokens for backgrounds. */
+  --color-brand-ink: oklch(0.54 0.2 352.53);
+  --color-amber-ink: oklch(0.5 0.12 75);
+  --color-green-ink: oklch(0.5 0.14 152);
+  --color-blue-ink: oklch(0.5 0.2 256);
+  --color-destructive-ink: oklch(0.5 0.2 27);
+  /* Status roles. Same lightness logic as the button families. */
+  --color-success: oklch(0.7 0.17 152);
+  --color-success-foreground: var(--color-smooth-1000);
+  --color-warning: oklch(0.77 0.16 75);
+  --color-warning-foreground: var(--color-smooth-1000);
+  --color-info: oklch(0.56 0.2 256);
+  --color-info-foreground: #fff;
+  /* Perceptually uniform neutral ramp. Even oklch-L spacing so mid-tones
+     exist for legible borders and secondary text. Mirrored in
+     apps/docs/lib/registry-themes.ts (a test keeps the two in sync). */
+  --color-smooth-50: oklch(0.985 0 0);
+  --color-smooth-100: oklch(0.972 0 0);
+  --color-smooth-200: oklch(0.955 0 0);
+  --color-smooth-300: oklch(0.91 0 0);
+  --color-smooth-400: oklch(0.865 0 0);
+  --color-smooth-500: oklch(0.81 0 0);
+  --color-smooth-600: oklch(0.74 0 0);
+  --color-smooth-700: oklch(0.66 0 0);
+  --color-smooth-800: oklch(0.56 0 0);
+  --color-smooth-900: oklch(0.47 0 0);
+  --color-smooth-950: oklch(0.34 0 0);
+  --color-smooth-1000: oklch(0.16 0 0);
+  /* Shimmer text gradient (loading-shimmer utility below): base = outer
+     gradient stops (resting text color), highlight = animated mid-stop sweep. */
+  --shimmer-highlight: var(--color-smooth-200);
+  --shimmer-base: var(--color-smooth-1000);
+  --radius: 0.625rem;
+  /* Dividers are decorative and stay subtle. Control boundaries (`input`)
+     match the `border-foreground/25` edge that input, textarea, otp-field and
+     the other form primitives already draw, so every control reads the same. */
+  --color-border: oklch(0.91 0 0);
+  --color-input: color-mix(in oklch, var(--color-foreground) 25%, transparent);
+  --color-sidebar-border: oklch(0.91 0 0);
+  --color-ring: oklch(0.56 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --sidebar-accent: var(--color-smooth-200);
+  /* Semantic roles, one value each (see the @theme inline note above).
+     `primary` is SmoothUI's soft neutral surface, not shadcn's ink: the
+     library uses `bg-primary` as a light wash. `card` and `popover` are white
+     so they lift off the 0.985 canvas. */
+  --color-background: var(--color-smooth-50);
+  --color-foreground: var(--color-smooth-1000);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: var(--color-smooth-1000);
+  --color-popover: oklch(1 0 0);
+  --color-popover-foreground: var(--color-smooth-1000);
+  --color-primary: var(--color-smooth-100);
+  --color-primary-foreground: var(--color-smooth-950);
+  --color-secondary: var(--color-smooth-200);
+  --color-secondary-foreground: var(--color-smooth-900);
+  --color-muted: var(--color-smooth-200);
+  --color-muted-foreground: var(--color-smooth-950);
+  --color-sidebar: var(--color-smooth-100);
+  --color-sidebar-foreground: var(--color-smooth-1000);
+  --color-fd-card: oklch(1 0 0);
+  --border-illustration: color-mix(
+    in oklch,
+    var(--color-foreground) 7.5%,
+    transparent
+  );
+}
+
+.dark {
+  --color-border: color-mix(in oklch, var(--color-foreground) 10%, transparent);
+  --color-input: color-mix(in oklch, var(--color-foreground) 25%, transparent);
+  --color-sidebar-border: color-mix(
+    in oklch,
+    var(--color-foreground) 10%,
+    transparent
+  );
+  /* Lifted so `text-destructive` reads on dark surfaces; the fill then needs
+     dark text (6.3:1) instead of white (2.9:1). */
+  --destructive: oklch(0.704 0.191 22.216);
+  --color-destructive-fg: oklch(0.2 0 0);
+  --color-thumb: #fff;
+  /* DS Button color families — dark mode. Blue keeps white text, so it keeps
+     the light-mode lightness; amber and green lift and take dark text. */
+  --color-blue: oklch(0.56 0.2 256);
+  --color-blue-hover: oklch(0.5 0.2 256);
+  --color-blue-fg: #fff;
+  --color-amber: oklch(0.8 0.15 75);
+  --color-amber-hover: oklch(0.85 0.14 72);
+  --color-amber-fg: oklch(0.2 0 0);
+  --color-green: oklch(0.73 0.16 152);
+  --color-green-hover: oklch(0.79 0.15 152);
+  --color-green-fg: oklch(0.2 0 0);
+  /* Text-role inks on dark surfaces: the lifted fills already read. */
+  --color-brand-ink: var(--color-brand);
+  --color-amber-ink: var(--color-amber);
+  --color-green-ink: var(--color-green);
+  --color-blue-ink: oklch(0.7 0.15 256);
+  --color-destructive-ink: var(--destructive);
+  --color-success: oklch(0.73 0.16 152);
+  --color-success-foreground: oklch(0.2 0 0);
+  --color-warning: oklch(0.8 0.15 75);
+  --color-warning-foreground: oklch(0.2 0 0);
+  --color-info: oklch(0.56 0.2 256);
+  --color-info-foreground: #fff;
+  /* Perceptually uniform dark ramp (50 darkest → 1000 lightest). */
+  --color-smooth-50: oklch(0.16 0 0);
+  --color-smooth-100: oklch(0.21 0 0);
+  --color-smooth-200: oklch(0.25 0 0);
+  --color-smooth-300: oklch(0.3 0 0);
+  --color-smooth-400: oklch(0.36 0 0);
+  --color-smooth-500: oklch(0.41 0 0);
+  --color-smooth-600: oklch(0.47 0 0);
+  --color-smooth-700: oklch(0.55 0 0);
+  --color-smooth-800: oklch(0.66 0 0);
+  --color-smooth-900: oklch(0.74 0 0);
+  --color-smooth-950: oklch(0.85 0 0);
+  --color-smooth-1000: oklch(0.96 0 0);
+  --shimmer-highlight: var(--color-smooth-200);
+  --shimmer-base: var(--color-smooth-1000);
+  --color-background: var(--color-smooth-50);
+  --color-foreground: var(--color-smooth-1000);
+  --color-card: var(--color-smooth-100);
+  --color-card-foreground: var(--color-smooth-1000);
+  --color-popover: var(--color-smooth-100);
+  --color-popover-foreground: var(--color-smooth-1000);
+  --color-primary: var(--color-smooth-100);
+  --color-primary-foreground: var(--color-smooth-950);
+  --color-secondary: var(--color-smooth-200);
+  --color-secondary-foreground: var(--color-smooth-900);
+  --color-muted: var(--color-smooth-200);
+  --color-muted-foreground: var(--color-smooth-950);
+  --color-ring: oklch(0.66 0 0);
+  --color-sidebar: var(--color-smooth-100);
+  --color-sidebar-foreground: var(--color-smooth-1000);
+  --color-fd-card: oklch(0.21 0 0);
+  --border-illustration: color-mix(
+    in oklch,
+    var(--color-foreground) 7.5%,
+    transparent
+  );
+}
+
+/* Shared primitive utilities. Mirrored in apps/docs/lib/registry-tokens.ts so
+   installs get the same definitions. */
+
+/* Focus indicator for form controls: a 3px ring at 80% of the ring token. At
+   50% the ring over the page background measured 1.9:1 in light and 2.4:1 in
+   dark, under the 3:1 non-text floor; 80% gives 3.1:1 and 4.4:1. */
+@utility focus-ring {
+  &:focus-visible {
+    @apply ring-[3px] ring-ring/80;
+  }
+}
+
+/* Same ring for wrappers whose focusable child is nested (slider thumb). */
+@utility focus-ring-within {
+  &:has(:focus-visible) {
+    @apply ring-[3px] ring-ring/80;
+  }
+}
+
+/* One state transition for controls that change colour, border or shadow on
+   hover, focus and selection. Never ease-in; off with reduced motion. */
+@utility state-transition {
+  @apply transition-[background-color,border-color,color,box-shadow] duration-150 ease-out motion-reduce:transition-none;
+}
+
+/* Overlay surface: the inverted grey panel for everything that floats above
+   the page (popover, menus, select, combobox, command, preview card, toast,
+   tooltip). Dark on the light page, a lifted grey on the dark page. It
+   re-scopes the roles its children read, so item hovers, dividers, inputs and
+   status inks follow without per-component colours. Each value is set under
+   the shadcn name (`--popover`) and the SmoothUI name (`--color-popover`) so
+   it works in this site and in an installer's project. Mirrored in
+   apps/docs/lib/registry-tokens.ts. */
+@utility overlay-surface {
+  --overlay: oklch(0.4 0 0);
+  --overlay-raised: oklch(0.47 0 0);
+  --overlay-fg: oklch(0.97 0 0);
+  --popover: var(--overlay);
+  --popover-foreground: var(--overlay-fg);
+  --foreground: var(--overlay-fg);
+  --background: var(--overlay-raised);
+  --card: var(--overlay-raised);
+  --card-foreground: var(--overlay-fg);
+  --muted: var(--overlay-raised);
+  --muted-foreground: oklch(0.82 0 0);
+  --secondary: var(--overlay-raised);
+  --secondary-foreground: oklch(0.92 0 0);
+  --accent: var(--overlay-raised);
+  --accent-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.16);
+  --ring: oklch(0.82 0 0);
+  /* Coloured text and status icons: lifted inks, 4.5:1 or more on the fill. */
+  --destructive: oklch(0.8 0.13 22);
+  --destructive-fg: oklch(0.2 0 0);
+  --destructive-ink: var(--destructive);
+  --brand-ink: oklch(0.82 0.13 352.53);
+  --green-ink: oklch(0.82 0.15 152);
+  --amber-ink: oklch(0.86 0.14 80);
+  --blue-ink: oklch(0.8 0.11 256);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive-fg: var(--destructive-fg);
+  --color-destructive-ink: var(--destructive-ink);
+  --color-brand-ink: var(--brand-ink);
+  --color-green-ink: var(--green-ink);
+  --color-amber-ink: var(--amber-ink);
+  --color-blue-ink: var(--blue-ink);
+  color-scheme: dark;
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.08),
+    0 0 0 1px oklch(0 0 0 / 0.18),
+    0 4px 8px -4px oklch(0 0 0 / 0.2),
+    0 16px 32px -8px oklch(0 0 0 / 0.32);
+  @variant dark {
+    --overlay: oklch(0.29 0 0);
+    --overlay-raised: oklch(0.36 0 0);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.08),
+      0 0 0 1px oklch(0 0 0 / 0.5),
+      0 16px 32px -8px oklch(0 0 0 / 0.6);
+  }
+}
+
+/* Component NumberFlow */
+@layer utilities {
+  .slide-in-up {
+    animation: slideInUp 0.3s forwards;
+  }
+
+  .slide-out-up {
+    animation: slideOutUp 0.3s forwards;
+  }
+
+  .slide-in-down {
+    animation: slideInDown 0.3s forwards;
+  }
+
+  .slide-out-down {
+    animation: slideOutDown 0.3s forwards;
+  }
+
+  @keyframes slideInUp {
+    from {
+      transform: translateY(50px);
+      filter: blur(5px);
+    }
+    to {
+      transform: translateY(0px);
+      filter: blur(0px);
+    }
+  }
+
+  @keyframes slideOutUp {
+    from {
+      transform: translateY(0px);
+      filter: blur(0px);
+    }
+    to {
+      transform: translateY(-50px);
+      filter: blur(5px);
+    }
+  }
+
+  @keyframes slideInDown {
+    from {
+      transform: translateY(-50px);
+      filter: blur(5px);
+    }
+    to {
+      transform: translateY(0px);
+      filter: blur(0px);
+    }
+  }
+
+  @keyframes slideOutDown {
+    from {
+      transform: translateY(0px);
+      filter: blur(0px);
+    }
+    to {
+      transform: translateY(50px);
+      filter: blur(5px);
+    }
+  }
+}
+
+/* Component PowerOffSlide */
+@layer utilities {
+  .loading-shimmer {
+    display: inline-block;
+    -webkit-text-fill-color: transparent;
+    background: var(--shimmer-base)
+      gradient(
+        linear,
+        100% 0,
+        0 0,
+        from(var(--shimmer-base)),
+        color-stop(0.5, var(--shimmer-highlight)),
+        to(var(--shimmer-base))
+      );
+    background: var(--shimmer-base)
+      -webkit-gradient(
+        linear,
+        100% 0,
+        0 0,
+        from(var(--shimmer-base)),
+        color-stop(0.5, var(--shimmer-highlight)),
+        to(var(--shimmer-base))
+      );
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-size: 50% 200%;
+    animation-name: loading-shimmer;
+    animation-duration: 3s;
+    animation-delay: 0.5s;
+    animation-iteration-count: infinite;
+  }
+
+  .loading-shimmer {
+    background-position: -100% top;
+  }
+  .loading-shimmer:hover {
+    -webkit-text-fill-color: var(--shimmer-base);
+    background: transparent;
+    animation: none;
+  }
+
+  @keyframes loading-shimmer {
+    0% {
+      background-position: -100% top;
+    }
+
+    to {
+      background-position: 250% top;
+    }
+  }
+}
+
+/* Component AppleInvites */
+@layer utilities {
+  .gradient-mask-t-0 {
+    -webkit-mask-image: linear-gradient(#0000, #000);
+    mask-image: linear-gradient(#0000, #000);
+  }
+}
+
+/* Fluid Functionalism — scroll edge fades (ScrollArea / lists) */
+@property --sf-start {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --sf-end {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@keyframes sf-reveal-start {
+  from {
+    --sf-start: 1;
+  }
+  to {
+    --sf-start: 0;
+  }
+}
+
+@keyframes sf-reveal-end {
+  from {
+    --sf-end: 0;
+  }
+  to {
+    --sf-end: 1;
+  }
+}
+
+@layer utilities {
+  .scroll-fade,
+  .scroll-fade-x {
+    --scroll-fade-size: 48px;
+  }
+
+  .scroll-fade {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 var(--scroll-fade-size),
+      #000 calc(100% - var(--scroll-fade-size)),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 var(--scroll-fade-size),
+      #000 calc(100% - var(--scroll-fade-size)),
+      transparent 100%
+    );
+  }
+
+  .scroll-fade-x {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 var(--scroll-fade-size),
+      #000 calc(100% - var(--scroll-fade-size)),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 var(--scroll-fade-size),
+      #000 calc(100% - var(--scroll-fade-size)),
+      transparent 100%
+    );
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-fade {
+      mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, var(--sf-start)) 0,
+        #000 var(--scroll-fade-size),
+        #000 calc(100% - var(--scroll-fade-size)),
+        rgba(0, 0, 0, var(--sf-end)) 100%
+      );
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, var(--sf-start)) 0,
+        #000 var(--scroll-fade-size),
+        #000 calc(100% - var(--scroll-fade-size)),
+        rgba(0, 0, 0, var(--sf-end)) 100%
+      );
+      animation:
+        sf-reveal-start both linear,
+        sf-reveal-end both linear;
+      animation-timeline: scroll(self), scroll(self);
+      animation-range-start: 0, calc(100% - var(--scroll-fade-size));
+      animation-range-end: var(--scroll-fade-size), 100%;
+    }
+
+    .scroll-fade-x {
+      mask-image: linear-gradient(
+        to right,
+        rgba(0, 0, 0, var(--sf-start)) 0,
+        #000 var(--scroll-fade-size),
+        #000 calc(100% - var(--scroll-fade-size)),
+        rgba(0, 0, 0, var(--sf-end)) 100%
+      );
+      -webkit-mask-image: linear-gradient(
+        to right,
+        rgba(0, 0, 0, var(--sf-start)) 0,
+        #000 var(--scroll-fade-size),
+        #000 calc(100% - var(--scroll-fade-size)),
+        rgba(0, 0, 0, var(--sf-end)) 100%
+      );
+      animation:
+        sf-reveal-start both linear,
+        sf-reveal-end both linear;
+      animation-timeline: scroll(self inline), scroll(self inline);
+      animation-range-start: 0, calc(100% - var(--scroll-fade-size));
+      animation-range-end: var(--scroll-fade-size), 100%;
+    }
+  }
+}

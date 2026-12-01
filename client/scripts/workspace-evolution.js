@@ -695,6 +695,10 @@
   refreshSecurityReview().catch(() => {});
   let stream;
   const connectEvents = () => {
+    if (stream) {
+      stream.close();
+      stream = null;
+    }
     stream = new EventSource('/api/evolution/events');
     stream.onmessage = (event) => {
       try {
@@ -706,10 +710,20 @@
         }
       } catch {}
     };
+    stream.onerror = () => {
+      if (stream?.readyState === EventSource.CLOSED) {
+        stream.close();
+        stream = null;
+      }
+    };
   };
   connectEvents();
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stream.close();
-    else connectEvents();
+    if (document.hidden) {
+      stream?.close();
+      stream = null;
+    } else {
+      connectEvents();
+    }
   });
 })();

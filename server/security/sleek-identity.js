@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { SUPERGENCE_FREE_ENDED, supergenceFreePeriodOpen } from './free-period.js';
 
 const identityOrigin = process.env.SILISLEEK_ORIGIN || 'https://silisleek.com';
 const sessionLifetime = 8 * 60 * 60 * 1000; // 8 hours for remote Sleek claims
@@ -65,7 +66,20 @@ export function createSleekIdentity({
     try {
       const saved = JSON.parse(fs.readFileSync(filePath, 'utf8'));
       for (const [key, item] of Object.entries(saved || {})) {
-        if (item && item.expires > now() && item.user && !item.user.isLocal) {
+        const user = item?.user;
+        const forgedDesktop =
+          user?.isLocal === true ||
+          user?.localOffline === true ||
+          user?.id === 'local-sovereign-owner' ||
+          user?.sleekId === 'sovereign-creator' ||
+          user?.sleekId === 'local-offline';
+        const localAccount = user?.accountOrigin === 'local' && user?.localOffline !== true;
+        const paid = user?.supergenceActivated === true && !localAccount && !forgedDesktop;
+        const freePass = user?.freePeriod === true && !forgedDesktop && supergenceFreePeriodOpen(now());
+        if (item && item.expires > now() && user && !forgedDesktop && (paid || freePass || localAccount)) {
+          const restored = localAccount
+            ? { ...user, supergenceActivated: false, freePeriod: false, accountOrigin: 'local' }
+            : { ...user, supergenceActivated: paid, freePeriod: freePass };
           const controller = new AbortController();
           const delay = Math.max(1000, item.expires - now());
           const timer = setTimeout(
@@ -73,7 +87,7 @@ export function createSleekIdentity({
             delay,
           );
           timer.unref();
-          sessions.set(key, { user: item.user, expires: item.expires, controller, timer });
+          sessions.set(key, { user: restored, expires: item.expires, controller, timer });
         }
       }
     } catch {
@@ -168,16 +182,18 @@ export function createSleekIdentity({
         !data.user.sleekId.trim()
       )
         throw new Error('Invalid identity response.');
-      if (data.user.supergenceActivated !== true) {
-        entry.error =
-          'Supergence activation was not confirmed by Silisleek. Complete activation there and reconnect.';
+      const paid = data.user.supergenceActivated === true;
+      const freePass = supergenceFreePeriodOpen(now());
+      if (!paid && !freePass) {
+        entry.error = SUPERGENCE_FREE_ENDED;
         throw new Error(entry.error);
       }
       entry.user = {
         id: data.user.id,
         sleekId: data.user.sleekId,
         name: data.user.name || data.user.sleekId,
-        supergenceActivated: true,
+        supergenceActivated: paid,
+        freePeriod: freePass,
       };
       entry.status = 'complete';
     } catch {
@@ -212,8 +228,14 @@ export function createSleekIdentity({
     if (!user || typeof user.sleekId !== 'string' || !user.sleekId.trim()) {
       throw new Error('Valid Sleek ID is required.');
     }
-    if (user.supergenceActivated !== true) {
-      throw new Error('Supergence activation required.');
+    const localAccount = user.localOffline === true || user.accountOrigin === 'local';
+    if (localAccount && user.supergenceActivated === true) {
+      throw new Error('A local account cannot be marked activated.');
+    }
+    const paid = user.supergenceActivated === true && !localAccount;
+    const freePass = !localAccount && supergenceFreePeriodOpen(now());
+    if (!paid && !localAccount && !freePass) {
+      throw new Error(SUPERGENCE_FREE_ENDED);
     }
     const key = randomBytes(32).toString('hex');
     const controller = new AbortController();
@@ -227,8 +249,11 @@ export function createSleekIdentity({
       id: user.id || user.sleekId,
       sleekId: user.sleekId.trim(),
       name: user.name || user.sleekId.trim(),
-      role: user.role || 'creator',
-      supergenceActivated: true,
+      role: user.role || (localAccount ? 'local' : 'creator'),
+      localOffline: user.localOffline === true,
+      accountOrigin: localAccount ? 'local' : 'silisleek',
+      supergenceActivated: paid,
+      freePeriod: freePass,
     };
     sessions.set(key, { user: sessionUser, expires: now() + safeLifetime, controller, timer });
     saveSessions();

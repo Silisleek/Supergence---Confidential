@@ -18,7 +18,7 @@ async function liveRoster() {
 }
 
 async function liveReply({ agent, messages, senderName, threadId }) {
-  const { quickAI, DEFAULT_MODEL } = await import('../api/openrouter.js');
+  const { quickAI, getDefaultModel } = await import('../api/openrouter.js');
   const transcript = messages.slice(-20).map((item) => ({
     sender: item.senderName,
     recipient: item.targetAgentId,
@@ -29,7 +29,13 @@ async function liveReply({ agent, messages, senderName, threadId }) {
   let timeout;
   try {
     return await Promise.race([
-      quickAI(system, JSON.stringify({ conversation: transcript }), DEFAULT_MODEL, 1800, 0.6),
+      quickAI(
+        system,
+        JSON.stringify({ conversation: transcript }),
+        agent.model || getDefaultModel(),
+        1800,
+        0.6,
+      ),
       new Promise((_, reject) => {
         timeout = setTimeout(
           () => reject(new Error('Agent reply timed out. Your message remains saved.')),

@@ -1,7 +1,13 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import sharp from 'sharp';
+let sharpModulePromise = null;
+async function getSharp() {
+  if (!sharpModulePromise) {
+    sharpModulePromise = import('sharp').then((mod) => mod.default || mod);
+  }
+  return sharpModulePromise;
+}
 import workspace from '../workspace/manager.js';
 import { workspaceEnvironment } from '../workspace/environment.js';
 import { inspectSceneGeometry } from './sceneGeometryInspection.js';
@@ -233,6 +239,7 @@ export async function generateTexture(args = {}) {
         (kind === 'metal' ? 0.25 : kind === 'marble' ? 0.3 : 0.75) * 255 + height[i] * 20,
       );
     }
+  const sharp = await getSharp();
   const encode = (data, channels) =>
     sharp(data, { raw: { width: size, height: size, channels } })
       .png()
@@ -273,6 +280,7 @@ export async function renderGraphic({ svg, filename, width = 1024 } = {}) {
   filename ||= `supergence/assets/graphic-${randomUUID().slice(0, 8)}.png`;
   if (!filename.toLowerCase().endsWith('.png'))
     throw new Error('Graphic filename must end in .png.');
+  const sharp = await getSharp();
   const png = await sharp(Buffer.from(svg), { limitInputPixels: 4096 * 4096 })
     .resize({ width: size, height: size, fit: 'inside' })
     .png()

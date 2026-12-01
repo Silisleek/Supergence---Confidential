@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -17,7 +18,7 @@ if (process.platform === 'win32') {
   if (current.startsWith('E:') || current.startsWith('\\\\')) {
     const local = process.env.LOCALAPPDATA
       ? path.join(process.env.LOCALAPPDATA, 'Temp')
-      : 'C:\\Users\\Akshan sharma\\AppData\\Local\\Temp';
+      : os.tmpdir();
     process.env.TEMP = local;
     process.env.TMP = local;
   }

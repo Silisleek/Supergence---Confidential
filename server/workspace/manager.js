@@ -12,6 +12,7 @@ import { unzipSync } from 'fflate';
 import { randomUUID } from 'node:crypto';
 import { currentWorkspace, conversationWorkspaces, workspaceOutputRoot } from '../services/conversationWorkspaces.js';
 import { childEnvironment } from '../security/child-environment.js';
+import { isCatastrophicCommand } from './command-policy.js';
 import { runtimeAccess } from '../services/runtimeAccess.js';
 import { resolveStorageLocations } from '../services/storageLocations.js';
 import * as acorn from 'acorn';
@@ -171,7 +172,7 @@ export class WorkspaceManager {
       return true;
     }
 
-    // 3. User profile root itself (e.g. C:\Users\Akshan sharma)
+    // 3. User profile root itself (e.g. %USERPROFILE% or $HOME)
     const homeNorm = path.resolve(os.homedir()).toLowerCase().replace(/[\/\\]+$/, '');
     if (norm === homeNorm) {
       return true;
@@ -191,26 +192,7 @@ export class WorkspaceManager {
    * Check if a command is a catastrophic destructive shell command
    */
   _isDangerousCommand(cmd) {
-    if (!cmd || typeof cmd !== 'string') return false;
-    const clean = cmd.trim().toLowerCase();
-
-    // Block disk formatting: e.g. format c:, format d:
-    if (/^format\s+[a-zA-Z]:/i.test(clean)) return true;
-
-    // Block recursive deletion of Windows, Unix system roots, or core OS paths
-    if (/(?:rmdir|rd|del|erase|rm\s+-(?:r|f|rf|fr))\s+.*(?:windows|system32|program\s*files|\/etc|\/usr|\/bin|\/boot|\/sbin|\/var|\/dev)/i.test(clean)) return true;
-
-    // Block drive wipe or root wipe: del c:\*.* /s /q or rmdir /s /q c:\ or rm -rf /
-    if (/(?:rmdir|rd|rm\s+-(?:r|f|rf|fr))\s+.*(?:[a-zA-Z]:[\\/]*$|(?:\s|^)[\\/]$)/i.test(clean)) return true;
-    if (/del\s+.*[a-zA-Z]:[\\/]+\*\.\*/i.test(clean)) return true;
-
-    // Block fork bombs
-    if (clean.includes(':(){ :|:& };:')) return true;
-
-    // Block raw device overwrite (dd)
-    if (/dd\s+if=.*of=\/dev\/(?:sd[a-z]|nvme|hd[a-z])/i.test(clean)) return true;
-
-    return false;
+    return isCatastrophicCommand(cmd);
   }
 
   /**

@@ -1691,53 +1691,6 @@
             </button>
           </div>
 
-          <!-- Quick 1-Click Developer Demo Identities -->
-          <div
-            style="
-              font-size: 11px;
-              text-transform: uppercase;
-              letter-spacing: 0.12em;
-              color: var(--text-muted);
-              margin: 18px 0 10px;
-            "
-          >
-            Quick 1-Click Developer Credentials:
-          </div>
-          <div
-            style="
-              display: flex;
-              gap: 8px;
-              justify-content: center;
-              flex-wrap: wrap;
-              margin-bottom: 14px;
-            "
-          >
-            <button
-              type="button"
-              class="btn btn-secondary"
-              style="font-size: 11.5px; padding: 7px 14px; font-family: var(--sg-font-mono)"
-              data-direct-demo="creator"
-            >
-              slk-creator-01
-            </button>
-            <button
-              type="button"
-              class="btn btn-secondary"
-              style="font-size: 11.5px; padding: 7px 14px; font-family: var(--sg-font-mono)"
-              data-direct-demo="operator"
-            >
-              slk-operator-01
-            </button>
-            <button
-              type="button"
-              class="btn btn-secondary"
-              style="font-size: 11.5px; padding: 7px 14px; font-family: var(--sg-font-mono)"
-              data-direct-demo="architect"
-            >
-              slk-architect-01
-            </button>
-          </div>
-
           <!-- Direct Sleek ID Inputs Toggle -->
           <details
             id="directAuthDetails"
@@ -1758,7 +1711,7 @@
                   type="text"
                   id="directSleekId"
                   class="sis-input"
-                  placeholder="Sleek ID (e.g. slk-creator-01)"
+                  placeholder="Sleek ID"
                   style="font-size: 12px; padding: 9px 12px"
                 />
                 <input
@@ -1893,7 +1846,11 @@
       (() => {
         let currentStep = 1;
         const params = new URLSearchParams(window.location.search);
-        const forceSetup = params.get('setup') === 'true';
+        const forceSetup =
+          params.get('setup') === 'true' ||
+          params.get('setup') === '1' ||
+          params.get('reconfigure') === '1' ||
+          params.get('reconfigure') === 'true';
         const isSetupCompleted =
           !forceSetup && localStorage.getItem('sis_setup_completed') === 'true';
 
@@ -2003,9 +1960,9 @@
           btnTestSetupModel.disabled = true;
 
           try {
-            const session = await fetch('/api/silisleek/session').then((response) =>
-              response.json(),
-            );
+            const session = await fetch('/api/silisleek/session', {
+              credentials: 'include',
+            }).then((response) => response.json());
             if (!session.authenticated) {
               setupModelStatusBadge.className = 'sis-test-badge is-error';
               setupModelStatusBadge.textContent =
@@ -2015,6 +1972,7 @@
             const start = Date.now();
             const res = await fetch('/api/config/validate', {
               method: 'POST',
+              credentials: 'include',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ baseURL, model, apiKey }),
             });
@@ -2226,9 +2184,9 @@
         fetch('/api/provider/profiles')
           .then((r) => r.json())
           .then((data) => {
-            if (data?.active) {
-              if (setupBaseUrl && data.active.baseURL) setupBaseUrl.value = data.active.baseURL;
-              if (setupModel && data.active.model) setupModel.value = data.active.model;
+            if (data?.active && data.active.baseURL && data.active.model) {
+              if (setupBaseUrl) setupBaseUrl.value = data.active.baseURL;
+              if (setupModel) setupModel.value = data.active.model;
               localStorage.setItem('sis_default_model', data.active.model);
             }
           })
@@ -2253,6 +2211,7 @@
             const origin = window.location.origin;
             const res = await fetch('/api/silisleek/auth', {
               method: 'POST',
+              credentials: 'include',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ origin }),
             });
@@ -2308,6 +2267,7 @@
             try {
               const res = await fetch('/api/silisleek/auth', {
                 method: 'POST',
+                credentials: 'include',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ state }),
               });
@@ -2315,9 +2275,9 @@
 
               if (reply.status === 'complete') {
                 clearInterval(pollTimer);
-                if (!reply.user?.sleekId || reply.user.supergenceActivated !== true)
+                if (!reply.user?.sleekId)
                   throw new Error(
-                    'Identity or activation was not confirmed. Reconnect with Sleek.',
+                    'Identity was not confirmed. Reconnect with Sleek.',
                   );
                 onAuthSuccess(reply.user, reply);
               } else if (['failed', 'expired'].includes(reply.status)) {
@@ -2339,10 +2299,10 @@
 
         async function onAuthSuccess(user, reply = null) {
           localStorage.setItem('sis_setup_completed', 'true');
-          if (reply?.token) {
-            localStorage.setItem('sis_session_token', reply.sessionToken || reply.token);
-            localStorage.setItem('sleek_token', reply.token);
-          }
+          try {
+            localStorage.removeItem('sis_session_token');
+            localStorage.removeItem('sleek_token');
+          } catch (_) {}
           if (user?.sleekId) {
             localStorage.setItem('sis_sleek_id', user.sleekId);
           }
@@ -2373,6 +2333,7 @@
             const origin = window.location.origin;
             const res = await fetch('/api/silisleek/auth', {
               method: 'POST',
+              credentials: 'include',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ origin }),
             });
@@ -2394,29 +2355,6 @@
           if (authState) {
             startPolling(authState);
           }
-        });
-
-        // Direct Sleek credentials quick-fills and submit
-        document.querySelectorAll('[data-direct-demo]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const demo = btn.dataset.directDemo;
-            const idInput = document.getElementById('directSleekId');
-            const passInput = document.getElementById('directPasscode');
-            const roleSelect = document.getElementById('directRoleSelect');
-            if (demo === 'creator') {
-              if (idInput) idInput.value = 'slk-creator-01';
-              if (passInput) passInput.value = 'sleek-pass-2026';
-              if (roleSelect) roleSelect.value = 'creator';
-            } else if (demo === 'operator') {
-              if (idInput) idInput.value = 'slk-operator-01';
-              if (passInput) passInput.value = 'sleek-pass-2026';
-              if (roleSelect) roleSelect.value = 'operator';
-            } else if (demo === 'architect') {
-              if (idInput) idInput.value = 'slk-architect-01';
-              if (passInput) passInput.value = 'sleek-pass-2026';
-              if (roleSelect) roleSelect.value = 'architect';
-            }
-          });
         });
 
         const btnAuthenticateDirect = document.getElementById('btnAuthenticateDirect');
@@ -2448,6 +2386,7 @@
             try {
               const res = await fetch('/api/silisleek/auth', {
                 method: 'POST',
+                credentials: 'include',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ sleekId, passcode, role }),
               });
@@ -2480,36 +2419,34 @@
           try {
             const res = await fetch('/api/silisleek/auth', {
               method: 'POST',
+              credentials: 'include',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                sleekId: 'slk-local-dev',
-                passcode: 'local-offline-2026',
-                role: 'creator',
-              }),
+              body: JSON.stringify({ localOffline: true }),
             });
-            const reply = await res.json();
+            const reply = await res.json().catch(() => ({}));
             if (res.ok && reply.status === 'complete' && reply.user) {
               await onAuthSuccess(reply.user, reply);
+            } else {
+              throw new Error(reply.message || reply.error || `Local mode failed (${res.status})`);
             }
-          } catch (_) {
+          } catch (err) {
             btnLocalMode.disabled = false;
+            if (statusBanner) {
+              statusBanner.className = 'status-banner is-error';
+              statusBanner.style.display = 'flex';
+              statusBanner.textContent = err?.message || 'Local mode failed. Please try again.';
+            }
           }
         });
 
         prepareSleekAuthLink();
         btnConnectBrowser.addEventListener('click', initiateSleekAuth);
 
-        if (isSetupCompleted && !forceSetup) showReturningMode();
-
-        // Pre-check if already signed in
-        fetch('/api/silisleek/session')
+        // Pre-check if already signed in (server-side session is the only source of truth)
+        fetch('/api/silisleek/session', { credentials: 'include' })
           .then((r) => r.json())
           .then((data) => {
-            if (
-              data.authenticated &&
-              data.user?.sleekId &&
-              data.user.supergenceActivated === true
-            ) {
+            if (data.authenticated && data.user?.sleekId) {
               if (isSetupCompleted) {
                 window.location.replace('/');
                 return;
@@ -2523,8 +2460,11 @@
                 btnEnterWorkspaceDirect.style.display = 'inline-flex';
                 btnEnterWorkspaceDirect.focus();
               }
-            } else if (isSetupCompleted) {
-              showReturningMode();
+            } else {
+              try {
+                localStorage.removeItem('sis_session_token');
+                localStorage.removeItem('sleek_token');
+              } catch (_) {}
             }
           })
           .catch(() => {

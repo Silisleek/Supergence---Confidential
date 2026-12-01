@@ -10,9 +10,6 @@ export function registerPageRoutes(app) {
   // Handle silisleek.com host routing and virtual host redirects
   app.use((req, res, next) => {
     const host = (req.headers.host || '').toLowerCase();
-    if (req.path === '/') {
-      console.log('[DEBUG ROOT ROUTE] req.path is /, host is:', host);
-    }
     if (host.includes('silisleek.com')) {
       const isProd =
         process.env.NODE_ENV === 'production' || process.env.SIS_DESKTOP_SESSION === '1';
@@ -66,17 +63,7 @@ export function registerPageRoutes(app) {
 
   const pages = [
     [['/', '/classic', '/classic.html', '/classic-ui', '/liquid-glass'], 'client/index.html'],
-    [
-      [
-        '/silisleek/supergence',
-        '/supergence-silisleek',
-        '/silisleek/supergence.html',
-        '/sleek/supergence',
-        '/supergence',
-        '/supergence/',
-      ],
-      'client/silisleek-supergence.html',
-    ],
+    [['/supergence', '/supergence/'], 'client/silisleek-supergence.html'],
     [['/silisleek', '/silisleek.html'], 'client/silisleek.html'],
     [['/launch', '/launch.html'], 'client/launch.html'],
     [['/downloader', '/downloader/index.html'], 'downloader/index.html'],
@@ -93,29 +80,6 @@ export function registerPageRoutes(app) {
       'client/installer.html',
     ],
     [['/guide', '/guide.html', '/docs', '/documentation'], 'client/guide.html'],
-    [
-      [
-        '/workbench',
-        '/workbench.html',
-        '/supergence-workbench',
-        '/supergence-workbench.html',
-        '/supergence-test',
-        '/supergence-test.html',
-        '/test-ui',
-      ],
-      'client/supergence-workbench.html',
-    ],
-    [
-      [
-        '/verification',
-        '/verification.html',
-        '/verify',
-        '/verify.html',
-        '/outputs',
-        '/outputs.html',
-      ],
-      'client/verification.html',
-    ],
     [
       ['/projects', '/projects.html', '/showcase', '/showcase.html', '/project-showcase'],
       'workspace/sis_projects_showcase.html',

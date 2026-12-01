@@ -3384,7 +3384,7 @@ function playProceduralSound(ctx) {
   run_local_chemistor: {
     name: 'run_local_chemistor',
     description:
-      'Execute the user local Chemistor engine (C:\\Users\\Akshan sharma\\Desktop\\anti\\chemistor.py) directly with custom CLI subcommands (balance, lookup, geometry, predict).',
+      'Execute the local Chemistor engine (chemistor.py, when configured) directly with custom CLI subcommands (balance, lookup, geometry, predict).',
     parameters: {
       subcommand: {
         type: 'string',

@@ -23,24 +23,31 @@ test('validateSleekId enforces strict format bounds', () => {
 });
 
 test('SleekAuthManager authenticates and grants role-based permissions', async () => {
-  // Authenticate seed user
-  const authRes = await sleekAuth.authenticate('slk-creator-01', 'sleek-pass-2026', 'creator');
-  assert.equal(authRes.sleekId, 'slk-creator-01');
+  const localId = `slk-local-${Date.now()}`;
+  const authRes = await sleekAuth.authenticate(localId, 'strong-pass-2026', 'creator');
+  assert.equal(authRes.sleekId, localId);
   assert.equal(authRes.role, 'creator');
+  assert.equal(authRes.supergenceActivated, false);
+  assert.equal(authRes.accountOrigin, 'local');
   assert.ok(authRes.permissions.includes('workspace.write'));
   assert.ok(authRes.permissions.includes('tools.generate_ui'));
 
-  // Verify wrong password rejects
   await assert.rejects(
-    () => sleekAuth.authenticate('slk-creator-01', 'wrong-password-123'),
+    () => sleekAuth.authenticate(localId, 'wrong-password-123'),
     /Authentication failed/,
   );
 
-  // Verify custom provisioned user with operator role
-  const opRes = await sleekAuth.authenticate('slk-test-operator', 'supersecret2026', 'operator');
-  assert.equal(opRes.role, 'operator');
-  assert.ok(opRes.permissions.includes('computer.control'));
-  assert.ok(opRes.permissions.includes('terminal.exec'));
+  assert.ok(SLEEK_ROLES.operator.permissions.includes('computer.control'));
+  assert.ok(SLEEK_ROLES.operator.permissions.includes('terminal.exec'));
+
+  const autoOpRes = await sleekAuth.authenticate(`slk-test-operator-${Date.now()}`, 'supersecret2026', 'operator');
+  assert.equal(autoOpRes.role, 'creator');
+  assert.equal(autoOpRes.supergenceActivated, false);
+
+  await assert.rejects(
+    () => sleekAuth.authenticate('slk-creator-01', 'sleek-pass-2026', 'creator'),
+    /Authentication failed/,
+  );
 
   // Verify architect permissions
   assert.ok(SLEEK_ROLES.architect.permissions.includes('system.admin'));

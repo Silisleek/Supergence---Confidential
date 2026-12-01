@@ -74,7 +74,7 @@ async function run() {
 
   // Type the user query into the chat input
   const query =
-    'Can you go to sleek.silisleek.com and login with silisleek@gmail.com and pass helloworld9956327?';
+    'Open the workspace guide and quote its title. Do not sign in anywhere.';
   console.log('3. Typing query into chat input...');
   const chatInput = page.locator('#chatInput');
   await chatInput.fill(query);

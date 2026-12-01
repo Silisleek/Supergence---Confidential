@@ -18,6 +18,7 @@ import { EpisodicCodingMemory } from '../../server/coder/episodic-coding-memory.
 import { HypothesisTreeSearch } from '../../server/coder/hypothesis-tree-search.js';
 import { ContractEnforcer } from '../../server/coder/contract-enforcer.js';
 import { MutationTester } from '../../server/coder/mutation-tester.js';
+import { AstParser } from '../../server/lsp/ast-parser.js';
 
 test('RepoMapGenerator: ranks hub file higher via PageRank centrality', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sis-repomap-'));
@@ -327,6 +328,125 @@ test('MutationTester: kills mutants with real ContainerRunner tests and restores
     assert.equal(report.killed, 1);
     assert.equal(report.mutationScore, 1);
     assert.equal(fs.readFileSync(srcPath, 'utf8'), originalSrc);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('AstParser.checkSyntax: detects syntax errors with line/column in <5ms', () => {
+  const ok = AstParser.checkSyntax('export function ok(x) { return x + 1; }', 'javascript');
+  assert.equal(ok.valid, true);
+  assert.equal(ok.errors.length, 0);
+
+  const bad = AstParser.checkSyntax('export function broken(x) {\n  return x + ;\n}', 'javascript');
+  assert.equal(bad.valid, false);
+  assert.ok(bad.errors.length >= 1);
+  assert.equal(bad.errors[0].line, 2);
+});
+
+test('DiffPatcher: layered indentation match, atomic multi-replace, pre-write AST gate, and replaceSymbol', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sis-diffpatcher-'));
+  try {
+    const filePath = path.join(tmpDir, 'service.js');
+    const original = [
+      'export function greet(name) {',
+      '    return `hi ${name}`;',
+      '}',
+      'export function farewell(name) {',
+      '    return `bye ${name}`;',
+      '}',
+      '',
+    ].join('\n');
+    fs.writeFileSync(filePath, original, 'utf8');
+
+    // 1. Indentation-flexible match (2 spaces in search vs 4 spaces in file)
+    const indentRes = DiffPatcher.applyExactReplace(
+      filePath,
+      'export function greet(name) {\n  return `hi ${name}`;\n}',
+      'export function greet(name) {\n  return `hello ${name}`;\n}',
+    );
+    assert.equal(indentRes.matchStrategy, 'trimmed-indent');
+    assert.ok(fs.readFileSync(filePath, 'utf8').includes('    return `hello ${name}`;'));
+
+    // 2. Atomic multi-replace rollback if 2nd block fails
+    const beforeMulti = fs.readFileSync(filePath, 'utf8');
+    assert.throws(
+      () =>
+        DiffPatcher.applyMultiReplace(filePath, [
+          { oldString: 'hello ${name}', newString: 'hey ${name}' },
+          { oldString: 'NON_EXISTENT_BLOCK', newString: 'noop' },
+        ]),
+      /Target string not found/,
+    );
+    assert.equal(fs.readFileSync(filePath, 'utf8'), beforeMulti);
+
+    // 3. Pre-write AST syntax gate blocks broken syntax
+    assert.throws(
+      () =>
+        DiffPatcher.applyExactReplace(
+          filePath,
+          'return `bye ${name}`;',
+          'return `bye ${;',
+        ),
+      /Pre-Write AST Gate Failed/,
+    );
+    assert.equal(fs.readFileSync(filePath, 'utf8'), beforeMulti);
+
+    // 4. AST symbol-anchored replacement
+    DiffPatcher.replaceSymbol(
+      filePath,
+      'farewell',
+      'export function farewell(name) {\n  return `goodbye ${name}`;\n}',
+    );
+    assert.ok(fs.readFileSync(filePath, 'utf8').includes('goodbye ${name}'));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('SelfCorrectionLoop: detects stagnation and applies surgical SEARCH/REPLACE on large files', async () => {
+  const filler = Array.from({ length: 130 }, (_, i) => `export const c${i} = ${i};`).join('\n');
+  const brokenLarge = `${filler}\nexport function target() {\n  return 1 + ;\n}\n`;
+
+  let callCount = 0;
+  let sawStagnationNotice = false;
+  const loop = new SelfCorrectionLoop({
+    aiFn: async (prompt) => {
+      callCount++;
+      if (callCount === 1) {
+        // Return a no-op diff that keeps the same error so stagnation triggers on iteration 2
+        return '<<<<<<< SEARCH\nexport const c0 = 0;\n=======\nexport const c0 = 0;\n>>>>>>> REPLACE';
+      }
+      if (prompt.includes('STAGNATION DETECTED')) sawStagnationNotice = true;
+      return '<<<<<<< SEARCH\nexport function target() {\n  return 1 + ;\n}\n=======\nexport function target() {\n  return 1 + 2;\n}\n>>>>>>> REPLACE';
+    },
+  });
+
+  const res = await loop.execute({
+    requirement: 'Fix target() syntax',
+    code: brokenLarge,
+    language: 'javascript',
+    filename: 'large.mjs',
+  });
+
+  assert.equal(res.success, true);
+  assert.equal(sawStagnationNotice, true);
+  assert.ok(res.code.includes('return 1 + 2;'));
+  assert.ok(res.code.includes('export const c129 = 129;'));
+});
+
+test('RepoMapGenerator: resolves Python relative imports in dependency graph', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sis-pymap-'));
+  try {
+    fs.writeFileSync(path.join(tmpDir, 'utils.py'), 'def helper():\n    return 1\n');
+    fs.writeFileSync(
+      path.join(tmpDir, 'main.py'),
+      'from .utils import helper\ndef run():\n    return helper()\n',
+    );
+    const gen = new RepoMapGenerator(tmpDir);
+    gen.generate({ maxTokens: 500 });
+    const mainEdges = gen.fileGraph.get(path.join(tmpDir, 'main.py'))?.imports;
+    assert.ok(mainEdges?.has(path.join(tmpDir, 'utils.py')));
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

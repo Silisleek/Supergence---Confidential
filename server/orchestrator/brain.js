@@ -2884,7 +2884,7 @@ class Brain {
         `System State [${activeSys.name} / ${activeSys.field}]: ${systemHealth}. Upstream LLM gateway failed.`,
         relevantFilesSection,
         ``,
-        `Configure a working BYOK provider in Settings (⚙️) or check local router at http://127.0.0.1:20128/v1.`,
+        `Configure a working BYOK provider in Settings (⚙️) or check your configured provider endpoint.`,
       ]
         .filter(Boolean)
         .join('\n');

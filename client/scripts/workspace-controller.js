@@ -895,21 +895,19 @@ async function ensureSleekSession(force = false) {
         }
       }
     }
-    const sleekId = localStorage.getItem('sis_sleek_id') || 'slk-creator-01';
-    const passcode = localStorage.getItem('sis_sleek_passcode') || 'sleek-pass-2026';
     const authRes = await fetch('/api/silisleek/auth', {
       method: 'POST',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sleekId, passcode, role: 'creator' }),
+      body: JSON.stringify({ localOffline: true }),
     });
     if (authRes.ok) {
       const reply = await authRes.json();
-      if (reply.status === 'complete' && (reply.token || reply.user)) {
-        if (reply.token) {
-          localStorage.setItem('sis_session_token', reply.sessionToken || reply.token);
-          localStorage.setItem('sleek_token', reply.token);
-        }
+      if (reply.status === 'complete' && reply.user) {
+        try {
+          localStorage.removeItem('sis_session_token');
+          localStorage.removeItem('sleek_token');
+        } catch (_) {}
         if (reply.user?.sleekId) {
           localStorage.setItem('sis_sleek_id', reply.user.sleekId);
         }
@@ -1440,9 +1438,6 @@ async function executeTurnInWorkspace(
   try {
     try {
       const streamHeaders = { 'Content-Type': 'application/json', Accept: 'text/event-stream' };
-      const savedToken =
-        localStorage.getItem('sis_session_token') || localStorage.getItem('sleek_token') || '';
-      if (savedToken) streamHeaders['Authorization'] = `Bearer ${savedToken}`;
 
       let streamRes = await fetch('/api/sis/unified-turn-stream', {
         method: 'POST',
@@ -1462,9 +1457,6 @@ async function executeTurnInWorkspace(
         console.warn('[Workspace] Stream received 401. Re-authenticating Sleek session...');
         const reauthed = await ensureSleekSession(true);
         if (reauthed) {
-          const freshToken =
-            localStorage.getItem('sis_session_token') || localStorage.getItem('sleek_token') || '';
-          if (freshToken) streamHeaders['Authorization'] = `Bearer ${freshToken}`;
           streamRes = await fetch('/api/sis/unified-turn-stream', {
             method: 'POST',
             credentials: 'include',
@@ -1632,9 +1624,6 @@ async function executeTurnInWorkspace(
       for (let attempt = 1; attempt <= 2; attempt++) {
         try {
           const turnHeaders = { 'Content-Type': 'application/json' };
-          const savedToken =
-            localStorage.getItem('sis_session_token') || localStorage.getItem('sleek_token') || '';
-          if (savedToken) turnHeaders['Authorization'] = `Bearer ${savedToken}`;
 
           const res = await fetch('/api/sis/unified-turn', {
             method: 'POST',
@@ -3470,7 +3459,7 @@ window.collaborateWithAnotherAgent = async function (sourceAgentId, targetAgentI
 
   const cBubble = document.createElement('div');
   cBubble.className = 'side-agent-msg agent';
-  cBubble.innerHTML = `⚡ <em>Collaborating with ${targetAgent.name}... Passing domain context and synthesizing findings.</em>`;
+  cBubble.innerHTML = `⚡ <em>Collaborating with ${escapeHtml(targetAgent.name)}... Passing domain context and synthesizing findings.</em>`;
   msgsEl.appendChild(cBubble);
 
   try {
@@ -3484,7 +3473,7 @@ window.collaborateWithAnotherAgent = async function (sourceAgentId, targetAgentI
     });
     const data = await res.json();
     if (data.success && data.response) {
-      cBubble.innerHTML = `<strong>[${targetAgent.name} response]:</strong> ${data.response}`;
+      cBubble.innerHTML = `<strong>[${escapeHtml(targetAgent.name)} response]:</strong> ${escapeHtml(data.response)}`;
     }
   } catch (e) {
     cBubble.textContent = 'Collaboration error: ' + e.message;
@@ -3804,8 +3793,17 @@ function initAgentBrowserWebSocketIndex() {
       } catch (_) {}
     };
 
-    agentBrowserWs.onclose = () => {
+    agentBrowserWs.onerror = (err) => {
+      console.warn('[AgentBrowser WS] Socket error:', err);
+    };
+
+    agentBrowserWs.onclose = (event) => {
+      if (event?.code === 1008) {
+        console.info('[AgentBrowser WS] Session closed (1008); stopping reconnect.');
+        return;
+      }
       if (!workspaceClosing) {
+        clearTimeout(agentBrowserReconnectTimer);
         agentBrowserReconnectTimer = setTimeout(initAgentBrowserWebSocketIndex, 3000);
       }
     };
@@ -4740,16 +4738,29 @@ window.renderAgentVisionReportIndex = function (vision) {
 
   if (targetsBox && Array.isArray(vision.interactiveTargets)) {
     targetsBox.innerHTML = vision.interactiveTargets
-      .map(
-        (t) => `
-          <button class="vision-target-chip" onclick="clickVisionTargetCoordsIndex(${t.x}, ${t.y}, '${escapeHtml(t.label || t.tag)}')">
-            <span>[${t.tag.toUpperCase()}]</span>
+      .map((t) => {
+        const x = Number.isFinite(Number(t.x)) ? Number(t.x) : 0;
+        const y = Number.isFinite(Number(t.y)) ? Number(t.y) : 0;
+        const tag = escapeHtml(String(t.tag || 'target').toUpperCase());
+        const label = String(t.label || t.tag || 'Target');
+        return `
+          <button type="button" class="vision-target-chip" data-x="${x}" data-y="${y}" data-label="${escapeHtml(label)}">
+            <span>[${tag}]</span>
             <strong>${escapeHtml(t.label || 'Target')}</strong>
-            <span style="opacity:0.6;">(${t.x},${t.y})</span>
+            <span style="opacity:0.6;">(${x},${y})</span>
           </button>
-        `,
-      )
+        `;
+      })
       .join('');
+    targetsBox.querySelectorAll('.vision-target-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.clickVisionTargetCoordsIndex(
+          Number(btn.dataset.x) || 0,
+          Number(btn.dataset.y) || 0,
+          btn.dataset.label || '',
+        );
+      });
+    });
   }
 
   if (ocrBox && Array.isArray(vision.ocrHighlights)) {
@@ -4763,13 +4774,16 @@ window.renderAgentVisionReportIndex = function (vision) {
 
   if (suggestionsBox && Array.isArray(vision.suggestedActions)) {
     suggestionsBox.innerHTML = vision.suggestedActions
-      .map(
-        (a) => `
+      .map((a) => {
+        const action = escapeHtml(String(a.action || '').toUpperCase());
+        const x = Number.isFinite(Number(a.x)) ? Number(a.x) : 0;
+        const y = Number.isFinite(Number(a.y)) ? Number(a.y) : 0;
+        return `
           <div style="margin-bottom:3px; color:#10B981;">
-            ➔ <strong>${a.action.toUpperCase()}:</strong> (${a.x}, ${a.y}) — ${escapeHtml(a.reason || 'Optimal path')}
+            ➔ <strong>${action}:</strong> (${x}, ${y}) — ${escapeHtml(a.reason || 'Optimal path')}
           </div>
-        `,
-      )
+        `;
+      })
       .join('');
   }
 };
@@ -5604,13 +5618,18 @@ window.toggleBreakthroughModal = function (force) {
 };
 
 window.appTriggerVideoSynthesis = async function () {
-  const topic = document.getElementById('appVideoTopicSelect').value;
-  const durationSeconds = document.getElementById('appVideoDurationInput').value;
+  const topicEl = document.getElementById('appVideoTopicSelect');
+  const durationEl = document.getElementById('appVideoDurationInput');
   const status = document.getElementById('appVideoStatus');
   const btn = document.getElementById('appBtnGenVideo');
+  const previewFrame = document.getElementById('appVideoPreviewFrame');
+  if (!topicEl || !durationEl) return;
 
-  btn.disabled = true;
-  status.textContent = 'Interactive preview';
+  const topic = topicEl.value || 'simulation';
+  const durationSeconds = durationEl.value || '5';
+
+  if (btn) btn.disabled = true;
+  if (status) status.textContent = 'Interactive preview';
 
   try {
     const res = await fetch('/api/visual/generate-video', {
@@ -5624,15 +5643,19 @@ window.appTriggerVideoSynthesis = async function () {
     });
     const data = await res.json();
     if (data.success) {
-      status.textContent = `Generated ${data.filename} · ${durationSeconds}s requested duration`;
-      document.getElementById('appVideoPreviewFrame').src = data.url;
-    } else {
+      if (status) {
+        status.textContent = `Generated ${data.filename} · ${durationSeconds}s requested duration`;
+      }
+      if (previewFrame && data.url) {
+        previewFrame.src = data.url;
+      }
+    } else if (status) {
       status.textContent = '❌ Error: ' + (data.error || 'Unknown');
     }
   } catch (err) {
-    status.textContent = '❌ Fetch error: ' + err.message;
+    if (status) status.textContent = '❌ Fetch error: ' + err.message;
   } finally {
-    btn.disabled = false;
+    if (btn) btn.disabled = false;
   }
 };
 
@@ -6647,7 +6670,10 @@ window.openDocumentInRightPane = async function (docName) {
         docArticle.innerHTML = '';
         window.renderMarkdownInElement(docArticle, content);
       } else if (typeof marked !== 'undefined') {
-        docArticle.innerHTML = marked.parse(content);
+        const parsed = marked.parse(content);
+        docArticle.innerHTML = window.DOMPurify?.sanitize
+          ? window.DOMPurify.sanitize(parsed)
+          : escapeHtml(content);
       } else {
         docArticle.innerHTML = `<pre style="white-space: pre-wrap; font-family: monospace;">${escapeHtml(content)}</pre>`;
       }

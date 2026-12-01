@@ -1,5 +1,5 @@
 // SIS 1.0 — Chemistor Chemical Intelligence & Predictive Engine
-// Connects to local Chemistor (C:\Users\Akshan sharma\Desktop\anti\chemistor.py),
+// Connects to local Chemistor (configurable via SIS_CHEMISTOR_PATH),
 // PubChem Live API, VSEPR Geometry, Stoichiometric Equation Balancer,
 // Thermodynamics (ΔH, ΔS, ΔG, Keq), and 3D Interactive Three.js Molecular Modeling.
 
@@ -16,10 +16,10 @@ const WORKSPACE_DIR = process.env.SIS_WORKSPACE_DIR
   : path.resolve(__dirname, '../../workspace');
 if (!fs.existsSync(WORKSPACE_DIR)) fs.mkdirSync(WORKSPACE_DIR, { recursive: true });
 
-// Local Chemistor file on user machine
-export const LOCAL_CHEMISTOR_PATH = path.resolve(
-  'C:\\Users\\Akshan sharma\\Desktop\\anti\\chemistor.py',
-);
+// Local Chemistor file (configurable via SIS_CHEMISTOR_PATH)
+export const LOCAL_CHEMISTOR_PATH = process.env.SIS_CHEMISTOR_PATH
+  ? path.resolve(process.env.SIS_CHEMISTOR_PATH)
+  : path.resolve(WORKSPACE_DIR, 'chemistor.py');
 
 // ─── 1. Periodic Table of Elements (118 Elements with CPK Colors, Masses, Radii) ───
 export const PERIODIC_TABLE = {

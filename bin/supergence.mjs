@@ -434,7 +434,25 @@ const serverProcess = spawn(process.execPath, ['--import', loaderScript, serverS
 installationManager.recordRuntimeInstance(configuredPort, serverProcess.pid);
 
 let bannerShown = false;
+let shuttingDown = false;
 let startupOutput = '';
+
+serverProcess.on('error', (err) => {
+  installationManager.clearRuntimeInstance();
+  console.error(c.red(`\n  [Error] Failed to start Supergence engine: ${err.message}`));
+  process.exit(1);
+});
+
+serverProcess.on('exit', (code, signal) => {
+  installationManager.clearRuntimeInstance();
+  if (shuttingDown) return;
+  if (!bannerShown) {
+    const reason = signal ? `signal ${signal}` : `exit code ${code ?? 1}`;
+    console.error(c.red(`\n  [Error] Supergence engine exited before becoming ready (${reason}).`));
+    process.exit(code && code !== 0 ? code : 1);
+  }
+  process.exit(code ?? 0);
+});
 
 if (!isVerbose && serverProcess.stderr) {
   serverProcess.stderr.on('data', (chunk) => {
@@ -493,6 +511,7 @@ serverProcess.stdout.on('data', (chunk) => {
 });
 
 function cleanup() {
+  shuttingDown = true;
   installationManager.clearRuntimeInstance();
   serverProcess.kill('SIGTERM');
   console.log(`\n${c.dim('Supergence stopped.')}`);

@@ -26,7 +26,7 @@
       model: 'llama3.2',
     },
     custom: {
-      name: 'Custom Gateway',
+      name: 'Custom Inference',
       baseURL: '',
       model: '',
     },
@@ -94,28 +94,28 @@
               <button type="button" class="sis-quick-preset-btn is-selected" data-preset="openrouter">OpenRouter</button>
               <button type="button" class="sis-quick-preset-btn" data-preset="openai">OpenAI</button>
               <button type="button" class="sis-quick-preset-btn" data-preset="ollama">Ollama</button>
-              <button type="button" class="sis-quick-preset-btn" data-preset="custom">Custom</button>
+              <button type="button" class="sis-quick-preset-btn" data-preset="custom">Custom Inference</button>
             </div>
 
             <div class="sis-form-row">
               <div class="sis-field">
-                <label for="sisNewName">Profile Label</label>
-                <input type="text" id="sisNewName" placeholder="e.g. OpenRouter Primary" required>
+                <label for="sisNewName">Profile Label <span style="opacity:0.6;font-weight:400;">(Optional)</span></label>
+                <input type="text" id="sisNewName" placeholder="Auto-filled from URL">
               </div>
               <div class="sis-field">
-                <label for="sisNewModel">Model ID</label>
+                <label for="sisNewModel">Default Model ID</label>
                 <input type="text" id="sisNewModel" placeholder="e.g. openai/gpt-4o-mini" required>
               </div>
             </div>
 
             <div class="sis-field">
-              <label for="sisNewBaseUrl">Endpoint Base URL</label>
+              <label for="sisNewBaseUrl">Provider Base URL</label>
               <input type="url" id="sisNewBaseUrl" placeholder="https://openrouter.ai/api/v1" required>
             </div>
 
             <div class="sis-field">
-              <label for="sisNewApiKey">API key</label>
-              <input type="password" id="sisNewApiKey" placeholder="Enter API key" autocomplete="new-password">
+              <label for="sisNewApiKey">API Key</label>
+              <input type="password" id="sisNewApiKey" placeholder="Enter API key (optional for local)" autocomplete="new-password">
             </div>
 
             <div class="sis-form-actions">
@@ -215,10 +215,10 @@
     const pulseDot = document.querySelector('.sis-model-pulse-dot');
 
     if (activeProfile) {
-      if (activeModelNameEl) activeModelNameEl.textContent = activeProfile.model || 'Unknown';
+      if (activeModelNameEl) activeModelNameEl.textContent = activeProfile.model || 'Setup required';
       if (activeProviderNameEl)
         activeProviderNameEl.textContent = activeProfile.name || 'AI Engine';
-      if (pulseDot) pulseDot.classList.remove('is-offline');
+      if (pulseDot) pulseDot.classList.toggle('is-offline', !activeProfile.baseURL);
     }
   }
 
@@ -231,9 +231,9 @@
     const urlEl = modalOverlay.querySelector('#sisActiveCoreUrl');
 
     titleEl.textContent = activeProfile?.name || 'No active provider';
-    modelEl.textContent = activeProfile?.model || '';
+    modelEl.textContent = activeProfile?.model || 'Select or connect a provider below';
     urlEl.textContent = activeProfile?.baseURL || '';
-    modalOverlay.querySelector('#sisPingActiveBtn').disabled = !activeProfile;
+    modalOverlay.querySelector('#sisPingActiveBtn').disabled = !activeProfile?.baseURL;
 
     // Profiles List
     const grid = modalOverlay.querySelector('#sisProfilesGrid');
@@ -245,12 +245,39 @@
     grid.innerHTML = profilesList
       .map((p) => {
         const isActive = p.id === activeProfile?.id;
+        const models = Array.isArray(p.models) && p.models.length ? p.models : [p.model].filter(Boolean);
+        const modelOptions = models
+          .map(
+            (m) =>
+              `<option value="${escapeHTML(m)}" ${m === p.model ? 'selected' : ''}>${escapeHTML(m)}</option>`,
+          )
+          .join('');
 
         return `
           <div class="sis-profile-tile ${isActive ? 'is-active-tile' : ''}" data-profile-id="${escapeHTML(p.id)}">
             <div class="sis-profile-info">
               <span class="sis-profile-title">${escapeHTML(p.name || p.model)}</span>
               <span class="sis-profile-sub">${escapeHTML(p.model)} · <span style="opacity:0.7">${escapeHTML(p.baseURL)}</span></span>
+              ${
+                models.length > 0
+                  ? `<div class="sis-profile-model-row">
+                       <select class="sis-profile-model-select" data-model-select="${escapeHTML(p.id)}" aria-label="Select model for ${escapeHTML(p.name || p.model)}">${modelOptions}</select>
+                       ${
+                         p.editable
+                           ? `<button type="button" class="sis-btn-add-model" data-add-model-toggle="${escapeHTML(p.id)}" title="Add another model ID">+ Model</button>`
+                           : ''
+                       }
+                     </div>`
+                  : ''
+              }
+              ${
+                p.editable
+                  ? `<div class="sis-add-model-inline" data-add-model-box="${escapeHTML(p.id)}" hidden>
+                       <input type="text" class="sis-add-model-input" placeholder="Enter model ID (e.g. gpt-4o)" data-add-model-input="${escapeHTML(p.id)}" />
+                       <button type="button" class="sis-btn-switch" data-add-model-save="${escapeHTML(p.id)}">Add</button>
+                     </div>`
+                  : ''
+              }
               ${p.issue ? `<span class="sis-profile-sub">${escapeHTML(p.issue)}</span>` : ''}
             </div>
             <div class="sis-profile-actions">
@@ -284,6 +311,38 @@
       })
       .join('');
     if (!profilesList.length) grid.textContent = 'No saved provider profiles yet.';
+
+    // Wire per-provider model selector
+    grid.querySelectorAll('[data-model-select]').forEach((sel) => {
+      sel.addEventListener('change', () => {
+        switchProfile(sel.dataset.modelSelect, sel.value);
+      });
+    });
+
+    // Wire "+ Model" inline add toggle & save
+    grid.querySelectorAll('[data-add-model-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = grid.querySelector(`[data-add-model-box="${CSS.escape(btn.dataset.addModelToggle)}"]`);
+        if (!box) return;
+        box.hidden = !box.hidden;
+        if (!box.hidden) box.querySelector('input')?.focus();
+      });
+    });
+    grid.querySelectorAll('[data-add-model-save]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.addModelSave;
+        const input = grid.querySelector(`[data-add-model-input="${CSS.escape(id)}"]`);
+        if (input?.value.trim()) addModelToProfile(id, input.value.trim());
+      });
+    });
+    grid.querySelectorAll('[data-add-model-input]').forEach((input) => {
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (input.value.trim()) addModelToProfile(input.dataset.addModelInput, input.value.trim());
+        }
+      });
+    });
 
     // Wire switch buttons
     grid.querySelectorAll('[data-switch-id]').forEach((btn) => {
@@ -342,15 +401,15 @@
     window.dispatchEvent(new CustomEvent('sis-model-changed', { detail: { active } }));
   }
 
-  async function switchProfile(id) {
+  async function switchProfile(id, model = null) {
     if (profileMutation) return;
     profileMutation = true;
-    showSwitchStatus('Switching provider…', 'loading');
+    showSwitchStatus(model ? `Switching model to ${model}…` : 'Switching provider…', 'loading');
     try {
       const res = await fetch('/api/provider/profiles/switch', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id }),
+        body: JSON.stringify(model ? { id, model } : { id }),
         signal: AbortSignal.timeout(20000),
       });
       const data = await res.json();
@@ -359,8 +418,35 @@
       }
 
       ++profileRequest;
+      if (Array.isArray(data.profiles)) profilesList = data.profiles;
       applyActiveProfile(data.active);
       showSwitchStatus(`Now using ${data.active.name} · ${data.active.model}`, 'success');
+    } catch (err) {
+      showSwitchStatus(err.message, 'error');
+    } finally {
+      profileMutation = false;
+    }
+  }
+
+  async function addModelToProfile(id, model) {
+    if (profileMutation) return;
+    profileMutation = true;
+    showSwitchStatus(`Adding ${model}…`, 'loading');
+    try {
+      const res = await fetch(`/api/provider/profiles/${encodeURIComponent(id)}/models`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model, activate: true }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to add model.');
+      }
+      ++profileRequest;
+      if (Array.isArray(data.profiles)) profilesList = data.profiles;
+      applyActiveProfile(data.active);
+      showSwitchStatus(`Added & switched to ${model}`, 'success');
     } catch (err) {
       showSwitchStatus(err.message, 'error');
     } finally {
@@ -516,7 +602,11 @@
       prepareProviderForm();
       modalOverlay.querySelector('#sisAddProviderForm').hidden = true;
       modalOverlay.querySelector('#sisToggleAddDrawer').setAttribute('aria-expanded', 'false');
-      showSwitchStatus(`Now using ${data.active.name} · ${data.active.model}`, 'success');
+      const detectNote =
+        data.detectedCount > 0
+          ? ` · Auto-detected ${data.detectedCount} model${data.detectedCount === 1 ? '' : 's'}`
+          : ' · No models auto-detected (use + Model to add)';
+      showSwitchStatus(`Now using ${data.active.name} · ${data.active.model}${detectNote}`, 'success');
     } catch (err) {
       showDrawerStatus(err.message, 'error');
     } finally {
@@ -616,8 +706,10 @@
     mountInSettings,
     refresh: loadProfiles,
     switchProfile,
+    addModelToProfile,
     deleteProfile,
     getActive: () => activeProfile,
+    getProfiles: () => profilesList.slice(),
   };
 
   // Auto-init on DOMContentLoaded

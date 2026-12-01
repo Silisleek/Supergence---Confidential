@@ -58,38 +58,38 @@
     dancing: [
       'Grooving on the beat of 100% test coverage! 🕺✨',
       'Synthesizing dopamine & oscillatory alpha rhythm! 🎶',
-      'Akshan, check out these moves! 💃🔥',
+      'Check out these moves! 💃🔥',
       'Party mode engaged in the Supergence neural matrix! 🪩',
     ],
     coding: [
       'Forging dynamic tools & shipping code at lightspeed! ⚡💻',
       'Zero hardcoded slop — pure self-correcting synthesis! 🛠️',
-      'Executing elite compiler loops for Akshan! 🚀',
+      'Executing elite compiler loops! 🚀',
       'Subconscious tool synthesis active and verified! ⚡',
     ],
     thinking: [
       'Exploring multidimensional state-DAG memory... 🧠🌌',
-      'Traversing 82,967 knowledge graph nodes... 🔭',
+      'Traversing knowledge graph nodes... 🔭',
       'Forecasting 24/7 POSSAP trajectory moves... 🔮',
-      'Consolidating cognitive threads for Akshan... 💡',
+      'Consolidating cognitive threads... 💡',
     ],
     celebrating: [
-      'Mission complete! We did it, Akshan! 🎉🌟',
+      'Mission complete! We did it! 🎉🌟',
       'Launch readiness: 100% verified & resilient! 🏆✨',
-      'Victory dance for the founder of Supergence! 🥇🔥',
+      'Victory dance for Supergence! 🥇🔥',
       'All tests green and systems fully calibrated! 🚀',
     ],
     waving: [
-      'Hey Akshan! Supergence is locked, loaded, and ready! 👋✨',
+      'Hey there! Supergence is locked, loaded, and ready! 👋✨',
       'Welcome back! What shall we build together today? 🤝',
-      'Ready to ship something extraordinary, Akshan! 🌟',
+      'Ready to ship something extraordinary! 🌟',
     ],
     sleeping: [
       'Zzz... consolidating memories into LTM dream cycles... 💤🌙',
       'Glymphatic clearance & rest protocol in progress... 😴',
     ],
     idle: [
-      'What shall we make possible today, Akshan? 🌟',
+      'What shall we make possible today? 🌟',
       'Click me to dance or pick an action below! 🕺',
       'Your multi-agent specialist team is standing by! ✨',
     ],
@@ -197,7 +197,7 @@
 
       mascotEl.innerHTML = `
         <div class="sg-mascot-speech-bubble" role="status">
-          Hey Akshan! What shall we make possible together today? ✨
+          Hey there! What shall we make possible together today? ✨
         </div>
         <div class="shell-empty-mascot-figure" title="Click me to dance!">
           <div class="sg-mascot-particles"></div>

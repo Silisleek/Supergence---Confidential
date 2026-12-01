@@ -344,8 +344,10 @@ if ($downloadOk) {
 
     # Add to user PATH if not present
     $currentPath = [Environment]::GetEnvironmentVariable("Path", "User")
-    if ($currentPath -notlike "*$installDir*") {
-        [Environment]::SetEnvironmentVariable("Path", "$currentPath;$installDir", "User")
+    $pathEntries = @($currentPath -split ';' | Where-Object { $_ -and $_.Trim() -ne '' })
+    if ($pathEntries -notcontains $installDir) {
+        $updatedPath = ($pathEntries + $installDir) -join ';'
+        [Environment]::SetEnvironmentVariable("Path", $updatedPath, "User")
         $env:Path = "$env:Path;$installDir"
         Write-Host "        [OK] Added '$installDir' to your user PATH." -ForegroundColor Green
     } else {

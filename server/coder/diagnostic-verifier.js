@@ -10,6 +10,8 @@ import { pathToFileURL } from 'node:url';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { sandboxEnvironment } from '../security/child-environment.js';
+import { AstParser } from '../lsp/ast-parser.js';
+import { ContractEnforcer } from './contract-enforcer.js';
 
 const execFileAsync = promisify(execFile);
 const TIMEOUT_MS = 12000;
@@ -27,7 +29,7 @@ export class DiagnosticVerifier {
    *
    * @returns {{ passed: boolean, tier: number, diagnostics: string[], fixHints?: string[] }}
    */
-  async verify(code, language = 'javascript', filename = 'module.js') {
+  async verify(code, language = 'javascript', filename = 'module.js', { skipSmokeImport = false } = {}) {
     const tmpDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'sis-verify-'));
     const diagnostics = [];
     let tier;
@@ -74,7 +76,7 @@ export class DiagnosticVerifier {
       }
 
       // ── Tier 3: Smoke Import ──
-      if (['javascript', 'js', 'mjs', 'typescript', 'ts'].includes(language)) {
+      if (!skipSmokeImport && ['javascript', 'js', 'mjs', 'typescript', 'ts'].includes(language)) {
         const smokeResult = await this._runSmokeImport(filePath, language, tmpDir);
         tier = 3;
         if (!smokeResult.passed) {
@@ -97,6 +99,20 @@ export class DiagnosticVerifier {
 
   async _runSyntaxCheck(filePath, language, cwd) {
     try {
+      const content = await fs.promises.readFile(filePath, 'utf8');
+      if (language === 'json') {
+        JSON.parse(content);
+        return { passed: true };
+      }
+
+      const astCheck = AstParser.checkSyntax(content, language);
+      if (!astCheck.valid) {
+        return {
+          passed: false,
+          error: astCheck.errors.map((e) => `L${e.line}:${e.column} ${e.message}`).join('; '),
+        };
+      }
+
       if (['javascript', 'js', 'mjs', 'cjs'].includes(language)) {
         await execFileAsync(process.execPath, ['--check', filePath], {
           cwd,
@@ -179,6 +195,12 @@ export class DiagnosticVerifier {
       } else {
         fnNames.set(name, content.substring(0, match.index).split('\n').length);
       }
+    }
+
+    // Scan for structural runtime hazards (unguarded JSON.parse, unbounded while(true))
+    const hazardReport = ContractEnforcer.scanHazards(content);
+    for (const h of hazardReport.hazards) {
+      warnings.push(`Line ${h.line}: [${h.id}] ${h.message}`);
     }
 
     return { passed: errors.length === 0 && warnings.length === 0, errors, warnings };

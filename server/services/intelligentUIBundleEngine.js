@@ -39,8 +39,8 @@ export function synthesizeEpistemicMatrix(query, domain = 'general', toolCalls =
       parameter: 'Intelligence Provider',
       symbol: 'GW_active',
       equation:
-        process.env.BASE_URL || process.env.OPENROUTER_BASE_URL || 'http://127.0.0.1:20128/v1',
-      nominal: process.env.DEFAULT_MODEL || 'opus-4.6',
+        process.env.BASE_URL || process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1',
+      nominal: process.env.DEFAULT_MODEL || 'openai/gpt-4o-mini',
       bound: 'Active',
       status: 'ONLINE',
     },

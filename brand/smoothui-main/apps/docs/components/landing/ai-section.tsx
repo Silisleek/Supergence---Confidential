@@ -1,0 +1,155 @@
+"use client";
+
+import {
+  ApiDrawing,
+  LlmsDrawing,
+  McpDrawing,
+} from "@docs/components/illustrations/ai-drawings";
+import { VividLeadCard } from "@docs/components/illustrations/illustration-card";
+import { ArtworkPattern } from "@docs/components/landing/artwork-pattern";
+import { SectionHeader } from "@docs/components/landing/section-header";
+import { Button } from "@docs/components/smoothbutton";
+import { sceneSrc } from "@docs/examples/shared/demo-fixtures";
+import {
+  landingBackgrounds,
+  landingStageImageClass,
+} from "@docs/lib/landing-backgrounds";
+import { cn } from "@repo/shadcn-ui/lib/utils";
+import Image from "next/image";
+import Link from "next/link";
+import { IconArrowRightFill24 } from "nucleo-core-fill-24";
+import { useState } from "react";
+
+const aiFeatures = [
+  {
+    description:
+      "The shadcn MCP server works out of the box. AI assistants discover, search, and install any component.",
+    title: "AI agents, meet your components",
+  },
+  {
+    description:
+      "Public API with search, suggest, and source code retrieval. No auth required. OpenAPI spec included.",
+    title: "Programmatic access to everything",
+  },
+  {
+    description:
+      "Structured component data for LLM context windows and RAG pipelines. JSON and plain text formats.",
+    title: "Machine-readable catalog",
+  },
+] as const;
+
+// White card on the pink band. No hover fill: these cards are not links.
+const cardBase =
+  "group relative flex flex-col rounded-2xl border bg-card p-6 shadow-sm";
+
+export function AISection() {
+  const [mcpActive, setMcpActive] = useState(false);
+  const [apiActive, setApiActive] = useState(false);
+  const [llmsActive, setLlmsActive] = useState(false);
+
+  return (
+    <section className="relative bg-background px-8 py-40 transition">
+      <div className="mx-auto w-full max-w-7xl">
+        <SectionHeader
+          description="An MCP server, a public search API and llms.txt, so agents can discover, search and install components programmatically."
+          title="Built for AI-assisted development"
+        />
+
+        <div className="mt-16 grid w-full gap-4 md:grid-cols-2 lg:grid-cols-2 lg:items-start">
+          <VividLeadCard
+            background={
+              <Image
+                alt=""
+                aria-hidden
+                className={landingStageImageClass}
+                data-landing-background="ai"
+                draggable={false}
+                fill
+                sizes="(max-width: 768px) 100vw, 420px"
+                src={sceneSrc(landingBackgrounds.ai.id, "w-1280")}
+                unoptimized
+              />
+            }
+            caption={
+              <>
+                <h3 className="font-semibold text-lg tracking-tight">
+                  {aiFeatures[0].title}
+                </h3>
+                <p className="mt-1.5 max-w-sm text-muted-foreground text-sm">
+                  {aiFeatures[0].description}
+                </p>
+              </>
+            }
+            className="md:col-span-2 lg:col-span-1 lg:row-span-2 lg:self-stretch"
+            onHoverEnd={() => setMcpActive(false)}
+            onHoverStart={() => setMcpActive(true)}
+            pattern={<ArtworkPattern variant="contours" />}
+            stage="ai"
+          >
+            <McpDrawing active={mcpActive} />
+          </VividLeadCard>
+
+          <div
+            className={cn(cardBase, "lg:col-span-1")}
+            onBlur={() => setApiActive(false)}
+            onFocus={() => setApiActive(true)}
+            onMouseEnter={() => setApiActive(true)}
+            onMouseLeave={() => setApiActive(false)}
+          >
+            <div
+              aria-hidden="true"
+              className="mb-5 flex select-none justify-center"
+            >
+              <ApiDrawing active={apiActive} />
+            </div>
+            <h3 className="font-semibold text-foreground text-lg tracking-tight">
+              {aiFeatures[1].title}
+            </h3>
+            <p className="mt-1.5 text-muted-foreground text-sm">
+              {aiFeatures[1].description}
+            </p>
+          </div>
+
+          <div
+            className={cn(cardBase, "lg:col-span-1")}
+            onBlur={() => setLlmsActive(false)}
+            onFocus={() => setLlmsActive(true)}
+            onMouseEnter={() => setLlmsActive(true)}
+            onMouseLeave={() => setLlmsActive(false)}
+          >
+            <div
+              aria-hidden="true"
+              className="mb-4 flex select-none justify-center"
+            >
+              <LlmsDrawing active={llmsActive} />
+            </div>
+            <h3 className="font-semibold text-foreground text-lg tracking-tight">
+              {aiFeatures[2].title}
+            </h3>
+            <p className="mt-1.5 text-muted-foreground text-sm">
+              {aiFeatures[2].description}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-8 flex justify-center">
+          <Button
+            asChild
+            className="group"
+            color="accent"
+            size="sm"
+            variant="ghost"
+          >
+            <Link href="/docs/guides/ai-integration">
+              Learn more about AI integration
+              <IconArrowRightFill24
+                className="transition-transform group-hover:translate-x-1"
+                size={14}
+              />
+            </Link>
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}

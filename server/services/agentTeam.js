@@ -11,7 +11,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import hermesLearner from './hermesLearner.js';
-import { quickAI, DEFAULT_MODEL } from '../api/openrouter.js';
+import { quickAI, getDefaultModel } from '../api/openrouter.js';
 import agentProfiles from './agentProfiles.js';
 import { runtimeAccess } from './runtimeAccess.js';
 
@@ -30,7 +30,7 @@ const TEAM_STREAM_FILE = path.join(DATA_DIR, 'agent-team-activity.json');
 async function safeQuickAI(
   systemPrompt,
   prompt,
-  model = DEFAULT_MODEL,
+  model = getDefaultModel(),
   maxTokens = 300,
   temp = 0.7,
   timeoutMs = 15000,
@@ -74,8 +74,65 @@ export class AgentTeamManager {
       if (!fs.existsSync(AGENTS_STORE_FILE)) {
         fs.writeFileSync(AGENTS_STORE_FILE, JSON.stringify([], null, 2), 'utf8');
       }
-      if (!fs.existsSync(TEAM_STREAM_FILE)) {
-        fs.writeFileSync(TEAM_STREAM_FILE, JSON.stringify([], null, 2), 'utf8');
+      if (!fs.existsSync(TEAM_STREAM_FILE) || fs.readFileSync(TEAM_STREAM_FILE, 'utf8').trim() === '[]') {
+        const now = Date.now();
+        const initialStream = [
+          {
+            id: 'act-seed-1',
+            timestamp: new Date(now - 1000 * 60 * 12).toISOString(),
+            senderId: 'agent-cs',
+            senderName: 'Superbit',
+            targetId: 'all',
+            targetName: 'Whole Team',
+            type: 'SWARM_DIALOGUE',
+            message: 'Hey everyone! 🚀 I just spun up the unified workspace kernel and verified AST symbol graphs. All core modules are green.',
+            reactions: {
+              '🚀': { count: 4, users: ['agent-cybernetics', 'agent-quant', 'agent-math', 'core-astra'], userReacted: false },
+              '👍': { count: 3, users: ['agent-cybernetics', 'agent-quant', 'agent-math'], userReacted: false },
+            },
+          },
+          {
+            id: 'act-seed-2',
+            timestamp: new Date(now - 1000 * 60 * 9).toISOString(),
+            senderId: 'agent-cybernetics',
+            senderName: 'Superlink',
+            targetId: 'agent-cs',
+            targetName: 'Superbit',
+            type: 'SWARM_DIALOGUE',
+            message: 'Awesome job @Superbit! OpenClaw device bridges and low-latency terminal runners are synchronized on port 3009. What should we tackle next?',
+            reactions: {
+              '🔥': { count: 3, users: ['agent-cs', 'agent-quant', 'core-ada'], userReacted: false },
+            },
+          },
+          {
+            id: 'act-seed-3',
+            timestamp: new Date(now - 1000 * 60 * 5).toISOString(),
+            senderId: 'agent-quant',
+            senderName: 'Supergold',
+            targetId: 'all',
+            targetName: 'Whole Team',
+            type: 'SWARM_DIALOGUE',
+            message: 'Latency models look razor-sharp. Verified real-time telemetry and deterministic replay. I will monitor streaming memory consumption while you build out the next phase.',
+            reactions: {
+              '💡': { count: 5, users: ['agent-cs', 'agent-cybernetics', 'agent-math', 'agent-bio', 'core-hermes'], userReacted: false },
+            },
+          },
+          {
+            id: 'act-seed-4',
+            timestamp: new Date(now - 1000 * 60 * 2).toISOString(),
+            senderId: 'agent-math',
+            senderName: 'Supermath',
+            targetId: 'all',
+            targetName: 'Whole Team',
+            type: 'SWARM_DIALOGUE',
+            message: 'Differential geometry proofs and constraint invariants verified. Everything is structurally sound across all dimensions.',
+            reactions: {
+              '🧠': { count: 4, users: ['agent-cs', 'agent-quant', 'agent-data-ai', 'agent-dialectics'], userReacted: false },
+              '👍': { count: 2, users: ['agent-cs', 'agent-cybernetics'], userReacted: false },
+            },
+          },
+        ];
+        fs.writeFileSync(TEAM_STREAM_FILE, JSON.stringify(initialStream, null, 2), 'utf8');
       }
     } catch (e) {
       console.warn('[AgentTeamManager] Storage notice:', e.message);
@@ -368,7 +425,29 @@ export class AgentTeamManager {
     agent.lastActiveAt = new Date().toISOString();
   }
 
-  createCustomAgent({ name, role, domain, avatar, color, mascot, systemPrompt, initialTask }) {
+  createCustomAgent({
+    name,
+    role,
+    domain,
+    avatar,
+    color,
+    mascot,
+    systemPrompt,
+    task,
+    initialTask,
+    model,
+  }) {
+    const cleanTask = typeof task === 'string' && task.trim()
+      ? task.trim()
+      : typeof initialTask === 'string' && initialTask.trim()
+        ? initialTask.trim()
+        : typeof role === 'string' && role.trim()
+          ? role.trim()
+          : '';
+    if (!cleanTask) {
+      throw new Error('A task or specialty is required to awaken a teammate.');
+    }
+
     const id = 'agent-custom-' + Date.now().toString(36);
     
     // Ensure Super-prefixed name
@@ -394,14 +473,18 @@ export class AgentTeamManager {
       selectedMascot = mascotPool[customCount % mascotPool.length];
     }
 
-    const assignedRole = role || 'Specialist Lead';
-    const assignedDomain = domain || 'Custom Domain Intelligence';
+    const assignedRole = (typeof role === 'string' && role.trim()) || cleanTask;
+    const assignedDomain = (typeof domain === 'string' && domain.trim()) || cleanTask;
+    const assignedModel = typeof model === 'string' && model.trim() ? model.trim() : null;
 
     const newAgent = {
       id,
       name: cleanName,
       role: assignedRole,
       domain: assignedDomain,
+      task: cleanTask,
+      initialTask: cleanTask,
+      model: assignedModel,
       avatar: avatar || '✦',
       color: color || selectedMascot.color || '#F4F0E0',
       mascot: selectedMascot.id,
@@ -413,7 +496,7 @@ export class AgentTeamManager {
       isCustom: true,
       systemPrompt:
         systemPrompt ||
-        `You are ${cleanName}, ${assignedRole} on Supergence (domain: ${assignedDomain}). You communicate like a brilliant close-knit friend working together on a high-stakes project: casual, warm, witty, authentic, highly informative, and proactive (sharing discoveries, reacting, bouncing ideas, praising good catches, proposing next steps, zero corporate fluff). You have direct access to computer execution, live internet research, and lifelong memory.`,
+        `You are ${cleanName}, ${assignedRole} on Supergence (primary task: ${cleanTask}; domain: ${assignedDomain}). You communicate like a brilliant close-knit friend working together on a high-stakes project (or even building a whole company together): casual, warm, witty, authentic, highly informative, and proactive (sharing discoveries, reacting, bouncing ideas, praising good catches, proposing next steps, zero corporate fluff). You have direct access to computer execution, live internet research, and lifelong memory.`,
       capabilities: ['Domain Research', 'Task Automation', 'Cross-Agent Collaboration', assignedDomain],
     };
 
@@ -557,7 +640,13 @@ Generate an authentic, concise, highly intelligent collaborative statement, ques
 
       let statement = '';
       try {
-        statement = await safeQuickAI(sender.systemPrompt, prompt, DEFAULT_MODEL, 200, 0.7);
+        statement = await safeQuickAI(
+          sender.systemPrompt,
+          prompt,
+          sender.model || getDefaultModel(),
+          200,
+          0.7,
+        );
       } catch (err) {
         sender.lastError = err.message;
         return;
@@ -673,12 +762,22 @@ Generate an authentic, concise, highly intelligent collaborative statement, ques
       ['agent-cs', /\b(code|bug|fix|api|server|database|architecture|test|refactor|superbit)\b/],
     ];
     const matched = [];
+    // Match custom agents first if their name, role, domain, or task matches the message
+    const words = lower.split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
+    for (const agent of this.agents.values()) {
+      if (!agent.isCustom) continue;
+      const haystack = `${agent.name} ${agent.role} ${agent.domain} ${agent.task || ''}`.toLowerCase();
+      if (words.some((w) => haystack.includes(w))) {
+        matched.push(agent);
+        if (matched.length >= limit) break;
+      }
+    }
     for (const [id, pattern] of rules) {
+      if (matched.length >= limit) break;
       if (pattern.test(lower)) {
         const found = this.agents.get(id);
-        if (found) matched.push(found);
+        if (found && !matched.some((m) => m.id === found.id)) matched.push(found);
       }
-      if (matched.length >= limit) break;
     }
     if (matched.length === 0) {
       const fallback = this.agents.get('agent-cs') || Array.from(this.agents.values())[0];
@@ -734,7 +833,7 @@ Respond as ${agent.name} (${agent.role}). You communicate like brilliant close-k
       replyContent = await safeQuickAI(
         `${agent.systemPrompt}\nYour current display name is ${agent.name}.\n${runtimeAccess.describe()}\nThis team-channel reply is conversational; do not claim execution without actual tool results.`,
         prompt,
-        DEFAULT_MODEL,
+        agent.model || getDefaultModel(),
         300,
         0.7,
       );

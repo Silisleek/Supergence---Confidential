@@ -10,7 +10,9 @@ ElseIf FSO.FileExists(strDir & "\release\win-unpacked\Supergence.exe") Then
     WshShell.Run """" & strDir & "\release\win-unpacked\Supergence.exe""", 1, False
 Else
     WshShell.CurrentDirectory = strDir
-    WshShell.Run "node bin\supergence.mjs start", 0, False
-    WScript.Sleep 1500
-    WshShell.Run "http://localhost:3009/", 1, False
+    If WshShell.Run("cmd /c where node >nul 2>&1", 0, True) = 0 Then
+        WshShell.Run "node bin\supergence.mjs start", 0, False
+    Else
+        MsgBox "Neither a compiled Supergence desktop binary nor Node.js runtime was detected." & vbCrLf & vbCrLf & "Please install Node.js from https://nodejs.org or run install.bat.", vbExclamation, "Supergence Launcher"
+    End If
 End If

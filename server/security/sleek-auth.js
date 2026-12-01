@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateSleekId } from './input-validator.js';
+import { SUPERGENCE_FREE_ENDED, supergenceFreePeriodOpen } from './free-period.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '../../');
@@ -10,7 +11,9 @@ const DATA_DIR = process.env.SIS_DATA_DIR
   ? path.resolve(process.env.SIS_DATA_DIR)
   : path.join(ROOT_DIR, 'data');
 const USERS_FILE = path.join(DATA_DIR, 'security', 'sleek-users.json');
+
 const providerOrigin = process.env.SILISLEEK_ORIGIN || 'https://silisleek.com';
+const PUBLISHED_DEMO_IDS = new Set(['slk-creator-01', 'slk-operator-01', 'slk-architect-01']);
 
 export const SLEEK_ROLES = {
   creator: {
@@ -94,39 +97,6 @@ export class SleekAuthManager {
         }
       }
     } catch (_) {}
-
-    // Seed default verifiable Sleek identities if none exist
-    if (this.users.size === 0) {
-      this._registerSeedUser('slk-creator-01', 'Sleek Creator Alpha', 'sleek-pass-2026', 'creator');
-      this._registerSeedUser(
-        'slk-operator-01',
-        'Sleek Operator Beta',
-        'sleek-pass-2026',
-        'operator',
-      );
-      this._registerSeedUser(
-        'slk-architect-01',
-        'Sleek Architect Prime',
-        'sleek-pass-2026',
-        'architect',
-      );
-      this._saveUsers();
-    }
-  }
-
-  _registerSeedUser(sleekId, name, password, role) {
-    const { salt, hash, iterations } = this._hashPassword(password);
-    const user = {
-      sleekId,
-      name,
-      salt,
-      hash,
-      iterations,
-      role: SLEEK_ROLES[role] ? role : 'creator',
-      createdAt: new Date().toISOString(),
-      lastLogin: null,
-    };
-    this.users.set(sleekId.toLowerCase(), user);
   }
 
   _saveUsers() {
@@ -153,6 +123,9 @@ export class SleekAuthManager {
 
     const cleanId = sleekId.trim();
     const safeProvisionRole = requestedRole === 'observer' ? 'observer' : 'creator';
+    if (PUBLISHED_DEMO_IDS.has(cleanId.toLowerCase())) {
+      throw new Error('Authentication failed: Invalid credentials for Sleek ID.');
+    }
 
     // 1. If remote Silisleek origin is configured and online, check remote login if email or non-seed ID
     if (providerOrigin && (cleanId.includes('@') || !cleanId.toLowerCase().startsWith('slk-'))) {
@@ -165,7 +138,12 @@ export class SleekAuthManager {
         });
         if (remoteRes.ok) {
           const remoteData = await remoteRes.json();
-          if (remoteData?.user) {
+            if (remoteData?.user) {
+            const paid = remoteData.user.supergenceActivated === true;
+            const freePass = supergenceFreePeriodOpen();
+            if (!paid && !freePass) {
+              throw new Error(SUPERGENCE_FREE_ENDED);
+            }
             const resolvedId = remoteData.user.sleekId || remoteData.user.username || cleanId;
             const remoteRole = SLEEK_ROLES[remoteData.user.role]
               ? remoteData.user.role
@@ -179,12 +157,14 @@ export class SleekAuthManager {
               roleName: roleInfo.name,
               badge: roleInfo.badge,
               permissions: roleInfo.permissions,
-              supergenceActivated: true,
+              accountOrigin: 'silisleek',
+              supergenceActivated: paid,
+              freePeriod: freePass,
             };
           }
         }
-      } catch (_) {
-        // Fall back to local verified identity store
+      } catch (error) {
+        if (/free Supergence period ended/i.test(error?.message || '')) throw error;
       }
     }
 
@@ -226,7 +206,9 @@ export class SleekAuthManager {
       roleName: roleInfo.name,
       badge: roleInfo.badge,
       permissions: roleInfo.permissions,
-      supergenceActivated: true,
+      accountOrigin: 'local',
+      localOffline: false,
+      supergenceActivated: false,
     };
   }
 }

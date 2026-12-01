@@ -72,12 +72,7 @@ macOS bundles are packaged into signed `.dmg` disk images for Apple Silicon (`ar
 4. Eject the DMG disk image.
 5. Open **Supergence** from Launchpad or Spotlight (`Cmd + Space` > "Supergence").
 
-> **Gatekeeper Note**: If macOS prompts with *"App from an unidentified developer"*:
-> 1. Right-click (or Control-click) `Supergence.app` in `Applications` and click **Open**.
-> 2. Alternatively, run in Terminal:
->    ```bash
->    xattr -d com.apple.quarantine /Applications/Supergence.app
->    ```
+> **Gatekeeper**: Ship a signed and notarized build. An unsigned disk image is blocked on macOS, and stripping the quarantine flag is not the release path. The GitHub release workflow keeps the download as a prerelease until the Apple and Windows signing secrets are set.
 
 ---
 

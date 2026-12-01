@@ -5,8 +5,7 @@
   "type": "module",
   "main": "electron/main.cjs",
   "bin": {
-    "supergence": "./bin/supergence.mjs",
-    "Supergence": "./bin/supergence.mjs"
+    "supergence": "./bin/supergence.mjs"
   },
   "files": [
     "bin",
@@ -31,6 +30,7 @@
     "server": "node server/index.js",
     "client": "vite --host 127.0.0.1",
     "build": "node scripts/build.mjs",
+    "prepack": "npm run build",
     "test": "npm run test:unit && npm run test:integration",
     "test:integration": "node tests/verify-claude-sis-integration.mjs",
     "icons": "node scripts/generate-icons.js",
@@ -132,9 +132,6 @@
       "!**/*.map",
       "!**/.env*"
     ],
-    "extraResources": [
-      "resources/**/*"
-    ],
     "asar": true,
     "asarUnpack": [
       "package.json",
@@ -183,7 +180,7 @@
     },
     "linux": {
       "category": "Development",
-      "icon": "resources/icon.ico",
+      "icon": "resources/icon.png",
       "target": [
         {
           "target": "AppImage",
@@ -206,6 +203,7 @@
       ]
     },
     "nsis": {
+      "artifactName": "${productName}-Setup-${version}.${ext}",
       "preCompressedFileExtensions": [],
       "oneClick": false,
       "perMachine": false,

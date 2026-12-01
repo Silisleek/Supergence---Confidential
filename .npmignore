@@ -1,3 +1,31 @@
+# Confidential. Never pack these.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+*.pfx
+*.p12
+*.keystore
+*.kdbx
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+credentials.json
+credentials*.json
+secrets.json
+**/secrets.json
+service-account*.json
+*-service-account.json
+auth.json
+token.json
+tokens.json
+**/users.json
+**/*.bak
+server/data/backups/
+
 # Exclude massive local databases, test artifacts and binaries from npm package
 .source-vault-backup/
 data/

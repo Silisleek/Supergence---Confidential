@@ -19,11 +19,6 @@ fi
 
 if command -v node >/dev/null 2>&1; then
     echo "[OK] Launching Supergence Engine via Node.js..."
-    if command -v open >/dev/null 2>&1; then
-        open "http://localhost:3009/" &
-    elif command -v xdg-open >/dev/null 2>&1; then
-        xdg-open "http://localhost:3009/" &
-    fi
     node bin/supergence.mjs start
     exit 0
 fi

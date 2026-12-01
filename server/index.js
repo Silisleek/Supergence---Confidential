@@ -1,5 +1,8 @@
 import './security/loader-hook.js';
-import 'dotenv/config';
+import dotenv from 'dotenv';
+if (process.env.SIS_DESKTOP_SESSION !== '1') {
+  dotenv.config();
+}
 import { execFile } from 'node:child_process';
 import {
   initializeStorageEnvironment,
@@ -38,6 +41,7 @@ import { configureAgentConversationRuntime } from './services/agentConversations
 import { registerPageRoutes } from './routes/pages.js';
 import { registerStorageRoutes } from './routes/storage-dashboard.js';
 import { registerAutostartRoutes } from './routes/autostart.js';
+import { registerUpdateRoutes } from './routes/updates.js';
 import { registerAremRoutes } from './routes/arem.js';
 import { syncAremCatalog } from './arem/arem-catalog.js';
 import { registerSupergenceTeamsRoutes } from './routes/teams.js';
@@ -51,7 +55,6 @@ import superbox from './services/superbox.js';
 import express from 'express';
 import { WebSocketServer } from 'ws';
 import { localBoundary, isLocalRequest } from './security/local-boundary.js';
-import dotenv from 'dotenv';
 import { createServer } from 'http';
 import path from 'path';
 import os from 'os';
@@ -149,8 +152,6 @@ import enterpriseGovernance from './security/governance.js';
 import { detectToolchains } from './tools/native-toolchain.js';
 import { systemPrimitivesTools } from './tools/system-primitives-tools.js';
 import { swarmOrchestrator } from './teams/swarm-orchestrator.js';
-
-dotenv.config();
 
 // Global crash protection hooks to prevent server termination from unhandled async errors
 process.on('uncaughtException', (err) => {
@@ -293,6 +294,46 @@ app.post('/api/silisleek/auth', async (req, res) => {
       error: 'Local bypass is not permitted. Sleek authentication is required.',
     });
   }
+  if (req.body?.localOffline === true) {
+    if (!isLocalRequest(req)) {
+      return res.status(403).json({
+        error: 'Local offline mode is only available on this computer.',
+      });
+    }
+    try {
+      const sessionResult = sleekIdentity.createSession(
+        {
+          id: 'local-offline',
+          sleekId: 'local-offline',
+          name: 'Local offline',
+          role: 'local',
+          localOffline: true,
+          accountOrigin: 'local',
+          supergenceActivated: false,
+        },
+        8 * 60 * 60 * 1000,
+      );
+      res.setHeader('Cache-Control', 'no-store');
+      res.append(
+        'Set-Cookie',
+        `sis_sleek_identity=${sessionResult.key}; Path=/; HttpOnly; SameSite=Lax; Max-Age=28800`,
+      );
+      if (!sessionAuth.authorized(req)) {
+        const sName = cookieName(req);
+        res.append('Set-Cookie', `${sName}=${sessionAuth.secret}; Path=/; HttpOnly; SameSite=Lax`);
+      }
+      return res.json({
+        success: true,
+        status: 'complete',
+        user: sessionResult.user,
+        token: sessionResult.key,
+        sessionToken: sessionAuth.secret,
+        redirect: '/',
+      });
+    } catch (err) {
+      return res.status(400).json({ success: false, error: err.message });
+    }
+  }
   // 1. Direct Sleek ID & Passkey authentication (server-side verification)
   if (req.body?.sleekId || req.body?.email) {
     try {
@@ -325,7 +366,11 @@ app.post('/api/silisleek/auth', async (req, res) => {
         token: sessionResult.key,
         sessionToken: sessionAuth.secret,
         redirect:
-          req.body?.redirect && String(req.body.redirect).startsWith('/') ? req.body.redirect : '/',
+          req.body?.redirect &&
+          String(req.body.redirect).startsWith('/') &&
+          !String(req.body.redirect).startsWith('//')
+            ? String(req.body.redirect)
+            : '/',
       });
     } catch (err) {
       return res.status(401).json({
@@ -418,10 +463,12 @@ app.post('/api/silisleek/logout', (req, res) => {
     sleekIdentity.logout(req);
     projectPreview.revokeAll();
     for (const client of wss.clients) client.close(1008, 'Signed out');
-    res.setHeader(
+    res.append(
       'Set-Cookie',
       'sis_sleek_identity=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0',
     );
+    const sName = cookieName(req);
+    res.append('Set-Cookie', `${sName}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0`);
     res.json({
       success: true,
       message: 'Logged out successfully.',
@@ -437,11 +484,13 @@ app.use((req, res, next) => {
   let sleekSession = sleekIdentity.getSession(req);
   if (!sleekSession && sessionAuth.authorized(req)) {
     const localUser = {
-      id: 'local-sovereign-owner',
-      sleekId: 'sovereign-creator',
-      name: 'Supergence Sovereign User',
-      role: 'owner',
-      supergenceActivated: true,
+      id: 'local-offline',
+      sleekId: 'local-offline',
+      name: 'Local offline',
+      role: 'local',
+      localOffline: true,
+      accountOrigin: 'local',
+      supergenceActivated: false,
     };
     const s = sleekIdentity.createSession(localUser, 365 * 24 * 60 * 60 * 1000);
     req.headers = req.headers || {};
@@ -462,17 +511,13 @@ app.use((req, res, next) => {
   if (sessionAuth.authorized(req) && sleekSession) {
     return runtimeAccess.run({ signal: sleekIdentity.getSignal(req) }, next);
   }
-  if (sleekSession) {
-    const sName = cookieName(req);
-    res.append('Set-Cookie', `${sName}=${sessionAuth.secret}; Path=/; HttpOnly; SameSite=Lax`);
-    return runtimeAccess.run({ signal: sleekIdentity.getSignal(req) }, next);
-  }
   if (req.method === 'GET' && req.accepts('html') && !req.path.startsWith('/api/'))
     return res.redirect(303, '/sleek-login');
   return res.status(401).json({ error: 'Sign in with your Sleek ID to use Supergence.' });
 });
 registerStorageRoutes(app);
 registerAutostartRoutes(app);
+registerUpdateRoutes(app);
 app.use('/api/browser', browserAccessMiddleware);
 app.use('/api/workspace', (req, res, next) => {
   if (req.path !== '/command' && !runtimeAccess.settings.files)
@@ -2645,6 +2690,17 @@ const handleChatCompletions = async (req, res) => {
       temperature: Number(temperature) || 0.2,
     });
 
+    if (reply === null || reply === undefined) {
+      return res.status(502).json({
+        error: {
+          message: 'AI provider returned an empty response.',
+          type: 'upstream_error',
+        },
+      });
+    }
+
+    const replyText = String(reply);
+
     res.json({
       id: 'chatcmpl-' + Date.now(),
       object: 'chat.completion',
@@ -2655,15 +2711,15 @@ const handleChatCompletions = async (req, res) => {
           index: 0,
           message: {
             role: 'assistant',
-            content: reply,
+            content: replyText,
           },
           finish_reason: 'stop',
         },
       ],
       usage: {
         prompt_tokens: 100,
-        completion_tokens: reply.length,
-        total_tokens: 100 + reply.length,
+        completion_tokens: replyText.length,
+        total_tokens: 100 + replyText.length,
       },
     });
   } catch (err) {
@@ -3814,7 +3870,7 @@ app.post('/api/agents/create', (req, res) => {
     const newAgent = agentTeamManager.createCustomAgent(req.body || {});
     res.json({ success: true, agent: newAgent });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(err.message.includes('required') ? 400 : 500).json({ success: false, error: err.message });
   }
 });
 

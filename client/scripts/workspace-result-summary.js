@@ -10,6 +10,11 @@
     const result = call.output ?? call.result;
     if (['PENDING', 'RUNNING', 'UNCONFIRMED'].includes(call.status)) return 'Outcome not confirmed';
     if (
+      result?.notExecuted ||
+      /Execution declined or approval expired/i.test(String(result?.error || ''))
+    )
+      return 'Not executed (approval required)';
+    if (
       call.status === 'FAILED' ||
       result?.error ||
       result?.success === false ||

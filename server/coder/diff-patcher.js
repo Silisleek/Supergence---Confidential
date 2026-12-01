@@ -8,21 +8,166 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { scanCodeForSlop } from '../improvement/anti-slop.js';
+import { AstParser } from '../lsp/ast-parser.js';
+
+function detectLeadingIndent(line) {
+  const m = String(line || '').match(/^([ \t]*)/);
+  return m ? m[1] : '';
+}
+
+function findTrimmedLineMatches(contentLines, targetLines) {
+  const trimmedTarget = targetLines.map((l) => l.trim());
+  const nonEmptyCount = trimmedTarget.filter(Boolean).length;
+  if (nonEmptyCount === 0) return [];
+
+  const matches = [];
+  for (let i = 0; i <= contentLines.length - trimmedTarget.length; i++) {
+    let allMatch = true;
+    for (let j = 0; j < trimmedTarget.length; j++) {
+      if (contentLines[i + j].trim() !== trimmedTarget[j]) {
+        allMatch = false;
+        break;
+      }
+    }
+    if (allMatch) {
+      matches.push(i);
+    }
+  }
+  return matches;
+}
+
+function reindentReplacement(newString, matchedSlice, targetLines) {
+  const baseTarget = detectLeadingIndent(matchedSlice[0]);
+  const baseOld = detectLeadingIndent(targetLines[0]);
+
+  if (baseTarget !== baseOld) {
+    return newString
+      .split(/\r?\n/)
+      .map((line) => {
+        if (!line.trim()) return line;
+        if (baseOld && line.startsWith(baseOld)) {
+          return baseTarget + line.slice(baseOld.length);
+        }
+        return baseTarget + line.replace(/^[ \t]+/, '');
+      })
+      .join('\n');
+  }
+
+  const nestedIdx = targetLines.findIndex((l) => detectLeadingIndent(l).length > baseOld.length);
+  if (nestedIdx === -1 || !matchedSlice[nestedIdx]) return newString;
+
+  const oldUnit = detectLeadingIndent(targetLines[nestedIdx]).slice(baseOld.length);
+  const targetUnit = detectLeadingIndent(matchedSlice[nestedIdx]).slice(baseTarget.length);
+  if (!oldUnit || oldUnit === targetUnit) return newString;
+
+  return newString
+    .split(/\r?\n/)
+    .map((line) => {
+      if (!line.trim()) return line;
+      const indent = detectLeadingIndent(line);
+      if (indent.length <= baseOld.length) return line;
+      const rel = indent.slice(baseOld.length);
+      if (rel.startsWith(oldUnit)) {
+        const depth = Math.floor(rel.length / oldUnit.length);
+        const rem = rel.slice(depth * oldUnit.length);
+        return baseTarget + targetUnit.repeat(depth) + rem + line.slice(indent.length);
+      }
+      return line;
+    })
+    .join('\n');
+}
 
 export class DiffPatcher {
   /**
-   * Applies an exact search-and-replace edit to a file.
-   * Fails if oldString is not unique, missing, exceeds diff budget, or contains un justified slop.
-   *
-   * @param {string} filePath - Absolute or relative path to file
-   * @param {string} oldString - Exact code block to replace
-   * @param {string} newString - Replacement code block
-   * @param {Object} [options]
-   * @param {number} [options.maxDiffLines=40] - Hard diff ceiling per file
-   * @param {boolean} [options.isRefactor=false] - Explicit refactor override
-   * @param {string} [options.refactorJustification=''] - Justification if exceeding budget
-   * @param {boolean} [options.isTestTask=false] - True if task is explicitly to write/modify tests
-   * @returns {{ success: boolean, filePath: string, bytesWritten: number, linesChanged: number }}
+   * Apply a search-and-replace edit to an in-memory string using layered matching:
+   * 1) Exact match, 2) CRLF/LF normalized match, 3) Unique line-trimmed indentation-preserving match.
+   */
+  static applyInMemoryReplace(content, oldString, newString, options = {}) {
+    if (typeof content !== 'string') {
+      throw new Error('DiffPatcher: content must be a string');
+    }
+
+    const slopCheck = scanCodeForSlop(newString);
+    if (!slopCheck.clean) {
+      const details = slopCheck.unjustified
+        .map((u) => `[${u.id}] ${u.why} ("${u.line}")`)
+        .join('; ');
+      throw new Error(
+        `DiffPatcher Anti-Slop Gate Failed: Replacement contains banned escape hatches: ${details}`,
+      );
+    }
+
+    const oldLines = String(oldString).split(/\r?\n/).length;
+    const newLines = String(newString).split(/\r?\n/).length;
+    const linesChanged = Math.max(oldLines, newLines);
+    const maxBudget = options.maxDiffLines || 40;
+    if (linesChanged > maxBudget && !options.isRefactor) {
+      throw new Error(
+        `DiffPatcher Budget Violation: Change touches ${linesChanged} lines, exceeding the hard ${maxBudget}-line budget. Declare change as an explicit refactor with written justification.`,
+      );
+    }
+
+    let updated;
+    let matchStrategy = 'exact';
+
+    const exactMatches = content.split(oldString).length - 1;
+    if (exactMatches === 1) {
+      updated = content.replace(oldString, () => newString);
+    } else if (exactMatches > 1) {
+      throw new Error(
+        `DiffPatcher Error: Target string matches ${exactMatches} locations. Provide more surrounding context to disambiguate.`,
+      );
+    } else {
+      const eol = content.includes('\r\n') ? '\r\n' : '\n';
+      const normContent = content.replace(/\r\n/g, '\n');
+      const normOld = String(oldString).replace(/\r\n/g, '\n');
+      const normNew = String(newString).replace(/\r\n/g, '\n');
+      const normMatches = normContent.split(normOld).length - 1;
+
+      if (normMatches === 1) {
+        matchStrategy = 'normalized-eol';
+        updated = normContent.replace(normOld, () => normNew);
+        if (eol === '\r\n') updated = updated.replace(/\n/g, '\r\n');
+      } else if (normMatches > 1) {
+        throw new Error(
+          `DiffPatcher Error: Target string matches ${normMatches} locations. Provide more surrounding context to disambiguate.`,
+        );
+      } else {
+        const contentLines = normContent.split('\n');
+        const targetLines = normOld.split('\n');
+        const trimmedMatches = findTrimmedLineMatches(contentLines, targetLines);
+        if (trimmedMatches.length === 0) {
+          throw new Error('DiffPatcher Error: Target string not found');
+        }
+        if (trimmedMatches.length > 1) {
+          throw new Error(
+            `DiffPatcher Error: Target string matches ${trimmedMatches.length} locations (trimmed). Provide more surrounding context to disambiguate.`,
+          );
+        }
+        matchStrategy = 'trimmed-indent';
+        const startIdx = trimmedMatches[0];
+        const matchedSlice = contentLines.slice(startIdx, startIdx + targetLines.length);
+        const adjustedNew = reindentReplacement(normNew, matchedSlice, targetLines);
+        const nextLines = [
+          ...contentLines.slice(0, startIdx),
+          ...adjustedNew.split('\n'),
+          ...contentLines.slice(startIdx + targetLines.length),
+        ];
+        updated = nextLines.join(eol);
+      }
+    }
+
+    return {
+      updated,
+      linesChanged,
+      oldLines,
+      newLines,
+      matchStrategy,
+    };
+  }
+
+  /**
+   * Applies an exact or layered search-and-replace edit to a file with pre-write AST syntax verification.
    */
   static applyExactReplace(filePath, oldString, newString, options = {}) {
     if (!fs.existsSync(filePath)) {
@@ -39,51 +184,28 @@ export class DiffPatcher {
       );
     }
 
-    // Pre-emptive Anti-Slop Check: Never allow unjustified suppressions or escape hatches
-    const slopCheck = scanCodeForSlop(newString);
-    if (!slopCheck.clean) {
-      const details = slopCheck.unjustified
-        .map((u) => `[${u.id}] ${u.why} ("${u.line}")`)
-        .join('; ');
-      throw new Error(
-        `DiffPatcher Anti-Slop Gate Failed: Replacement contains banned escape hatches: ${details}`,
-      );
-    }
-
     const content = fs.readFileSync(filePath, 'utf8');
-    const matches = content.split(oldString).length - 1;
+    const applied = DiffPatcher.applyInMemoryReplace(content, oldString, newString, options);
 
-    if (matches === 0) {
-      throw new Error(`DiffPatcher Error: Target string not found in ${filePath}`);
-    }
-    if (matches > 1) {
-      throw new Error(
-        `DiffPatcher Error: Target string matches ${matches} locations in ${filePath}. Provide more surrounding context to disambiguate.`,
-      );
-    }
-
-    // Diff Budget Check: Calculate lines added / removed
-    const oldLines = oldString.split(/\r?\n/).length;
-    const newLines = newString.split(/\r?\n/).length;
-    const linesChanged = Math.max(oldLines, newLines);
-    const maxBudget = options.maxDiffLines || 40;
-
-    if (linesChanged > maxBudget && !options.isRefactor) {
-      throw new Error(
-        `DiffPatcher Budget Violation: Change touches ${linesChanged} lines, exceeding the hard ${maxBudget}-line budget. Declare change as an explicit refactor with written justification.`,
-      );
+    if (options.verifySyntax !== false) {
+      const ext = path.extname(filePath).slice(1);
+      const syntax = AstParser.checkSyntax(applied.updated, ext);
+      if (!syntax.valid) {
+        const errText = syntax.errors.map((e) => `L${e.line}:${e.column} ${e.message}`).join('; ');
+        throw new Error(`DiffPatcher Pre-Write AST Gate Failed (${filePath}): ${errText}`);
+      }
     }
 
-    const updated = content.replace(oldString, newString);
-    fs.writeFileSync(filePath, updated, 'utf8');
+    fs.writeFileSync(filePath, applied.updated, 'utf8');
 
     return {
       success: true,
       filePath,
-      bytesWritten: Buffer.byteLength(updated, 'utf8'),
-      linesChanged,
-      oldLines,
-      newLines,
+      bytesWritten: Buffer.byteLength(applied.updated, 'utf8'),
+      linesChanged: applied.linesChanged,
+      oldLines: applied.oldLines,
+      newLines: applied.newLines,
+      matchStrategy: applied.matchStrategy,
     };
   }
 
@@ -122,15 +244,81 @@ export class DiffPatcher {
   }
 
   /**
-   * Applies a series of exact replacements in sequence.
+   * Applies a series of replacements atomically in-memory with pre-write AST syntax verification.
    */
   static applyMultiReplace(filePath, replacements = [], options = {}) {
+    if (!fs.existsSync(filePath)) {
+      throw new Error(`DiffPatcher: File does not exist: ${filePath}`);
+    }
+    const normPath = filePath.replace(/\\/g, '/');
+    const isTestFile =
+      normPath.includes('.test.') || normPath.includes('__tests__') || normPath.includes('/tests/');
+    if (isTestFile && !options.isTestTask) {
+      throw new Error(
+        `DiffPatcher Security Error: Modifying a test file (${filePath}) during a source code repair is prohibited.`,
+      );
+    }
+
+    let workingContent = fs.readFileSync(filePath, 'utf8');
     const results = [];
     for (const { oldString, newString } of replacements) {
-      const res = DiffPatcher.applyExactReplace(filePath, oldString, newString, options);
-      results.push(res);
+      const applied = DiffPatcher.applyInMemoryReplace(workingContent, oldString, newString, options);
+      workingContent = applied.updated;
+      results.push({
+        success: true,
+        filePath,
+        linesChanged: applied.linesChanged,
+        oldLines: applied.oldLines,
+        newLines: applied.newLines,
+        matchStrategy: applied.matchStrategy,
+      });
     }
-    return { success: true, filePath, replacementsCount: results.length, results };
+
+    if (options.verifySyntax !== false) {
+      const ext = path.extname(filePath).slice(1);
+      const syntax = AstParser.checkSyntax(workingContent, ext);
+      if (!syntax.valid) {
+        const errText = syntax.errors.map((e) => `L${e.line}:${e.column} ${e.message}`).join('; ');
+        throw new Error(`DiffPatcher Pre-Write AST Gate Failed (${filePath}): ${errText}`);
+      }
+    }
+
+    fs.writeFileSync(filePath, workingContent, 'utf8');
+    return {
+      success: true,
+      filePath,
+      bytesWritten: Buffer.byteLength(workingContent, 'utf8'),
+      replacementsCount: results.length,
+      results,
+    };
+  }
+
+  /**
+   * Replace an entire function or class by AST symbol name, preserving surrounding file context.
+   */
+  static replaceSymbol(filePath, symbolName, newCode, options = {}) {
+    if (!fs.existsSync(filePath)) {
+      throw new Error(`DiffPatcher: File does not exist: ${filePath}`);
+    }
+    const content = fs.readFileSync(filePath, 'utf8');
+    const ext = path.extname(filePath).slice(1);
+    const symbols = AstParser.extractSymbols(content, ext);
+    const candidates = [...(symbols.functions || []), ...(symbols.classes || [])].filter(
+      (s) => s.name === symbolName,
+    );
+    if (candidates.length === 0) {
+      throw new Error(`DiffPatcher.replaceSymbol: Symbol "${symbolName}" not found in ${filePath}`);
+    }
+    if (candidates.length > 1) {
+      throw new Error(
+        `DiffPatcher.replaceSymbol: Symbol "${symbolName}" is ambiguous (${candidates.length} matches) in ${filePath}`,
+      );
+    }
+
+    const target = candidates[0];
+    const lines = content.split(/\r?\n/);
+    const oldBlock = lines.slice(target.line - 1, target.endLine).join('\n');
+    return DiffPatcher.applyExactReplace(filePath, oldBlock, newCode, options);
   }
 
   /**

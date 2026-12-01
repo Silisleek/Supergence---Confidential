@@ -55,11 +55,15 @@ test('Provider settings lifecycle: dynamically updates default client and models
     assert.ok(resolved.client, 'Client instance should be created with new baseURL');
 
     // Restore initial config to avoid side effects on other tests
-    configureDefaultProvider({
-      baseURL: initialConfig.baseURL,
-      defaultModel: initialConfig.defaultModel,
-      fallbackModel: initialConfig.fallbackModel,
-    });
+    try {
+      configureDefaultProvider({
+        baseURL: initialConfig.baseURL,
+        defaultModel: initialConfig.defaultModel,
+        fallbackModel: initialConfig.fallbackModel,
+      });
+    } catch {
+      // Initial remote endpoint had no startup API key configured.
+    }
   } finally {
     evolutionSettings.provider = origProvider;
   }

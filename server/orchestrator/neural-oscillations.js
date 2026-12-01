@@ -60,17 +60,10 @@ class NeuralOscillations extends EventEmitter {
   }
 
   /**
-   * Periodic oscillatory step with micro-fluctuations simulating real LFPs
+   * Periodic oscillatory step using deterministic mode relaxation
    */
   _oscillateStep() {
     this._updateSpectrumForMode();
-
-    // Natural stochastic micro-jitter (±2%)
-    for (const band of Object.keys(this.powerBands)) {
-      const jitter = (Math.random() - 0.5) * 0.03;
-      this.powerBands[band] = Math.max(0.02, this.powerBands[band] + jitter);
-    }
-    this._normalizeBands();
 
     // Calculate Theta-Gamma Phase Amplitude Coupling (PAC)
     // High PAC indicates active working memory coordination
@@ -79,14 +72,13 @@ class NeuralOscillations extends EventEmitter {
       this.powerBands.theta * 1.5 * (this.powerBands.gamma * 2.0),
     ).toFixed(3);
 
-    // Dominant frequency calculation
-    if (this.cognitiveMode === 'active-deliberation') {
-      this.dominantFrequencyHz = +(25 + Math.random() * 20).toFixed(1); // 25-45 Hz (Beta/Gamma)
-    } else if (this.cognitiveMode === 'deep-sleep') {
-      this.dominantFrequencyHz = +(1.2 + Math.random() * 1.5).toFixed(1); // 1-3 Hz (Delta)
-    } else {
-      this.dominantFrequencyHz = +(8.5 + Math.random() * 3.5).toFixed(1); // 8-12 Hz (Alpha/Theta)
-    }
+    // Deterministic dominant frequency derived from weighted band center frequencies (Hz)
+    const bandCenters = { delta: 2.0, theta: 6.0, alpha: 10.0, beta: 21.5, gamma: 55.0 };
+    const weightedHz = Object.entries(this.powerBands).reduce(
+      (sum, [band, weight]) => sum + weight * (bandCenters[band] || 10.0),
+      0,
+    );
+    this.dominantFrequencyHz = +weightedHz.toFixed(1);
 
     this.emit('wave-update', this.getState());
   }

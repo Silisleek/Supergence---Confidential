@@ -1,8 +1,7 @@
 // SIS 1.0 — AREM Neural Gateway Client
 // Dedicated agent gateway for the Supergence AREM Team
-// Powered by opus-4.6 via http://127.0.0.1:20128/v1
 
-export const AREM_DEFAULT_ENDPOINT = process.env.AREM_BASE_URL || 'http://127.0.0.1:20128/v1';
+export const AREM_DEFAULT_ENDPOINT = process.env.AREM_BASE_URL || 'https://openrouter.ai/api/v1';
 export const AREM_DEFAULT_KEY = process.env.AREM_API_KEY || '';
 export const AREM_DEFAULT_MODEL = process.env.AREM_MODEL || process.env.DEFAULT_MODEL || 'gh/gpt-4o';
 

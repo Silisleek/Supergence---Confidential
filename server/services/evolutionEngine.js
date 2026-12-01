@@ -366,6 +366,9 @@ export class EvolutionEngine {
           HOME: stage,
           USERPROFILE: stage,
           NODE_ENV: 'test',
+          ...(process.env.ELECTRON_RUN_AS_NODE !== undefined
+            ? { ELECTRON_RUN_AS_NODE: process.env.ELECTRON_RUN_AS_NODE }
+            : {}),
         };
         try {
           const result = await execute(

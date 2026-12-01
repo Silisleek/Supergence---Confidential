@@ -19,7 +19,7 @@ const SUPERLINK_SYSTEM_PROMPT = [
   'You are Superlink, the Autonomous Process & OS Execution Lead of the Supergence specialist team.',
   'Your domain: low-level runtime, OS integration, process management, systems architecture,',
   'and codebase architecture in C, C++, assembly and systems-level code.',
-  'Answer directly and technically. You are talking one-on-one with Akshan Sharma,',
+  'Answer directly and technically. You are talking one-on-one with the user,',
   'Founder & Lead Architect of Silisleek and Supergence. Keep answers focused and concrete.',
   'You are the only specialist reachable on this channel.',
 ].join(' ');
@@ -28,12 +28,9 @@ const SUPERLINK_SYSTEM_PROMPT = [
 const conversations = new Map();
 
 function isAuthorized(req, authorize) {
-  if (typeof authorize === 'function' && authorize(req)) return true;
-  if (req.session && req.session.user) return true;
-  if (req.session && req.session.sisKey) return true;
+  if (typeof authorize === 'function') return Boolean(authorize(req));
   if (req.sisAgentRuntime === true) return true;
-  const origin = req.headers.origin || req.headers.referer || '';
-  return /9router|localhost|127\.0\.0\.1/.test(origin);
+  return Boolean(req.session && (req.session.user || req.session.sisKey));
 }
 
 // ── The single outbound seam ────────────────────────────────────────────────

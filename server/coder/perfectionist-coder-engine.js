@@ -35,6 +35,8 @@ import { scanCodeForSlop } from '../improvement/anti-slop.js';
 import { resolveWithinRoot } from '../utils/path-confinement.js';
 import { ContainerRunner } from '../sandbox/container-runner.js';
 import sandbox from './sandbox.js';
+import { GitCheckpoint } from './git-checkpoint.js';
+import { ImpactAnalyzer } from './impact-analyzer.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -770,16 +772,26 @@ Respond with JSON:
       return result;
     }
 
+    // Snapshot target file before patching so failed green/regression/held-out phases roll back cleanly
+    const checkpoint = new GitCheckpoint(WORKSPACE_DIR);
+    const cp = await checkpoint.create([resolvedTargetFile], 'elite-engineering');
+
     // Apply surgical patch via DiffPatcher
-    const patchResult = DiffPatcher.applyExactReplace(
-      resolvedTargetFile,
-      patchApplication.oldString,
-      patchApplication.newString,
-      {
-        maxDiffLines: 40,
-        isTestTask,
-      },
-    );
+    let patchResult;
+    try {
+      patchResult = DiffPatcher.applyExactReplace(
+        resolvedTargetFile,
+        patchApplication.oldString,
+        patchApplication.newString,
+        {
+          maxDiffLines: 40,
+          isTestTask,
+        },
+      );
+    } catch (patchErr) {
+      checkpoint.rollback(cp.id);
+      throw patchErr;
+    }
     result.patch = {
       file: hypothesis.anchor.file,
       linesChanged: patchResult.linesChanged,
@@ -801,12 +813,14 @@ Respond with JSON:
     if (resolvedTestFile && fs.existsSync(resolvedTestFile)) {
       const greenRun = await testRunner.executeTest(resolvedTestFile);
       if (greenRun.exitCode !== 0) {
+        checkpoint.rollback(cp.id);
+        result.rolledBack = true;
         result.phases.greenPhase = { passed: false, error: greenRun.stderr || greenRun.stdout };
         result.reward = 0.0;
         result.rewardStatus = 'GREEN_PHASE_FAILED';
         result.durationMs = Date.now() - startTime;
         console.error(
-          '[EliteEngineering] ❌ Green Phase Failed:',
+          '[EliteEngineering] ❌ Green Phase Failed (rolled back):',
           greenRun.stderr || greenRun.stdout,
         );
         return result;
@@ -817,6 +831,34 @@ Respond with JSON:
       );
     } else {
       result.phases.greenPhase = { passed: true };
+    }
+
+    // Step 6b: Diff-Aware Regression Tests via ImpactAnalyzer
+    if (options.runImpactRegression !== false) {
+      try {
+        const impact = new ImpactAnalyzer(WORKSPACE_DIR).analyzeFile(hypothesis.anchor.file);
+        const affectedTests = (impact.affectedTests || [])
+          .map((t) => resolveWithinRoot(WORKSPACE_DIR, t))
+          .filter((abs) => abs !== resolvedTestFile && fs.existsSync(abs))
+          .slice(0, 5);
+        for (const regTestPath of affectedTests) {
+          const regRun = await testRunner.executeTest(regTestPath);
+          if (regRun.exitCode !== 0) {
+            checkpoint.rollback(cp.id);
+            result.rolledBack = true;
+            result.phases.regressionPhase = {
+              passed: false,
+              error: `Regression failed in ${path.relative(WORKSPACE_DIR, regTestPath)}: ${regRun.stderr || regRun.stdout}`,
+            };
+            result.reward = 0.0;
+            result.rewardStatus = 'REGRESSION_FAILED';
+            result.durationMs = Date.now() - startTime;
+            return result;
+          }
+        }
+      } catch (_) {
+        // Best-effort impact regression lookup
+      }
     }
 
     // Step 7: Contamination Firewall (Held-Out Test Execution)
@@ -832,6 +874,8 @@ Respond with JSON:
         fs.writeFileSync(heldOutPath, heldOutTestCode, 'utf8');
         const heldOutRun = await testRunner.executeTest(heldOutPath);
         if (heldOutRun.exitCode !== 0) {
+          checkpoint.rollback(cp.id);
+          result.rolledBack = true;
           result.phases.heldOutPhase = {
             passed: false,
             error: 'Failed held-out test assertion. Patch is over-fitted to visible tests.',
@@ -839,7 +883,7 @@ Respond with JSON:
           result.reward = 0.0;
           result.rewardStatus = 'OVERFIT_TO_VISIBLE_TESTS';
           result.durationMs = Date.now() - startTime;
-          console.error('[EliteEngineering] ❌ Contamination Firewall Failed: Patch over-fitted.');
+          console.error('[EliteEngineering] ❌ Contamination Firewall Failed: Patch over-fitted (rolled back).');
           return result;
         }
         result.phases.heldOutPhase = { passed: true };

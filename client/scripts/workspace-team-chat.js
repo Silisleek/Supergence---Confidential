@@ -264,18 +264,38 @@ export function mountTeamChat(root) {
     <dialog class="sg-create-agent-dialog" id="sgCreateAgentDialog">
       <form class="sg-create-agent-form">
         <h3>Awaken New Specialized Teammate</h3>
-        <p>Introduce a new autonomous specialist into your Supergence swarm with domain capabilities.</p>
+        <p>Pick a role or enter a task — we'll recommend a name and model. Teammates run on your base model or a chosen model.</p>
         <div class="sg-create-agent-field">
-          <label for="sgTeamNewAgentName">Agent Name</label>
-          <input type="text" id="sgTeamNewAgentName" name="name" placeholder="e.g. Superquantum" required maxlength="64" />
+          <label>Quick Archetype</label>
+          <div class="sg-agent-archetype-row" id="sgAgentArchetypes">
+            <button type="button" class="sg-archetype-chip" data-archetype="researcher">Researcher</button>
+            <button type="button" class="sg-archetype-chip" data-archetype="marketer">Marketer</button>
+            <button type="button" class="sg-archetype-chip" data-archetype="mathematician">Mathematician</button>
+            <button type="button" class="sg-archetype-chip" data-archetype="coder">Coder</button>
+            <button type="button" class="sg-archetype-chip" data-archetype="funny_friend">Funny Friend</button>
+          </div>
         </div>
         <div class="sg-create-agent-field">
-          <label for="sgTeamNewAgentRole">Role & Specialty</label>
-          <input type="text" id="sgTeamNewAgentRole" name="role" placeholder="e.g. Quantum Algorithms & Cryptography Lead" required maxlength="100" />
+          <label for="sgTeamNewAgentTask">Task &amp; Mission <span style="opacity:0.7;">(Required)</span></label>
+          <input type="text" id="sgTeamNewAgentTask" name="task" placeholder="e.g. Researcher, Marketer, Mathematician, Coder, or Funny Friend" required maxlength="160" />
+        </div>
+        <div class="sg-create-agent-field">
+          <label for="sgTeamNewAgentName">Agent Name <span class="sg-rec-badge" id="sgAgentNameRec"></span></label>
+          <input type="text" id="sgTeamNewAgentName" name="name" placeholder="e.g. Superatlas" required maxlength="64" />
+        </div>
+        <div class="sg-create-agent-field">
+          <label for="sgTeamNewAgentModel">Model <span class="sg-rec-badge" id="sgAgentModelRec">Recommended</span></label>
+          <select id="sgTeamNewAgentModel" name="model">
+            <option value="">Active Base Model (Recommended)</option>
+          </select>
+        </div>
+        <div class="sg-create-agent-field">
+          <label for="sgTeamNewAgentRole">Role &amp; Specialty</label>
+          <input type="text" id="sgTeamNewAgentRole" name="role" placeholder="e.g. Deep Research &amp; Synthesis Lead" required maxlength="100" />
         </div>
         <div class="sg-create-agent-field">
           <label for="sgTeamNewAgentDomain">Domain</label>
-          <input type="text" id="sgTeamNewAgentDomain" name="domain" placeholder="e.g. Quantum Computing" maxlength="80" />
+          <input type="text" id="sgTeamNewAgentDomain" name="domain" placeholder="e.g. Research &amp; Strategy" maxlength="80" />
         </div>
         <div class="sg-create-agent-field">
           <label for="sgTeamNewAgentMascot">Mascot Profile Picture</label>
@@ -469,6 +489,8 @@ export function mountTeamChat(root) {
     });
   });
 
+  let pillsStructureKey = '';
+
   function updateAgentPills() {
     if (!pillsBar) return;
     const currentList = activeScope === 'project' ? (thread?.messages || []) : allMessages;
@@ -480,47 +502,85 @@ export function mountTeamChat(root) {
       }
     }
 
-    pillsBar.replaceChildren();
-    const allBtn = element(
-      'button',
-      `sg-team-pill ${activeAgentFilter === 'all' ? 'active' : ''}`,
-      `All Agents (${currentList.length})`,
-    );
-    allBtn.type = 'button';
-    allBtn.dataset.agent = 'all';
-    allBtn.addEventListener('click', () => {
-      activeAgentFilter = 'all';
-      updateAgentPills();
-      render();
-    });
-    pillsBar.append(allBtn);
-
-    roster.forEach((agent) => {
+    const visibleAgents = roster.filter((agent) => {
       const count = counts[agent.id] || 0;
-      if (count === 0 && activeScope === 'project') return;
-      const pill = element(
+      return !(count === 0 && activeScope === 'project');
+    });
+
+    const nextStructureKey = visibleAgents.map((a) => `${a.id}:${a.name || a.id}`).join('|');
+
+    if (nextStructureKey !== pillsStructureKey) {
+      pillsStructureKey = nextStructureKey;
+      pillsBar.replaceChildren();
+      const allText = `All Agents (${currentList.length})`;
+      const allBtn = element(
         'button',
-        `sg-team-pill ${activeAgentFilter === agent.id ? 'active' : ''}`,
+        `sg-team-pill ${activeAgentFilter === 'all' ? 'active' : ''}`,
+        allText,
       );
-      pill.type = 'button';
-      pill.dataset.agent = agent.id;
-
-      const mascotSrc = getAgentMascotSrc(agent.id, agent.name, agent.mascotSrc);
-      const img = document.createElement('img');
-      img.className = 'sg-team-pill-avatar';
-      img.src = mascotSrc;
-      img.alt = '';
-
-      const span = document.createElement('span');
-      span.textContent = `${agent.name || agent.id} ${count ? `(${count})` : ''}`;
-
-      pill.append(img, span);
-      pill.addEventListener('click', () => {
-        activeAgentFilter = agent.id;
+      allBtn.type = 'button';
+      allBtn.dataset.agent = 'all';
+      allBtn.dataset.pillText = allText;
+      allBtn.addEventListener('click', () => {
+        activeAgentFilter = 'all';
         updateAgentPills();
         render();
       });
-      pillsBar.append(pill);
+      pillsBar.append(allBtn);
+
+      visibleAgents.forEach((agent) => {
+        const count = counts[agent.id] || 0;
+        const pillText = `${agent.name || agent.id} ${count ? `(${count})` : ''}`;
+        const pill = element(
+          'button',
+          `sg-team-pill ${activeAgentFilter === agent.id ? 'active' : ''}`,
+        );
+        pill.type = 'button';
+        pill.dataset.agent = agent.id;
+        pill.dataset.pillText = pillText;
+
+        const mascotSrc = getAgentMascotSrc(agent.id, agent.name, agent.mascotSrc);
+        const img = document.createElement('img');
+        img.className = 'sg-team-pill-avatar';
+        img.src = mascotSrc;
+        img.alt = '';
+
+        const span = document.createElement('span');
+        span.textContent = pillText;
+
+        pill.append(img, span);
+        pill.addEventListener('click', () => {
+          activeAgentFilter = agent.id;
+          updateAgentPills();
+          render();
+        });
+        pillsBar.append(pill);
+      });
+      return;
+    }
+
+    const pills = pillsBar.querySelectorAll('.sg-team-pill');
+    pills.forEach((pill) => {
+      const agentId = pill.dataset.agent;
+      pill.classList.toggle('active', activeAgentFilter === agentId);
+      if (agentId === 'all') {
+        const nextText = `All Agents (${currentList.length})`;
+        if (pill.dataset.pillText !== nextText) {
+          pill.dataset.pillText = nextText;
+          pill.textContent = nextText;
+        }
+      } else {
+        const agent = visibleAgents.find((a) => a.id === agentId);
+        if (agent) {
+          const count = counts[agent.id] || 0;
+          const nextText = `${agent.name || agent.id} ${count ? `(${count})` : ''}`;
+          const span = pill.querySelector('span');
+          if (span && pill.dataset.pillText !== nextText) {
+            pill.dataset.pillText = nextText;
+            span.textContent = nextText;
+          }
+        }
+      }
     });
   }
 
@@ -582,7 +642,7 @@ export function mountTeamChat(root) {
             (m) => m.senderId === activeAgentFilter || m.targetAgentId === activeAgentFilter,
           );
 
-    status.textContent =
+    const nextStatusText =
       thread?.status === 'error'
         ? thread.error || 'The agent could not reply.'
         : thread?.status === 'interrupted'
@@ -592,6 +652,10 @@ export function mountTeamChat(root) {
             : activeScope === 'project'
               ? `Project thread (${filtered.length} msgs)`
               : `Shared team board (${filtered.length} msgs · readable by all agents)`;
+    if (status.dataset.statusText !== nextStatusText) {
+      status.dataset.statusText = nextStatusText;
+      status.textContent = nextStatusText;
+    }
     status.dataset.error = String(thread?.status === 'error' || thread?.status === 'interrupted');
     syncComposerState();
 
@@ -985,8 +1049,7 @@ export function mountTeamChat(root) {
       contextMenu.hidden = true;
       contextBtn?.setAttribute('aria-expanded', 'false');
       if (action === 'new-specialist') {
-        createDialog.showModal();
-        createDialog.querySelector('input[name="name"]')?.focus();
+        addTeammateBtn.click();
       } else if (action === 'broadcast') {
         select.value = 'all';
         updateRecipientAvatar();
@@ -1017,7 +1080,8 @@ export function mountTeamChat(root) {
   async function refresh() {
     if (
       !root.isConnected ||
-      !root.closest('.sg-space-panel')?.classList.contains('active') ||
+      (root.closest('.sg-space-panel') && !root.closest('.sg-space-panel').classList.contains('active')) ||
+      root.style.display === 'none' ||
       document.hidden
     )
       return;
@@ -1301,10 +1365,141 @@ export function mountTeamChat(root) {
     setTimeout(() => document.addEventListener('click', onDocClick), 10);
   });
 
+  const AGENT_ARCHETYPES = {
+    researcher: {
+      name: 'Superatlas',
+      role: 'Deep Research & Synthesis Lead',
+      domain: 'Research & Competitive Intelligence',
+      task: 'Conduct deep research, verify sources, and synthesize actionable insights',
+      mascot: 'superake',
+    },
+    marketer: {
+      name: 'Supergrowth',
+      role: 'Growth & Brand Marketing Lead',
+      domain: 'Marketing, Positioning & Launch',
+      task: 'Craft launch messaging, growth campaigns, and audience positioning',
+      mascot: 'superbold',
+    },
+    mathematician: {
+      name: 'Supereuler',
+      role: 'Applied Mathematics & Modeling Lead',
+      domain: 'Mathematics, Proofs & Optimization',
+      task: 'Solve formal equations, verify proofs, and build quantitative models',
+      mascot: 'supermull',
+    },
+    coder: {
+      name: 'Supernova',
+      role: 'Principal Software & Systems Engineer',
+      domain: 'Full-Stack Engineering & Architecture',
+      task: 'Architect, write, debug, and test production software',
+      mascot: 'superbit',
+    },
+    funny_friend: {
+      name: 'Supervibe',
+      role: 'Creative Morale & Brainstorming Buddy',
+      domain: 'Humor, Creative Riffing & Team Spirit',
+      task: 'Keep the team energized, crack sharp jokes, and spark lateral ideas',
+      mascot: 'supersion',
+    },
+  };
+
+  function populateAgentModelChoices() {
+    const modelSelect = createDialog.querySelector('#sgTeamNewAgentModel');
+    const recBadge = createDialog.querySelector('#sgAgentModelRec');
+    if (!modelSelect) return;
+    const active = window.SisModelSwitcher?.getActive?.();
+    const profiles = window.SisModelSwitcher?.getProfiles?.() || [];
+    const activeModel = active?.model || 'default';
+    if (recBadge) recBadge.textContent = active?.model ? `Recommended: ${active.model}` : 'Recommended';
+
+    const seen = new Set();
+    const allModels = [];
+    if (active?.model) {
+      seen.add(active.model);
+      allModels.push(active.model);
+    }
+    for (const p of profiles) {
+      for (const m of p.models || [p.model]) {
+        if (m && !seen.has(m)) {
+          seen.add(m);
+          allModels.push(m);
+        }
+      }
+    }
+
+    modelSelect.innerHTML = '';
+    const defaultOpt = document.createElement('option');
+    defaultOpt.value = '';
+    defaultOpt.textContent = `Active Base Model (${activeModel}) — Recommended`;
+    modelSelect.appendChild(defaultOpt);
+
+    for (const m of allModels) {
+      const opt = document.createElement('option');
+      opt.value = m;
+      opt.textContent = m === active?.model ? `${m} (Recommended)` : m;
+      modelSelect.appendChild(opt);
+    }
+  }
+
+  function applyArchetype(key) {
+    const preset = AGENT_ARCHETYPES[key];
+    if (!preset) return;
+    createDialog.querySelectorAll('.sg-archetype-chip').forEach((chip) => {
+      chip.classList.toggle('is-selected', chip.dataset.archetype === key);
+    });
+    const taskInput = createDialog.querySelector('#sgTeamNewAgentTask');
+    const nameInput = createDialog.querySelector('#sgTeamNewAgentName');
+    const roleInput = createDialog.querySelector('#sgTeamNewAgentRole');
+    const domainInput = createDialog.querySelector('#sgTeamNewAgentDomain');
+    const mascotSelect = createDialog.querySelector('#sgTeamNewAgentMascot');
+    const nameRec = createDialog.querySelector('#sgAgentNameRec');
+
+    if (taskInput) taskInput.value = preset.task;
+    if (nameInput && !nameInput.dataset.userEdited) nameInput.value = preset.name;
+    if (nameRec) nameRec.textContent = `Recommended: ${preset.name}`;
+    if (roleInput) roleInput.value = preset.role;
+    if (domainInput) domainInput.value = preset.domain;
+    if (mascotSelect) mascotSelect.value = preset.mascot;
+  }
+
+  createDialog.querySelector('#sgTeamNewAgentName')?.addEventListener('input', (e) => {
+    e.target.dataset.userEdited = e.target.value.trim() ? '1' : '';
+  });
+
+  createDialog.querySelector('#sgTeamNewAgentTask')?.addEventListener('input', (e) => {
+    const val = e.target.value.toLowerCase();
+    const match =
+      val.includes('market') || val.includes('launch') ? 'marketer' :
+      val.includes('math') || val.includes('proof') || val.includes('calc') ? 'mathematician' :
+      val.includes('code') || val.includes('dev') || val.includes('build') ? 'coder' :
+      val.includes('fun') || val.includes('joke') || val.includes('friend') ? 'funny_friend' :
+      val.includes('research') || val.includes('analy') ? 'researcher' : null;
+    if (match) {
+      const preset = AGENT_ARCHETYPES[match];
+      const nameInput = createDialog.querySelector('#sgTeamNewAgentName');
+      const roleInput = createDialog.querySelector('#sgTeamNewAgentRole');
+      const nameRec = createDialog.querySelector('#sgAgentNameRec');
+      if (nameRec) nameRec.textContent = `Recommended: ${preset.name}`;
+      if (nameInput && !nameInput.dataset.userEdited && !nameInput.value.trim()) {
+        nameInput.value = preset.name;
+      }
+      if (roleInput && !roleInput.value.trim()) {
+        roleInput.value = preset.role;
+      }
+    }
+  });
+
+  createDialog.querySelectorAll('.sg-archetype-chip').forEach((chip) => {
+    chip.addEventListener('click', () => applyArchetype(chip.dataset.archetype));
+  });
+
   // "+ Teammate" modal dialog wiring
   addTeammateBtn.addEventListener('click', () => {
+    const nameInput = createDialog.querySelector('#sgTeamNewAgentName');
+    if (nameInput) delete nameInput.dataset.userEdited;
+    populateAgentModelChoices();
     createDialog.showModal();
-    createDialog.querySelector('input[name="name"]')?.focus();
+    createDialog.querySelector('input[name="task"]')?.focus();
   });
 
   createCancel.addEventListener('click', () => {
@@ -1314,9 +1509,11 @@ export function mountTeamChat(root) {
   createForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = new FormData(createForm);
+    const task = String(data.get('task') || '').trim();
     const name = String(data.get('name') || '').trim();
     const role = String(data.get('role') || '').trim();
     const domain = String(data.get('domain') || '').trim();
+    const model = String(data.get('model') || '').trim();
     const mascot = String(data.get('mascot') || 'superbit').trim();
     const errEl = createForm.querySelector('.sg-create-agent-error');
     if (errEl) {
@@ -1324,6 +1521,13 @@ export function mountTeamChat(root) {
       errEl.textContent = '';
     }
 
+    if (!task) {
+      if (errEl) {
+        errEl.textContent = 'Please give this teammate a task (e.g. Researcher, Marketer, Mathematician, Coder, or Funny Friend).';
+        errEl.hidden = false;
+      }
+      return;
+    }
     if (!name || !role) return;
 
     const submitBtn = createForm.querySelector('.sg-create-agent-submit');
@@ -1337,8 +1541,10 @@ export function mountTeamChat(root) {
     try {
       const res = await request('/api/agents/create', {
         name: normalizedName,
+        task,
         role,
         domain: domain || `${role} Specialist`,
+        ...(model ? { model } : {}),
         mascot,
         avatar: '✦',
       });

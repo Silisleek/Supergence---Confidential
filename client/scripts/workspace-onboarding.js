@@ -264,7 +264,7 @@
       }
       providerStatus.textContent = (data.ready || data.configured)
         ? `Ready: ${data.model} connected and operational.`
-        : 'Connecting to AI model provider...';
+        : 'No AI provider configured yet. Enter an endpoint, model ID, and API key above.';
     }
     fetch('/api/provider/status')
       .then(async (r) => {
@@ -378,26 +378,29 @@
             try {
               const pollRes = await fetch('/api/silisleek/auth', {
                 method: 'POST',
+                credentials: 'include',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ state: data.state }),
               });
               const pollData = await pollRes.json();
               if (pollData.status === 'complete') {
                 clearInterval(pollTimer);
-                if (pollData.token) {
-                  localStorage.setItem('sis_session_token', pollData.sessionToken || pollData.token);
-                  localStorage.setItem('sleek_token', pollData.token);
-                }
+                try {
+                  localStorage.removeItem('sis_session_token');
+                  localStorage.removeItem('sleek_token');
+                } catch (_) {}
                 if (pollData.user?.sleekId) {
                   localStorage.setItem('sis_sleek_id', pollData.user.sleekId);
                 }
                 if (statusMsg) statusMsg.className = 'sis-ob-status-msg is-success';
-                if (!pollData.user?.sleekId || pollData.user.supergenceActivated !== true)
+                if (!pollData.user?.sleekId)
                   throw new Error(
-                    'Identity or activation was not confirmed. Reconnect with Sleek.',
+                    'Identity was not confirmed. Reconnect with Sleek.',
                   );
                 if (statusText)
-                  statusText.textContent = `Connected as ${pollData.user.sleekId}. Supergence activation confirmed by Silisleek.`;
+                  statusText.textContent = pollData.user.freePeriod
+                    ? `Connected as ${pollData.user.sleekId}. Free through 29 December 2026.`
+                    : `Connected as ${pollData.user.sleekId}.`;
                 if (connectText) connectText.textContent = '✓ Sleek Account Connected';
                 btnConnect.disabled = true;
               } else if (!pollRes.ok || ['failed', 'expired'].includes(pollData.status)) {
@@ -422,14 +425,16 @@
     }
 
     // Precheck Sleek session
-    fetch('/api/silisleek/session')
+    fetch('/api/silisleek/session', { credentials: 'include' })
       .then((r) => r.json())
       .then((d) => {
-        if (d.authenticated && d.user?.sleekId && d.user.supergenceActivated === true) {
+        if (d.authenticated && d.user?.sleekId) {
           if (!statusMsg || !statusText || !connectText) return;
           statusMsg.className = 'sis-ob-status-msg is-success';
           statusMsg.style.display = 'flex';
-          statusText.textContent = `Connected as ${d.user.sleekId}. Supergence activation confirmed by Silisleek.`;
+          statusText.textContent = d.user.freePeriod
+            ? `Connected as ${d.user.sleekId}. Free through 29 December 2026.`
+            : `Connected as ${d.user.sleekId}.`;
           connectText.textContent = `Connected as ${d.user.sleekId}`;
         }
       })

@@ -60,6 +60,14 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
             <div id="swGeneralControls"></div>
             <button type="button" class="sw-btn sw-btn-secondary" id="swResetPanels">Reset panel sizes</button>
           </div>
+          <div class="sw-card" id="swUpdateCard">
+            <h3 class="sw-card-title">App updates</h3>
+            <p class="sw-card-desc" id="swUpdateStatus">Checking installed version…</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+              <button type="button" class="sw-btn sw-btn-secondary" id="swCheckUpdatesBtn">Check for updates</button>
+              <button type="button" class="sw-btn sw-btn-primary" id="swUpgradeNowBtn">Upgrade app</button>
+            </div>
+          </div>
           <details class="sw-card" id="swGeneralPins">
             <summary>Agent pins <span class="sg-agent-pin-count" role="status"></span></summary>
             <div class="sg-agent-pin-list"></div>
@@ -161,8 +169,8 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
         <section class="sw-pane" id="swPaneProvider" role="tabpanel" hidden>
           <div id="swModelProfiles"></div>
           <div class="sw-card">
-            <h3 class="sw-card-title">Intelligence Gateway &amp; Models</h3>
-            <p class="sw-card-desc">Configure the AI model provider. Works with local OpenCode routers, OpenRouter, vLLM, Ollama, and OpenAI-compatible gateways.</p>
+            <h3 class="sw-card-title">Custom Inference &amp; Developer Gateway</h3>
+            <p class="sw-card-desc">Configure custom inference settings (Claude Desktop / OpenAI-compatible). Enter Base URL, API key, and Default Model ID — models auto-detect on save, or add them manually.</p>
 
             <div class="sw-field-group">
               <label class="sw-field-label" for="swBaseUrl">Provider Base URL (BASE_URL)</label>
@@ -172,14 +180,22 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
             <div class="sw-field-group">
               <label class="sw-field-label" for="swApiKey">API Key (API_KEY)</label>
               <div class="sw-input-row">
-                <input type="password" class="sw-input" id="swApiKey" placeholder="Enter provider API key" autocomplete="off" spellcheck="false">
+                <input type="password" class="sw-input" id="swApiKey" placeholder="Enter provider API key (optional for local)" autocomplete="off" spellcheck="false">
                 <button type="button" class="sw-btn sw-btn-secondary" id="swToggleKeyVisibility" style="padding:10px 14px;">Show</button>
               </div>
             </div>
 
             <div class="sw-field-group">
-              <label class="sw-field-label" for="swDefaultModel">Primary Model (DEFAULT_MODEL)</label>
-              <input type="text" class="sw-input" id="swDefaultModel" placeholder="openai/gpt-4o-mini" autocomplete="off" spellcheck="false">
+              <label class="sw-field-label" for="swDefaultModel">Default Model ID (DEFAULT_MODEL)</label>
+              <div class="sw-input-row">
+                <input type="text" class="sw-input" id="swDefaultModel" placeholder="openai/gpt-4o-mini" autocomplete="off" spellcheck="false">
+                <button type="button" class="sw-btn sw-btn-secondary" id="swDetectModelsBtn" style="padding:10px 14px;">Detect Models</button>
+              </div>
+            </div>
+
+            <div class="sw-field-group" id="swDetectedModelsRow" hidden>
+              <label class="sw-field-label" for="swDetectedModelsSelect">Detected / Available Models</label>
+              <select class="sw-input" id="swDetectedModelsSelect"></select>
             </div>
 
             <div class="sw-field-group">
@@ -483,7 +499,84 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
       if (row) general.append(row);
     }
     setupEvents();
+    setupUpdateControls();
     return dialog;
+  }
+
+  async function refreshAppUpdateStatus() {
+    const statusEl = dialog?.querySelector('#swUpdateStatus');
+    const upgradeBtn = dialog?.querySelector('#swUpgradeNowBtn');
+    const checkBtn = dialog?.querySelector('#swCheckUpdatesBtn');
+    if (!statusEl) return;
+    if (checkBtn) checkBtn.disabled = true;
+    statusEl.textContent = 'Checking for updates…';
+    try {
+      const res = await fetch('/api/system/update-status');
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'Could not check updates.');
+      const cur = data.currentVersion ? `v${data.currentVersion}` : 'Unknown';
+      if (data.updateAvailable && data.latestVersion) {
+        statusEl.textContent = `Current: ${cur} · Update available: v${data.latestVersion}`;
+        if (upgradeBtn) upgradeBtn.textContent = `Upgrade to v${data.latestVersion}`;
+      } else {
+        statusEl.textContent = `Current: ${cur} · You are on the latest version.`;
+        if (upgradeBtn) upgradeBtn.textContent = 'Upgrade app';
+      }
+    } catch (err) {
+      statusEl.textContent = `Update check unavailable: ${err.message}`;
+    } finally {
+      if (checkBtn) checkBtn.disabled = false;
+    }
+  }
+
+  async function waitForServerAndReload(statusEl) {
+    for (let i = 0; i < 30; i += 1) {
+      await new Promise((r) => setTimeout(r, 1000));
+      try {
+        const res = await fetch('/api/health', { cache: 'no-store' });
+        if (res.ok) {
+          if (statusEl) statusEl.textContent = 'Upgrade complete. Reloading…';
+          window.location.reload();
+          return;
+        }
+      } catch (_) {}
+    }
+    if (statusEl) statusEl.textContent = 'Upgrade finished. Refresh the page to load the new version.';
+  }
+
+  function setupUpdateControls() {
+    const checkBtn = dialog.querySelector('#swCheckUpdatesBtn');
+    const upgradeBtn = dialog.querySelector('#swUpgradeNowBtn');
+    const statusEl = dialog.querySelector('#swUpdateStatus');
+    checkBtn?.addEventListener('click', () => void refreshAppUpdateStatus());
+    upgradeBtn?.addEventListener('click', async () => {
+      if (upgradeBtn.disabled) return;
+      upgradeBtn.disabled = true;
+      if (checkBtn) checkBtn.disabled = true;
+      statusEl.textContent = 'Upgrading Supergence…';
+      try {
+        const res = await fetch('/api/system/upgrade', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({}),
+        });
+        const data = await res.json();
+        if (!res.ok || data.success === false) {
+          throw new Error(data.error || 'Upgrade failed.');
+        }
+        statusEl.textContent = data.message || 'Upgrade complete.';
+        if (data.restarting) {
+          statusEl.textContent = `${data.message || 'Upgraded.'} Restarting server…`;
+          await waitForServerAndReload(statusEl);
+          return;
+        }
+      } catch (err) {
+        statusEl.textContent = `Upgrade failed: ${err.message}`;
+      } finally {
+        upgradeBtn.disabled = false;
+        if (checkBtn) checkBtn.disabled = false;
+      }
+    });
   }
 
   function setupEvents() {
@@ -597,6 +690,11 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
     });
 
     dialog.querySelector('#swTestConnBtn')?.addEventListener('click', testConnection);
+    dialog.querySelector('#swDetectModelsBtn')?.addEventListener('click', detectModelsInSettings);
+    dialog.querySelector('#swDetectedModelsSelect')?.addEventListener('change', (e) => {
+      const modelInput = dialog.querySelector('#swDefaultModel');
+      if (modelInput && e.target.value) modelInput.value = e.target.value;
+    });
     dialog
       .querySelector('#swTriggerProactiveBtn')
       ?.addEventListener('click', triggerProactiveCheck);
@@ -860,6 +958,70 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
     dialog.querySelector('#swFeedback').textContent = unavailable.length
       ? `${unavailable.join(' and ')} unavailable.`
       : '';
+  }
+
+  async function detectModelsInSettings() {
+    const badge = dialog.querySelector('#swTestBadge');
+    const detectBtn = dialog.querySelector('#swDetectModelsBtn');
+    const row = dialog.querySelector('#swDetectedModelsRow');
+    const select = dialog.querySelector('#swDetectedModelsSelect');
+    const baseUrl = dialog.querySelector('#swBaseUrl')?.value.trim();
+    const apiKey = dialog.querySelector('#swApiKey')?.value.trim();
+    const currentModel = dialog.querySelector('#swDefaultModel')?.value.trim();
+
+    if (!baseUrl) {
+      if (badge) {
+        badge.style.display = 'inline-flex';
+        badge.dataset.status = 'error';
+        badge.textContent = 'Enter Base URL first';
+      }
+      return;
+    }
+
+    if (detectBtn) detectBtn.disabled = true;
+    if (badge) {
+      badge.style.display = 'inline-flex';
+      badge.dataset.status = 'testing';
+      badge.textContent = 'Detecting models...';
+    }
+
+    try {
+      const res = await fetch('/api/provider/detect-models', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ baseURL: baseUrl, apiKey }),
+      });
+      const data = await res.json();
+      const models = Array.isArray(data.models) ? data.models : [];
+      if (select && row) {
+        select.innerHTML = '';
+        const list = models.length ? models : currentModel ? [currentModel] : [];
+        for (const m of list) {
+          const opt = document.createElement('option');
+          opt.value = m;
+          opt.textContent = m;
+          if (m === currentModel) opt.selected = true;
+          select.appendChild(opt);
+        }
+        row.hidden = list.length === 0;
+        if (models.length && !currentModel) {
+          dialog.querySelector('#swDefaultModel').value = models[0];
+        }
+      }
+      if (badge) {
+        badge.dataset.status = models.length ? 'online' : 'testing';
+        badge.textContent = models.length
+          ? `Detected ${models.length} model${models.length === 1 ? '' : 's'}`
+          : 'No models auto-detected — enter Default Model ID manually';
+      }
+    } catch (err) {
+      if (badge) {
+        badge.dataset.status = 'error';
+        badge.textContent = err.message || 'Model detection failed';
+      }
+    } finally {
+      if (detectBtn) detectBtn.disabled = false;
+    }
   }
 
   async function testConnection() {
@@ -1202,6 +1364,7 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
         loading = false;
         save.disabled = false;
       });
+      void refreshAppUpdateStatus();
     }
   }
 

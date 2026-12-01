@@ -24,7 +24,6 @@ if exist "%~dp0release\win-unpacked\Supergence.exe" (
 where node >nul 2>&1
 if %ERRORLEVEL% EQU 0 (
     echo [OK] Launching Supergence Engine via Node.js...
-    start "" http://localhost:3009/
     node bin\supergence.mjs start
     exit /b 0
 )

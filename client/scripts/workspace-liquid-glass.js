@@ -569,6 +569,7 @@
           <button type="button" id="sgOpenSpecialists">Add specialist</button>
           <button type="button" id="sgOpenModelSetup">Model setup</button>
           <button type="button" id="sgOpenAccess">Access and approvals</button>
+          <button type="button" id="sgUpgradeApp">Upgrade app</button>
           <button type="button" data-shell-action="preferences">Preferences</button>
           <button type="button" data-shell-action="help">Keyboard shortcuts</button>
         </div>
@@ -632,6 +633,18 @@
     island
       .querySelector('#sgOpenAccess')
       .addEventListener('click', () => window.SupergenceAccess?.open());
+    const upgradeMenuBtn = island.querySelector('#sgUpgradeApp');
+    if (upgradeMenuBtn) {
+      upgradeMenuBtn.addEventListener('click', () => window.openStylesWindow?.('general'));
+      fetch('/api/system/update-status')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data?.updateAvailable && data?.latestVersion) {
+            upgradeMenuBtn.textContent = `Upgrade to v${data.latestVersion}`;
+          }
+        })
+        .catch(() => {});
+    }
     island.querySelector('#sgModeChatBtn')?.addEventListener('click', () => switchMode('chat'));
     island.querySelector('#sgModeVoiceBtn')?.addEventListener('click', () => switchMode('voice'));
     island.querySelector('#sgModeSuperboxBtn')?.addEventListener('click', (e) => {

@@ -644,3 +644,59 @@
   background: rgba(56, 189, 248, 0.15);
   color: #38bdf8;
 }
+
+.sis-profile-model-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.sis-profile-model-select {
+  background: #0c0e12;
+  color: #f4f4f5;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  font-family: inherit;
+  max-width: 240px;
+  cursor: pointer;
+}
+
+.sis-btn-add-model {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sis-btn-add-model:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.sis-add-model-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.sis-add-model-inline[hidden] {
+  display: none;
+}
+
+.sis-add-model-input {
+  background: #0c0e12;
+  color: #f4f4f5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  min-width: 170px;
+}

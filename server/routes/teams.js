@@ -29,6 +29,14 @@ export function registerSupergenceTeamsRoutes(app) {
     return { team: created };
   });
 
+  // Inter-Team Communication Stream (must be registered before /:teamId)
+  route('get', '/api/supergence/teams/messages', async (req) => {
+    const limit = Number(req.query.limit || 50);
+    return {
+      messages: supergenceTeams.getInterTeamStream(limit),
+    };
+  });
+
   // Get specific team details
   route('get', '/api/supergence/teams/:teamId', async (req) => {
     const team = supergenceTeams.getTeam(req.params.teamId);
@@ -69,14 +77,6 @@ export function registerSupergenceTeamsRoutes(app) {
   route('post', '/api/supergence/teams/message', async (req) => {
     const event = await supergenceTeams.dispatchInterTeamMessage(req.body || {});
     return { event };
-  });
-
-  // Inter-Team Communication Stream
-  route('get', '/api/supergence/teams/messages', async (req) => {
-    const limit = Number(req.query.limit || 50);
-    return {
-      messages: supergenceTeams.getInterTeamStream(limit),
-    };
   });
 }
 

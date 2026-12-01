@@ -1,0 +1,86 @@
+/* ==========================================================================
+   VERCEL GEIST DESIGN SYSTEM TOKENS & MATERIALS (Dark Theme / #000000)
+   ========================================================================== */
+
+:root {
+  /* Backgrounds */
+  --ds-background-100: #000000;
+  --ds-background-200: #0a0a0a;
+
+  /* Solid Grays */
+  --ds-gray-100: #1a1a1a;
+  --ds-gray-200: #1f1f1f;
+  --ds-gray-300: #292929;
+  --ds-gray-400: #2e2e2e;
+  --ds-gray-500: #454545;
+  --ds-gray-600: #525252;
+  --ds-gray-700: #737373;
+  --ds-gray-800: #8f8f8f;
+  --ds-gray-900: #a1a1a1;
+  --ds-gray-1000: #ededed;
+
+  /* Alpha Grays */
+  --ds-gray-alpha-100: rgba(255, 255, 255, 0.06);
+  --ds-gray-alpha-200: rgba(255, 255, 255, 0.09);
+  --ds-gray-alpha-300: rgba(255, 255, 255, 0.12);
+  --ds-gray-alpha-400: rgba(255, 255, 255, 0.14);
+  --ds-gray-alpha-600: rgba(255, 255, 255, 0.24);
+
+  /* Semantic Colors */
+  --ds-blue-200: rgba(0, 112, 243, 0.16);
+  --ds-blue-600: #3291ff;
+  --ds-blue-700: #0070f3;
+  --ds-green-200: rgba(69, 165, 87, 0.16);
+  --ds-green-700: #45a557;
+  --ds-amber-200: rgba(255, 178, 36, 0.16);
+  --ds-amber-700: #ffb224;
+  --ds-red-200: rgba(229, 72, 77, 0.16);
+  --ds-red-700: #e5484d;
+  --ds-purple-200: rgba(142, 78, 198, 0.16);
+  --ds-purple-700: #8e4ec6;
+
+  /* Double-Ring Focus */
+  --ds-focus-color: #3291ff;
+  --ds-focus-ring: 0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-focus-color);
+
+  /* Typography */
+  --ds-font-sans: "Geist", "Instrument Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-mono: "Geist Mono", "JetBrains Mono", Consolas, monospace;
+}
+
+/* Geist Material Elevation Classes */
+.geist-material-base {
+  background: var(--ds-background-100);
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--ds-gray-alpha-200);
+}
+
+.geist-material-small {
+  background: var(--ds-background-200);
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--ds-gray-alpha-200), 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.geist-material-medium {
+  background: var(--ds-background-200);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--ds-gray-alpha-200), 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+.geist-material-large {
+  background: var(--ds-background-200);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--ds-gray-alpha-200), 0 8px 24px rgba(0, 0, 0, 0.65);
+}
+
+.geist-material-menu {
+  background: #0a0a0a;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--ds-gray-alpha-400), 0 12px 32px rgba(0, 0, 0, 0.8);
+}
+
+.geist-material-modal {
+  background: #0a0a0a;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--ds-gray-alpha-400), 0 24px 64px rgba(0, 0, 0, 0.9);
+}

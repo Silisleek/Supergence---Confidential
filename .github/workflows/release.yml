@@ -22,6 +22,8 @@ jobs:
   build-windows:
     name: Build Windows Installers
     runs-on: windows-latest
+    outputs:
+      signed: ${{ steps.signing.outputs.signed }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -38,9 +40,24 @@ jobs:
       - name: Build Web Client Assets
         run: npm run build
 
+      - name: Detect Windows signing certificate
+        id: signing
+        shell: bash
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+        run: |
+          if [ -n "$WIN_CSC_LINK" ] && [ -n "$WIN_CSC_KEY_PASSWORD" ]; then
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build Windows Executables (NSIS & Portable)
         run: npx electron-builder --win nsis portable --x64 --publish never
         env:
+          CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
           CSC_IDENTITY_AUTO_DISCOVERY: false
 
       - name: Upload Windows Artifacts
@@ -55,6 +72,8 @@ jobs:
   build-macos:
     name: Build macOS Installers (Apple Silicon & Intel)
     runs-on: macos-latest
+    outputs:
+      signed: ${{ steps.signing.outputs.signed }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -71,9 +90,29 @@ jobs:
       - name: Build Web Client Assets
         run: npm run build
 
+      - name: Detect macOS signing certificate
+        id: signing
+        env:
+          MAC_CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
+          MAC_CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -n "$MAC_CSC_LINK" ] && [ -n "$MAC_CSC_KEY_PASSWORD" ] && [ -n "$APPLE_ID" ] && [ -n "$APPLE_APP_SPECIFIC_PASSWORD" ] && [ -n "$APPLE_TEAM_ID" ]; then
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build macOS Packages (DMG & ZIP for arm64 + x64)
         run: npx electron-builder --mac dmg zip --x64 --arm64 --publish never
         env:
+          CSC_LINK: ${{ secrets.MAC_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           CSC_IDENTITY_AUTO_DISCOVERY: false
 
       - name: Upload macOS Artifacts
@@ -162,12 +201,14 @@ jobs:
         id: vars
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "tag=${{ github.event.inputs.tag }}" >> $GITHUB_OUTPUT
+            TAG="${{ github.event.inputs.tag }}"
             echo "draft=${{ github.event.inputs.draft }}" >> $GITHUB_OUTPUT
           else
-            echo "tag=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+            TAG="${GITHUB_REF#refs/tags/}"
             echo "draft=false" >> $GITHUB_OUTPUT
           fi
+          echo "tag=$TAG" >> $GITHUB_OUTPUT
+          echo "version=${TAG#v}" >> $GITHUB_OUTPUT
 
       - name: Create GitHub Release & Upload All Installers
         uses: softprops/action-gh-release@v2
@@ -175,7 +216,7 @@ jobs:
           tag_name: ${{ steps.vars.outputs.tag }}
           name: Supergence ${{ steps.vars.outputs.tag }}
           draft: ${{ steps.vars.outputs.draft == 'true' }}
-          prerelease: false
+          prerelease: ${{ needs.build-windows.outputs.signed != 'true' || needs.build-macos.outputs.signed != 'true' }}
           files: |
             dist-release/*
           body: |
@@ -187,14 +228,15 @@ jobs:
 
             | Platform | Installer | Architecture | Details |
             | :--- | :--- | :--- | :--- |
-            | **Windows** | [Supergence-Setup-${{ steps.vars.outputs.tag }}.exe](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-Setup-${{ steps.vars.outputs.tag }}.exe) | x64 | Windows Setup with Start Menu & desktop integration |
-            | **Windows** | [Supergence-Portable-${{ steps.vars.outputs.tag }}.exe](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-Portable-${{ steps.vars.outputs.tag }}.exe) | x64 | Standalone portable executable (zero-install) |
-            | **macOS** | [Supergence-${{ steps.vars.outputs.tag }}-arm64.dmg](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-${{ steps.vars.outputs.tag }}-arm64.dmg) | Apple Silicon (M1/M2/M3/M4) | Native Apple Silicon disk image |
-            | **macOS** | [Supergence-${{ steps.vars.outputs.tag }}-x64.dmg](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-${{ steps.vars.outputs.tag }}-x64.dmg) | Intel | Intel Mac disk image |
-            | **macOS** | [Supergence-${{ steps.vars.outputs.tag }}-mac.zip](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-${{ steps.vars.outputs.tag }}-mac.zip) | Universal | Compressed Application Archive |
-            | **Linux** | [Supergence-${{ steps.vars.outputs.tag }}.AppImage](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-${{ steps.vars.outputs.tag }}.AppImage) | x64 | Universal Linux binary (Ubuntu, Fedora, Arch) |
-            | **Linux** | [supergence_${{ steps.vars.outputs.tag }}_amd64.deb](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/supergence_${{ steps.vars.outputs.tag }}_amd64.deb) | x64 | Debian / Ubuntu native package |
-            | **Linux** | [supergence-${{ steps.vars.outputs.tag }}.tar.gz](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/supergence-${{ steps.vars.outputs.tag }}.tar.gz) | x64 | Compressed tarball |
+            | **Windows** | [Supergence-Setup-${{ steps.vars.outputs.version }}.exe](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-Setup-${{ steps.vars.outputs.version }}.exe) | x64 | Windows Setup with Start Menu & desktop integration |
+            | **Windows** | [Supergence-Portable-${{ steps.vars.outputs.version }}.exe](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-Portable-${{ steps.vars.outputs.version }}.exe) | x64 | Standalone portable executable (zero-install) |
+            | **macOS** | [Supergence-${{ steps.vars.outputs.version }}-arm64.dmg](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-${{ steps.vars.outputs.version }}-arm64.dmg) | Apple Silicon (M1/M2/M3/M4) | Native Apple Silicon disk image |
+            | **macOS** | [Supergence-${{ steps.vars.outputs.version }}-x64.dmg](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-${{ steps.vars.outputs.version }}-x64.dmg) | Intel | Intel Mac disk image |
+            | **macOS** | [Supergence-${{ steps.vars.outputs.version }}-arm64-mac.zip](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-${{ steps.vars.outputs.version }}-arm64-mac.zip) | Apple Silicon | Compressed Application Archive |
+            | **macOS** | [Supergence-${{ steps.vars.outputs.version }}-x64-mac.zip](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-${{ steps.vars.outputs.version }}-x64-mac.zip) | Intel | Compressed Application Archive |
+            | **Linux** | [Supergence-${{ steps.vars.outputs.version }}.AppImage](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/Supergence-${{ steps.vars.outputs.version }}.AppImage) | x64 | Universal Linux binary (Ubuntu, Fedora, Arch) |
+            | **Linux** | [supergence_${{ steps.vars.outputs.version }}_amd64.deb](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/supergence_${{ steps.vars.outputs.version }}_amd64.deb) | x64 | Debian / Ubuntu native package |
+            | **Linux** | [supergence-${{ steps.vars.outputs.version }}.tar.gz](https://github.com/${{ github.repository }}/releases/download/${{ steps.vars.outputs.tag }}/supergence-${{ steps.vars.outputs.version }}.tar.gz) | x64 | Compressed tarball |
 
             ---
 

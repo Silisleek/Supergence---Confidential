@@ -32,11 +32,7 @@ const authRes = await fetch(`${baseURL}/api/silisleek/auth`, {
     'Content-Type': 'application/json',
     authorization: `Bearer ${token}`,
   },
-  body: JSON.stringify({
-    sleekId: 'slk-creator-01',
-    passcode: 'sleek-pass-2026',
-    role: 'creator',
-  }),
+  body: JSON.stringify({ localOffline: true }),
 });
 assert.equal(authRes.status, 200, 'Sleek auth must succeed');
 const authCookies = authRes.headers.getSetCookie ? authRes.headers.getSetCookie() : [authRes.headers.get('set-cookie')];

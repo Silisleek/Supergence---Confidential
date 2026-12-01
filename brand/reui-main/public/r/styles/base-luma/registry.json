@@ -1,0 +1,2166 @@
+{
+  "name": "reui",
+  "homepage": "https://reui.io",
+  "items": [
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "alert.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/alert.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--color-red-800)",
+          "success": "var(--color-emerald-500)",
+          "success-foreground": "var(--color-emerald-900)",
+          "info": "var(--color-violet-500)",
+          "info-foreground": "var(--color-violet-900)",
+          "warning": "var(--color-yellow-500)",
+          "warning-foreground": "var(--color-yellow-900)",
+          "invert": "var(--color-zinc-900)",
+          "invert-foreground": "var(--color-zinc-50)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--color-red-600)",
+          "success": "var(--color-emerald-500)",
+          "success-foreground": "var(--color-emerald-600)",
+          "info": "var(--color-violet-500)",
+          "info-foreground": "var(--color-violet-600)",
+          "warning": "var(--color-yellow-500)",
+          "warning-foreground": "var(--color-yellow-600)",
+          "invert": "var(--color-zinc-700)",
+          "invert-foreground": "var(--color-zinc-50)"
+        }
+      }
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "scroll-area"
+      ],
+      "files": [
+        {
+          "path": "autocomplete.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/autocomplete.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "badge.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/badge.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--color-red-800)",
+          "success": "var(--color-emerald-500)",
+          "success-foreground": "var(--color-emerald-900)",
+          "info": "var(--color-violet-500)",
+          "info-foreground": "var(--color-violet-900)",
+          "warning": "var(--color-yellow-500)",
+          "warning-foreground": "var(--color-yellow-900)",
+          "invert": "var(--color-zinc-900)",
+          "invert-foreground": "var(--color-zinc-50)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--color-red-600)",
+          "success": "var(--color-emerald-500)",
+          "success-foreground": "var(--color-emerald-600)",
+          "info": "var(--color-violet-500)",
+          "info-foreground": "var(--color-violet-600)",
+          "warning": "var(--color-yellow-500)",
+          "warning-foreground": "var(--color-yellow-600)",
+          "invert": "var(--color-zinc-700)",
+          "invert-foreground": "var(--color-zinc-50)"
+        }
+      }
+    },
+    {
+      "name": "cascader",
+      "type": "registry:ui",
+      "title": "Cascader",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react",
+        "@tanstack/react-virtual",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@reui/cascader-async",
+        "@reui/cascader-columns",
+        "@reui/cascader-context",
+        "@reui/cascader-i18n",
+        "@reui/cascader-item",
+        "@reui/cascader-lib",
+        "@reui/cascader-types",
+        "scroll-area",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "cascader-async.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-async.tsx"
+        },
+        {
+          "path": "cascader-columns.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-columns.tsx"
+        },
+        {
+          "path": "cascader-context.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-context.tsx"
+        },
+        {
+          "path": "cascader-footer.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-footer.tsx"
+        },
+        {
+          "path": "cascader-i18n.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-i18n.tsx"
+        },
+        {
+          "path": "cascader-item.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-item.tsx"
+        },
+        {
+          "path": "cascader-lib.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-lib.tsx"
+        },
+        {
+          "path": "cascader-nav.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-nav.tsx"
+        },
+        {
+          "path": "cascader-types.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-types.tsx"
+        },
+        {
+          "path": "cascader-virtual.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-virtual.tsx"
+        },
+        {
+          "path": "cascader.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cascader-async",
+      "type": "registry:ui",
+      "title": "Cascader Async",
+      "description": "",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/cascader-context",
+        "@reui/cascader-lib",
+        "@reui/cascader-types"
+      ],
+      "files": [
+        {
+          "path": "cascader-async.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-async.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cascader-columns",
+      "type": "registry:ui",
+      "title": "Cascader Columns",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@reui/cascader-context",
+        "@reui/cascader-item",
+        "@reui/cascader-lib",
+        "scroll-area"
+      ],
+      "files": [
+        {
+          "path": "cascader-columns.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-columns.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cascader-context",
+      "type": "registry:ui",
+      "title": "Cascader Context",
+      "description": "",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/cascader-types"
+      ],
+      "files": [
+        {
+          "path": "cascader-context.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-context.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cascader-footer",
+      "type": "registry:ui",
+      "title": "Cascader Footer",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@reui/cascader-context",
+        "@reui/cascader-item",
+        "@reui/cascader-lib",
+        "@reui/cascader-types"
+      ],
+      "files": [
+        {
+          "path": "cascader-footer.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cascader-i18n",
+      "type": "registry:ui",
+      "title": "Cascader I18n",
+      "description": "",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/cascader-types"
+      ],
+      "files": [
+        {
+          "path": "cascader-i18n.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-i18n.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cascader-item",
+      "type": "registry:ui",
+      "title": "Cascader Item",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@reui/cascader-context",
+        "@reui/cascader-lib",
+        "@reui/cascader-types",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "cascader-item.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-item.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cascader-lib",
+      "type": "registry:ui",
+      "title": "Cascader Lib",
+      "description": "",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/cascader-types"
+      ],
+      "files": [
+        {
+          "path": "cascader-lib.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-lib.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cascader-nav",
+      "type": "registry:ui",
+      "title": "Cascader Nav",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@reui/cascader-context",
+        "@reui/cascader-i18n",
+        "@reui/cascader-lib",
+        "@reui/cascader-types"
+      ],
+      "files": [
+        {
+          "path": "cascader-nav.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cascader-types",
+      "type": "registry:ui",
+      "title": "Nested multi-level combobox with drill-down, columns and tree modes.",
+      "description": "Nested multi-level combobox with drill-down, columns and tree modes.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "cascader-types.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-types.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cascader-virtual",
+      "type": "registry:ui",
+      "title": "Cascader Virtual",
+      "description": "",
+      "dependencies": [
+        "@tanstack/react-virtual"
+      ],
+      "registryDependencies": [
+        "@reui/cascader-columns",
+        "@reui/cascader-context",
+        "@reui/cascader-item"
+      ],
+      "files": [
+        {
+          "path": "cascader-virtual.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/cascader/cascader-virtual.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Shadcn code block with Shiki highlighting, streaming, diffs, folding and per-line interaction for AI chat UIs.",
+      "description": "Shadcn code block with Shiki highlighting, streaming, diffs, folding and per-line interaction for AI chat UIs.",
+      "dependencies": [
+        "cn",
+        "shiki"
+      ],
+      "registryDependencies": [
+        "button",
+        "@reui/code-block-highlight"
+      ],
+      "files": [
+        {
+          "path": "code-block-highlight.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/code-block/code-block-highlight.tsx"
+        },
+        {
+          "path": "code-block.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/code-block/code-block.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "destructive-foreground": "var(--color-red-800)",
+          "success": "var(--color-emerald-500)",
+          "success-foreground": "var(--color-emerald-900)",
+          "info": "var(--color-violet-500)",
+          "info-foreground": "var(--color-violet-900)",
+          "warning": "var(--color-yellow-500)",
+          "warning-foreground": "var(--color-yellow-900)",
+          "invert": "var(--color-zinc-900)",
+          "invert-foreground": "var(--color-zinc-50)"
+        },
+        "dark": {
+          "destructive-foreground": "var(--color-red-600)",
+          "success": "var(--color-emerald-500)",
+          "success-foreground": "var(--color-emerald-600)",
+          "info": "var(--color-violet-500)",
+          "info-foreground": "var(--color-violet-600)",
+          "warning": "var(--color-yellow-500)",
+          "warning-foreground": "var(--color-yellow-600)",
+          "invert": "var(--color-zinc-700)",
+          "invert-foreground": "var(--color-zinc-50)"
+        }
+      }
+    },
+    {
+      "name": "code-block-highlight",
+      "type": "registry:ui",
+      "title": "Isomorphic shiki engine and pure helpers for the code block.",
+      "description": "Isomorphic shiki engine and pure helpers for the code block.",
+      "dependencies": [
+        "shiki"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "code-block-highlight.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/code-block/code-block-highlight.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Shadcn color picker with a saturation area, hue, alpha and channel sliders, a hue wheel, HEX, RGB, HSL, HSB and OKLCH fields, swatches and an eye dropper.",
+      "description": "Shadcn color picker with a saturation area, hue, alpha and channel sliders, a hue wheel, HEX, RGB, HSL, HSB and OKLCH fields, swatches and an eye dropper.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu",
+        "input-group",
+        "popover",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "color-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/color-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-grid",
+      "type": "registry:ui",
+      "title": "Data Grid",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react",
+        "@dnd-kit/core",
+        "@dnd-kit/modifiers",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "@tanstack/react-table",
+        "@tanstack/react-virtual",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@reui/badge",
+        "button",
+        "checkbox",
+        "@reui/data-grid-i18n",
+        "@reui/data-grid-table",
+        "dropdown-menu",
+        "input",
+        "popover",
+        "select",
+        "separator",
+        "skeleton",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "data-grid-cell-selection.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-cell-selection.tsx"
+        },
+        {
+          "path": "data-grid-column-filter.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-column-filter.tsx"
+        },
+        {
+          "path": "data-grid-column-header.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-column-header.tsx"
+        },
+        {
+          "path": "data-grid-column-visibility.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-column-visibility.tsx"
+        },
+        {
+          "path": "data-grid-i18n.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-i18n.tsx"
+        },
+        {
+          "path": "data-grid-pagination.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-pagination.tsx"
+        },
+        {
+          "path": "data-grid-scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-scroll-area.tsx"
+        },
+        {
+          "path": "data-grid-table-dnd-rows.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-table-dnd-rows.tsx"
+        },
+        {
+          "path": "data-grid-table-dnd.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-table-dnd.tsx"
+        },
+        {
+          "path": "data-grid-table-virtual.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-table-virtual.tsx"
+        },
+        {
+          "path": "data-grid-table.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-table.tsx"
+        },
+        {
+          "path": "data-grid.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-cell-selection",
+      "type": "registry:ui",
+      "title": "Data Grid Cell Selection",
+      "description": "",
+      "dependencies": [
+        "@tanstack/react-table",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "@reui/data-grid"
+      ],
+      "files": [
+        {
+          "path": "data-grid-cell-selection.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-cell-selection.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-column-filter",
+      "type": "registry:ui",
+      "title": "Data Grid Column Filter",
+      "description": "",
+      "dependencies": [
+        "@tanstack/react-table",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@reui/badge",
+        "button",
+        "@reui/data-grid",
+        "input",
+        "popover",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "data-grid-column-filter.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-column-filter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-column-header",
+      "type": "registry:ui",
+      "title": "Data Grid Column Header",
+      "description": "",
+      "dependencies": [
+        "@tanstack/react-table",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "@reui/data-grid",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "data-grid-column-header.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-column-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-column-visibility",
+      "type": "registry:ui",
+      "title": "Data Grid Column Visibility",
+      "description": "",
+      "dependencies": [
+        "@tanstack/react-table"
+      ],
+      "registryDependencies": [
+        "@reui/data-grid",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "data-grid-column-visibility.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-column-visibility.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-i18n",
+      "type": "registry:ui",
+      "title": "Data Grid I18n",
+      "description": "",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "data-grid-i18n.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-i18n.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-pagination",
+      "type": "registry:ui",
+      "title": "Data Grid Pagination",
+      "description": "",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "@reui/data-grid",
+        "select",
+        "skeleton"
+      ],
+      "files": [
+        {
+          "path": "data-grid-pagination.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-scroll-area",
+      "type": "registry:ui",
+      "title": "Data Grid Scroll Area",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@reui/data-grid"
+      ],
+      "files": [
+        {
+          "path": "data-grid-scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-scroll-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-table",
+      "type": "registry:ui",
+      "title": "Data Grid Table",
+      "description": "",
+      "dependencies": [
+        "@tanstack/react-table",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "@reui/data-grid",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "data-grid-table.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-table-dnd",
+      "type": "registry:ui",
+      "title": "Data Grid Table Dnd",
+      "description": "",
+      "dependencies": [
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "@tanstack/react-table"
+      ],
+      "registryDependencies": [
+        "button",
+        "@reui/data-grid",
+        "@reui/data-grid-table"
+      ],
+      "files": [
+        {
+          "path": "data-grid-table-dnd.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-table-dnd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-table-dnd-rows",
+      "type": "registry:ui",
+      "title": "Data Grid Table Dnd Rows",
+      "description": "",
+      "dependencies": [
+        "@dnd-kit/core",
+        "@dnd-kit/modifiers",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "@tanstack/react-table",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "@reui/data-grid",
+        "@reui/data-grid-table"
+      ],
+      "files": [
+        {
+          "path": "data-grid-table-dnd-rows.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-table-dnd-rows.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-grid-table-virtual",
+      "type": "registry:ui",
+      "title": "Data Grid Table Virtual",
+      "description": "",
+      "dependencies": [
+        "@tanstack/react-table",
+        "@tanstack/react-virtual",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@reui/data-grid",
+        "@reui/data-grid-table",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "data-grid-table-virtual.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/data-grid/data-grid-table-virtual.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-selector",
+      "type": "registry:ui",
+      "title": "Date Selector",
+      "description": "",
+      "dependencies": [
+        "cn",
+        "date-fns",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "input",
+        "scroll-area",
+        "tabs",
+        "use-mobile"
+      ],
+      "files": [
+        {
+          "path": "date-selector.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/date-selector.tsx"
+        }
+      ]
+    },
+    {
+      "name": "emoji-picker",
+      "type": "registry:ui",
+      "title": "Shadcn emoji picker with search, shortcodes, skin tones, frequently used and custom emoji, a category bar, a virtualized grid and 28 data languages.",
+      "description": "Shadcn emoji picker with search, shortcodes, skin tones, frequently used and custom emoji, a category bar, a virtualized grid and 28 data languages.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu",
+        "empty",
+        "input-group",
+        "popover",
+        "skeleton",
+        "tabs"
+      ],
+      "files": [
+        {
+          "path": "emoji-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/emoji-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar",
+      "type": "registry:ui",
+      "title": "Headless-first event calendar with month, week, day, N-day and agenda views, external CRUD contract, and a subscribable store.",
+      "description": "Headless-first event calendar with month, week, day, N-day and agenda views, external CRUD contract, and a subscribable store.",
+      "dependencies": [
+        "@base-ui/react",
+        "@date-fns/tz",
+        "cn",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "dropdown-menu",
+        "@reui/event-calendar-agenda-view",
+        "@reui/event-calendar-dnd",
+        "@reui/event-calendar-event",
+        "@reui/event-calendar-i18n",
+        "@reui/event-calendar-lib",
+        "@reui/event-calendar-month-view",
+        "@reui/event-calendar-recurrence",
+        "@reui/event-calendar-resource-view",
+        "@reui/event-calendar-time-grid",
+        "@reui/event-calendar-types",
+        "@reui/icon-stack",
+        "popover",
+        "scroll-area",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "event-calendar-agenda-view.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-agenda-view.tsx"
+        },
+        {
+          "path": "event-calendar-content.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-content.tsx"
+        },
+        {
+          "path": "event-calendar-dnd.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-dnd.tsx"
+        },
+        {
+          "path": "event-calendar-event.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-event.tsx"
+        },
+        {
+          "path": "event-calendar-i18n.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-i18n.tsx"
+        },
+        {
+          "path": "event-calendar-lib.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-lib.tsx"
+        },
+        {
+          "path": "event-calendar-month-view.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-month-view.tsx"
+        },
+        {
+          "path": "event-calendar-nav.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-nav.tsx"
+        },
+        {
+          "path": "event-calendar-recurrence.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-recurrence.tsx"
+        },
+        {
+          "path": "event-calendar-resource-view.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-resource-view.tsx"
+        },
+        {
+          "path": "event-calendar-time-grid.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-time-grid.tsx"
+        },
+        {
+          "path": "event-calendar-types.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-types.tsx"
+        },
+        {
+          "path": "event-calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-agenda-view",
+      "type": "registry:ui",
+      "title": "Chronological agenda grouped by day - a day header row plus a clean time / dot / title table.",
+      "description": "Chronological agenda grouped by day - a day header row plus a clean time / dot / title table.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@reui/event-calendar",
+        "@reui/event-calendar-event",
+        "@reui/event-calendar-lib",
+        "@reui/event-calendar-types",
+        "@reui/icon-stack",
+        "scroll-area"
+      ],
+      "files": [
+        {
+          "path": "event-calendar-agenda-view.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-agenda-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-content",
+      "type": "registry:ui",
+      "title": "Active-view switchboard rendering month, week, day, N-days, or agenda; swappable per view via the components prop.",
+      "description": "Active-view switchboard rendering month, week, day, N-days, or agenda; swappable per view via the components prop.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "@reui/event-calendar",
+        "@reui/event-calendar-agenda-view",
+        "@reui/event-calendar-month-view",
+        "@reui/event-calendar-resource-view",
+        "@reui/event-calendar-time-grid",
+        "@reui/event-calendar-types"
+      ],
+      "files": [
+        {
+          "path": "event-calendar-content.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-content.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-dnd",
+      "type": "registry:ui",
+      "title": "Custom pointer-event interaction engine - move, resize, and drag-create across month, week, day, and N-day views with live validation.",
+      "description": "Custom pointer-event interaction engine - move, resize, and drag-create across month, week, day, and N-day views with live validation.",
+      "dependencies": [
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@reui/event-calendar",
+        "@reui/event-calendar-lib",
+        "@reui/event-calendar-types"
+      ],
+      "files": [
+        {
+          "path": "event-calendar-dnd.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-dnd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-event",
+      "type": "registry:ui",
+      "title": "The reusable event chip/bar/block - selection, clicks, drag + resize wiring, and the consumer render slot.",
+      "description": "The reusable event chip/bar/block - selection, clicks, drag + resize wiring, and the consumer render slot.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@reui/event-calendar",
+        "@reui/event-calendar-dnd",
+        "@reui/event-calendar-lib",
+        "@reui/event-calendar-types",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "event-calendar-event.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-event.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-i18n",
+      "type": "registry:ui",
+      "title": "Default UI texts, date-format strings, and formatter functions for the event calendar, fully overridable per key.",
+      "description": "Default UI texts, date-format strings, and formatter functions for the event calendar, fully overridable per key.",
+      "dependencies": [
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@reui/event-calendar-types"
+      ],
+      "files": [
+        {
+          "path": "event-calendar-i18n.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-i18n.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-lib",
+      "type": "registry:ui",
+      "title": "Pure, React-free calendar math: view ranges, zoned day keys, multi-day segmentation, overlap packing, lane packing, and the event index.",
+      "description": "Pure, React-free calendar math: view ranges, zoned day keys, multi-day segmentation, overlap packing, lane packing, and the event index.",
+      "dependencies": [
+        "@date-fns/tz",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@reui/event-calendar-recurrence",
+        "@reui/event-calendar-types"
+      ],
+      "files": [
+        {
+          "path": "event-calendar-lib.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-lib.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-month-view",
+      "type": "registry:ui",
+      "title": "ARIA-grid month view with week rows, day cells, event chips, and overflow counts.",
+      "description": "ARIA-grid month view with week rows, day cells, event chips, and overflow counts.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@reui/event-calendar",
+        "@reui/event-calendar-dnd",
+        "@reui/event-calendar-event",
+        "@reui/event-calendar-lib",
+        "@reui/event-calendar-types",
+        "popover",
+        "scroll-area"
+      ],
+      "files": [
+        {
+          "path": "event-calendar-month-view.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-month-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-nav",
+      "type": "registry:ui",
+      "title": "Composable navigation - Today, prev/next, period title, view switcher dropdown, and a free toolbar slot.",
+      "description": "Composable navigation - Today, prev/next, period title, view switcher dropdown, and a free toolbar slot.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "dropdown-menu",
+        "@reui/event-calendar",
+        "@reui/event-calendar-lib",
+        "@reui/event-calendar-types",
+        "popover",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "event-calendar-nav.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-recurrence",
+      "type": "registry:ui",
+      "title": "RFC 5545 subset recurrence expansion for the event calendar - structured rules or raw RRULE strings, with a hard occurrence cap.",
+      "description": "RFC 5545 subset recurrence expansion for the event calendar - structured rules or raw RRULE strings, with a hard occurrence cap.",
+      "dependencies": [
+        "@date-fns/tz",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@reui/event-calendar-types"
+      ],
+      "files": [
+        {
+          "path": "event-calendar-recurrence.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-recurrence.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-resource-view",
+      "type": "registry:ui",
+      "title": "Resource-columns day grid for booking scenarios - one time axis, one column per resource, full drag, resize, and drag-create.",
+      "description": "Resource-columns day grid for booking scenarios - one time axis, one column per resource, full drag, resize, and drag-create.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@reui/event-calendar",
+        "@reui/event-calendar-dnd",
+        "@reui/event-calendar-event",
+        "@reui/event-calendar-lib",
+        "@reui/event-calendar-time-grid",
+        "@reui/event-calendar-types",
+        "scroll-area"
+      ],
+      "files": [
+        {
+          "path": "event-calendar-resource-view.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-resource-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-time-grid",
+      "type": "registry:ui",
+      "title": "Shared week/day/N-days engine - hour gutter, minute-positioned events, all-day row, drag ghosts, now indicator, and configurable scrolling.",
+      "description": "Shared week/day/N-days engine - hour gutter, minute-positioned events, all-day row, drag ghosts, now indicator, and configurable scrolling.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@reui/event-calendar",
+        "@reui/event-calendar-dnd",
+        "@reui/event-calendar-event",
+        "@reui/event-calendar-lib",
+        "@reui/event-calendar-types",
+        "scroll-area"
+      ],
+      "files": [
+        {
+          "path": "event-calendar-time-grid.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-time-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-types",
+      "type": "registry:ui",
+      "title": "Public TypeScript contract for the headless event calendar: events, occurrences, segments, state, and callbacks.",
+      "description": "Public TypeScript contract for the headless event calendar: events, occurrences, segments, state, and callbacks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "event-calendar-types.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/event-calendar/event-calendar-types.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-type",
+      "type": "registry:ui",
+      "title": "Shadcn file type icon in brand and family colors, outline, solid, light and mono variants, sizes down to 18px for data grid rows, and resolution from a file name or MIME type.",
+      "description": "Shadcn file type icon in brand and family colors, outline, solid, light and mono variants, sizes down to 18px for data grid rows, and resolution from a file name or MIME type.",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "file-type.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/file-type.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filters",
+      "type": "registry:ui",
+      "title": "Filters",
+      "description": "",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "button",
+        "button-group",
+        "@reui/cascader",
+        "@reui/cascader-context",
+        "@reui/cascader-footer",
+        "@reui/cascader-item",
+        "@reui/cascader-lib",
+        "@reui/cascader-nav",
+        "@reui/cascader-types",
+        "@reui/cascader-virtual",
+        "dropdown-menu",
+        "@reui/filters-advanced",
+        "@reui/filters-builder",
+        "@reui/filters-chip",
+        "@reui/filters-context",
+        "@reui/filters-dnd",
+        "@reui/filters-draft",
+        "@reui/filters-editors",
+        "@reui/filters-i18n",
+        "@reui/filters-lib",
+        "@reui/filters-operators",
+        "@reui/filters-query",
+        "@reui/filters-types",
+        "input",
+        "popover",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "filters-advanced.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-advanced.tsx"
+        },
+        {
+          "path": "filters-builder.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-builder.tsx"
+        },
+        {
+          "path": "filters-chip.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-chip.tsx"
+        },
+        {
+          "path": "filters-context.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-context.tsx"
+        },
+        {
+          "path": "filters-date.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-date.tsx"
+        },
+        {
+          "path": "filters-dnd.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-dnd.tsx"
+        },
+        {
+          "path": "filters-draft.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-draft.tsx"
+        },
+        {
+          "path": "filters-editors.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-editors.tsx"
+        },
+        {
+          "path": "filters-i18n.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-i18n.tsx"
+        },
+        {
+          "path": "filters-lib.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-lib.tsx"
+        },
+        {
+          "path": "filters-operators.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-operators.tsx"
+        },
+        {
+          "path": "filters-query.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-query.tsx"
+        },
+        {
+          "path": "filters-types.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-types.tsx"
+        },
+        {
+          "path": "filters.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filters-advanced",
+      "type": "registry:ui",
+      "title": "Filters Advanced",
+      "description": "",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu",
+        "@reui/filters-builder",
+        "@reui/filters-chip",
+        "@reui/filters-context",
+        "@reui/filters-dnd",
+        "@reui/filters-i18n",
+        "@reui/filters-lib",
+        "@reui/filters-operators",
+        "@reui/filters-query",
+        "@reui/filters-types",
+        "input",
+        "popover",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "filters-advanced.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-advanced.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filters-builder",
+      "type": "registry:ui",
+      "title": "Filters Builder",
+      "description": "",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "@reui/cascader",
+        "@reui/cascader-footer",
+        "@reui/cascader-nav",
+        "@reui/cascader-types",
+        "@reui/cascader-virtual",
+        "@reui/filters-context",
+        "@reui/filters-lib",
+        "@reui/filters-operators",
+        "@reui/filters-types",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "filters-builder.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-builder.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filters-chip",
+      "type": "registry:ui",
+      "title": "Filters Chip",
+      "description": "",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "button-group",
+        "dropdown-menu",
+        "@reui/filters-context",
+        "@reui/filters-editors",
+        "@reui/filters-lib",
+        "@reui/filters-operators",
+        "@reui/filters-query",
+        "@reui/filters-types",
+        "popover",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "filters-chip.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-chip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filters-context",
+      "type": "registry:ui",
+      "title": "Filters Context",
+      "description": "",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/filters-draft",
+        "@reui/filters-lib",
+        "@reui/filters-types"
+      ],
+      "files": [
+        {
+          "path": "filters-context.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-context.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filters-date",
+      "type": "registry:ui",
+      "title": "Filters Date",
+      "description": "",
+      "dependencies": [
+        "date-fns"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "filters-date.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-date.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filters-dnd",
+      "type": "registry:ui",
+      "title": "Pointer-based drag layer for the advanced condition builder - a carry clone that follows the pointer, drop indicators between rows and into groups, and Alt to copy.",
+      "description": "Pointer-based drag layer for the advanced condition builder - a carry clone that follows the pointer, drop indicators between rows and into groups, and Alt to copy.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "filters-dnd.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-dnd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filters-draft",
+      "type": "registry:ui",
+      "title": "Filters Draft",
+      "description": "",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/filters-types"
+      ],
+      "files": [
+        {
+          "path": "filters-draft.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-draft.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filters-editors",
+      "type": "registry:ui",
+      "title": "Filters Editors",
+      "description": "",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "button-group",
+        "@reui/cascader",
+        "@reui/cascader-context",
+        "@reui/cascader-footer",
+        "@reui/cascader-item",
+        "@reui/cascader-nav",
+        "@reui/cascader-types",
+        "@reui/filters-context",
+        "@reui/filters-lib",
+        "@reui/filters-types",
+        "input"
+      ],
+      "files": [
+        {
+          "path": "filters-editors.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-editors.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filters-i18n",
+      "type": "registry:ui",
+      "title": "Filters I18n",
+      "description": "",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/filters-types"
+      ],
+      "files": [
+        {
+          "path": "filters-i18n.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-i18n.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filters-lib",
+      "type": "registry:ui",
+      "title": "Filters Lib",
+      "description": "",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/cascader",
+        "@reui/cascader-lib",
+        "@reui/cascader-types",
+        "@reui/filters-types"
+      ],
+      "files": [
+        {
+          "path": "filters-lib.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-lib.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filters-operators",
+      "type": "registry:ui",
+      "title": "Filters Operators",
+      "description": "",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/filters-types"
+      ],
+      "files": [
+        {
+          "path": "filters-operators.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-operators.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filters-query",
+      "type": "registry:ui",
+      "title": "Filters Query",
+      "description": "",
+      "dependencies": [],
+      "registryDependencies": [
+        "@reui/filters-types"
+      ],
+      "files": [
+        {
+          "path": "filters-query.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-query.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filters-types",
+      "type": "registry:ui",
+      "title": "Stepped filter builder with nested fields, popover value editors and a boolean query tree.",
+      "description": "Stepped filter builder with nested fields, popover value editors and a boolean query tree.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "filters-types.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/filters/filters-types.tsx"
+        }
+      ]
+    },
+    {
+      "name": "frame",
+      "type": "registry:ui",
+      "title": "Frame",
+      "description": "",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "frame.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/frame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gantt",
+      "type": "registry:ui",
+      "title": "Headless-first gantt - horizontal resource timeline with day-to-year scales, external CRUD contract, and a subscribable store.",
+      "description": "Headless-first gantt - horizontal resource timeline with day-to-year scales, external CRUD contract, and a subscribable store.",
+      "dependencies": [
+        "@base-ui/react",
+        "@date-fns/tz",
+        "cn",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "checkbox",
+        "context-menu",
+        "dropdown-menu",
+        "@reui/gantt-bar",
+        "@reui/gantt-dnd",
+        "@reui/gantt-i18n",
+        "@reui/gantt-lib",
+        "@reui/gantt-recurrence",
+        "@reui/gantt-types",
+        "popover",
+        "scroll-area",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "gantt-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/gantt/gantt-bar.tsx"
+        },
+        {
+          "path": "gantt-dnd.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/gantt/gantt-dnd.tsx"
+        },
+        {
+          "path": "gantt-i18n.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/gantt/gantt-i18n.tsx"
+        },
+        {
+          "path": "gantt-lib.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/gantt/gantt-lib.tsx"
+        },
+        {
+          "path": "gantt-nav.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/gantt/gantt-nav.tsx"
+        },
+        {
+          "path": "gantt-recurrence.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/gantt/gantt-recurrence.tsx"
+        },
+        {
+          "path": "gantt-types.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/gantt/gantt-types.tsx"
+        },
+        {
+          "path": "gantt-view.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/gantt/gantt-view.tsx"
+        },
+        {
+          "path": "gantt.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/gantt/gantt.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gantt-bar",
+      "type": "registry:ui",
+      "title": "The interactive gantt bar - selection, clicks, drag + resize wiring, and the consumer render slot.",
+      "description": "The interactive gantt bar - selection, clicks, drag + resize wiring, and the consumer render slot.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "context-menu",
+        "@reui/gantt",
+        "@reui/gantt-dnd",
+        "@reui/gantt-lib",
+        "@reui/gantt-types",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "gantt-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/gantt/gantt-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gantt-dnd",
+      "type": "registry:ui",
+      "title": "Custom pointer-event interaction engine - edge resize and drag-create over the horizontal axis with live validation; bars are never dragged whole.",
+      "description": "Custom pointer-event interaction engine - edge resize and drag-create over the horizontal axis with live validation; bars are never dragged whole.",
+      "dependencies": [
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@reui/gantt",
+        "@reui/gantt-lib",
+        "@reui/gantt-types"
+      ],
+      "files": [
+        {
+          "path": "gantt-dnd.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/gantt/gantt-dnd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gantt-i18n",
+      "type": "registry:ui",
+      "title": "Default UI texts, date-format strings, and formatter functions for the gantt, fully overridable per key.",
+      "description": "Default UI texts, date-format strings, and formatter functions for the gantt, fully overridable per key.",
+      "dependencies": [
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@reui/gantt-types"
+      ],
+      "files": [
+        {
+          "path": "gantt-i18n.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/gantt/gantt-i18n.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gantt-lib",
+      "type": "registry:ui",
+      "title": "Pure, React-free calendar math: view ranges, zoned day keys, multi-day segmentation, overlap packing, lane packing, and the event index.",
+      "description": "Pure, React-free calendar math: view ranges, zoned day keys, multi-day segmentation, overlap packing, lane packing, and the event index.",
+      "dependencies": [
+        "@date-fns/tz",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@reui/gantt-recurrence",
+        "@reui/gantt-types"
+      ],
+      "files": [
+        {
+          "path": "gantt-lib.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/gantt/gantt-lib.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gantt-nav",
+      "type": "registry:ui",
+      "title": "Composable navigation - Today, view selector, prev/next, go-to-date, period title, and a free toolbar slot.",
+      "description": "Composable navigation - Today, view selector, prev/next, go-to-date, period title, and a free toolbar slot.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "dropdown-menu",
+        "@reui/gantt",
+        "@reui/gantt-lib",
+        "@reui/gantt-types",
+        "popover",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "gantt-nav.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/gantt/gantt-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gantt-recurrence",
+      "type": "registry:ui",
+      "title": "RFC 5545 subset recurrence expansion for the event calendar - structured rules or raw RRULE strings, with a hard occurrence cap.",
+      "description": "RFC 5545 subset recurrence expansion for the event calendar - structured rules or raw RRULE strings, with a hard occurrence cap.",
+      "dependencies": [
+        "@date-fns/tz",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "@reui/gantt-types"
+      ],
+      "files": [
+        {
+          "path": "gantt-recurrence.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/gantt/gantt-recurrence.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gantt-types",
+      "type": "registry:ui",
+      "title": "Public TypeScript contract for the headless gantt: events, occurrences, segments, state, and callbacks.",
+      "description": "Public TypeScript contract for the headless gantt: events, occurrences, segments, state, and callbacks.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "gantt-types.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/gantt/gantt-types.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gantt-view",
+      "type": "registry:ui",
+      "title": "The gantt body - split resizable tree/timeline panes with synced scrolling, multi-column tree, grouped two-row header, day through year scales, zoom, drag-to-pan, lanes, drag and resize.",
+      "description": "The gantt body - split resizable tree/timeline panes with synced scrolling, multi-column tree, grouped two-row header, day through year scales, zoom, drag-to-pan, lanes, drag and resize.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "date-fns"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "context-menu",
+        "@reui/gantt",
+        "@reui/gantt-bar",
+        "@reui/gantt-dnd",
+        "@reui/gantt-lib",
+        "@reui/gantt-types",
+        "scroll-area",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "gantt-view.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/gantt/gantt-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-stack",
+      "type": "registry:ui",
+      "title": "Layered icon illustration container",
+      "description": "Layered icon illustration container",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "icon-stack.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/icon-stack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-tile",
+      "type": "registry:ui",
+      "title": "Square container that gives icons a consistent surface",
+      "description": "Square container that gives icons a consistent surface",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "icon-tile.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/icon-tile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kanban",
+      "type": "registry:ui",
+      "title": "Kanban",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react",
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "kanban.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/kanban.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-field",
+      "type": "registry:ui",
+      "title": "Number Field",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [
+        "label"
+      ],
+      "files": [
+        {
+          "path": "number-field.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/number-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone Input",
+      "description": "",
+      "dependencies": [
+        "cn",
+        "react-phone-number-input"
+      ],
+      "registryDependencies": [
+        "button",
+        "combobox",
+        "input",
+        "scroll-area"
+      ],
+      "files": [
+        {
+          "path": "phone-input.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/phone-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "rating.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/rating.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scrollspy",
+      "type": "registry:ui",
+      "title": "Scrollspy",
+      "description": "",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "scrollspy.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/scrollspy.tsx"
+        }
+      ]
+    },
+    {
+      "name": "signature-pad",
+      "type": "registry:ui",
+      "title": "Shadcn signature pad with pressure and velocity ink, touch and stylus input, undo and redo, form fields and PNG, JPEG or SVG export.",
+      "description": "Shadcn signature pad with pressure and velocity ink, touch and stylus input, undo and redo, form fields and PNG, JPEG or SVG export.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "signature-pad.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/signature-pad.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sortable",
+      "type": "registry:ui",
+      "title": "Sortable",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react",
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "sortable.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/sortable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "stepper.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/stepper.tsx"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Shadcn time picker with scrollable hour, minute, second and AM/PM columns, a typable input, steps, bounds and localized labels.",
+      "description": "Shadcn time picker with scrollable hour, minute, second and AM/PM columns, a typable input, steps, bounds and localized labels.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "input-group",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "time-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/time-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "timeline.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react",
+        "@headless-tree/core",
+        "cn"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "tree.tsx",
+          "type": "registry:ui",
+          "target": "components/reui/tree.tsx"
+        }
+      ]
+    }
+  ]
+}

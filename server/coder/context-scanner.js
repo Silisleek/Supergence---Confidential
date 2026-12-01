@@ -9,6 +9,12 @@ import { fileURLToPath } from 'node:url';
 import { HybridSearchEngine } from '../memory/hybrid-search.js';
 import { resolveWithinRoot } from '../utils/path-confinement.js';
 import { AstParser } from '../lsp/ast-parser.js';
+import { ImpactAnalyzer } from './impact-analyzer.js';
+
+function numberLines(text, maxChars = 4000) {
+  const lines = String(text || '').slice(0, maxChars).split(/\r?\n/);
+  return lines.map((l, i) => `L${i + 1}: ${l}`).join('\n');
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, '../../');
@@ -98,9 +104,23 @@ export class ContextScanner {
         visitedFiles.add(fullPf);
         const content = fs.readFileSync(fullPf, 'utf8');
         const relPath = path.relative(this.projectRoot, fullPf).replace(/\\/g, '/');
+        const lang = path.extname(fullPf).slice(1) || 'javascript';
         snippets.push(
-          `#### Target Priority File: ${relPath}\n\`\`\`javascript\n${content.slice(0, 4000)}\n\`\`\``,
+          `#### Target Priority File: ${relPath}\n\`\`\`${lang}\n${numberLines(content, 4000)}\n\`\`\``,
         );
+      }
+    }
+
+    if (options.targetFile) {
+      try {
+        const impact = new ImpactAnalyzer(targetDir).analyzeFile(options.targetFile);
+        if (impact.directDependents.length > 0 || impact.affectedTests.length > 0) {
+          snippets.push(
+            `#### Structural Blast Radius (${impact.target})\n- Direct dependents: ${impact.directDependents.join(', ') || 'none'}\n- Affected tests: ${impact.affectedTests.join(', ') || 'none'}`,
+          );
+        }
+      } catch (_) {
+        // Best-effort structural neighbor lookup
       }
     }
 

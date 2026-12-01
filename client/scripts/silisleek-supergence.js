@@ -27,9 +27,24 @@ document.addEventListener('DOMContentLoaded', () => {
     bindMotionToggle(motionToggle);
   }
 
+  function sanitizeRedirect(raw) {
+    if (typeof raw !== 'string') return '/';
+    const trimmed = raw.trim();
+    if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.startsWith('/\\')) {
+      return '/';
+    }
+    try {
+      const parsed = new URL(trimmed, window.location.origin);
+      if (parsed.origin !== window.location.origin) return '/';
+      return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+    } catch (_) {
+      return '/';
+    }
+  }
+
   // Get target redirect from URL parameters
   const urlParams = new URLSearchParams(window.location.search);
-  const targetRedirect = urlParams.get('redirect') || '/';
+  const targetRedirect = sanitizeRedirect(urlParams.get('redirect') || '/');
 
   // Check current session on load
   checkSession();
@@ -76,33 +91,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Quick fill demo buttons
-  document.querySelectorAll('.btn-pill[data-demo]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const demo = btn.dataset.demo;
-      if (demo === 'creator') {
-        fillCredentials('slk-creator-01', 'sleek-pass-2026', 'creator');
-      } else if (demo === 'operator') {
-        fillCredentials('slk-operator-01', 'sleek-pass-2026', 'operator');
-      } else if (demo === 'architect') {
-        fillCredentials('slk-architect-01', 'sleek-pass-2026', 'architect');
-      }
-    });
-  });
-
-  function fillCredentials(id, pass, role) {
-    if (sleekIdInput) {
-      sleekIdInput.value = id;
-      sleekIdInput.dispatchEvent(new Event('input'));
-    }
-    if (passcodeInput) {
-      passcodeInput.value = pass;
-    }
-    const targetCard = document.querySelector(`.role-card[data-role="${role}"]`);
-    if (targetCard) targetCard.click();
-    showFeedback(`Pre-filled credentials for ${id}. Click Authenticate below.`, 'info');
-  }
-
   // Handle Authentication Submission
   if (form) {
     form.addEventListener('submit', async (e) => {
@@ -127,6 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const resp = await fetch('/api/silisleek/auth', {
           method: 'POST',
+          credentials: 'include',
           headers: {
             'Content-Type': 'application/json',
           },
@@ -146,15 +135,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         showFeedback('✓ Authenticated successfully! Launching Supergence...', 'success');
 
-        // Store token in localStorage for header fallback
-        if (data.token) {
-          try {
-            localStorage.setItem('sis_session_token', data.token);
-          } catch (_) {}
-        }
+        try {
+          localStorage.removeItem('sis_session_token');
+          localStorage.removeItem('sleek_token');
+        } catch (_) {}
 
         setTimeout(() => {
-          window.location.href = data.redirect || targetRedirect || '/';
+          window.location.href = sanitizeRedirect(data.redirect || targetRedirect || '/');
         }, 600);
       } catch (err) {
         showFeedback(`Authentication Error: ${err.message}`, 'error');
@@ -168,9 +155,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (logoutBtn) {
     logoutBtn.addEventListener('click', async () => {
       try {
-        await fetch('/api/silisleek/logout', { method: 'POST' });
+        await fetch('/api/silisleek/logout', { method: 'POST', credentials: 'include' });
         try {
           localStorage.removeItem('sis_session_token');
+          localStorage.removeItem('sleek_token');
         } catch (_) {}
         checkSession();
         showFeedback('Signed out from Sleek ID session.', 'info');
@@ -184,19 +172,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const launchBtn = document.getElementById('btn-launch-workspace');
   if (launchBtn) {
     launchBtn.addEventListener('click', () => {
-      window.location.href = targetRedirect || '/';
+      window.location.href = sanitizeRedirect(targetRedirect || '/');
     });
   }
 
   async function checkSession() {
     try {
-      const res = await fetch('/api/silisleek/session');
-      if (!res.ok) return;
+      const res = await fetch('/api/silisleek/session', { credentials: 'include' });
+      if (!res.ok) {
+        renderSignedOut();
+        return;
+      }
       const data = await res.json();
 
       if (data.authenticated && data.user) {
         renderSignedIn(data.user);
       } else {
+        try {
+          localStorage.removeItem('sis_session_token');
+          localStorage.removeItem('sleek_token');
+        } catch (_) {}
         renderSignedOut();
       }
     } catch (_) {
@@ -216,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (roleEl) roleEl.textContent = `${user.badge || '⚡'} (${user.roleName || user.role})`;
       if (permsEl && user.permissions) {
         permsEl.innerHTML = user.permissions
-          .map((p) => `<span class="perm-tag">✓ ${p}</span>`)
+          .map((p) => `<span class="perm-tag">✓ ${escapeHtml(p)}</span>`)
           .join('');
       }
     }

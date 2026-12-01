@@ -271,8 +271,8 @@ export const SUPERGENCE_KNOWLEDGE = {
       name: 'Configured AI Gateway',
       role: 'Model inference through the configured endpoint',
       provider:
-        process.env.BASE_URL || process.env.OPENROUTER_BASE_URL || 'http://127.0.0.1:20128/v1',
-      activeModel: process.env.DEFAULT_MODEL || 'opus-4.6',
+        process.env.BASE_URL || process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1',
+      activeModel: process.env.DEFAULT_MODEL || 'openai/gpt-4o-mini',
       mechanics:
         'Uses the configured provider and model. Upstream failures are reported with their actual errors; availability and quotas depend on that provider.',
     },

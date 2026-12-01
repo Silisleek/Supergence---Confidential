@@ -319,4 +319,4 @@ export class RuntimeAccess {
     return { id, decision: reason };
   }
 }
-export const runtimeAccess = new RuntimeAccess();
+export const runtimeAccess = new RuntimeAccess({ timeoutMs: 5 * 60 * 1000 });

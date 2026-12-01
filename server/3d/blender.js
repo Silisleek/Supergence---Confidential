@@ -194,7 +194,7 @@ class BlenderEngine {
     // 2. Candidate locations on Windows
     const localAppData =
       process.env.LOCALAPPDATA ||
-      path.join(process.env.USERPROFILE || 'C:\\Users\\Akshan sharma', 'AppData\\Local');
+      path.join(process.env.USERPROFILE || os.homedir(), 'AppData\\Local');
     const programFiles = process.env.ProgramFiles || 'C:\\Program Files';
 
     const candidates = [

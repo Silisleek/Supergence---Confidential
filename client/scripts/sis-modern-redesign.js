@@ -310,11 +310,11 @@ async function openWikiNote(slug) {
     if (res.ok) {
       const data = await res.json();
       const title = data.title || slug;
-      let content = data.content || data.text || 'No content found.';
+      const rawContent = data.content || data.text || 'No content found.';
 
-      // Format wiki cross-links [[topic]] into clickable spans
-      content = content.replace(/\[\[(.*?)\]\]/g, (_, target) => {
-        return `<span class="sis-wiki-crosslink" onclick="window.sisOpenWikiNote('${encodeURIComponent(target)}')" role="button" tabindex="0">[[${escapeHtml(target)}]]</span>`;
+      // Escape HTML first, then format wiki cross-links [[topic]] into clickable spans
+      const content = escapeHtml(rawContent).replace(/\[\[(.*?)\]\]/g, (_, target) => {
+        return `<span class="sis-wiki-crosslink" data-wiki-target="${target}" role="button" tabindex="0">[[${target}]]</span>`;
       });
 
       reader.innerHTML = `
@@ -326,9 +326,22 @@ async function openWikiNote(slug) {
           <div class="sis-wiki-reader-body">${content}</div>
         </div>
       `;
+      reader.querySelectorAll('.sis-wiki-crosslink').forEach((el) => {
+        const openTarget = () => {
+          const target = el.dataset.wikiTarget;
+          if (target) window.sisOpenWikiNote(target);
+        };
+        el.addEventListener('click', openTarget);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openTarget();
+          }
+        });
+      });
       playChime(1000, 'sine');
     } else {
-      reader.innerHTML = `<div class="sis-error-state">Failed to load note: ${res.statusText}</div>`;
+      reader.innerHTML = `<div class="sis-error-state">Failed to load note: ${escapeHtml(res.statusText)}</div>`;
     }
   } catch (err) {
     reader.innerHTML = `<div class="sis-error-state">Error: ${escapeHtml(err.message)}</div>`;

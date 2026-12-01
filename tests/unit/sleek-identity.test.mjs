@@ -6,6 +6,29 @@ import os from 'node:os';
 import path from 'node:path';
 import { createSleekIdentity } from '../../server/security/sleek-identity.js';
 
+test('local offline use does not count as Silisleek activation', () => {
+  const identity = createSleekIdentity();
+  const session = identity.createSession({
+    id: 'local-offline',
+    sleekId: 'local-offline',
+    name: 'Local offline',
+    localOffline: true,
+    supergenceActivated: false,
+  });
+  assert.equal(session.user.supergenceActivated, false);
+  assert.equal(session.user.localOffline, true);
+  assert.equal(session.user.accountOrigin, 'local');
+  assert.throws(
+    () =>
+      identity.createSession({
+        sleekId: 'local-offline',
+        localOffline: true,
+        supergenceActivated: true,
+      }),
+    /cannot be marked activated/,
+  );
+});
+
 test('restored local bypass sessions cannot impersonate an activated account', (t) => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'sis-identity-test-'));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
@@ -14,7 +37,7 @@ test('restored local bypass sessions cannot impersonate an activated account', (
     sessionFile,
     JSON.stringify({
       bypass: {
-        user: { id: 'local-operator', isLocal: true, supergenceActivated: true },
+        user: { id: 'local-sovereign-owner', sleekId: 'sovereign-creator', supergenceActivated: true },
         expires: Date.now() + 60000,
       },
     }),
@@ -107,21 +130,47 @@ test('failed provider exchange cannot create a session', async () => {
   assert.deepEqual(calls, ['https://silisleek.com/api/supergence/token']);
 });
 
-test('identity without confirmed entitlement cannot create a session', async () => {
+test('a registered identity is free through 29 December 2026 and closed after that', async () => {
   for (const supergenceActivated of [false, undefined, 'true']) {
     const identity = createSleekIdentity({
+      now: () => Date.parse('2026-12-15T00:00:00.000Z'),
       fetchImpl: async () => ({
         ok: true,
         json: async () => ({ user: { id: 'fixture', sleekId: 'fixture', supergenceActivated } }),
       }),
     });
     const start = identity.begin(3009);
-    await assert.rejects(identity.complete(start.state, 'x'.repeat(43)));
+    await identity.complete(start.state, 'x'.repeat(43));
     const claim = identity.claim(start.state);
-    assert.equal(claim.status, 'failed');
-    assert.match(claim.message, /activation was not confirmed/);
-    assert.equal(claim.key, undefined);
+    assert.equal(claim.status, 'complete');
+    assert.equal(claim.user.freePeriod, true);
+    assert.equal(claim.user.supergenceActivated, false);
   }
+
+  const closed = createSleekIdentity({
+    now: () => Date.parse('2026-12-29T18:30:00.000Z'),
+    fetchImpl: async () => ({
+      ok: true,
+      json: async () => ({ user: { id: 'fixture', sleekId: 'fixture', supergenceActivated: false } }),
+    }),
+  });
+  const start = closed.begin(3009);
+  await assert.rejects(closed.complete(start.state, 'x'.repeat(43)));
+  const claim = closed.claim(start.state);
+  assert.equal(claim.status, 'failed');
+  assert.match(claim.message, /ended on 29 December 2026/);
+  assert.equal(claim.key, undefined);
+
+  const paid = createSleekIdentity({
+    now: () => Date.parse('2027-01-02T00:00:00.000Z'),
+    fetchImpl: async () => ({
+      ok: true,
+      json: async () => ({ user: { id: 'paid', sleekId: 'paid', supergenceActivated: true } }),
+    }),
+  });
+  const paidStart = paid.begin(3009);
+  await paid.complete(paidStart.state, 'x'.repeat(43));
+  assert.equal(paid.claim(paidStart.state).user.supergenceActivated, true);
 });
 
 test('loopback, expired and logged-out requests cannot impersonate an owner', async () => {

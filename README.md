@@ -1,6 +1,6 @@
 # Supergence (SIS 1.0)
 
-[![Build & Release Status](https://img.shields.io/badge/Release_Status-Ready_for_Launch-success?style=flat-square)](docs/launch-readiness.md)
+[![Build & Release Status](https://img.shields.io/badge/Release_Status-Local_ready_%C2%B7_signing_required-yellow?style=flat-square)](docs/launch/launch-readiness.md)
 [![Verification Suite](https://img.shields.io/badge/Tests-296_Passed-emerald?style=flat-square)](tests/)
 [![Code Standard](https://img.shields.io/badge/Code_Quality-ESLint_0_Warnings-blue?style=flat-square)](eslint.config.js)
 [![Architecture](https://img.shields.io/badge/Architecture-AREM_%2B_Continuous_Cognition-cyan?style=flat-square)](docs/supergence-architecture.md)
@@ -175,7 +175,8 @@ AREM_MODEL=opus-4.6
 AREM_API_KEY=your-arem-key
 
 # Autonomous Life-Support & Background Execution
-ENABLE_BACKGROUND_LLM_LOOPS=true
+# Leave false unless you intend to spend provider credits while the app is idle.
+ENABLE_BACKGROUND_LLM_LOOPS=false
 
 # Optional FigCraft Vector Engine Integration
 SIS_FIGCRAFT_CLI=integrations/figcraft/bin/figcraft-cli.exe
@@ -192,7 +193,7 @@ SIS_FIGCRAFT_CLI=integrations/figcraft/bin/figcraft-cli.exe
 | `PORT`                        | Integer | `3001`                      | Core listening port; automatically selects an open ephemeral port if busy.      |
 | `ENABLE_AREM_SLEEP`           | Boolean | `true`                      | Enables automatic offline memory consolidation during cognitive idle phases.    |
 | `AREM_BASE_URL`               | URL     | _(Derived)_                 | Dedicated LLM gateway for background memory distillation.                       |
-| `ENABLE_BACKGROUND_LLM_LOOPS` | Boolean | `true`                      | Allows autonomous default mode network (DMN) reflections during idle intervals. |
+| `ENABLE_BACKGROUND_LLM_LOOPS` | Boolean | `false`                     | Allows autonomous default mode network (DMN) reflections during idle intervals. Leave this off unless idle provider spend is intended. |
 | `SIS_FIGCRAFT_CLI`            | Path    | `""`                        | Optional executable path to the FigCraft generative UI engine.                  |
 
 ---

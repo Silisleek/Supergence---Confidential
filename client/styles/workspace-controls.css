@@ -1853,7 +1853,7 @@ body.hud-liquid-glass-pure
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: none;
   background: rgba(255, 255, 255, 0.03);
   color: #c4c2cb;
   font-family: var(--sg-font-ui, "Instrument Sans", sans-serif);
@@ -1872,7 +1872,6 @@ body.hud-liquid-glass-pure
 
 .sg-team-pill.active {
   background: rgba(221, 184, 146, 0.15);
-  border-color: rgba(221, 184, 146, 0.35);
   color: #ede0d4;
   font-weight: 600;
 }

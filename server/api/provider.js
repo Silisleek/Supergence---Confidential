@@ -7,7 +7,9 @@ import { v4 as uuidv4 } from 'uuid';
 import dotenv from 'dotenv';
 import { setTimeout as delay } from 'node:timers/promises';
 
-dotenv.config();
+if (process.env.SIS_DESKTOP_SESSION !== '1') {
+  dotenv.config();
+}
 
 const opencodeCreds = {
   apiKey: process.env.OPENCODE_API_KEY?.trim(),
@@ -50,14 +52,14 @@ export function assertProviderAvailable(baseURL) {
 const OPENCODE_SESSION_ID = uuidv4();
 
 let rawBaseURL =
-  process.env.BASE_URL || process.env.OPENROUTER_BASE_URL || 'http://127.0.0.1:20128/v1';
+  process.env.BASE_URL || process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1';
 const loopbackHosts = new Set(['127.0.0.1', 'localhost', '[::1]']);
 export const providerEndpoint = (value) => new URL(value).href.replace(/\/+$/, '');
 let cleanBaseURL = providerEndpoint(rawBaseURL);
 let isLocal = loopbackHosts.has(new URL(cleanBaseURL).hostname);
 const startupEndpoint = providerEndpoint(rawBaseURL);
 
-export let DEFAULT_MODEL = normalizeRouterModel(process.env.DEFAULT_MODEL || 'oc/deepseek-v4.1-flash-free');
+export let DEFAULT_MODEL = normalizeRouterModel(process.env.DEFAULT_MODEL || 'openai/gpt-4o-mini');
 export let FALLBACK_MODEL = process.env.FALLBACK_MODEL || process.env.FALLBACK_MODELS || '';
 export let FALLBACK_MODELS = (FALLBACK_MODEL || '')
   .split(',')
