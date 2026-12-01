@@ -4,6 +4,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import enterpriseVault from '../security/vault.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const GRAPH_FILE = process.env.SIS_DATA_DIR
@@ -48,8 +49,8 @@ export class KnowledgeGraph {
   _load() {
     try {
       if (fs.existsSync(this.storagePath)) {
-        const raw = fs.readFileSync(this.storagePath, 'utf8');
-        const data = JSON.parse(raw);
+        const data = enterpriseVault.secureReadJson(this.storagePath);
+        if (!data) return;
         if (data.nodes) {
           for (const n of data.nodes) {
             this.nodes.set(n.id, n);
@@ -94,11 +95,7 @@ export class KnowledgeGraph {
           }
         }
 
-        await fs.promises.writeFile(
-          this.storagePath,
-          JSON.stringify({ nodes: nodesArr, edges: edgesArr }, null, 2),
-          'utf8',
-        );
+        enterpriseVault.secureWriteJson(this.storagePath, { nodes: nodesArr, edges: edgesArr });
       } catch (err) {
         console.error('[KnowledgeGraph] Save error:', err.message);
       }

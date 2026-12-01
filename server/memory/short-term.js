@@ -5,6 +5,7 @@ import { MemoryTree, toText, toTextArray } from './tree.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import enterpriseVault from '../security/vault.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const STM_PATH = process.env.SIS_DATA_DIR
@@ -33,8 +34,9 @@ class ShortTermMemory {
   _load() {
     try {
       if (fs.existsSync(this.storagePath)) {
-        const data = JSON.parse(fs.readFileSync(this.storagePath, 'utf8'));
-        this.tree = MemoryTree.fromJSON(data);
+        const data = enterpriseVault.secureReadJson(this.storagePath);
+        if (data) this.tree = MemoryTree.fromJSON(data);
+        else this.tree = new MemoryTree('short-term-memory');
       } else {
         this.tree = new MemoryTree('short-term-memory');
       }
@@ -48,7 +50,7 @@ class ShortTermMemory {
     try {
       const dir = path.dirname(this.storagePath);
       if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(this.storagePath, JSON.stringify(this.tree.toJSON(), null, 2));
+      enterpriseVault.secureWriteJson(this.storagePath, this.tree.toJSON());
     } catch (e) {
       console.error('[STM] Save error:', e.message);
     }

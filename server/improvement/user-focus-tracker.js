@@ -498,18 +498,53 @@ class UserFocusTracker {
     if (!skill || !skill.id) return;
     const existingIdx = this.profile.learnedSkills.findIndex((s) => s.id === skill.id);
     if (existingIdx >= 0) {
+      const previous = this.profile.learnedSkills[existingIdx];
+      const versions = Array.isArray(previous.versions) ? previous.versions.slice() : [];
+      versions.push({ ...previous, archivedAt: Date.now() });
+      // Cap version history to avoid unbounded growth.
+      const capped = versions.slice(-5);
       this.profile.learnedSkills[existingIdx] = {
-        ...this.profile.learnedSkills[existingIdx],
+        ...previous,
         ...skill,
+        versions: capped,
         updatedAt: Date.now(),
       };
     } else {
       this.profile.learnedSkills.push({
         ...skill,
+        versions: [],
         createdAt: Date.now(),
       });
     }
     this._scheduleSave();
+  }
+
+  /**
+   * Roll back a learned skill to its most recent previous version.
+   * Returns the restored skill, or null if no prior version exists.
+   */
+  rollbackLearnedSkill(id) {
+    if (!id) return null;
+    const idx = this.profile.learnedSkills.findIndex((s) => s.id === id);
+    if (idx < 0) return null;
+    const skill = this.profile.learnedSkills[idx];
+    const versions = Array.isArray(skill.versions) ? skill.versions : [];
+    if (!versions.length) return null;
+    const previous = versions[versions.length - 1];
+    const remaining = versions.slice(0, -1);
+    this.profile.learnedSkills[idx] = {
+      ...previous,
+      versions: remaining,
+      rolledBackAt: Date.now(),
+    };
+    this._scheduleSave();
+    return this.profile.learnedSkills[idx];
+  }
+
+  listLearnedSkillVersions(id) {
+    if (!id) return [];
+    const skill = this.profile.learnedSkills.find((s) => s.id === id);
+    return skill && Array.isArray(skill.versions) ? skill.versions : [];
   }
 
   _syncLearnedSkillsFromDisk() {

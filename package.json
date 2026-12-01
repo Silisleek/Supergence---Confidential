@@ -1,23 +1,24 @@
 {
-  "name": "sis-1.0",
+  "name": "ai-agent",
   "version": "1.0.0",
-  "description": "Superintelligence System — Brain-like AI orchestration",
+  "description": "AI Agent — a professional AI workspace with agents, tools and MCP support",
   "type": "module",
   "main": "electron/main.cjs",
   "bin": {
-    "supergence": "./bin/supergence.mjs"
+    "ai-agent": "./bin/ai-agent.mjs"
   },
   "scripts": {
-    "start": "node bin/supergence.mjs",
-    "autostart:status": "node bin/supergence.mjs --status-autostart",
-    "autostart:enable": "node bin/supergence.mjs --install-autostart",
-    "autostart:disable": "node bin/supergence.mjs --uninstall-autostart",
+    "start": "node bin/ai-agent.mjs",
+    "autostart:status": "node bin/ai-agent.mjs --status-autostart",
+    "autostart:enable": "node bin/ai-agent.mjs --install-autostart",
+    "autostart:disable": "node bin/ai-agent.mjs --uninstall-autostart",
     "dev": "node scripts/dev.mjs",
     "server": "node server/index.js",
     "client": "vite --host 127.0.0.1",
     "build": "node scripts/build.mjs",
     "test": "npm run test:unit && npm run test:integration",
     "test:integration": "node tests/verify-claude-sis-integration.mjs",
+    "test:mcp": "node tests/mcp/lifecycle.mjs",
     "icons": "node scripts/generate-icons.js",
     "desktop:dev": "electron .",
     "desktop:portable": "electron-builder --win portable --x64",
@@ -27,7 +28,7 @@
     "desktop:dist:mac": "electron-builder --mac --x64 --arm64",
     "desktop:dist:linux": "electron-builder --linux AppImage deb tar.gz --x64",
     "desktop:dist:all": "electron-builder -mwl",
-    "lint": "eslint client server electron scripts/maintenance scripts/build.mjs scripts/dev.mjs tests/unit tests/browser vite.config.js eslint.config.js --max-warnings 0",
+    "lint": "eslint client server electron scripts/maintenance scripts/build.mjs scripts/dev.mjs tests/unit tests/browser tests/mcp vite.config.js eslint.config.js --max-warnings 0",
     "format": "prettier --write client server electron scripts tests docs wiki demos *.md *.json *.js --ignore-unknown",
     "format:check": "prettier --check client server electron scripts tests docs wiki demos *.md *.json *.js --ignore-unknown",
     "test:unit": "node scripts/test-unit.mjs",
@@ -49,9 +50,18 @@
     "test:login": "node --import ./tests/browser/session-setup.mjs tests/browser/workspace-login.mjs",
     "test:runtime": "node --import ./tests/browser/session-setup.mjs tests/browser/workspace-runtime.mjs",
     "test:collaboration": "node --import ./tests/browser/session-setup.mjs tests/browser/workspace-collaboration.mjs",
-    "test:quality": "node scripts/benchmarks/creative-quality.mjs"
+    "test:quality": "node scripts/benchmarks/creative-quality.mjs",
+    "verify:quick": "npm run lint && npm run test:unit",
+    "verify:unit": "npm run test:unit",
+    "verify:integration": "npm run test:integration",
+    "verify:mcp": "npm run test:mcp",
+    "verify:browser": "npm run test:browser",
+    "verify:build": "npm run build",
+    "verify:full": "npm run lint && npm run test:unit && npm run test:integration && npm run test:mcp && npm run build",
+    "verify:all": "npm run lint && npm run test:unit && npm run test:integration && npm run test:mcp && npm run test:browser && npm run build"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@vscode/tree-sitter-wasm": "0.3.1",
     "ace-builds": "1.45.2",
     "acorn": "8.19.0",
@@ -89,9 +99,9 @@
     "vite": "^7.3.7"
   },
   "build": {
-    "appId": "com.supergence.sis",
-    "productName": "Supergence",
-    "copyright": "Copyright © 2026 Supergence",
+    "appId": "com.aiagent.app",
+    "productName": "AI Agent",
+    "copyright": "Copyright © 2026 Silisleek",
     "directories": {
       "output": "release"
     },
@@ -183,8 +193,8 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Supergence SIS 1.0",
-      "uninstallDisplayName": "Supergence SIS 1.0",
+      "shortcutName": "AI Agent 1.0",
+      "uninstallDisplayName": "AI Agent 1.0",
       "deleteAppDataOnUninstall": false,
       "runAfterFinish": true,
       "include": "build/installer.nsh"
@@ -196,5 +206,5 @@
   "engines": {
     "node": ">=22.13.0"
   },
-  "author": "Supergence Team"
+  "author": "Silisleek"
 }

@@ -11,6 +11,7 @@ import {
 } from './knowledgeFormats.js';
 import { persistKnowledgeIndex, sparseVector, cosine } from '../memory/knowledge-index.js';
 import { bm25, diverseRanking } from '../memory/retrieval-ranking.js';
+import enterpriseVault from '../security/vault.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const MAX_BYTES = 2 * 1024 * 1024;
@@ -94,7 +95,8 @@ export class LearningLibrary {
       .readdirSync(this.directory)
       .filter((file) => /^source-[a-f0-9]{24}\.json$/.test(file))) {
       try {
-        const record = JSON.parse(fs.readFileSync(path.join(this.directory, filename), 'utf8'));
+        const record = enterpriseVault.secureReadJson(path.join(this.directory, filename));
+        if (!record) continue;
         if (
           record.digest !== hash(record.content) ||
           (!record.revision && record.id !== `source-${record.digest.slice(0, 24)}`) ||
@@ -163,16 +165,7 @@ export class LearningLibrary {
 
   save(record) {
     const filename = path.join(this.directory, `${record.id}.json`);
-    const temporary = `${filename}.${randomUUID()}.tmp`;
-    try {
-      fs.writeFileSync(temporary, JSON.stringify(record, null, 2), {
-        encoding: 'utf8',
-        flag: 'wx',
-      });
-      fs.renameSync(temporary, filename);
-    } finally {
-      if (fs.existsSync(temporary)) fs.unlinkSync(temporary);
-    }
+    enterpriseVault.secureWriteJson(filename, record);
   }
 
   metadata(record) {

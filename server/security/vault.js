@@ -456,7 +456,7 @@ export class EnterpriseVault {
       storageDirectory: this.directory,
       vaultEncrypted: true,
       encryptionScope:
-        'Vault records and explicitly encrypted envelopes only; other application data may be plaintext.',
+        'Vault records and files written through secureWriteJson (including long-term memory and the Learning Library) are AES-256-GCM envelopes; other application data may be plaintext.',
       memoryZeroizationActive: false,
       keyStorage:
         'Installation key file protected by operating-system file permissions; not an OS keychain.',
