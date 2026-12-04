@@ -536,6 +536,9 @@ async function createCompletionWithRetry(params, signal) {
         if (res) return res;
       } catch (error) {
         signal?.throwIfAborted();
+        if (parseContextLimitError(error)) {
+          throw error;
+        }
         lastError = error;
         if (entry.name === 'configuredRouter') {
           const errM = String(lastError?.message || '').toLowerCase();
@@ -677,6 +680,69 @@ async function waitForSlot(signal) {
   rateLimiter.requests.push(Date.now());
 }
 
+export function parseContextLimitError(error) {
+  const msg = String(error?.message || error?.error?.message || '');
+  const llamaMatch = msg.match(
+    /request\s*\((\d+)\s*tokens?\)\s*exceeds\s*(?:the\s*)?available\s*context\s*size\s*\((\d+)\s*tokens?\)/i,
+  );
+  if (llamaMatch) {
+    return {
+      requestedTokens: Number(llamaMatch[1]),
+      availableTokens: Number(llamaMatch[2]),
+    };
+  }
+  const maxCtxMatch = msg.match(
+    /(?:maximum\s*context\s*(?:length|size)\s*(?:is|:)\s*(\d+)\s*tokens?|context_length_exceeded)/i,
+  );
+  if (maxCtxMatch) {
+    return {
+      requestedTokens: null,
+      availableTokens: maxCtxMatch[1] ? Number(maxCtxMatch[1]) : 4096,
+    };
+  }
+  if (
+    /exceeds.*context|context\s*(?:size|window|length)\s*exceeded|too many input tokens/i.test(msg)
+  ) {
+    return { requestedTokens: null, availableTokens: 4096 };
+  }
+  return null;
+}
+
+const localOllamaContextCache = new Map();
+
+export async function getLocalProviderContextLimit(byok = null, requestedModel = null) {
+  const resolved = resolveClientAndModel(byok, requestedModel);
+  let parsed;
+  try {
+    parsed = new URL(resolved.baseURL);
+  } catch {
+    return null;
+  }
+  if (!loopbackHosts.has(parsed.hostname) || parsed.port !== '11434') {
+    return null;
+  }
+  const cacheKey = `${parsed.origin}:${resolved.model}`;
+  const cached = localOllamaContextCache.get(cacheKey);
+  if (cached && Date.now() - cached.ts < 5000) {
+    return cached.limit;
+  }
+  try {
+    const res = await fetch(`${parsed.origin}/api/ps`, {
+      signal: AbortSignal.timeout(350),
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const match = (data?.models || []).find(
+      (m) => m?.name === resolved.model || m?.model === resolved.model,
+    );
+    const limit = Number(match?.context_length) || null;
+    localOllamaContextCache.set(cacheKey, { ts: Date.now(), limit });
+    return limit;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Call the AI with a system prompt, messages, and optional tools
  * @param {Object} options
@@ -748,6 +814,9 @@ export async function callAI({
         return response;
       } catch (customErr) {
         signal?.throwIfAborted();
+        if (parseContextLimitError(customErr)) {
+          throw customErr;
+        }
         console.warn(
           `[AI Gateway] Custom provider (${resolved.baseURL}) unavailable (${customErr.message}). Automatically falling back to system AI gateway...`,
         );
