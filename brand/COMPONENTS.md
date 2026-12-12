@@ -28,11 +28,17 @@ Workspace tabs: Activity, Browser, Files, Team, Memory.
 
 ## Composer
 
-See the sizes in `TOKENS.md`. Do not replace the pill. Attach, notes, memory, workspace files, and specialist stay in the add menu. The send button uses the flowing chromatic spectrum color (`#b126ff`, `#ff177c`, `#35d3ff`) with spherically projected highlights and subtle rim reflections, preserving the canonical button shape and return arrow icon. Dictate uses the real microphone. If it cannot start, say so. Do not fake a transcript.
+Keep the rounded layered surface and give the message field its own full-width row. The action row puts context and dictation on the left, with model and Send on the right. The model picker opens above its trigger.
+
+See the sizes in `TOKENS.md`. Keep the layered pill. Attach, notes, memory, workspace files, and specialist stay in the add menu. The main chat send button uses the warm brown primary fill and an upward arrow. Dictate uses the real microphone. If it cannot start, say so. Do not fake a transcript.
+
+The capsule is one dark liquid-glass card (`client/scripts/liquid-glass/mount.js`, kind `field`). The send is the one tinted brown lens and may sit inside that card. Plus, dictate, and the model pill stay on the card; they are not separate lenses. The model menu, context dialog, agent pins, and workspace actions menu are popup lenses. The mode thumb travels as one lens. Floating quick actions share one group. Draft starters, reading surfaces, navigation panels, and the white setup sheet stay solid. When a lens is ready, its painted fill yields in `supergence-setup.css`, which loads last. A double id beats an earlier `!important` fill.
 
 ## Chat
 
-User text sits in the light query bubble (`#e2e2e5`, dark text `#18181b`, 18px radius). The agent body is `.response-synthesis-card`, a dark charcoal bubble (`#252528`, crisp white text `#f4f4f5`, 18px radius) with a perched circular avatar badge (`.sg-bubble-avatar-badge`) featuring the Supergence purple eyes glyph at the top-left.
+The agent controls, reading column and composer share an edge. Empty chats bring the composer up to a left-aligned serif greeting. Two quiet draft actions help people phrase a plan or research request. These actions focus the composer and leave an existing draft intact. Once there is a turn, the composer docks below the scrolling transcript. Keep long replies readable and the composer reachable on a phone.
+
+User text sits in the light query bubble (`#e2e2e5`, dark text `#18181b`, 24px radius). In the main conversation, the reply sits directly on the reading surface, with the responding agent named beside the existing Supergence eyes glyph. Team chat uses the contained reply treatment.
 
 Reactions sit in capsule pills (`.sg-reaction-capsule`) docked on the bottom border of bubbles (`#1c1c1f`, 1px hairline border, pill radius), showing emoji reactions with counts and interactive toggling.
 
@@ -42,7 +48,23 @@ Do not tell the person a folder count the app did not measure. Saved chats are f
 
 ## Right panel
 
+The workbench has a conversation rail, a central reading surface bounded by hairlines, and a separate workspace inspector. Dock the rail on wide screens and use an overlay on phones. The inspector opens by default at 1280px and above and respects an explicit open or closed preference. Its underline moves across Activity, Browser, Files, Team, and Memory. The inline range control resizes the split using its actual value.
+
+Use translucent material on floating context and model controls so the person retains a sense of place. Keep reading and navigation surfaces solid. Fall back to opaque material with reduced transparency. [Apple materials](https://developer.apple.com/design/human-interface-guidelines/materials) · [Apple sliders](https://developer.apple.com/design/human-interface-guidelines/sliders)
+
+YouTube’s compact seek controls inform the track and thumb. X’s persistent navigation and responsive timeline inform the division between navigation and content. Use Supergence’s own iconography, typography, surfaces and hierarchy. [YouTube player update](https://support.google.com/youtube/thread/380540176) · [X web rebuild](https://blog.x.com/en/engineering/rebuilding-the-global-town-square-from-scratch) · [X timeline](https://help.x.com/en/using-x/x-timeline)
+
 Activity has the real month and recent conversations from this session's actual records. Browser controls do not pretend the shared Chrome is open when it is not. Files list real names. Team chat does not invent agent replies. Memory stays empty until AREM returns real nodes.
+
+## Settings
+
+Give the category rail its own neutral surface. Use a single reading column with hairlines between settings groups. On phones, keep the close control and category switch above the scrolling content. In Appearance, the preview shows the actual background and panel material as they change.
+
+## Quick model picker
+
+The composer model button opens a compact list immediately above it. Search by model or provider, group configured models by provider, and mark the active model with a check. Provide a direct path to Models & providers for configuration. Keep the menu available after a failed switch so the person can retry.
+
+Settings uses Geist typography, a searchable category rail, and one page heading per section. On phones, a native category selector gives the content the full width. Settings sits on pure black. Space groups sections and profile rows. Fields and secondary buttons use solid control fills with visible keyboard focus. Inputs have a 44px filled surface and a visible focus outline. Settings and related dialogs follow [Geist Button](https://vercel.com/geist/button). Compact and medium actions have 32px and 36px minimum heights and a 6px radius. The 40px footer action has an 8px radius. Secondary actions use a neutral fill. Icon-only actions are square with transparent resting fills. On/off preferences follow [Geist Toggle](https://vercel.com/geist/toggle) with a 36 × 20px track, an inset light thumb, and a brown checked fill. Folder choices use square checks. Use the brown primary button for committing changes. Provider diagnostics and advanced gateway options remain accessible in the provider section. Dialog icons use Silisleek’s Lucide outlines at 16px with rounded strokes. Icons next to text are decorative, and icon-only buttons have explicit accessible labels.
 
 ## Voice
 
@@ -64,7 +86,24 @@ Activity has the real month and recent conversations from this session's actual 
 
 ## Setup
 
+Each step has a title and a short instruction where it helps the person make a choice. Keep the numbered rail, visible selection state, and brown next action on the white sheet.
+
 `#sisOnboardingModal`. White, numbered, compact. Primary is the rich button. Secondary is `#f3f1ef` with ink `#1c1612`.
+
+## Comments & Threaded Discussions
+
+Used on feed posts (`Home.jsx`) and standalone post pages (`PostPage.jsx`) via `CommentTree.jsx` and `CommentTree.css`.
+
+- **AI-Style Message Composer** (`.ai-comment-composer`):
+  - Layered `22px`-radius pill (`linear-gradient(160deg, rgba(44, 42, 41, 0.92), rgba(20, 19, 19, 0.96))`), `1px solid rgba(255, 255, 255, 0.09)` hairline, and `::before` inset `3px` (`19px` radius) dark inner well.
+  - Auto-growing borderless `<textarea>` (`min-height: 26px`, `max-height: 160px`, placeholder `#9a928c`), `Enter` to send / `Shift+Enter` for newline.
+  - Footer row: `24px` circular user avatar + `"Enter to send · Shift+Enter for new line"` hint on the left; `34×34` (`12px` radius) warm-brown Spell UI send button (`--sg-brown-pill` → `--sg-brown`, `ArrowUp` icon) on the right (`#23252a` when disabled).
+- **X-Grade Hairlined Thread Rows** (`.comment-row`):
+  - Cardless, edge-to-edge rows separated by `1px solid var(--sg-line)` (`rgba(255, 255, 255, 0.08)`) hairlines between root threads—no floating dark boxes or duplicate discussion headers.
+  - `36px` left avatar column with a continuous `2px` vertical thread spine (`.comment-avatar-spine`) connecting parent and nested replies.
+  - Single-line inline header: bold Display Name + inline `VerifiedBadgeIcon` + `@handle · time` (`tabular-nums`).
+  - Body tucked directly underneath (`0.92rem`, `#e7e9ea`, `1.45` line-height).
+  - Minimal icon-first action bar (`MessageCircle` with reply count, `Bookmark`, `Trash2`, and `Hide` / `N replies` collapse toggle) with `scale(0.94)` press feedback.
 
 ## Files that own the look
 
@@ -75,5 +114,7 @@ Activity has the real month and recent conversations from this session's actual 
 | `client/styles/supergence-setup.css` | Setup sheet, wins over glass |
 | `client/styles/workspace-liquid-glass.css` | Shell structure. Do not revive the streaming caret |
 | `client/styles/supergence-claude.css` | Preview only |
+| `client/src/components/CommentTree.jsx` | Threaded comments & AI-style reply composer |
+| `client/src/components/CommentTree.css` | Comments UI styles & hairline thread layout |
 | `client/scripts/appearing-text.js` | Appear-only text animation |
 | `client/scripts/workspace-task-status.js` | Status phrase animation |

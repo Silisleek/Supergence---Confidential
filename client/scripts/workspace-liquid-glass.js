@@ -256,6 +256,10 @@
         button.setAttribute('aria-label', agent.name);
         button.setAttribute('aria-pressed', String(selectedAgentId === agent.id));
         button.insertAdjacentHTML('beforeend', fluidMascot(agent, 'sg-mascot-header-avatar'));
+        const name = document.createElement('span');
+        name.className = 'sg-quick-agent-name';
+        name.textContent = agent.serverId ? agent.name : 'Automatic';
+        button.append(name);
         bindAgentPresence(button, agent);
         button.addEventListener('click', () => chooseRosterAgent(agent, { focusComposer: false }));
         return button;
@@ -441,7 +445,10 @@
   }
 
   let currentMode = 'chat'; // 'chat' | 'voice'
-  let workspacePaneOpen = true;
+  const inspectorDefault = matchMedia('(min-width: 1280px)');
+  const savedInspector = localStorage.getItem('sg_workspace_pane_open');
+  let workspacePaneOpen = savedInspector === null ? inspectorDefault.matches : savedInspector === 'true';
+  const dockedHistory = matchMedia('(min-width: 1160px)');
   let composerVoice = null;
   let selectedAgentId = 'supergence';
   let isListening = false;
@@ -496,6 +503,7 @@
       <div class="sg-session-actions">
         <label class="sg-workspace-switch" title="Workspace pane">
           <input type="checkbox" role="switch" id="sgWorkspacePaneToggle" aria-label="Workspace pane" aria-controls="sgSpacePane" checked>
+          <svg class="sg-workspace-switch-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M15 5v14"/></svg>
           <span class="sg-workspace-switch-label" aria-hidden="true">Workspace</span>
           <span class="sg-workspace-switch-track" aria-hidden="true"></span>
         </label>
@@ -507,41 +515,41 @@
           <svg aria-hidden="true" class="sg-notification-icon" viewBox="0 0 24 24"><path d="m12 3 7 3v5c0 4.5-2.8 7.6-7 10-4.2-2.4-7-5.5-7-10V6zM9 12l2 2 4-4"/></svg>
           <span id="sgApprovalCount" aria-hidden="true" hidden></span>
         </button>
-        <button type="button" 
-                class="sg-island-btn mode-superbox-btn" 
-                id="sgModeSuperboxBtn" 
+        <button type="button"
+                class="sg-island-btn mode-superbox-btn"
+                id="sgModeSuperboxBtn"
                 title="Superbox (Universal Sandbox &amp; Live Stage)" aria-label="Superbox">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
             <path d="m12 3 9 5v8l-9 5-9-5V8l9-5Zm0 9 9-4m-9 4L3 8m9 4v9"/>
           </svg>
         </button>
-        <button type="button" 
-                class="sg-island-btn mode-browser-btn" 
-                id="sgModeBrowserBtn" 
+        <button type="button"
+                class="sg-island-btn mode-browser-btn"
+                id="sgModeBrowserBtn"
                 title="Open workspace browser" aria-label="Open workspace browser" aria-controls="sgPanelBrowser">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
           </svg>
         </button>
-        <button type="button" 
-                class="sg-island-btn mode-preview-btn" 
-                id="sgModePreviewBtn" 
+        <button type="button"
+                class="sg-island-btn mode-preview-btn"
+                id="sgModePreviewBtn"
                 title="Live Preview" aria-label="Live Preview">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
           </svg>
         </button>
-        <button type="button" 
-                class="sg-island-btn mode-tools-btn" 
-                id="sgModeToolsBtn" 
+        <button type="button"
+                class="sg-island-btn mode-tools-btn"
+                id="sgModeToolsBtn"
                 title="Dynamic Tool Studio" aria-label="Tool Studio">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
           </svg>
         </button>
-        <button type="button" 
-                class="sg-island-btn mode-pulse-btn active" 
-                id="sgTaskPulseToggleBtn" 
+        <button type="button"
+                class="sg-island-btn mode-pulse-btn active"
+                id="sgTaskPulseToggleBtn"
                 title="Task Pulse (Alt+P)" aria-label="Toggle Task Pulse" aria-pressed="true">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
@@ -552,26 +560,22 @@
         </button>
       <details class="sg-workspace-menu">
         <summary aria-label="Workspace actions" title="Workspace actions"><svg aria-hidden="true" class="sg-notification-icon" viewBox="0 0 24 24"><path d="M5 12h.01m7 0h.01m7 0h.01" stroke-linecap="round" stroke-width="3"/></svg></summary>
-        <div class="sg-workspace-actions">
-          <div class="sg-workspace-size" id="sgWorkspaceSize">
-            <div class="sg-workspace-size-heading">
-              <label for="sgChatSizeSlider">Chat size</label>
-              <output for="sgChatSizeSlider" id="sgChatSizeValue">50%</output>
-            </div>
-            <input id="sgChatSizeSlider" type="range" min="25" max="75" value="50">
-          </div>
-          <button type="button" id="sgOpenWorkspaceFiles">Files and activity</button>
-          <button type="button" data-shell-action="artifacts">Artifacts</button>
-          <button type="button" data-shell-action="learning">Learning library</button>
-          <button type="button" data-shell-action="creation-studio">Creation studio</button>
-          <button type="button" data-shell-action="memory">Memory</button>
-          <button type="button" data-shell-action="features">Feature catalogue</button>
-          <button type="button" id="sgOpenSpecialists">Add specialist</button>
-          <button type="button" id="sgOpenModelSetup">Model setup</button>
-          <button type="button" id="sgOpenAccess">Access and approvals</button>
-          <button type="button" id="sgUpgradeApp">Upgrade app</button>
-          <button type="button" data-shell-action="preferences">Preferences</button>
-          <button type="button" data-shell-action="help">Keyboard shortcuts</button>
+        <div class="sg-workspace-actions sg-glass-popover">
+          <button type="button" data-shell-action="preferences"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Settings</span></button>
+          <button type="button" data-shell-action="styles"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg><span>Appearance</span></button>
+          <button type="button" id="sgTaskPulseMenuBtn"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>Toggle Task Pulse</span></button>
+          <button type="button" id="sgNotificationsMenuBtn"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 0 0-12 0c0 4.5-1.5 5.5-2 7.5h16c-.5-2-2-3-2-7.5M10 20a2.2 2.2 0 0 0 4 0"/></svg><span>Notifications</span></button>
+          <button type="button" id="sgOpenWorkspaceFiles"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Files and activity</span></button>
+          <button type="button" data-shell-action="artifacts"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M3 7h18V4H3v3m6 5h6"/></svg><span>Artifacts</span></button>
+          <button type="button" data-shell-action="learning"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Learning library</span></button>
+          <button type="button" data-shell-action="creation-studio"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg><span>Creation studio</span></button>
+          <button type="button" data-shell-action="memory"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4m0 0-7 4m7-4 7 4"/></svg><span>Memory</span></button>
+          <button type="button" data-shell-action="features"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span>Feature catalogue</span></button>
+          <button type="button" id="sgOpenSpecialists"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m3-12v6m-3-3h6"/></svg><span>Add specialist</span></button>
+          <button type="button" id="sgOpenModelSetup"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg><span>Model setup</span></button>
+          <button type="button" id="sgOpenAccess"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 7 3v5c0 4.5-2.8 7.6-7 10-4.2-2.4-7-5.5-7-10V6z"/></svg><span>Access and approvals</span></button>
+          <button type="button" id="sgUpgradeApp"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg><span>Upgrade app</span></button>
+          <button type="button" data-shell-action="help"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h2m4 0h4M7 14h10"/></svg><span>Keyboard shortcuts</span></button>
         </div>
       </details>
       </div>
@@ -580,9 +584,15 @@
     const title = document.getElementById('activeWorkspaceTitleDisplay');
     if (title) island.querySelector('.sg-session-title-slot').replaceWith(title);
     island.querySelector('#sgWorkspacePaneToggle').addEventListener('change', (event) => {
-      setWorkspacePane(event.currentTarget.checked, { bringIntoView: true });
+      setWorkspacePane(event.currentTarget.checked, { bringIntoView: true, remember: true });
     });
     const workspaceMenu = island.querySelector('.sg-workspace-menu');
+    island.querySelector('#sgTaskPulseMenuBtn').addEventListener('click', () => {
+      island.querySelector('#sgTaskPulseToggleBtn').click();
+    });
+    island.querySelector('#sgNotificationsMenuBtn').addEventListener('click', () => {
+      window.SupergenceNotifications?.open();
+    });
     island
       .querySelector('#sgSettingsButton')
       .addEventListener('click', () => window.openStylesWindow?.('general'));
@@ -596,7 +606,7 @@
       if (
         event.key !== 'Escape' ||
         event.defaultPrevented ||
-        document.querySelector('dialog:modal, .sg-history-menu:popover-open')
+        document.querySelector('dialog:modal, :popover-open')
       )
         return;
       if (workspaceMenu.open) {
@@ -610,7 +620,7 @@
     });
     island
       .querySelector('#sgConversationsBtn')
-      .addEventListener('click', () => toggleConversationsDrawer(undefined, { focus: true }));
+      .addEventListener('click', () => toggleConversationsDrawer(undefined, { focus: true, remember: true }));
     island
       .querySelector('#sgNotificationsButton')
       .addEventListener('click', () => window.SupergenceNotifications?.open());
@@ -687,6 +697,7 @@
         btn.setAttribute('aria-pressed', String(isVis));
       }
     });
+    window.SupergenceModernUI?.refresh();
   }
 
   // ── 2. Mode Switching Logic ──
@@ -738,25 +749,24 @@
     if (currentMode === 'voice') mountVoiceStage(card);
   }
 
-  function setWorkspacePane(open, { bringIntoView = false } = {}) {
+  function setWorkspacePane(open, { bringIntoView = false, remember = false } = {}) {
     workspacePaneOpen = open;
+    if (remember) localStorage.setItem('sg_workspace_pane_open', String(open));
     const pane = document.getElementById('sgSpacePane');
     const layout = document.getElementById('sgDualWorkspaceWrapper');
     const toggle = document.getElementById('sgWorkspacePaneToggle');
-    const size = document.getElementById('sgWorkspaceSize');
     if (pane) pane.hidden = !open;
     layout?.toggleAttribute('data-workspace-hidden', !open);
     const divider = layout?.querySelector('.sg-panel-divider');
     if (divider) divider.hidden = !open;
     if (toggle) toggle.checked = open;
-    if (size) size.hidden = !open;
     if (open && bringIntoView && window.matchMedia('(max-width: 960px)').matches) {
       pane?.scrollIntoView({ block: 'nearest' });
     }
   }
 
-  function toggleConversationsDrawer(forceState, { focus = false, onlyOverlay = false } = {}) {
-    if (onlyOverlay && window.matchMedia('(min-width: 1160px)').matches) return;
+  function toggleConversationsDrawer(forceState, { focus = false, onlyOverlay = false, remember = false } = {}) {
+    if (onlyOverlay && dockedHistory.matches) return;
     const sidebar = document.getElementById('workspaceConversationsSidebar');
     const backdrop = document.getElementById('workspaceDrawerBackdrop');
     if (!sidebar) return;
@@ -766,6 +776,13 @@
       typeof forceState === 'boolean' ? forceState : !sidebar.classList.contains('drawer-open');
     sidebar.classList.toggle('drawer-open', willOpen);
     sidebar.classList.toggle('mobile-open', willOpen);
+    if (remember && dockedHistory.matches) {
+      try {
+        localStorage.setItem('sg_history_docked', String(willOpen));
+      } catch {
+        // The rail can still open and close if browser storage is unavailable.
+      }
+    }
     sidebar.inert = !willOpen;
     if (backdrop) backdrop.classList.toggle('active', willOpen);
     const trigger = document.getElementById('sgConversationsBtn');
@@ -840,8 +857,8 @@
     // 4. Dynamically update composer placeholder for direct specialist chat
     const isSupergence = !agent || agent.id === 'supergence';
     const placeholderText = isSupergence
-      ? 'Message Supergence'
-      : `Ask ${agent.name} about ${agent.role.toLowerCase()}...`;
+      ? 'Message Supergence…'
+      : `Ask ${agent.name} about ${agent.role.toLowerCase()}…`;
     const landingInput = document.getElementById('sgLandingInput');
     const cardInput = document.getElementById('sgCardInput');
     if (landingInput) landingInput.placeholder = placeholderText;
@@ -1116,6 +1133,20 @@
     const buttons = container.querySelectorAll('.sg-model-badge, #sgComposerModelPill');
     if (!buttons.length) return;
     buttons.forEach((button) => {
+      const quickPicker = container.querySelector('#sgQuickModelPicker');
+      if (button.id === 'sgComposerModelPill' && quickPicker) {
+        const bindPicker = (event) => {
+          if (!window.SisModelSwitcher) {
+            event.preventDefault();
+            window.openSupergenceSetup?.(3);
+            return;
+          }
+          window.SisModelSwitcher.mountQuickPicker(button, quickPicker);
+          button.removeEventListener('click', bindPicker);
+        };
+        button.addEventListener('click', bindPicker);
+        return;
+      }
       button.addEventListener('click', () => {
         if (window.SisModelSwitcher) {
           window.SisModelSwitcher.open();
@@ -1258,11 +1289,15 @@
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
         e.preventDefault();
-        void executeLiquidGlassTurn(input.value.trim());
+        const text = input.value.trim();
+        if (text) window.SupergenceLiquidGlassMount?.triggerSweep(submit || input);
+        void executeLiquidGlassTurn(text);
       }
     });
     submit?.addEventListener('click', () => {
-      void executeLiquidGlassTurn(input.value.trim());
+      const text = input.value.trim();
+      if (text) window.SupergenceLiquidGlassMount?.triggerSweep(submit);
+      void executeLiquidGlassTurn(text);
     });
   }
 
@@ -1284,13 +1319,13 @@
             <div id="sgChatAgentPicker" class="sg-chat-agent-picker" role="group" aria-label="Chat agents">
               <div class="sg-agent-picker-toolbar">
                 <span id="sgAgentPickerNotice" class="shell-sr-only" role="status"></span>
-                <button type="button" id="sgManageAgentPins" popovertarget="sgAgentPins">
+                <button type="button" id="sgManageAgentPins" popovertarget="sgAgentPins" aria-label="Manage pins" title="Manage pins">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 3 6 6-4 1-2 5-2 2-6-6 2-2 5-2 1-4ZM10 14l-6 6"/></svg>
-                  Manage pins
+                  <span>Manage pins</span>
                 </button>
               </div>
               <div class="sg-agent-quick-list"></div>
-              <div id="sgAgentPins" class="sg-agent-pins" popover role="group" aria-label="Pinned agents">
+              <div id="sgAgentPins" class="sg-agent-pins sg-glass-popover" popover role="group" aria-label="Pinned agents">
                 <div class="sg-agent-pin-heading"><strong>Pinned agents</strong><span class="sg-agent-pin-count" role="status"></span></div>
                 <div class="sg-agent-pin-list"></div>
               </div>
@@ -1308,25 +1343,42 @@
             </span>
           </div>
 
+          <!-- Inspirational New-Chat Ambient Layer -->
+          <div class="sg-newchat-ambient" aria-hidden="true">
+            <div class="sg-newchat-ambient-orb sg-newchat-ambient-orb--a"></div>
+            <div class="sg-newchat-ambient-orb sg-newchat-ambient-orb--b"></div>
+            <div class="sg-newchat-ambient-grid"></div>
+          </div>
+
           <!-- Messages Area -->
-          <div class="sg-card-messages" id="sgCardMessages"></div>
+          <div class="sg-card-messages" id="sgCardMessages">
+            <section class="sg-empty-welcome" id="sgEmptyWelcome" aria-labelledby="sgEmptyTitle">
+              <img class="sg-welcome-mark" src="/images/supergence-logo.png" alt="" width="56" height="56">
+              <h1 class="sg-empty-title" id="sgEmptyTitle">What are we working on?</h1>
+              <p>Ask a question, plan a project, or pick up where you left off.</p>
+              <div class="sg-draft-starters" role="group" aria-label="Start a draft" aria-describedby="sgDraftStarterHint">
+                <span id="sgDraftStarterHint" class="shell-sr-only">These shortcuts fill an empty message and keep any text you have already entered.</span>
+                <button type="button" data-draft-starter="Help me plan ">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 2 2 4-4m2 3h9M3 14l2 2 4-4m2 3h9"/></svg>
+                  Draft a plan
+                </button>
+                <button type="button" data-draft-starter="Research this question and cite the sources: ">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>
+                  Research a question
+                </button>
+              </div>
+            </section>
+          </div>
 
           <!-- Docked Bottom Sleek Capsule Composer -->
           <div class="sg-card-composer-wrap">
+            <div class="sg-composer-lens-wash" aria-hidden="true"></div>
             <div class="sg-card-composer-capsule">
+              <label class="shell-sr-only" for="sgCardInput">Message Supergence</label>
+              <textarea rows="1" class="sg-capsule-input" id="sgCardInput" name="message" autocomplete="off" placeholder="Message Supergence…"></textarea>
               <button type="button" class="sg-composer-context-button" id="sgComposerContextButton" aria-controls="sgComposerAddActions" aria-expanded="false" aria-label="Add files and context" title="Add files and context">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
               </button>
-              <textarea rows="1" class="sg-capsule-input" id="sgCardInput" placeholder="Message Supergence" aria-label="Message Supergence"></textarea>
-                <button type="button" class="sg-composer-circle-send" id="sgCardSubmitBtn" aria-label="Send message" title="Send message">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="9 10 4 15 9 20"></polyline>
-                    <path d="M20 4v7a4 4 0 0 1-4 4H4"></path>
-                  </svg>
-                </button>
-                <button type="button" id="sgComposerStop" class="sg-composer-stop" aria-label="Stop response" title="Stop response">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
-                </button>
             <div class="sg-composer-add-actions" id="sgComposerAddActions" inert role="group" aria-label="Composer actions">
               <div class="sg-composer-add-actions-inner">
               <button type="button" id="sgComposerAttachFiles"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 11-8 8a5 5 0 0 1-7-7l9-9a3 3 0 0 1 4 4l-9 9a1 1 0 0 1-2-2l8-8"/></svg>Attach files</button>
@@ -1336,17 +1388,31 @@
               <button type="button" id="sgComposerAddSpecialist"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m3-12v6m-3-3h6"/></svg>Add a specialist</button>
               </div>
             </div>
-            </div>
             <div class="sg-composer-tools">
               <button type="button" class="sg-composer-dictate" id="sgComposerDictate" aria-label="Dictate" aria-pressed="false" title="Dictate" disabled>
                 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
               </button>
               <span class="sg-composer-context-status" id="sgComposerContextStatus" role="status"></span>
               <span class="sg-composer-voice-status" id="sgComposerVoiceStatus" role="status"></span>
-              <button type="button" class="sg-composer-model-pill" id="sgComposerModelPill">
+              <button type="button" class="sg-composer-model-pill" id="sgComposerModelPill" popovertarget="sgQuickModelPicker" aria-controls="sgQuickModelPicker" aria-expanded="false">
                 <span class="sg-model-name-text">Select model</span>
                 <svg class="sg-composer-model-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg>
               </button>
+              <div id="sgQuickModelPicker" class="sg-glass-popover" popover aria-labelledby="sgQuickModelTitle" role="group">
+                <h2 id="sgQuickModelTitle" tabindex="-1">Choose a model</h2>
+                <label class="shell-sr-only" for="sgQuickModelSearch">Find a model or provider</label>
+                <input type="search" id="sgQuickModelSearch" name="model-search" placeholder="Find a model or provider…" autocomplete="off" spellcheck="false">
+                <div class="sg-quick-model-list"></div>
+                <p class="sg-quick-model-empty" role="status" hidden>No matching models.</p>
+                <p class="sg-quick-model-status" role="status"></p>
+                <button type="button" class="sg-quick-model-manage">Manage models and providers</button>
+              </div>
+            </div>
+            <button type="button" class="sg-composer-circle-send" id="sgCardSubmitBtn" aria-label="Send message" title="Send message">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 19V5m-6 6 6-6 6 6"></path>
+              </svg>
+            </button>
             </div>
             <input type="file" id="sgComposerFileInput" multiple hidden>
             <ul class="sg-composer-attachments" id="sgComposerAttachments" aria-label="Files to attach" hidden></ul>
@@ -1368,7 +1434,8 @@
           title="Drag or use the arrow keys to resize. Double-click to reset."></div>
         <section class="sg-space-pane" id="sgSpacePane" aria-label="Workspace tools">
           <div class="sg-space-header">
-            <div class="sg-space-nav-bar" role="tablist" aria-label="Space tools">
+            <div class="sg-inspector-heading"><h2>Workspace</h2></div>
+            <div class="sg-space-nav-bar" role="tablist" aria-label="Workspace panels">
               <button type="button" class="sg-space-nav-tab active" data-tab="activity" role="tab" aria-selected="true">
                 <span class="sg-space-nav-icon">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
@@ -1406,6 +1473,13 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
               </button>
             </div>
+            <div class="sg-workspace-size" id="sgWorkspaceSize">
+              <div class="sg-workspace-size-heading">
+                <label for="sgChatSizeSlider">Chat width</label>
+                <output for="sgChatSizeSlider" id="sgChatSizeValue">50%</output>
+              </div>
+              <input class="sg-workbench-range sg-ios-slider" id="sgChatSizeSlider" name="chat-share" type="range" min="25" max="75" value="50">
+            </div>
           </div>
 
           <div class="sg-space-content" id="sgSpaceContent">
@@ -1441,14 +1515,14 @@
             </div>
 
             <div class="sg-space-panel" id="sgPanelTeam" role="tabpanel">
-              <section class="sg-team-chat" id="sgTeamChat" aria-label="Project team chat"><header class="sg-team-heading"><div><h2>Team chat</h2><p>Agent collaboration in this project</p></div></header><p class="sg-team-status" role="status">Loading team chat…</p></section>
+              <section class="sg-team-chat" id="sgTeamChat" aria-label="Project team chat"><header class="sg-team-heading"><div><h2>Team</h2></div></header><p class="sg-team-status" role="status">Loading team chat…</p></section>
             </div>
 
             <!-- Memory Panel -->
             <div class="sg-space-panel" id="sgPanelMemory" role="tabpanel">
               <div class="sg-arem-view" id="sgAremView">
                 <div class="sg-arem-toolbar">
-                  <div><h2>Memory map</h2><p>AREM · this chat and shared memory</p></div>
+                  <div><h2>Memory map</h2></div>
                   <button type="button" id="sgAremRefresh" aria-label="Refresh memory map" title="Refresh memory map">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 9a7 7 0 0 1 12-2l2 5M18 15a7 7 0 0 1-12 2l-2-5"/></svg>
                   </button>
@@ -1466,12 +1540,6 @@
 
     const input = container.querySelector('#sgCardInput');
     const visibleSubmit = container.querySelector('#sgCardSubmitBtn');
-    container.querySelector('#sgComposerStop').addEventListener('click', () => {
-      const stops = container.querySelectorAll(
-        '#sgCardMessages :is([data-agent-state="thinking"], [data-agent-state="replying"]) .tasks-running-stop-btn:not(:disabled)',
-      );
-      stops[stops.length - 1]?.click();
-    });
     bindComposerInput(input, visibleSubmit);
     bindComposerAddActions(container, input, visibleSubmit);
     const mic = container.querySelector('#sgComposerDictate');
@@ -1533,8 +1601,8 @@
     const isSupergenceActive = !activeAgent || activeAgent.id === 'supergence';
     if (input)
       input.placeholder = isSupergenceActive
-        ? 'Message Supergence'
-        : `Ask ${activeAgent.name} about ${activeAgent.role.toLowerCase()}...`;
+        ? 'Message Supergence…'
+        : `Ask ${activeAgent.name} about ${activeAgent.role.toLowerCase()}…`;
 
     const msgsContainer = container.querySelector('#sgCardMessages');
     if (msgsContainer) {
@@ -1567,13 +1635,29 @@
         }
       });
       observer.observe(msgsContainer, { childList: true, subtree: true });
+
+      window.dispatchEvent(new Event('sis-chat-surface-ready'));
+      const starters = [...msgsContainer.querySelectorAll('[data-draft-starter]')];
+      for (const starter of starters) {
+        starter.addEventListener('click', () => {
+          const hasUntouchedStarter = starters.some(
+            (option) => input.value === option.dataset.draftStarter,
+          );
+          if (!input.value.trim() || hasUntouchedStarter) {
+            input.value = starter.dataset.draftStarter;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+          input.focus();
+        });
+      }
     }
 
     updateActiveSpeakerUI();
     wireModelControl(container);
     initSpacePane(container.querySelector('#sgSpacePane'));
     updateConversationMode();
-    if (currentMode === 'chat') input?.focus();
+    if (currentMode === 'chat' && matchMedia('(pointer: fine)').matches) input?.focus();
+    window.SupergenceModernUI?.refresh();
   }
 
   function bindPanelDivider(layout) {
@@ -1586,13 +1670,20 @@
     const min = 25;
     const max = 75;
     let share = 50;
+    let drag;
+    let frame = 0;
+    let pendingShare = share;
     const resize = (value) => {
       share = Math.min(max, Math.max(min, Math.round(value)));
       layout.style.setProperty('--sg-chat-share', share);
       layout.style.setProperty('--sg-workspace-share', 100 - share);
       divider.setAttribute('aria-valuenow', share);
       divider.setAttribute('aria-valuetext', `Conversation ${share}%, workspace ${100 - share}%`);
-      if (slider) slider.value = String(share);
+      if (slider) {
+        slider.value = String(share);
+        slider.style.setProperty('--sg-range-fill', `${100 * (share - min) / (max - min)}%`);
+        slider.setAttribute('aria-valuetext', `Conversation ${share}%, workspace ${100 - share}%`);
+      }
       if (sizeValue) sizeValue.value = `${share}%`;
     };
     const save = () => {
@@ -1624,29 +1715,50 @@
     resizeObserver.observe(layout);
     const cleanup = new MutationObserver(() => {
       if (layout.isConnected) return;
+      cancelAnimationFrame(frame);
       sliderEvents.abort();
       resizeObserver.disconnect();
       cleanup.disconnect();
     });
     cleanup.observe(layout.parentElement, { childList: true });
     divider.addEventListener('pointerdown', (event) => {
-      if (event.button !== 0) return;
+      if (event.button !== 0 || !event.isPrimary) return;
+      const vertical = stacked.matches;
+      const bounds = layout.getBoundingClientRect();
+      const handle = divider.getBoundingClientRect();
+      const length = vertical ? bounds.height - handle.height : bounds.width - handle.width;
+      if (length <= 0) return;
       event.preventDefault();
-      divider.focus();
+      drag = {
+        share,
+        length,
+        vertical,
+        pointerId: event.pointerId,
+        start: vertical ? event.clientY : event.clientX,
+      };
+      pendingShare = share;
+      divider.focus({ preventScroll: true });
       divider.setPointerCapture(event.pointerId);
       layout.classList.add('is-resizing');
     });
     divider.addEventListener('pointermove', (event) => {
-      if (!divider.hasPointerCapture(event.pointerId)) return;
-      const box = layout.getBoundingClientRect();
-      resize(
-        100 *
-          (stacked.matches
-            ? (event.clientY - box.top) / box.height
-            : (event.clientX - box.left) / box.width),
-      );
+      if (event.pointerId !== drag?.pointerId || !divider.hasPointerCapture(event.pointerId)) return;
+      const point = drag.vertical ? event.clientY : event.clientX;
+      pendingShare = drag.share + (100 * (point - drag.start)) / drag.length;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        resize(pendingShare);
+      });
     });
-    divider.addEventListener('lostpointercapture', () => {
+    divider.addEventListener('lostpointercapture', (event) => {
+      if (event.pointerId !== drag?.pointerId) return;
+      drag = undefined;
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        resize(pendingShare);
+      }
       layout.classList.remove('is-resizing');
       save();
     });
@@ -1681,7 +1793,7 @@
     });
     close.addEventListener('click', async () => {
       if (document.fullscreenElement === spacePane) await document.exitFullscreen();
-      setWorkspacePane(false);
+      setWorkspacePane(false, { remember: true });
       document.getElementById('sgWorkspacePaneToggle')?.focus();
     });
     spacePane.addEventListener('fullscreenchange', () => {
@@ -1723,7 +1835,10 @@
       if (immediate) thumb.style.transition = 'none';
       thumb.style.width = `${tabBox.width}px`;
       thumb.style.transform = `translateX(${tabBox.left - barBox.left + bar.scrollLeft}px)`;
-      if (immediate) requestAnimationFrame(() => { thumb.style.transition = ''; });
+      if (immediate)
+        requestAnimationFrame(() => {
+          thumb.style.transition = '';
+        });
     };
 
     const switchSpaceTab = (tabName) => {
@@ -1737,7 +1852,16 @@
         const isActive =
           panel.id === `sgPanel${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`;
         panel.classList.toggle('active', isActive);
+        panel.hidden = !isActive;
       });
+      const selected = tabs.find((tab) => tab.dataset.tab === tabName);
+      const bar = selected?.parentElement;
+      if (bar && selected) {
+        const left = selected.offsetLeft;
+        const right = left + selected.offsetWidth;
+        if (left < bar.scrollLeft) bar.scrollLeft = left;
+        if (right > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = right - bar.clientWidth;
+      }
       placeSpaceThumb();
       if (savedTabs.includes(tabName)) {
         try {
@@ -1998,7 +2122,7 @@
       }
       teamInitialized = true;
       try {
-        const { mountTeamChat } = await import('./workspace-team-chat.js?v=team-recovery-1');
+        const { mountTeamChat } = await import('./workspace-team-chat.js?v=team-replies-4');
         mountTeamChat(root);
       } catch (error) {
         teamInitialized = false;
@@ -2066,7 +2190,9 @@
         const p = btn.dataset.palette;
         if (p && showcaseOrbInstance) {
           showcaseOrbInstance.setPreset(p);
-          stage.querySelectorAll('.sg-palette-pill').forEach((b) => b.classList.toggle('active', b === btn));
+          stage
+            .querySelectorAll('.sg-palette-pill')
+            .forEach((b) => b.classList.toggle('active', b === btn));
         }
       });
     });
@@ -2370,7 +2496,11 @@
           return;
         }
         // Seamless fallback to sovereign native voice recording
-        console.log('[VoiceStage] SpeechRec error:', event.error, '— falling back to native recording.');
+        console.log(
+          '[VoiceStage] SpeechRec error:',
+          event.error,
+          '— falling back to native recording.',
+        );
         stopVoiceEngine();
         void startNativeVoiceRecording();
       };
@@ -2625,7 +2755,23 @@
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') hideAgentTooltip();
     });
-    toggleConversationsDrawer(false);
+    const syncHistory = () => {
+      let remembered;
+      try {
+        remembered = localStorage.getItem('sg_history_docked');
+      } catch {
+        // Use the desktop default if browser storage is unavailable.
+      }
+      toggleConversationsDrawer(dockedHistory.matches && remembered !== 'false');
+    };
+    syncHistory();
+    dockedHistory.addEventListener('change', syncHistory);
+    inspectorDefault.addEventListener('change', ({ matches }) => {
+      if (localStorage.getItem('sg_workspace_pane_open') === null) setWorkspacePane(matches);
+    });
+    document.querySelector('[data-close-history]')?.addEventListener('click', () => {
+      toggleConversationsDrawer(false, { focus: true, remember: true });
+    });
 
     const stream =
       document.getElementById('chatTurnsStream') || window.getOrCreateChatTurnsStream?.();

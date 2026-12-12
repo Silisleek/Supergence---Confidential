@@ -954,7 +954,7 @@ body:has(#superboxUnifiedPane:not(.collapsed)) .sg-floating-agent-dock {
   gap: 12px !important;
   background: rgba(255, 255, 255, 0.03) !important;
   padding: 16px !important;
-  border-radius: 18px !important;
+  border-radius: 24px !important;
 }
 
 .sg-form-row {
@@ -1531,7 +1531,7 @@ body.has-workspace-browser .workspace-side-browser-pane:not(.collapsed) {
   padding: 19px 14px 20px 20px !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 20px !important;
+  gap: 28px !important;
   scroll-behavior: smooth !important;
 }
 
@@ -1559,20 +1559,28 @@ body.has-workspace-browser .workspace-side-browser-pane:not(.collapsed) {
   width: 100% !important;
   min-width: 0 !important;
   max-width: 100% !important;
-  gap: 16px !important;
+  gap: 8px !important;
   overflow-wrap: anywhere !important;
-  animation: sgBubbleFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-@keyframes sgBubbleFadeIn {
+@keyframes sgBubbleArrival {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(8px) scale(0.97);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
+}
+
+.sg-card-messages .sg-message-arriving {
+  animation: sgBubbleArrival 400ms var(--sg-spring-control, ease-out) both;
+  transform-origin: bottom left;
+}
+
+.sg-card-messages .user-query-pill.sg-message-arriving {
+  transform-origin: bottom right;
 }
 
 .sg-card-messages .user-query-pill-wrap {
@@ -1584,12 +1592,12 @@ body.has-workspace-browser .workspace-side-browser-pane:not(.collapsed) {
 
 .sg-card-messages :is(.user-query-pill, .response-synthesis-card) {
   border: 0 !important;
-  border-radius: 34px !important;
+  border-radius: 18px !important;
   box-sizing: border-box !important;
-  padding: clamp(10px, 1vw, 16px) clamp(16px, 1.56vw, 27px) !important;
+  padding: 12px 16px !important;
   width: fit-content !important;
   max-width: min(100%, 62ch) !important;
-  color: #ded8d5 !important;
+  color: #f4f4f5 !important;
   font-family:
     'Plus Jakarta Sans',
     -apple-system,
@@ -1597,12 +1605,12 @@ body.has-workspace-browser .workspace-side-browser-pane:not(.collapsed) {
     'Segoe UI',
     Roboto,
     sans-serif !important;
-  font-size: clamp(16px, 1.4vw, 24px) !important;
+  font-size: 16px !important;
   font-weight: 400 !important;
   line-height: 1.34 !important;
   letter-spacing: -0.01em !important;
   box-shadow: none !important;
-  backdrop-filter: blur(9px) saturate(115%) !important;
+  backdrop-filter: none !important;
   word-break: break-word !important;
 }
 
@@ -1652,8 +1660,8 @@ body.has-workspace-browser .workspace-side-browser-pane:not(.collapsed) {
 }
 
 .sg-card-messages .response-body-markdown {
-  font-size: 0.875rem !important;
-  line-height: 1.55 !important;
+  font-size: 1rem !important;
+  line-height: 1.5 !important;
 }
 
 .sg-card-messages .response-body-markdown h1 {
@@ -1775,16 +1783,27 @@ body.has-workspace-browser .workspace-side-browser-pane:not(.collapsed) {
 }
 
 .sg-card-messages .task-progress-control {
+  align-self: flex-start;
   width: fit-content;
   max-width: 100%;
   flex-wrap: wrap;
-  padding: 4px 12px;
-  margin: 2px 0 0 0;
-  background: rgba(255, 255, 255, 0.045);
+  padding: 0;
+  margin: 0;
+  background: transparent;
   border: 0;
-  border-radius: 999px;
-  gap: 10px;
+  border-radius: 0;
+  gap: 8px 12px;
   box-shadow: none;
+}
+
+.sg-card-messages .tasks-running-stop-btn {
+  border-color: var(--sg-line, currentColor);
+  background: transparent;
+  color: var(--sg-glass-ink);
+}
+
+.sg-card-messages .tasks-running-stop-btn:hover {
+  background: var(--sg-surface-2);
 }
 
 .sg-card-messages .tasks-running-status-wrap {
@@ -1844,16 +1863,61 @@ body.has-workspace-browser .workspace-side-browser-pane:not(.collapsed) {
   .response-synthesis-card:has(.response-body-markdown:empty)
   ~ .sg-turn-actions-bar,
 .sg-card-messages .chat-turn-item:has(.sg-turn-actions) > .sg-turn-actions-bar,
-.sg-card-messages [data-response-error] > :is(.sg-turn-actions-bar, .task-progress-control),
-.sg-card-messages [data-response-error] .workspace-deck-slot {
+.sg-card-messages .chat-turn-item:is([data-agent-state="thinking"], [data-agent-state="replying"]) > .sg-turn-actions-bar,
+.sg-card-messages .chat-turn-item:has(.task-progress-control .tasks-running-stop-btn) > .sg-turn-actions-bar,
+.sg-card-messages [data-response-error='empty'] > :is(.sg-turn-actions-bar, .task-progress-control),
+.sg-card-messages [data-response-error='empty'] .workspace-deck-slot {
   display: none !important;
 }
 
 .sg-card-messages .sis-turn-error-banner {
   align-self: flex-start;
   max-width: min(100%, 480px);
-  margin: -6px 0 0;
+  margin: 0;
   overflow-wrap: anywhere;
+}
+
+.chat-turn-item > .sg-agent-progress-message {
+  box-sizing: border-box;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: min(100%, 62ch);
+  margin: 0 auto 0 0;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 24px;
+  background: #252528;
+  color: #f4f4f5;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.sg-agent-progress-content > :first-child { margin-top: 0; }
+.sg-agent-progress-content > :last-child { margin-bottom: 0; }
+
+.sg-card-messages :is(.user-query-pill, .response-synthesis-card, .sg-agent-progress-message),
+#sgTeamChat :is(.user-query-pill, .response-synthesis-card) {
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 24px !important;
+}
+
+.sg-agent-progress-message { position: relative; }
+.sg-agent-progress-message .sg-bubble-reactions {
+  position: absolute;
+  right: 10px;
+  bottom: -10px;
+}
+.sg-agent-progress-message:hover .sg-reaction-trigger,
+.sg-agent-progress-message:focus-within .sg-reaction-trigger {
+  opacity: 1;
+}
+@media (hover: none) {
+  :is(.user-query-pill, .response-synthesis-card, .sg-agent-progress-message) .sg-reaction-trigger,
+  #sgTeamChat .sg-bubble-action-btn {
+    opacity: 1 !important;
+  }
 }
 
 .sg-card-messages .sg-turn-action-btn {
@@ -1975,6 +2039,10 @@ body.hud-liquid-glass-pure #workspaceBrowserPanel:not([hidden], [data-docked]) {
 
 @media (prefers-reduced-motion: reduce) {
   .sg-card-messages .chat-turn-item {
+    animation: none !important;
+  }
+
+  .sg-card-messages .sg-message-arriving {
     animation: none !important;
   }
 
@@ -2357,14 +2425,6 @@ body.hud-liquid-glass-pure #workspaceBrowserPanel:not([hidden], [data-docked]) {
   min-width: 0 !important;
   height: 100% !important;
   margin: 0 !important;
-  background: rgba(14, 16, 24, 0.28) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  border-radius: 32px !important;
-  backdrop-filter: blur(28px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
-  box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
   display: flex !important;
   flex-direction: column !important;
   overflow: hidden !important;
@@ -2799,23 +2859,9 @@ body.hud-liquid-glass-pure
   padding: 0 !important;
   border-radius: 15px !important;
   background:
-    radial-gradient(
-      circle at 35% 20%,
-      rgba(255, 255, 255, 0.45) 0%,
-      rgba(255, 255, 255, 0) 38%
-    ),
-    radial-gradient(
-      circle at 80% 82%,
-      rgba(53, 211, 255, 0.5) 0%,
-      rgba(53, 211, 255, 0) 48%
-    ),
-    linear-gradient(
-      135deg,
-      #b126ff 0%,
-      #d91bbf 30%,
-      #ff177c 65%,
-      #35d3ff 100%
-    ) !important;
+    radial-gradient(circle at 35% 20%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 38%),
+    radial-gradient(circle at 80% 82%, rgba(53, 211, 255, 0.5) 0%, rgba(53, 211, 255, 0) 48%),
+    linear-gradient(135deg, #b126ff 0%, #d91bbf 30%, #ff177c 65%, #35d3ff 100%) !important;
   background-size: 140% 140% !important;
   background-position: 0% 0% !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
@@ -2866,15 +2912,15 @@ body.hud-liquid-glass-pure
 }
 
 /* ── "Space to do more" Window ── */
+.sg-space-pane:not([data-sg-item-finish]) {
+  background: var(--sg-panel-surface, var(--shell-panel)) !important;
+  border: 1px solid var(--shell-border) !important;
+  border-radius: var(--sg-radius-pane, 14px) !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
 .sg-space-pane {
-  background: rgba(14, 16, 24, 0.28) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  border-radius: 32px !important;
-  backdrop-filter: blur(28px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
-  box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
   display: flex !important;
   flex-direction: column !important;
   overflow: hidden !important;
@@ -2883,18 +2929,8 @@ body.hud-liquid-glass-pure
 }
 
 .sg-space-header {
-  padding: 12px 16px 6px !important;
-  border-bottom: none !important;
-}
-
-.sg-space-title {
-  font-family: 'Instrument Serif', Georgia, serif !important;
-  font-size: 60px !important;
-  font-weight: 400 !important;
-  letter-spacing: -0.02em !important;
-  color: #ffffff !important;
-  margin: 0 0 20px 0 !important;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4) !important;
+  padding: 8px 10px !important;
+  border-bottom: 1px solid var(--shell-border) !important;
 }
 
 .sg-space-nav-bar {
@@ -2940,8 +2976,11 @@ body.hud-liquid-glass-pure
 
 .sg-space-content {
   flex: 1 !important;
+  min-width: 0;
   overflow-y: auto !important;
-  padding: 24px 38px 36px 38px !important;
+  min-height: 0;
+  padding: 0 !important;
+  overscroll-behavior: contain;
 }
 
 .sg-space-panel {
@@ -2950,7 +2989,8 @@ body.hud-liquid-glass-pure
 
 .sg-space-panel.active {
   display: block !important;
-  animation: sg-fade-in 0.2s ease forwards !important;
+  min-width: 0;
+  animation: sg-panel-morph var(--sg-spring-panel, 450ms ease) both;
 }
 
 @keyframes sg-fade-in {
@@ -2966,7 +3006,7 @@ body.hud-liquid-glass-pure
 
 /* Activity */
 #sgSpaceContent:has(#sgPanelActivity.active) {
-  padding: 8px 16px 16px !important;
+  padding: 14px clamp(12px, 2vw, 22px) 20px !important;
 }
 
 .sg-activity-calendar {
@@ -3474,7 +3514,8 @@ body.hud-liquid-glass-pure
 }
 
 .fluid-agent-orb {
-  transform: scale(calc(var(--agent-voice-scale, 1) * var(--agent-entrance-scale, 1))) translateY(var(--agent-voice-shift, 0px));
+  transform: scale(calc(var(--agent-voice-scale, 1) * var(--agent-entrance-scale, 1)))
+    translateY(var(--agent-voice-shift, 0px));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -3503,16 +3544,23 @@ body.hud-liquid-glass-pure
   border-radius: 20px !important;
   backdrop-filter: blur(28px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    0 10px 32px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
   z-index: 25 !important;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease !important;
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease !important;
   user-select: none !important;
 }
 
 .sg-voice-orb-showcase:hover {
   transform: translateY(-2px) !important;
   border-color: rgba(255, 255, 255, 0.22) !important;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
 }
 
 .sg-showcase-orb-wrap {
@@ -3601,7 +3649,10 @@ body.hud-liquid-glass-pure
   border: 1.5px solid transparent !important;
   padding: 0 !important;
   cursor: pointer !important;
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease !important;
   position: relative !important;
 }
 
@@ -3625,5 +3676,71 @@ body.hud-liquid-glass-pure
   .sg-showcase-orb-wrap {
     width: 48px !important;
     height: 48px !important;
+  }
+}
+
+/* ── Empty Conversation Welcome ── */
+.sg-card-messages:has(.chat-turn-item) .sg-empty-welcome {
+  display: none;
+}
+
+.sg-empty-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: auto;
+  max-width: 520px;
+  padding: 36px 24px 24px;
+  gap: 10px;
+}
+
+.sg-empty-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--sg-glass-ink, #f4f4f5);
+}
+
+.sg-empty-setup-link {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+  color: var(--sg-glass-muted, #94a3b8);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.sg-empty-setup-link:hover {
+  color: var(--sg-glass-ink, #f4f4f5);
+  border-color: rgba(168, 130, 102, 0.45);
+}
+
+
+/* Remove duplicate Ready/agent pills from top-right header (chat picker owns this) */
+#sgFloatingAgentDock .sg-dock-orbs-container {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .sg-top-dynamic-island {
+    gap: 6px !important;
+    padding: 0 8px !important;
+  }
+  .sg-top-dynamic-island .sg-island-mode-switch {
+    position: relative !important;
+    left: auto !important;
+    transform: none !important;
+  }
+  .sg-top-dynamic-island .sg-wordmark,
+  .sg-top-dynamic-island .sg-session-title-slot {
+    display: none !important;
   }
 }

@@ -6,7 +6,7 @@ Supergence is a dark workbench. The name is **SUPERGENCE**, in capitals, in Inst
 
 - Energy: calm and exact. Not a launch page, not a toy.
 - One warm brown for selection and primary actions. Cyan from the old design doc is not the live accent.
-- Surfaces step from void to pane to control. Hairlines, not glass, on the chrome.
+- Surfaces step from void to pane to control. Panels, the reading column, and the wordmark stay hairline. Liquid glass is the control material: the composer capsule, the brown send, the mode thumb, floating actions, and menus.
 - The composer stays a rounded pill. It was darkened and made slightly smaller. Do not flatten it into a rectangle.
 - The setup sheet is the exception: a white card, a numbered rail, compact brown buttons.
 
@@ -21,7 +21,7 @@ Supergence is a dark workbench. The name is **SUPERGENCE**, in capitals, in Inst
 
 ## Do not
 
-- Neon, blue-purple gradients, glass on the toolbar, or emoji as icons.
+- Neon, blue-purple gradients, or emoji as icons. Do not put a glass lens on a layout panel, a long form, or the setup sheet.
 - A typewriter caret, or revealing a reply one character at a time.
 - Animating the wordmark, tab labels, placeholders, or any text that was already visible.
 - Replaying the stagger on the task timer.
