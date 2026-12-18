@@ -285,7 +285,7 @@ function resolveBundledHtml(filename) {
 }
 app.get(['/sleek-login', '/setup', '/onboarding'], (_req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  res.sendFile(resolveBundledHtml('sleek-login.html'));
+  res.redirect(303, '/');
 });
 app.get(
   [
@@ -295,7 +295,7 @@ app.get(
     '/sleek/supergence',
     '/silisleek-supergence.html',
   ],
-  (_req, res) => res.redirect(303, '/sleek-login'),
+  (_req, res) => res.redirect(303, '/'),
 );
 app.post('/api/silisleek/auth', async (req, res) => {
   if (req.body?.local) {
@@ -455,10 +455,12 @@ app.get('/__sleek/callback', async (req, res) => {
 app.get('/api/silisleek/session', (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   try {
-    const session = sessionAuth.authorized(req) ? sleekIdentity.getSession(req) : null;
+    const authorized = sessionAuth.authorized(req);
+    const session = authorized ? sleekIdentity.getSession(req) : null;
     res.json({
-      authenticated: Boolean(session),
-      user: session,
+      authenticated: Boolean(authorized),
+      local: !session,
+      user: session || (authorized ? { sleekId: 'local', name: 'Local User', localOffline: true } : null),
     });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -489,13 +491,13 @@ app.post('/api/silisleek/logout', (req, res) => {
 app.use(globalInputValidator);
 app.use((req, res, next) => {
   if (isPublicRoute(req)) return next();
-  const sleekSession = sleekIdentity.getSession(req);
-  if (sessionAuth.authorized(req) && sleekSession) {
-    return runtimeAccess.run({ signal: sleekIdentity.getSignal(req) }, next);
+  if (sessionAuth.authorized(req)) {
+    const sleekSession = sleekIdentity.getSession(req);
+    return runtimeAccess.run(sleekSession ? { signal: sleekIdentity.getSignal(req) } : {}, next);
   }
   if (req.method === 'GET' && req.accepts('html') && !req.path.startsWith('/api/'))
-    return res.redirect(303, '/sleek-login');
-  return res.status(401).json({ error: 'Sign in with your Sleek ID to use Supergence.' });
+    return res.redirect(303, '/');
+  return res.status(401).json({ error: 'Open Supergence on this computer to continue.' });
 });
 registerStorageRoutes(app);
 registerAutostartRoutes(app);

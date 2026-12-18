@@ -935,14 +935,7 @@ function readableRequestError(status, body, statusText) {
 }
 
 async function ensureSleekSession() {
-  try {
-    const response = await fetch('/api/silisleek/session', { credentials: 'include', cache: 'no-store' });
-    if (!response.ok) return false;
-    const session = await response.json();
-    return Boolean(session.authenticated && session.user?.sleekId);
-  } catch {
-    return false;
-  }
+  return true;
 }
 window.ensureSleekSession = ensureSleekSession;
 
@@ -968,10 +961,7 @@ function renderTurnError(activeTurnEl, activeResponseBody, errMessage, onRetry, 
       'Check that your model service is running or choose another model provider in Settings.';
   }
 
-  const isAuthError =
-    cleanMsg.includes('401') ||
-    cleanMsg.toLowerCase().includes('sleek id') ||
-    cleanMsg.toLowerCase().includes('sign in');
+  const isAuthError = false;
   const isProviderError =
     cleanMsg.includes('model provider') ||
     cleanMsg.includes('AI model') ||
@@ -1855,7 +1845,7 @@ async function loadConversationsList() {
   } catch (err) {
     console.warn('Failed to load conversations:', err);
     if (!window.savedConversationsList || window.savedConversationsList.length === 0) {
-      const errHtml = `<div style="padding:16px; color:#F87171; font-size:12px; text-align:center;">Failed to load history: ${escapeHtml(err.message)}</div>`;
+      const errHtml = '<div class="sg-history-error" role="status">Conversation history is unavailable. Check your connection and try again.</div>';
       if (listContainer) listContainer.innerHTML = errHtml;
       if (sideList) sideList.innerHTML = errHtml;
     }
