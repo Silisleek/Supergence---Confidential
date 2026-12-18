@@ -100,6 +100,16 @@ export function operationPolicy(name, args = {}) {
   return { capabilities: [...capabilities], readOnly, routine };
 }
 
+export function requiresFullAccessApproval(tool, args = {}, assessment = null) {
+  if (/^browser_(?:save|load)_cookies$/.test(tool)) return true;
+  if (/^(?:delete_file|openclaw_deleteFile|remove_file)$/i.test(tool)) return true;
+  const findings = assessment?.findings || assessAction(tool, args).findings;
+  if (findings.includes('Destructive filesystem command')) return true;
+  const cmd = String(args?.command || args?.script || '');
+  if (/\b(?:rm\s+-rf|rmdir\s+\/s|Remove-Item\b[^\n]*-Recurse|del\s+\/[sfq])\b/i.test(cmd)) return true;
+  return false;
+}
+
 export class RuntimeAccess {
   constructor({
     directory = process.env.SIS_DATA_DIR || path.join(root, 'data'),
@@ -157,7 +167,7 @@ export class RuntimeAccess {
     for (const [id, entry] of this.pending) {
       if (entry.capabilities.some((cap) => next[cap] === false)) {
         this.resolve(id, false, 'disabled');
-      } else if (next.mode === 'full-access' && !/^browser_(?:save|load)_cookies$/.test(entry.tool)) {
+      } else if (next.mode === 'full-access' && !requiresFullAccessApproval(entry.tool, entry.args, entry)) {
         this.resolve(id, true, 'allowed');
       }
     }
@@ -219,7 +229,7 @@ export class RuntimeAccess {
     const context = this.currentContext();
     context.signal?.throwIfAborted();
     if (context.grants?.has(key)) return;
-    if (this.settings.mode === 'full-access' && !/^browser_(?:save|load)_cookies$/.test(tool)) return;
+    if (this.settings.mode === 'full-access' && !requiresFullAccessApproval(tool, args, assessment)) return;
     if (
       assessment.risk !== 'high' &&
       (policy.readOnly ||

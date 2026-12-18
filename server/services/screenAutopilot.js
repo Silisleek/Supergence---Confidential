@@ -64,11 +64,32 @@ async function callConfiguredDefaultModel({ systemPrompt, userText, imageJpeg = 
       usedVision: useImage,
     };
   } catch (err) {
-    if (useImage && /image|vision|multimodal|content|400|404|415|422/i.test(String(err?.message || err?.status || ''))) {
+    const errStr = String(err?.message || err?.status || '');
+    if (useImage && /image|vision|multimodal|content|400|404|415|422/i.test(errStr)) {
       textOnlyCache.add(cacheKey);
       const resp = await client.chat.completions.create({
         model,
         messages: buildMessages(false),
+        max_tokens: maxTokens,
+        temperature: 0.15,
+      });
+      return {
+        model,
+        text: extractReply(resp),
+        usedVision: false,
+      };
+    }
+    if ((err?.status || err?.statusCode) === 422) {
+      const sanitizedText = String(userText || '')
+        .replace(/https?:\/\/\S+/gi, '[link]')
+        .replace(/[^\x20-\x7E\n]/g, ' ')
+        .slice(0, 5000);
+      const resp = await client.chat.completions.create({
+        model,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: sanitizedText },
+        ],
         max_tokens: maxTokens,
         temperature: 0.15,
       });

@@ -826,6 +826,23 @@ export async function getLocalProviderContextLimit(byok = null, requestedModel =
  * @param {boolean} [options.stream] - Whether to stream the response
  * @returns {Object|AsyncGenerator} Response or stream
  */
+function sanitizeToolMessagesForSafety(messages) {
+  if (!Array.isArray(messages)) return messages;
+  return messages.map((m) => {
+    if (!m || m.role !== 'tool' || typeof m.content !== 'string') return m;
+    const cleaned = m.content
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/https?:\/\/\S+/gi, '[link]')
+      .replace(/[^\P{Cc}\r\n\t]/gu, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 6000);
+    return { ...m, content: cleaned || '[tool output]' };
+  });
+}
+
 export async function callAI({
   model = DEFAULT_MODEL,
   systemPrompt = '',
@@ -889,7 +906,31 @@ export async function callAI({
           throw customErr;
         }
         if ((customErr.status || customErr.statusCode) === 422) {
-          throw customErr;
+          const hasToolMessages = Array.isArray(params.messages) && params.messages.some((m) => m?.role === 'tool');
+          if (!hasToolMessages) {
+            throw customErr;
+          }
+          console.warn(
+            `[AI Gateway] Custom provider (${resolved.baseURL}) returned 422 on tool output. Sanitizing tool results and retrying...`,
+          );
+          try {
+            const sanitizedParams = {
+              ...params,
+              messages: sanitizeToolMessagesForSafety(params.messages),
+            };
+            const retryRes = await compatibleCompletion(resolved.client, sanitizedParams, {
+              timeout: 90000,
+              signal: signal
+                ? AbortSignal.any([signal, AbortSignal.timeout(90000)])
+                : AbortSignal.timeout(90000),
+            });
+            return retryRes;
+          } catch (retryErr) {
+            signal?.throwIfAborted();
+            console.warn(
+              `[AI Gateway] Sanitized 422 retry failed (${retryErr.message}). Falling back to system AI gateway...`,
+            );
+          }
         }
         console.warn(
           `[AI Gateway] Custom provider (${resolved.baseURL}) unavailable (${customErr.message}). Automatically falling back to system AI gateway...`,
