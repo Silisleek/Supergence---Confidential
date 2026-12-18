@@ -134,6 +134,31 @@
     } catch {}
   }
 
+  function mountTopLiveButton() {
+    if (document.getElementById('workspaceBtnLiveWorker')) return true;
+    const actions = document.querySelector('.sg-top-dynamic-island .sg-session-actions');
+    if (!actions) return false;
+    const btn = document.createElement('button');
+    btn.id = 'workspaceBtnLiveWorker';
+    btn.type = 'button';
+    btn.className = 'sg-live-top-btn';
+    btn.setAttribute('aria-label', 'Activate Live Worker');
+    btn.title = 'Activate Live Worker (Alt+Shift+S)';
+    btn.innerHTML = '<span class="sg-live-top-beacon" aria-hidden="true"></span><span>Live</span>';
+    btn.addEventListener('click', () => setOpen(panel.hidden));
+    const wsSwitch = actions.querySelector('.sg-workspace-switch');
+    if (wsSwitch) actions.insertBefore(btn, wsSwitch);
+    else actions.prepend(btn);
+    return true;
+  }
+
+  if (!mountTopLiveButton()) {
+    const obs = new MutationObserver(() => {
+      if (mountTopLiveButton()) obs.disconnect();
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+
   function setOpen(nextOpen) {
     panel.hidden = !nextOpen;
     const topBtn = document.getElementById('workspaceBtnLiveWorker');
