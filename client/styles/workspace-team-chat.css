@@ -271,11 +271,25 @@
 
 .sg-team-user-bubble {
   max-width: 78%;
-  background: linear-gradient(135deg, rgba(221, 184, 146, 0.12) 0%, rgba(127, 85, 57, 0.16) 100%);
-  border: 1px solid rgba(221, 184, 146, 0.25);
-  border-radius: 18px 18px 4px 18px;
+  background: #f2f2f5;
+  color: #141413;
+  border: none;
+  border-radius: 22px 22px 6px 22px;
   padding: 14px 18px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(22px) saturate(180%);
+}
+
+.sg-team-user-bubble .sg-team-text,
+.sg-team-user-bubble .sg-user-avatar-badge,
+.sg-team-user-bubble .sg-team-time,
+.sg-team-user-bubble .sg-bubble-action-btn {
+  color: #141413;
+}
+
+.sg-team-user-bubble .sg-team-target-badge {
+  color: #3d3d3a;
+  background: rgba(20, 20, 19, 0.08);
 }
 
 .sg-bubble-header {
@@ -761,18 +775,23 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 28px;
-  padding: 2px 10px 2px 4px;
+  height: 30px;
+  padding: 2px 12px 2px 5px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 160ms ease;
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  transition:
+    background-color 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .sg-team-recipient-pill:hover,
 .sg-team-recipient-pill:focus-within {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(221, 184, 146, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sg-team-recipient-pill:active {
+  transform: scale(0.97);
 }
 
 .sg-recipient-avatar {
@@ -780,7 +799,7 @@
   height: 20px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid rgba(221, 184, 146, 0.4);
+  border: none;
 }
 
 .sg-recipient-native-select {

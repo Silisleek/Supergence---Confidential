@@ -5,6 +5,7 @@
 // Instantly yields (<5ms) when the user initiates a deliberate interaction.
 
 import { EventEmitter } from 'events';
+import fs from 'node:fs';
 import shortTermMemory from '../memory/short-term.js';
 import longTermMemory from '../memory/long-term.js';
 import knowledgeGraph from '../memory/knowledge-graph.js';
@@ -220,16 +221,19 @@ class StreamOfConsciousness extends EventEmitter {
   }
 
   /**
-   * Workspace perception: checking project environment
+   * Workspace perception: checking project environment (bounded, non-recursive)
    */
   _workspacePerception() {
     try {
-      const files = workspace.listFiles ? workspace.listFiles() : [];
-      const fileCount = Array.isArray(files) ? files.length : 0;
+      const root = workspace.rootDir || workspace.baseDir;
+      let fileCount = 0;
+      if (root && fs.existsSync(root)) {
+        fileCount = fs.readdirSync(root).length;
+      }
 
       return {
         category: 'workspace-perception',
-        text: `Workspace environment coherent. Monitoring ${fileCount} active project artifacts. Internal representation synchronized.`,
+        text: `Workspace environment coherent. Monitoring ${fileCount} top-level workspace entries. Internal representation synchronized.`,
         confidence: 0.92,
         timestamp: Date.now(),
       };

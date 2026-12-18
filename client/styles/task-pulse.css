@@ -23,9 +23,17 @@
   border-radius: 12px;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(14px);
-  font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font:
+    12px/1.45 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
   -webkit-font-smoothing: antialiased;
-  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), bottom 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    bottom 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: auto;
 }
 
@@ -331,7 +339,11 @@ body:has(.sg-space-panel.active) .tp-launcher-btn {
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(12px);
-  font: 11.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font:
+    11.5px/1 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   user-select: none;
@@ -352,6 +364,12 @@ body:has(.sg-space-panel.active) .tp-launcher-btn {
   border-radius: 50%;
   background: #6ee7ff;
   box-shadow: 0 0 6px rgba(110, 231, 255, 0.6);
+}
+
+@media (max-width: 768px) {
+  .tp-launcher-btn {
+    display: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -98,10 +98,16 @@ try {
     document.querySelector('.proactive-settings summary')?.textContent.includes('90 minutes'),
   );
   await dialog.locator('summary').click();
-  await dialog.getByRole('button', { name: 'Use this prompt' }).first().click();
-  assert.equal(await page.locator('#workspaceInp').inputValue(), inbox.inbox[0].prompt);
-  assert.equal(requests.length, 0, 'A suggestion only fills the composer; it does not execute.');
-  await page.locator('#workspaceInp').fill('');
+  const latest = inbox.inbox[0];
+  if (latest.conversationId) {
+    await dialog.getByRole('button', { name: 'Open conversation' }).first().click();
+    await page.waitForFunction((id) => window.__activeWorkspaceConvId === id, latest.conversationId);
+  } else {
+    await dialog.getByRole('button', { name: 'Use this prompt' }).first().click();
+    assert.equal(await page.locator('#sgCardInput').inputValue(), latest.prompt);
+    await page.locator('#sgCardInput').fill('');
+  }
+  assert.equal(requests.length, 0, 'Opening a suggestion never starts a task.');
 
   const query = `Use run_command to append exactly one line containing ${marker} to the file ${resultFile.replaceAll('\\', '/')}. The parent directory already exists. Append only once. Then use read_file or read_local_file to inspect the saved file and verify it contains exactly one matching line. Finish with the observed result. This is an execution regression test; do not create any other files.`;
   await page.evaluate(
@@ -197,7 +203,7 @@ try {
     toolCalls: completed.toolCalls.map((c) => ({ tool: c.tool, status: c.status })),
     checks: [
       'live suggestion inbox renders',
-      'suggestion fills composer without executing',
+      'open a suggestion without executing',
       'client disconnect reconciles same request',
       'actual appended line appears once',
       'completion audit certifies observed result',

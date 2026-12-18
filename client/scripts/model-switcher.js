@@ -1,5 +1,6 @@
 // SIS 1.0 — Futuristic Borderless Model & Multi-Provider Switcher
 (() => {
+  const { markup: icon } = window.SupergencePanelIcons;
   let modalOverlay = null;
   let activeProfile = null;
   let profilesList = [];
@@ -39,8 +40,8 @@
     modalOverlay.className = 'sis-model-modal-overlay';
     modalOverlay.id = 'sisModelSwitcherModalOverlay';
     modalOverlay.setAttribute('role', 'dialog');
-    modalOverlay.setAttribute('aria-modal', 'true');
     modalOverlay.setAttribute('aria-labelledby', 'sisModelSwitcherTitle');
+    modalOverlay.setAttribute('aria-modal', 'true');
     modalOverlay.inert = true;
 
     modalOverlay.innerHTML = `
@@ -50,14 +51,15 @@
             <h2 class="sis-modal-title" id="sisModelSwitcherTitle">Models &amp; providers</h2>
             <p class="sis-modal-desc">Switch the model Supergence uses or connect a provider.</p>
           </div>
-          <button type="button" class="sis-modal-close" id="sisCloseModelModal" aria-label="Close modal">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          <button type="button" class="sis-modal-close" id="sisCloseModelModal" aria-label="Close model switcher">
+            ${icon('close', 18)}
           </button>
         </header>
 
         <!-- Active Model Highlight -->
         <div class="sis-active-core-card" id="sisActiveCoreCard">
           <div class="sis-active-core-left">
+            <span class="sis-current-label">Current provider</span>
             <div class="sis-active-core-meta">
               <span class="sis-active-provider-title" id="sisActiveCoreTitle">Loading...</span>
             </div>
@@ -65,27 +67,16 @@
             <div class="sis-active-url" id="sisActiveCoreUrl">-</div>
           </div>
           <button type="button" class="sis-btn-ping" id="sisPingActiveBtn" title="Test endpoint latency">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            ${icon('activity', 16)}
             <span id="sisPingLabel">Test connection</span>
           </button>
         </div>
 
-        <!-- Saved Profiles List -->
-        <div class="sis-section-header">
-          <span class="sis-section-title">Saved profiles</span>
-          <span id="sisProfileCount" aria-live="polite"></span>
-        </div>
-
-        <div class="sis-profiles-grid" id="sisProfilesGrid">
-          <div style="padding:16px; text-align:center; color:rgba(255,255,255,0.4);">Loading profiles...</div>
-        </div>
-        <div class="sis-status-toast" id="sisSwitchStatus" role="status" hidden></div>
-
         <!-- Add New Provider Drawer -->
         <div class="sis-add-provider-card">
           <button type="button" class="sis-drawer-toggle" id="sisToggleAddDrawer" aria-expanded="false" aria-controls="sisAddProviderForm">
-            <span id="sisProviderFormTitle">Connect a model or provider</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" id="sisDrawerChevron"><path d="m6 9 6 6 6-6"/></svg>
+            <span id="sisProviderFormTitle">Add provider</span>
+            ${icon('down', 16)}
           </button>
 
           <form class="sis-drawer-content" id="sisAddProviderForm" hidden>
@@ -126,6 +117,17 @@
             <div class="sis-status-toast" id="sisDrawerStatus" role="status"></div>
           </form>
         </div>
+
+        <!-- Saved Profiles List -->
+        <div class="sis-section-header">
+          <h3 class="sis-section-title">Provider profiles</h3>
+          <span id="sisProfileCount" aria-live="polite"></span>
+        </div>
+
+        <div class="sis-profiles-grid" id="sisProfilesGrid">
+          <div style="padding:16px; text-align:center; color:rgba(255,255,255,0.4);">Loading profiles...</div>
+        </div>
+        <div class="sis-status-toast" id="sisSwitchStatus" role="status" hidden></div>
       </div>
     `;
 
@@ -186,13 +188,18 @@
       const res = await fetch('/api/provider/profiles', { signal: AbortSignal.timeout(20000) });
       if (!res.ok) throw new Error('Could not load provider profiles.');
       const data = await res.json();
-      if (request !== profileRequest) return;
+      if (request !== profileRequest) return false;
+      const previous = activeProfile;
       activeProfile = data.active || null;
       profilesList = data.profiles || [];
 
       updateTriggerPill();
       finish();
       renderProfiles();
+      if (previous?.id !== activeProfile?.id || previous?.model !== activeProfile?.model) {
+        window.dispatchEvent(new CustomEvent('sis-model-changed', { detail: { active: activeProfile } }));
+      }
+      return true;
     } catch (err) {
       if (request !== profileRequest) return;
       finish();
@@ -204,6 +211,7 @@
         modalOverlay.querySelector('#sisPingActiveBtn').disabled = true;
       }
       console.warn('[SisModelSwitcher] Profile load error:', err.message);
+      return false;
     } finally {
       finish();
     }
@@ -257,14 +265,14 @@
           <div class="sis-profile-tile ${isActive ? 'is-active-tile' : ''}" data-profile-id="${escapeHTML(p.id)}">
             <div class="sis-profile-info">
               <span class="sis-profile-title">${escapeHTML(p.name || p.model)}</span>
-              <span class="sis-profile-sub">${escapeHTML(p.model)} · <span style="opacity:0.7">${escapeHTML(p.baseURL)}</span></span>
+              <span class="sis-profile-sub sis-profile-endpoint">${escapeHTML(p.baseURL)}</span>
               ${
                 models.length > 0
                   ? `<div class="sis-profile-model-row">
                        <select class="sis-profile-model-select" data-model-select="${escapeHTML(p.id)}" aria-label="Select model for ${escapeHTML(p.name || p.model)}">${modelOptions}</select>
                        ${
                          p.editable
-                           ? `<button type="button" class="sis-btn-add-model" data-add-model-toggle="${escapeHTML(p.id)}" title="Add another model ID">+ Model</button>`
+                           ? `<button type="button" class="sis-btn-add-model" data-add-model-toggle="${escapeHTML(p.id)}" title="Add another model ID">${icon('plus', 14)}<span>Add model</span></button>`
                            : ''
                        }
                      </div>`
@@ -294,14 +302,14 @@
               ${
                 p.editable && (isActive || !p.issue)
                   ? `<button type="button" class="sis-btn-del" data-edit-id="${escapeHTML(p.id)}" aria-label="Edit ${escapeHTML(p.name || p.model)}" title="Edit profile">
-                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 20 4-1 11-11-3-3L5 16zM14 7l3 3"/></svg>
+                       ${icon('pencil', 16)}
                      </button>`
                   : ''
               }
               ${
                 !isActive && p.editable
-                  ? `<button type="button" class="sis-btn-del" data-delete-id="${escapeHTML(p.id)}" title="Delete profile">
-                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  ? `<button type="button" class="sis-btn-del" data-delete-id="${escapeHTML(p.id)}" aria-label="Delete ${escapeHTML(p.name || p.model)}" title="Delete profile">
+                       ${icon('trash', 16)}
                      </button>`
                   : ''
               }
@@ -373,7 +381,7 @@
     modalOverlay.querySelector('#sisAddProviderForm').reset();
     modalOverlay.querySelector('#sisProviderFormTitle').textContent = profile
       ? `Edit ${profile.name || profile.model}`
-      : 'Connect a model or provider';
+      : 'Add provider';
     modalOverlay.querySelector('#sisNewName').value = profile?.name || '';
     modalOverlay.querySelector('#sisNewBaseUrl').value = profile?.baseURL || '';
     modalOverlay.querySelector('#sisNewModel').value = profile?.model || '';
@@ -387,7 +395,8 @@
   }
 
   function showSwitchStatus(message, type) {
-    const notice = modalOverlay.querySelector('#sisSwitchStatus');
+    const notice = modalOverlay?.querySelector('#sisSwitchStatus');
+    if (!notice) return;
     notice.hidden = !message;
     notice.className = `sis-status-toast is-${type}`;
     notice.textContent = message;
@@ -402,7 +411,7 @@
   }
 
   async function switchProfile(id, model = null) {
-    if (profileMutation) return;
+    if (profileMutation) return { success: false, error: 'A model change is already in progress.' };
     profileMutation = true;
     showSwitchStatus(model ? `Switching model to ${model}…` : 'Switching provider…', 'loading');
     try {
@@ -421,11 +430,126 @@
       if (Array.isArray(data.profiles)) profilesList = data.profiles;
       applyActiveProfile(data.active);
       showSwitchStatus(`Now using ${data.active.name} · ${data.active.model}`, 'success');
+      return { success: true };
     } catch (err) {
       showSwitchStatus(err.message, 'error');
+      return { success: false, error: err.message };
     } finally {
       profileMutation = false;
     }
+  }
+
+  function mountQuickPicker(trigger, picker) {
+    const title = picker.querySelector('h2');
+    const search = picker.querySelector('input[type="search"]');
+    const list = picker.querySelector('.sg-quick-model-list');
+    const empty = picker.querySelector('.sg-quick-model-empty');
+    const status = picker.querySelector('.sg-quick-model-status');
+    const manage = picker.querySelector('.sg-quick-model-manage');
+    let switching = false;
+    let opened = 0;
+
+    function placePicker() {
+      const triggerBounds = trigger.getBoundingClientRect();
+      const width = Math.min(352, document.documentElement.clientWidth - 24);
+      const right = Math.max(width + 12, Math.min(triggerBounds.right, innerWidth - 12));
+      picker.style.width = `${width}px`;
+      picker.style.left = `${right - width}px`;
+      picker.style.bottom = `${innerHeight - triggerBounds.top + 8}px`;
+      picker.style.maxHeight = `${Math.max(0, Math.min(480, triggerBounds.top - 20))}px`;
+    }
+
+    function renderChoices() {
+      list.replaceChildren();
+      const query = search.value.trim().toLowerCase();
+      const providers = [...profilesList].sort(
+        (a, b) => Number(b.id === activeProfile?.id) - Number(a.id === activeProfile?.id),
+      );
+      for (const profile of providers) {
+        const models = Array.isArray(profile.models) ? profile.models : [];
+        const current = profile.id === activeProfile?.id ? activeProfile?.model : profile.model;
+        const choices = [...new Set([current, profile.model, ...models].filter(Boolean))].filter(
+          (model) => `${model} ${profile.name || ''}`.toLowerCase().includes(query),
+        );
+        if (!choices.length) continue;
+        const group = document.createElement('section');
+        const provider = document.createElement('h3');
+        provider.textContent = profile.name || 'Provider';
+        group.append(provider);
+        for (const model of choices) {
+          const selected = profile.id === activeProfile?.id && model === activeProfile?.model;
+          const choice = document.createElement('button');
+          choice.type = 'button';
+          choice.dataset.profileId = profile.id;
+          choice.dataset.model = model;
+          choice.setAttribute('aria-pressed', String(selected));
+          const label = document.createElement('span');
+          label.textContent = model;
+          choice.append(label);
+          if (selected) choice.insertAdjacentHTML('beforeend', icon('check', 16));
+          group.append(choice);
+        }
+        list.append(group);
+      }
+      empty.hidden = !query || Boolean(list.children.length);
+    }
+
+    search.addEventListener('input', renderChoices);
+    picker.addEventListener('beforetoggle', ({ newState }) => {
+      if (newState === 'open') placePicker();
+    });
+    picker.addEventListener('toggle', async ({ newState }) => {
+      const opening = newState === 'open';
+      const request = ++opened;
+      trigger.setAttribute('aria-expanded', String(opening));
+      if (!opening) {
+        window.removeEventListener('resize', placePicker);
+        return;
+      }
+      window.addEventListener('resize', placePicker);
+      search.value = '';
+      renderChoices();
+      (matchMedia('(pointer: fine)').matches ? search : title).focus();
+      status.textContent = list.children.length ? '' : 'Loading models…';
+      const loaded = await loadProfiles();
+      if (request !== opened || switching || !picker.matches(':popover-open')) return;
+      const focus = list.contains(document.activeElement) ? document.activeElement.dataset : null;
+      renderChoices();
+      if (focus) {
+        const replacement = [...list.querySelectorAll('button[data-model]')].find(
+          (choice) => choice.dataset.profileId === focus.profileId && choice.dataset.model === focus.model,
+        );
+        (replacement || title).focus({ preventScroll: true });
+      }
+      status.textContent = profilesList.length
+        ? ''
+        : loaded ? 'No models configured.' : 'Models are unavailable. Reopen the picker to try again.';
+    });
+
+    list.addEventListener('click', async (event) => {
+      const choice = event.target.closest('button[data-model]');
+      if (!choice || switching) return;
+      if (choice.getAttribute('aria-pressed') !== 'true') {
+        switching = true;
+        list.setAttribute('aria-busy', 'true');
+        status.textContent = 'Switching model…';
+        const result = await switchProfile(choice.dataset.profileId, choice.dataset.model);
+        switching = false;
+        list.removeAttribute('aria-busy');
+        if (!picker.matches(':popover-open')) return;
+        if (!result.success) {
+          status.textContent = result.error;
+          return;
+        }
+      }
+      picker.hidePopover();
+      trigger.focus();
+    });
+    manage.addEventListener('click', () => {
+      picker.hidePopover();
+      trigger.focus();
+      window.openStylesWindow?.('provider');
+    });
   }
 
   async function addModelToProfile(id, model) {
@@ -546,7 +670,7 @@
       const latency = Date.now() - start;
 
       if (data.success) {
-        showDrawerStatus(`✓ Connection verified (${latency}ms) · Model response OK`, 'success');
+        showDrawerStatus(`Connection verified (${latency}ms) · Model response OK`, 'success');
       } else {
         showDrawerStatus(
           `✗ Connection failed: ${data.error || 'Check endpoint or credentials.'}`,
@@ -639,6 +763,7 @@
       document.body.append(modalOverlay);
       modalOverlay.classList.remove('is-embedded');
       modalOverlay.setAttribute('role', 'dialog');
+      modalOverlay.setAttribute('aria-labelledby', 'sisModelSwitcherTitle');
       modalOverlay.setAttribute('aria-modal', 'true');
     }
     void loadProfiles();
@@ -674,6 +799,7 @@
     modalOverlay.inert = false;
     modalOverlay.classList.add('is-embedded');
     modalOverlay.setAttribute('role', 'region');
+    modalOverlay.setAttribute('aria-labelledby', 'swHeading-provider');
     modalOverlay.removeAttribute('aria-modal');
     void loadProfiles();
   }
@@ -704,6 +830,7 @@
     close: closeModal,
     toggle: toggleModal,
     mountInSettings,
+    mountQuickPicker,
     refresh: loadProfiles,
     switchProfile,
     addModelToProfile,

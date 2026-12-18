@@ -55,7 +55,7 @@ export function registerConversationWorkspaceRoutes(app) {
     try {
       let total = 0;
       uploaded = files.map(({ name, data } = {}, index) => {
-        if (typeof name !== 'string' || !name || name.length > 255 || typeof data !== 'string')
+        if (typeof name !== 'string' || !name.trim() || name.length > 255 || typeof data !== 'string' || !data.length)
           throw new Error('Invalid attachment.');
         if (data.length > Math.ceil((maxAttachmentBytes - total) / 3) * 4)
           throw new Error('Attachments must total 10 MB or less.');

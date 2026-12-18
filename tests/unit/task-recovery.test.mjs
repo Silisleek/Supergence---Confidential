@@ -179,10 +179,8 @@ test('Full access authorizes ordinary application source edits and resolves a wa
   assert.equal(access.pending.size, 1);
   access.update({ mode: 'full-access' });
   await pending;
-  const guarded = access.authorize('read_file', { path: '.env' });
-  assert.equal(access.pending.size, 1);
-  access.resolve([...access.pending.keys()][0], false);
-  await assert.rejects(guarded, /declined/);
+  await access.authorize('read_file', { path: '.env' });
+  assert.equal(access.pending.size, 0);
 });
 test('completion review cannot certify unexecuted actions and retains large failure flags', async () => {
   const complete = async () => ({
@@ -288,4 +286,34 @@ test('exhausted continuation never becomes a completed task', async (t) => {
   );
   assert.equal(turns.status('unfinished', 'r').status, 'error');
   assert.equal(conversations.get('unfinished').messages[1].autoResume, false);
+});
+
+test('a returned transient failure retries the saved turn and a terminal error stays failed', async (t) => {
+  const { turns } = fixture(t);
+  let calls = 0;
+  const result = await turns.run({ conversationId: 'returned', requestId: 'retry', query: 'Review progress' }, {},
+    async () => ++calls === 1 ? { success: false, error: 'Socket interrupted' } : { success: true, response: 'Reviewed' });
+  assert.equal(result.taskStatus, 'completed');
+  assert.equal(calls, 2);
+  await assert.rejects(turns.run({ conversationId: 'returned', requestId: 'terminal', query: 'Review again' }, {},
+    async () => ({ success: false, error: 'Provider unauthorized' })), /unauthorized/);
+  assert.equal(turns.status('returned', 'terminal').status, 'error');
+});
+
+test('a saved progress message is not repeated as the partial reply on failure', async (t) => {
+  const { turns } = fixture(t);
+  const text = 'I found the source file.';
+  await assert.rejects(turns.run(
+    { conversationId: 'progress-error', requestId: 'req-1', query: 'Review the source' },
+    {},
+    async (_params, emitter) => {
+      emitter.onStreamToken(text, text);
+      emitter.onWorkStep({ kind: 'commentary', text });
+      throw Object.assign(new Error('Provider unauthorized'), { partialResponse: text });
+    },
+  ), /unauthorized/);
+  const saved = conversations.get('progress-error').messages.at(-1);
+  assert.equal(saved.content, '');
+  assert.deepEqual(saved.workSteps, [{ kind: 'commentary', text }]);
+  assert.equal(saved.error, 'Provider unauthorized');
 });

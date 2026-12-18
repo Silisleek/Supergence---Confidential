@@ -140,6 +140,9 @@ test('configured gateway receives selected models, tool calls and streams despit
           ],
         }),
       );
+    } else if (body.model === 'safety-check') {
+      res.writeHead(422, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ error: { message: 'Request rejected by provider screening' } }));
     } else if (body.model === 'quota-check') {
       res.writeHead(429, { 'content-type': 'application/json', 'retry-after': '0' });
       res.end(JSON.stringify({ error: { message: 'Configured test router quota response' } }));
@@ -235,6 +238,8 @@ test('configured gateway receives selected models, tool calls and streams despit
       assert.equal(reasonedStream.text,'');assert.deepEqual(visible,[]);
       assert.throws(()=>resolveClientAndModel({enabled:true,baseURL:'https://api.groq.com/openai/v1',apiKey:'retired-test-key',model:'old-model'}),/Groq has been removed/);
       await assert.rejects(callAI({model:'quota-check',messages:[{role:'user',content:'Report actual failure'}],maxTokens:16}),e=>e.status===429 && e.message.includes('Configured test router quota response') && !e.message.includes('Earliest retry'));
+      await assert.rejects(callAI({model:'safety-check',messages:[{role:'user',content:'Report actual rejection'}],maxTokens:16}),e=>e.status===422 && e.message.includes('provider screening'));
+      await assert.rejects(callAI({byok:{enabled:true,baseURL:${JSON.stringify(base)},apiKey:'test-router-key',model:'safety-check'},messages:[{role:'user',content:'Report actual rejection'}],maxTokens:16}),e=>e.status===422 && e.message.includes('provider screening'));
       console.log('GATEWAY_TEST_OK');
     `;
     const child = await execute(process.execPath, ['--input-type=module', '-e', code], {
@@ -256,6 +261,7 @@ test('configured gateway receives selected models, tool calls and streams despit
       maxBuffer: 1024 * 1024,
     });
     assert.match(child.stdout, /GATEWAY_TEST_OK/);
+    assert.equal(requests.filter((r) => r.body.model === 'safety-check').length, 2);
     assert.ok(requests.every((r) => r.authorization === 'Bearer test-router-key'));
     for (const model of ['opus-4.6', 'qwen3.8-27b', 'new-provider-model-v9', 'mimo-v2.5'])
       assert.ok(requests.some((r) => r.body.model === model));

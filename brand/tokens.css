@@ -3,6 +3,7 @@
    Change this file first. */
 
 :root {
+
   --sg-void: #050608;
   --sg-page: #050608;
   --sg-material-pane: #07080b;
@@ -25,6 +26,9 @@
   --sg-setup-paper: #ffffff;
   --sg-setup-ink: #1c1612;
   --sg-setup-soft: #f3f1ef;
+  --sg-settings-base: #000000;
+  --sg-settings-font: "Geist Sans", "Instrument Sans", "Segoe UI", sans-serif;
+  --sg-settings-mono: "Geist Mono", "JetBrains Mono", monospace;
   --sg-font-ui: "Instrument Sans", "DM Sans", "Segoe UI", sans-serif;
   --sg-font-display: "Instrument Serif", Georgia, serif;
   --sg-font-mono: "JetBrains Mono", Consolas, monospace;

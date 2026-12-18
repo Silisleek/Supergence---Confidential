@@ -16,28 +16,34 @@ await fs.copyFile(path.join(root, 'client', 'Styles.md'), path.join(publicDirect
 await fs.copyFile(path.join(root, 'client', 'manifest.json'), path.join(publicDirectory, 'manifest.json'));
 await fs.copyFile(path.join(root, 'client', 'sw.js'), path.join(publicDirectory, 'sw.js'));
 const clientScriptsDir = path.join(root, 'client', 'scripts');
-const clientScripts = await fs.readdir(clientScriptsDir);
-for (const script of clientScripts) {
-  if (script.endsWith('.js')) {
-    const srcPath = path.join(clientScriptsDir, script);
-    const destPath = path.join(publicDirectory, 'scripts', script);
-    const code = await fs.readFile(srcPath, 'utf8');
-    try {
-      const minified = await esbuild.transform(code, {
-        minify: true,
-        sourcemap: false,
-        legalComments: 'none',
-        drop: ['debugger'],
-        target: 'es2022',
-      });
-      await fs.writeFile(destPath, minified.code, 'utf8');
-    } catch (e) {
-      console.warn(`[Build] Minification fallback for ${script}:`, e.message);
-      await fs.copyFile(srcPath, destPath);
+async function stageScripts(srcDir, destDir) {
+  await fs.mkdir(destDir, { recursive: true });
+  const entries = await fs.readdir(srcDir, { withFileTypes: true });
+  for (const entry of entries) {
+    const srcPath = path.join(srcDir, entry.name);
+    const destPath = path.join(destDir, entry.name);
+    if (entry.isDirectory()) {
+      await stageScripts(srcPath, destPath);
+    } else if (entry.name.endsWith('.js')) {
+      const code = await fs.readFile(srcPath, 'utf8');
+      try {
+        const minified = await esbuild.transform(code, {
+          minify: true,
+          sourcemap: false,
+          legalComments: 'none',
+          drop: ['debugger'],
+          target: 'es2022',
+        });
+        await fs.writeFile(destPath, minified.code, 'utf8');
+      } catch (e) {
+        console.warn(`[Build] Minification fallback for ${entry.name}:`, e.message);
+        await fs.copyFile(srcPath, destPath);
+      }
     }
   }
 }
-for (const directory of ['fonts', 'images', 'styles', 'vendor']) {
+await stageScripts(clientScriptsDir, path.join(publicDirectory, 'scripts'));
+for (const directory of ['fonts', 'images', 'styles', 'vendor', 'wallpapers']) {
   await fs.cp(path.join(root, 'client', directory), path.join(publicDirectory, directory), {
     recursive: true,
   });
@@ -78,6 +84,8 @@ const result = spawnSync(process.execPath, ['node_modules/vite/bin/vite.js', 'bu
 if (result.error) throw result.error;
 process.exitCode = result.status ?? 1;
 if (process.exitCode === 0) {
+  await import('./build-windows-live.mjs');
+  await import('./build-screen-agent.mjs');
   const clientDir = path.join(root, 'client');
   const htmlFiles = (await fs.readdir(clientDir)).filter((f) => f.endsWith('.html'));
   for (const htmlFile of htmlFiles) {

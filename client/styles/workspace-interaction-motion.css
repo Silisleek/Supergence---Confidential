@@ -1,0 +1,186 @@
+/* The range keeps its native hit testing and exact value. Only its material changes. */
+.sg-workbench-range {
+  --sg-range-rail: rgba(255, 255, 255, 0.22);
+  --sg-range-thumb-face: #eff3f4;
+  --sg-range-hover-scale: 1.16;
+  --sg-range-press-x: 1.28;
+  --sg-range-press-y: 1.28;
+  --sg-range-flow: 90deg;
+  --sg-range-height: 4px;
+  touch-action: pan-y;
+}
+
+.sg-workbench-range:dir(rtl) {
+  --sg-range-flow: 270deg;
+}
+
+.sg-workbench-range:is(:hover, :focus-visible, :active),
+#sgChatSizeSlider.sg-workbench-range:is(:hover, :focus-visible, :active) {
+  --sg-range-height: 8px;
+}
+
+.sg-workbench-range::-webkit-slider-runnable-track {
+  height: var(--sg-range-height);
+  border-radius: 9999px;
+  background: linear-gradient(
+    var(--sg-range-flow),
+    var(--sg-workbench-indicator, var(--sg-accent)) 0 var(--sg-range-fill, 50%),
+    var(--sg-range-rail) var(--sg-range-fill, 50%) 100%
+  );
+  transition: height 180ms var(--sg-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.sg-workbench-range::-moz-range-track {
+  height: var(--sg-range-height);
+  border-radius: 9999px;
+  background: var(--sg-range-rail);
+  transition: height 180ms var(--sg-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.sg-workbench-range::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 9999px;
+  background: var(--sg-range-thumb-face);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 48%);
+  transition: transform 240ms var(--sg-ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.sg-workbench-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 9999px;
+  background: var(--sg-range-thumb-face);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 48%);
+  transition: transform 240ms var(--sg-ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sg-workbench-range:hover::-webkit-slider-thumb {
+    transform: scale(var(--sg-range-hover-scale));
+  }
+
+  .sg-workbench-range:hover::-moz-range-thumb {
+    transform: scale(var(--sg-range-hover-scale));
+  }
+}
+
+.sg-workbench-range:active::-webkit-slider-thumb {
+  transform: scale(var(--sg-range-press-x), var(--sg-range-press-y));
+}
+
+.sg-workbench-range:active::-moz-range-thumb {
+  transform: scale(var(--sg-range-press-x), var(--sg-range-press-y));
+}
+
+:is(#sgChatSizeValue, #swPanelOpacityValue, #sgComponentOpacity output) {
+  min-inline-size: 4ch;
+  padding: 2px 8px;
+  border: none;
+  border-radius: 9999px;
+  background: var(--sg-surface-2);
+  color: var(--sg-workbench-ink);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+#sgDualWorkspaceWrapper .sg-panel-divider {
+  position: relative;
+}
+
+#sgDualWorkspaceWrapper .sg-panel-divider::before {
+  background: var(--sg-workbench-indicator);
+  opacity: 0.64;
+  transition:
+    transform var(--sg-spring-control),
+    opacity 160ms ease-out;
+}
+
+#sgDualWorkspaceWrapper .sg-panel-divider:is(:hover, :focus-visible, :active)::before,
+#sgDualWorkspaceWrapper.is-resizing .sg-panel-divider::before {
+  opacity: 1;
+  transform: scaleX(2);
+}
+
+#sgDualWorkspaceWrapper .sg-panel-divider:focus-visible {
+  outline: 2px solid var(--sg-workbench-indicator);
+  outline-offset: -2px;
+}
+
+#sgSpacePane .sg-space-thumb {
+  pointer-events: none;
+}
+
+#sgSpacePane .sg-space-nav-tab {
+  touch-action: manipulation;
+}
+
+@media (max-width: 960px) {
+  #sgDualWorkspaceWrapper .sg-panel-divider:is(:hover, :focus-visible, :active)::before,
+  #sgDualWorkspaceWrapper.is-resizing .sg-panel-divider::before {
+    transform: scaleY(2);
+  }
+}
+
+@media (pointer: coarse) {
+  .sg-workbench-range {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-workbench-range {
+    --sg-range-press-x: 1;
+    --sg-range-press-y: 1;
+  }
+
+  .sg-workbench-range::-webkit-slider-thumb {
+    transition: none;
+  }
+
+  .sg-workbench-range::-moz-range-thumb {
+    transition: none;
+  }
+
+  #sgDualWorkspaceWrapper .sg-panel-divider::before {
+    transition: none;
+  }
+
+  #sgDualWorkspaceWrapper .sg-panel-divider:is(:hover, :focus-visible, :active)::before,
+  #sgDualWorkspaceWrapper.is-resizing .sg-panel-divider::before {
+    transform: none;
+  }
+}
+
+body[data-sg-motion='off'] .sg-workbench-range {
+  --sg-range-press-x: 1;
+  --sg-range-press-y: 1;
+}
+
+body[data-sg-motion='off'] .sg-workbench-range::-webkit-slider-thumb,
+body[data-sg-motion='off'] .sg-workbench-range::-webkit-slider-runnable-track {
+  transition: none;
+}
+
+body[data-sg-motion='off'] .sg-workbench-range::-moz-range-thumb {
+  transition: none;
+}
+
+body[data-sg-motion='off'] #sgDualWorkspaceWrapper .sg-panel-divider::before,
+body[data-sg-motion='off'] #sgSpacePane .sg-space-thumb {
+  transition: none;
+}
+
+@media (forced-colors: active) {
+  #sgChatSizeSlider.sg-workbench-range,
+  .sg-workbench-range {
+    --sg-range-rail: ButtonBorder;
+    --sg-range-thumb-face: Highlight;
+    --sg-workbench-ink: CanvasText;
+    --sg-workbench-indicator: Highlight;
+    appearance: none;
+    forced-color-adjust: none;
+  }
+}

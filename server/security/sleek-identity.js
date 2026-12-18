@@ -12,6 +12,7 @@ export function createSleekIdentity({
   now = Date.now,
   providerOrigin = identityOrigin,
   persist = false,
+  ownerFile = null,
   sessionFile = null,
 } = {}) {
   const provider = new URL(providerOrigin);
@@ -35,6 +36,47 @@ export function createSleekIdentity({
       ? path.join(path.resolve(process.env.SIS_DATA_DIR), 'sleek-sessions.json')
       : path.resolve(process.cwd(), '.freebuff/sleek-sessions.json'));
 
+  // The desktop engine, browser and provider settings are shared by a data
+  // directory. Never admit a second identity to that same runtime.
+  function ownerId(user) {
+    const local = user.accountOrigin === 'local';
+    const id = local ? user.sleekId.toLowerCase() : user.id;
+    return createHash('sha256').update(JSON.stringify([local ? 'local' : provider.origin, id])).digest('hex');
+  }
+  function owner() {
+    if (!ownerFile) return null;
+    try {
+      const value = fs.readFileSync(ownerFile, 'utf8').trim();
+      if (value === 'migration-required' || /^[a-f0-9]{64}$/.test(value)) return value;
+    } catch (error) {
+      if (error.code === 'ENOENT') return null;
+    }
+    throw new Error('Workspace ownership cannot be verified. Check the data directory.');
+  }
+  function admit(user) {
+    if (!ownerFile) return;
+    if (!owner() && !user.localOffline) {
+      fs.mkdirSync(path.dirname(ownerFile), { recursive: true });
+      try {
+        fs.writeFileSync(ownerFile, ownerId(user), { flag: 'wx', mode: 0o600 });
+      } catch (error) {
+        if (error.code !== 'EEXIST') throw new Error('Cannot secure the workspace. Check the data directory.', { cause: error });
+      }
+    }
+    const bound = owner();
+    if (bound === 'migration-required') {
+      throw new Error('Multiple accounts used this workspace. Restore each account into a separate data directory before signing in.');
+    }
+    if (bound && (user.localOffline || bound !== ownerId(user))) {
+      throw new Error('This workspace is linked to another account. Sign in as its owner or select a separate data directory.');
+    }
+    if (bound) {
+      for (const [key, entry] of sessions) {
+        if (entry.user.localOffline || ownerId(entry.user) !== bound) revoke(key, 'Workspace identity changed.');
+      }
+    }
+  }
+
   function saveSessions() {
     if (!persist) return;
     try {
@@ -45,9 +87,13 @@ export function createSleekIdentity({
         }
       }
       fs.mkdirSync(path.dirname(filePath), { recursive: true });
-      fs.writeFileSync(filePath, JSON.stringify(dump, null, 2), 'utf8');
+      const tmp = filePath + '.' + process.pid + '.tmp';
+      fs.writeFileSync(tmp, JSON.stringify(dump), { mode: 0o600 });
+      fs.renameSync(tmp, filePath);
     } catch {
-      // ignore persistence error
+      console.error('[session] Could not persist session changes.');
+      // An old file must never resurrect a logged-out session.
+      fs.rmSync(filePath, { force: true });
     }
   }
 
@@ -94,6 +140,18 @@ export function createSleekIdentity({
       // ignore parse error
     }
   }
+  if (ownerFile && sessions.size) {
+    const existing = new Set([...sessions.values()].map(entry => ownerId(entry.user)));
+    if (!owner() && existing.size > 1) {
+      // Keep the guard across restarts and expiration of the legacy sessions.
+      fs.mkdirSync(path.dirname(ownerFile), { recursive: true });
+      fs.writeFileSync(ownerFile, 'migration-required', { flag: 'wx', mode: 0o600 });
+    }
+    if (!owner()) admit(sessions.values().next().value.user);
+    for (const [key, entry] of sessions) {
+      if (ownerId(entry.user) !== owner()) revoke(key, 'Workspace identity changed.');
+    }
+  }
   function token(req) {
     const cookies = String(req?.headers?.cookie || '')
       .split(';')
@@ -111,17 +169,16 @@ export function createSleekIdentity({
     return null;
   }
   function getSession(req) {
-    if (req?.__sleekUser) return req.__sleekUser;
     const key = token(req);
     const session = key ? sessions.get(key) : null;
     if (session && session.expires > now()) {
+      if (ownerFile && session.user.localOffline && owner()) return null;
       return session.user;
     }
     if (key && session) revoke(key, 'Sleek sign-in expired. Reconnect before continuing work.');
     return null;
   }
   function getSignal(req) {
-    if (req?.__sleekSignal) return req.__sleekSignal;
     if (!getSession(req)) {
       const active = sessions.get(token(req));
       if (active?.controller?.signal) return active.controller.signal;
@@ -210,6 +267,11 @@ export function createSleekIdentity({
     if (entry.status !== 'complete')
       return { status: entry.status, ...(entry.error ? { message: entry.error } : {}) };
     pending.delete(state);
+    try {
+      admit(entry.user);
+    } catch (error) {
+      return { status: 'failed', message: error.message };
+    }
     const key = randomBytes(32).toString('hex');
     const controller = new AbortController();
     const timer = setTimeout(
@@ -237,14 +299,6 @@ export function createSleekIdentity({
     if (!paid && !localAccount && !freePass) {
       throw new Error(SUPERGENCE_FREE_ENDED);
     }
-    const key = randomBytes(32).toString('hex');
-    const controller = new AbortController();
-    const safeLifetime = Math.min(lifetime, 2147483647);
-    const timer = setTimeout(
-      () => revoke(key, 'Sleek sign-in expired. Reconnect before continuing work.'),
-      safeLifetime,
-    );
-    timer.unref();
     const sessionUser = {
       id: user.id || user.sleekId,
       sleekId: user.sleekId.trim(),
@@ -255,10 +309,22 @@ export function createSleekIdentity({
       supergenceActivated: paid,
       freePeriod: freePass,
     };
+    admit(sessionUser);
+    const key = randomBytes(32).toString('hex');
+    const controller = new AbortController();
+    const safeLifetime = Math.min(lifetime, 2147483647);
+    const timer = setTimeout(
+      () => revoke(key, 'Sleek sign-in expired. Reconnect before continuing work.'),
+      safeLifetime,
+    );
+    timer.unref();
     sessions.set(key, { user: sessionUser, expires: now() + safeLifetime, controller, timer });
     saveSessions();
     return { status: 'complete', key, user: sessionUser };
   }
   return { begin, complete, claim, getSession, getSignal, remainingMs, logout, createSession };
 }
-export const sleekIdentity = createSleekIdentity({ persist: true });
+export const sleekIdentity = createSleekIdentity({
+  persist: true,
+  ownerFile: path.resolve(process.env.SIS_DATA_DIR || 'data', 'security', 'workspace-owner.sha256'),
+});

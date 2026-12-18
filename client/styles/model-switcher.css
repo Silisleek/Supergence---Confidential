@@ -700,3 +700,92 @@
   font-size: 11.5px;
   min-width: 170px;
 }
+
+/* Embedded provider settings share the Settings shell and its type scale. */
+#swModelProfiles .is-embedded .sis-model-modal {
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  font-family: var(--sg-settings-font);
+}
+#swModelProfiles .is-embedded :is(.sis-modal-header, #sisCloseModelModal) {
+  display: none !important;
+}
+#swModelProfiles .sis-active-core-card:not([data-sg-item-finish]) {
+  gap: 14px;
+  padding: 0;
+  margin: 0 0 18px;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: var(--sg-radius-control, 8px);
+  box-shadow: none !important;
+}
+#swModelProfiles .sis-active-core-left { min-width: 0; }
+#swModelProfiles .sis-current-label { color: var(--sw-muted); font-size: 12px; }
+#swModelProfiles .sis-active-provider-title { font-size: 16px; font-weight: 600; }
+#swModelProfiles :is(.sis-active-model-name, .sis-active-url, .sis-profile-endpoint) {
+  overflow-wrap: anywhere;
+  color: var(--sw-muted);
+  font: 400 12px/1.5 var(--sg-settings-mono);
+}
+#swModelProfiles .sis-active-model-name { color: var(--sw-text); }
+#swModelProfiles .sis-add-provider-card:not([data-sg-item-finish]) {
+  padding: 0;
+  margin: 0 0 22px;
+  background: var(--sw-raised) !important;
+  border: 0 !important;
+  border-radius: var(--sg-radius-control, 8px);
+  box-shadow: none !important;
+}
+#swModelProfiles .sis-drawer-toggle {
+  min-height: 38px;
+  padding: 6px 12px;
+  background: transparent !important;
+  color: var(--sw-text);
+  font: 550 13px/1.35 var(--sg-settings-font);
+}
+#swModelProfiles .sis-section-header { margin: 0 0 8px; }
+#swModelProfiles .sis-section-title {
+  color: var(--sw-text);
+  font: 600 15px/1.35 var(--sg-settings-font);
+  letter-spacing: -0.015em;
+  text-transform: none;
+  margin: 0;
+}
+#swModelProfiles .sis-profiles-grid { gap: 5px; }
+#swModelProfiles .sis-profile-tile:not([data-sg-item-finish]) {
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  transform: none;
+}
+#swModelProfiles .sis-profile-title { font: 600 14px/1.4 var(--sg-settings-font); }
+#swModelProfiles .sis-profile-info { min-width: 0; }
+#swModelProfiles .sis-profile-model-row { gap: 6px; flex-wrap: wrap; }
+#swModelProfiles .sis-profile-model-select {
+  min-width: 0;
+  max-width: min(100%, 265px);
+  min-height: 32px;
+  font: 400 12px/1.3 var(--sg-settings-mono);
+  text-overflow: ellipsis;
+}
+#swModelProfiles .sis-profile-actions { align-self: center; gap: 5px; }
+#swModelProfiles .sis-profile-actions .sis-active-badge { white-space: nowrap; }
+@media (max-width: 560px) {
+  #swModelProfiles .sis-profile-tile,
+  #swModelProfiles .sis-active-core-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  #swModelProfiles :is(.sis-profile-info, .sis-active-core-left) { width: 100%; }
+  #swModelProfiles .sis-profile-model-select { flex: 1 1 9rem; }
+  #swModelProfiles .sis-profile-model-row .sis-btn-add-model { flex: none; }
+  #swModelProfiles .sis-profile-actions { align-self: stretch; justify-content: flex-start; }
+}

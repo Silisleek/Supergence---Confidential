@@ -2305,6 +2305,119 @@ body.hud-liquid-glass-pure #workspaceBrowserPanel:not([hidden], [data-docked]) {
   color: #f87171 !important;
 }
 
+.sg-voice-indicators {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-bottom: 10px !important;
+}
+
+.sg-voice-ind-pill {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: rgba(241, 245, 249, 0.58) !important;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+}
+
+.sg-voice-ind-pill[data-active='true'] {
+  background: rgba(56, 189, 248, 0.2) !important;
+  border-color: rgba(56, 189, 248, 0.5) !important;
+  color: #e0f2fe !important;
+}
+
+#sgVoiceIndListening[data-active='true'] {
+  background: rgba(34, 197, 94, 0.2) !important;
+  border-color: rgba(34, 197, 94, 0.5) !important;
+  color: #dcfce7 !important;
+}
+
+#sgVoiceIndWorking[data-active='true'] {
+  background: rgba(245, 158, 11, 0.2) !important;
+  border-color: rgba(245, 158, 11, 0.5) !important;
+  color: #fef3c7 !important;
+}
+
+.sg-voice-pill-btn {
+  height: 34px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #f1f5f9 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, transform 0.12s ease !important;
+}
+
+.sg-voice-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+.sg-voice-pill-btn:active {
+  transform: scale(0.97) !important;
+}
+
+.sg-voice-stop-all-btn {
+  background: rgba(239, 68, 68, 0.18) !important;
+  border-color: rgba(239, 68, 68, 0.45) !important;
+  color: #fecaca !important;
+}
+
+.sg-voice-task-tray {
+  width: 100% !important;
+  max-width: 480px !important;
+  margin-top: 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.sg-voice-task-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 8px 12px !important;
+  border-radius: 12px !important;
+  background: rgba(24, 26, 32, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.sg-voice-task-row.is-clarify-target {
+  border-color: rgba(245, 158, 11, 0.65) !important;
+  background: rgba(245, 158, 11, 0.12) !important;
+}
+
+.sg-voice-task-meta {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+  text-align: left !important;
+}
+
+.sg-voice-task-title {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #f8fafc !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.sg-voice-task-status {
+  font-size: 11px !important;
+  color: rgba(241, 245, 249, 0.72) !important;
+}
+
 .sg-mascot-action-bar {
   display: flex !important;
   align-items: center !important;
@@ -2360,7 +2473,7 @@ body.hud-liquid-glass-pure #workspaceBrowserPanel:not([hidden], [data-docked]) {
 
 @media (min-width: 1160px) {
   body.hud-liquid-glass-pure:has(#workspaceConversationsSidebar.drawer-open) {
-    --sg-docked-history: 252px;
+    --sg-docked-history: 240px;
   }
 
   body.hud-liquid-glass-pure #workspaceConversationsSidebar {

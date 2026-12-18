@@ -1,6 +1,14 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('electronAPI', {
+  liveControlEnabled: process.env.SIS_LIVE_CONTROL === '1' ||
+    (process.platform === 'win32' && process.env.SIS_LIVE_CONTROL !== '0'),
+  openLive: () => ipcRenderer.send('live:open'),
+  onLiveUnavailable: (callback) => ipcRenderer.on('live:unavailable', () => callback()),
+  onLiveWorkspace: (callback) => ipcRenderer.on('live:workspace', async (_event, {id,action}) => {
+    const result = await callback(action);
+    ipcRenderer.send('live:workspace-result', id, result);
+  }),
   minimize: () => ipcRenderer.send('window-minimize'),
   maximize: () => ipcRenderer.invoke('window-maximize'),
   close: () => ipcRenderer.send('window-close'),
@@ -23,4 +31,6 @@ contextBridge.exposeInMainWorld('electronAPI', {
   captureScreenshot: () => ipcRenderer.invoke('capture-screenshot'),
   getAutostartStatus: () => ipcRenderer.invoke('get-autostart-status'),
   setAutostartStatus: (enabled) => ipcRenderer.invoke('set-autostart-status', enabled),
+  getInstances: () => ipcRenderer.invoke('get-instances'),
+  renameInstance: (id, name) => ipcRenderer.invoke('rename-instance', { id, name }),
 });

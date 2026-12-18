@@ -13,6 +13,31 @@ import {
   syncConversationDirectory,
 } from './memory/conversation-vectors.js';
 
+function messageTitle(content) {
+  const text = Array.isArray(content)
+    ? content
+        .map((part) => (typeof part === 'string' ? part : part?.text || ''))
+        .filter(Boolean)
+        .join(' ')
+    : typeof content === 'string'
+      ? content
+      : '';
+  const trimmed = text.replace(/\s+/g, ' ').trim();
+  if (!trimmed) {
+    if (
+      Array.isArray(content) &&
+      content.some(
+        (part) => part && (part.image_url || part.type === 'image_url' || part.type === 'image'),
+      )
+    ) {
+      return 'Image';
+    }
+    return '';
+  }
+  const title = trimmed.slice(0, 60);
+  return trimmed.length > 60 ? `${title}…` : title;
+}
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_CONVERSATIONS_DIR = process.env.SIS_DATA_DIR
   ? path.join(path.resolve(process.env.SIS_DATA_DIR), 'conversations')
@@ -130,21 +155,13 @@ export function listConversations() {
         const rawTitle = typeof data.title === 'string' ? data.title : data.title?.title || '';
         const title = rawTitle.trim();
 
-        // Filter out empty ghost sessions, automated background routines, and internal test traces from user sidebar
-        if (
-          msgs.length === 0 ||
-          !title ||
-          title.startsWith('Executing Routine') ||
-          title === 'test' ||
-          title.includes('Ambition Test') ||
-          title.includes('noodles')
-        ) {
+        if (msgs.length === 0 || title.startsWith('Executing Routine')) {
           continue;
         }
 
         const meta = {
           id: data.id,
-          title: title,
+          title: title || 'Untitled conversation',
           messageCount: msgs.length,
           createdAt: data.createdAt,
           updatedAt: data.updatedAt,
@@ -236,6 +253,18 @@ export function createConversation(title = '') {
   return conversation;
 }
 
+export function createAssistantConversation(id, title, content) {
+  const existing = getConversation(id);
+  if (existing) return existing;
+  const now = Date.now();
+  const conversation = {
+    id, title, createdAt: now, updatedAt: now,
+    messages: [{ id: `${id}-opening`, role: 'assistant', content, timestamp: now, status: 'completed' }],
+  };
+  writeConversation(conversation);
+  return conversation;
+}
+
 /**
  * Update a conversation's messages. Auto-generates title from first user message
  * if no title is set yet.
@@ -264,8 +293,8 @@ export function updateConversation(id, messages) {
   if (!conversation.title) {
     const firstUser = messages.find((m) => m.role === 'user');
     if (firstUser) {
-      conversation.title = firstUser.content.slice(0, 60).replace(/\n/g, ' ').trim();
-      if (firstUser.content.length > 60) conversation.title += '…';
+      const title = messageTitle(firstUser.content);
+      if (title) conversation.title = title;
     }
   }
 
@@ -423,8 +452,7 @@ export function appendMessage(id, message) {
   conv.updatedAt = Date.now();
 
   if (!conv.title && message.role === 'user' && message.content) {
-    conv.title = message.content.slice(0, 60).replace(/\n/g, ' ').trim();
-    if (message.content.length > 60) conv.title += '…';
+    conv.title = messageTitle(message.content) || 'New chat';
   }
 
   writeConversation(conv);

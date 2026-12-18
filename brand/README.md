@@ -2,7 +2,7 @@
 
 This folder is the only source for UI and taste. Agents and people change the product from here. They do not invent a parallel style in chat, in `DESIGN.md`, or in a one-off stylesheet.
 
-`DESIGN.md` at the repo root is older. Where it disagrees with this folder, this folder wins.
+The project’s root `DESIGN.md` is a reading guide to this system. Where it disagrees with this folder, this folder wins.
 
 The same folder is kept in both places:
 

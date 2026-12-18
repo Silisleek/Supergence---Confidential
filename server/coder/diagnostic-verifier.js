@@ -181,19 +181,22 @@ export class DiagnosticVerifier {
       );
     }
 
-    // Check for duplicate function names
-    const fnNames = new Map();
-    const fnRegex =
-      /(?:function|const|let|var)\s+([a-zA-Z_$][\w$]*)\s*(?:=\s*(?:\([^)]*\)|[a-z_$][\w$]*)\s*=>|\()/g;
-    let match;
-    while ((match = fnRegex.exec(content)) !== null) {
-      const name = match[1];
-      if (fnNames.has(name)) {
+    // Check for duplicate top-level declarations using Tree-sitter AST (avoids false positives in inner scopes/comments)
+    const symbols = AstParser.extractSymbols(content, language);
+    const topLevelNames = new Map();
+    const topLevelItems = [
+      ...symbols.functions.map((f) => ({ name: f.name, line: f.line })),
+      ...symbols.classes.map((c) => ({ name: c.name, line: c.line })),
+      ...symbols.variables.map((v) => ({ name: v.name, line: v.line })),
+    ];
+    for (const item of topLevelItems) {
+      if (!item.name) continue;
+      if (topLevelNames.has(item.name)) {
         errors.push(
-          `Duplicate identifier "${name}" at lines ${fnNames.get(name)} and ${content.substring(0, match.index).split('\n').length}`,
+          `Duplicate identifier "${item.name}" at lines ${topLevelNames.get(item.name)} and ${item.line}`,
         );
       } else {
-        fnNames.set(name, content.substring(0, match.index).split('\n').length);
+        topLevelNames.set(item.name, item.line);
       }
     }
 
@@ -231,10 +234,16 @@ export class DiagnosticVerifier {
     const hints = [];
     if (/Unexpected token/.test(errorText))
       hints.push('Check for missing brackets, parentheses, or semicolons');
-    if (/Cannot find module/.test(errorText))
-      hints.push('Verify import paths and ensure the module exists');
-    if (/is not defined/.test(errorText))
-      hints.push('Variable or function used before declaration');
+    if (/Cannot find module|ERR_MODULE_NOT_FOUND|ModuleNotFoundError/.test(errorText))
+      hints.push('Verify import paths, file extensions (.js/.mjs), and ensure the module exists');
+    if (/Cannot use import statement outside a module|ERR_REQUIRE_ESM/.test(errorText))
+      hints.push('Use ES module import/export syntax consistently (or .mjs extension)');
+    if (/is not defined|NameError/.test(errorText))
+      hints.push('Variable or function used before declaration or missing import');
+    if (/is not a function/.test(errorText))
+      hints.push('Check default vs named export/import mismatch on the called symbol');
+    if (/IndentationError/.test(errorText))
+      hints.push('Fix inconsistent tabs/spaces indentation');
     if (/Duplicate/.test(errorText)) hints.push('Remove or rename the duplicate declaration');
     if (/SyntaxError/.test(errorText))
       hints.push('Review the code for syntax errors near the indicated line');

@@ -74,65 +74,8 @@ export class AgentTeamManager {
       if (!fs.existsSync(AGENTS_STORE_FILE)) {
         fs.writeFileSync(AGENTS_STORE_FILE, JSON.stringify([], null, 2), 'utf8');
       }
-      if (!fs.existsSync(TEAM_STREAM_FILE) || fs.readFileSync(TEAM_STREAM_FILE, 'utf8').trim() === '[]') {
-        const now = Date.now();
-        const initialStream = [
-          {
-            id: 'act-seed-1',
-            timestamp: new Date(now - 1000 * 60 * 12).toISOString(),
-            senderId: 'agent-cs',
-            senderName: 'Superbit',
-            targetId: 'all',
-            targetName: 'Whole Team',
-            type: 'SWARM_DIALOGUE',
-            message: 'Hey everyone! 🚀 I just spun up the unified workspace kernel and verified AST symbol graphs. All core modules are green.',
-            reactions: {
-              '🚀': { count: 4, users: ['agent-cybernetics', 'agent-quant', 'agent-math', 'core-astra'], userReacted: false },
-              '👍': { count: 3, users: ['agent-cybernetics', 'agent-quant', 'agent-math'], userReacted: false },
-            },
-          },
-          {
-            id: 'act-seed-2',
-            timestamp: new Date(now - 1000 * 60 * 9).toISOString(),
-            senderId: 'agent-cybernetics',
-            senderName: 'Superlink',
-            targetId: 'agent-cs',
-            targetName: 'Superbit',
-            type: 'SWARM_DIALOGUE',
-            message: 'Awesome job @Superbit! OpenClaw device bridges and low-latency terminal runners are synchronized on port 3009. What should we tackle next?',
-            reactions: {
-              '🔥': { count: 3, users: ['agent-cs', 'agent-quant', 'core-ada'], userReacted: false },
-            },
-          },
-          {
-            id: 'act-seed-3',
-            timestamp: new Date(now - 1000 * 60 * 5).toISOString(),
-            senderId: 'agent-quant',
-            senderName: 'Supergold',
-            targetId: 'all',
-            targetName: 'Whole Team',
-            type: 'SWARM_DIALOGUE',
-            message: 'Latency models look razor-sharp. Verified real-time telemetry and deterministic replay. I will monitor streaming memory consumption while you build out the next phase.',
-            reactions: {
-              '💡': { count: 5, users: ['agent-cs', 'agent-cybernetics', 'agent-math', 'agent-bio', 'core-hermes'], userReacted: false },
-            },
-          },
-          {
-            id: 'act-seed-4',
-            timestamp: new Date(now - 1000 * 60 * 2).toISOString(),
-            senderId: 'agent-math',
-            senderName: 'Supermath',
-            targetId: 'all',
-            targetName: 'Whole Team',
-            type: 'SWARM_DIALOGUE',
-            message: 'Differential geometry proofs and constraint invariants verified. Everything is structurally sound across all dimensions.',
-            reactions: {
-              '🧠': { count: 4, users: ['agent-cs', 'agent-quant', 'agent-data-ai', 'agent-dialectics'], userReacted: false },
-              '👍': { count: 2, users: ['agent-cs', 'agent-cybernetics'], userReacted: false },
-            },
-          },
-        ];
-        fs.writeFileSync(TEAM_STREAM_FILE, JSON.stringify(initialStream, null, 2), 'utf8');
+      if (!fs.existsSync(TEAM_STREAM_FILE)) {
+        fs.writeFileSync(TEAM_STREAM_FILE, '[]', 'utf8');
       }
     } catch (e) {
       console.warn('[AgentTeamManager] Storage notice:', e.message);
@@ -369,7 +312,7 @@ export class AgentTeamManager {
       if (fs.existsSync(TEAM_STREAM_FILE)) {
         const stream = JSON.parse(fs.readFileSync(TEAM_STREAM_FILE, 'utf8'));
         if (Array.isArray(stream)) {
-          this.teamStream = stream.slice(-60);
+          this.teamStream = stream.filter((item) => !/^act-seed-[1-4]$/.test(item.id)).slice(-60);
         }
       }
     } catch (e) {

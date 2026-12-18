@@ -96,19 +96,21 @@ export class SleekAuthManager {
           if (u?.sleekId) this.users.set(u.sleekId.toLowerCase(), u);
         }
       }
-    } catch (_) {}
+    } catch {
+      throw new Error('Local account storage is unreadable. Restore it before signing in.');
+    }
   }
 
   _saveUsers() {
+    fs.mkdirSync(path.dirname(USERS_FILE), { recursive: true });
+    const temporary = USERS_FILE + '.' + crypto.randomUUID() + '.tmp';
     try {
-      const dir = path.dirname(USERS_FILE);
-      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(
-        USERS_FILE,
-        JSON.stringify(Array.from(this.users.values()), null, 2),
-        'utf8',
-      );
-    } catch (_) {}
+      fs.writeFileSync(temporary, JSON.stringify([...this.users.values()]), { mode: 0o600 });
+      fs.renameSync(temporary, USERS_FILE);
+    } catch {
+      fs.rmSync(temporary, { force: true });
+      throw new Error('Cannot save this local account. Check available storage.');
+    }
   }
 
   async authenticate(sleekId, passcode, requestedRole = null) {
@@ -117,8 +119,8 @@ export class SleekAuthManager {
         'Invalid Sleek ID format. Use 3-64 alphanumeric characters, dashes, dots, or underscores.',
       );
     }
-    if (!passcode || typeof passcode !== 'string' || passcode.length < 6) {
-      throw new Error('Passcode must be at least 6 characters.');
+    if (!passcode || typeof passcode !== 'string' || !passcode.trim() || passcode.length < 6 || passcode.length > 1024) {
+      throw new Error('Passcode must be at least 6 characters and at most 1024.');
     }
 
     const cleanId = sleekId.trim();
@@ -128,23 +130,25 @@ export class SleekAuthManager {
     }
 
     // 1. If remote Silisleek origin is configured and online, check remote login if email or non-seed ID
-    if (providerOrigin && (cleanId.includes('@') || !cleanId.toLowerCase().startsWith('slk-'))) {
+    const localId = /^slk-[a-z0-9_.-]+$/i.test(cleanId);
+    if (!localId && !this.users.has(cleanId.toLowerCase())) {
       try {
         const remoteRes = await fetch(`${providerOrigin}/api/auth/login`, {
           method: 'POST',
+          redirect: 'error',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: cleanId, password: passcode }),
           signal: AbortSignal.timeout(4000),
         });
         if (remoteRes.ok) {
           const remoteData = await remoteRes.json();
-            if (remoteData?.user) {
+          if (remoteData?.user?.id && !remoteData.user.isGuest && remoteData.user.authProvider !== 'guest') {
             const paid = remoteData.user.supergenceActivated === true;
             const freePass = supergenceFreePeriodOpen();
             if (!paid && !freePass) {
               throw new Error(SUPERGENCE_FREE_ENDED);
             }
-            const resolvedId = remoteData.user.sleekId || remoteData.user.username || cleanId;
+            const resolvedId = remoteData.user.sleekId || remoteData.user.sleekID || remoteData.user.username || cleanId;
             const remoteRole = SLEEK_ROLES[remoteData.user.role]
               ? remoteData.user.role
               : safeProvisionRole;
@@ -164,8 +168,10 @@ export class SleekAuthManager {
           }
         }
       } catch (error) {
-        if (/free Supergence period ended/i.test(error?.message || '')) throw error;
+        if (error.message === SUPERGENCE_FREE_ENDED) throw error;
+        throw new Error('Sleek is unavailable. Check your connection and retry.', { cause: error });
       }
+      throw new Error('Authentication failed. Check your Sleek ID and password.');
     }
 
     // 2. Verify with server-side verified store
@@ -191,11 +197,16 @@ export class SleekAuthManager {
         lastLogin: new Date().toISOString(),
       };
       this.users.set(key, user);
-      this._saveUsers();
     }
 
     user.lastLogin = new Date().toISOString();
-    this._saveUsers();
+    try {
+      this._saveUsers();
+    } catch (error) {
+      this.users.delete(key);
+      this._loadUsers();
+      throw error;
+    }
 
     const roleInfo = SLEEK_ROLES[user.role] || SLEEK_ROLES.creator;
     return {

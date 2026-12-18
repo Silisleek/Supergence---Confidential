@@ -11,24 +11,9 @@
     element.addEventListener('click', action);
     return element;
   };
-  const paths = {
-    close: 'M6 6l12 12M18 6 6 18',
-    check: 'm5 12 4 4L19 6',
-    reply: 'M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3A7.5 7.5 0 1 1 20 11.5Z',
-    arrow: 'M5 12h13m-5-5 5 5-5 5',
-    chevron: 'm9 6 6 6-6 6',
-    tool: 'M14 6a4 4 0 0 0-5 5l-5 5a2 2 0 0 0 3 3l5-5a4 4 0 0 0 5-5l-3 3-2-2z',
-    shield: 'm12 3 7 3v5c0 4.5-2.8 7.6-7 10-4.2-2.4-7-5.5-7-10V6z M9 12l2 2 4-4',
-  };
   function icon(name) {
-    const ns = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('aria-hidden', 'true');
+    const svg = window.SupergencePanelIcons.create(name);
     svg.classList.add('sg-notification-icon');
-    const path = document.createElementNS(ns, 'path');
-    path.setAttribute('d', paths[name]);
-    svg.append(path);
     return svg;
   }
   const dialog = make('dialog', '', 'shell-dialog sg-notifications');
@@ -57,6 +42,8 @@
   let signature = '';
   let request = 0;
   let recent = [];
+  let projectChecks = [];
+  let openProjectCheck;
   const badgeCounts = new WeakMap();
   function updateBadge(badge, value) {
     if (!badge || badgeCounts.get(badge) === value) return;
@@ -79,7 +66,7 @@
   function count() {
     const badge = document.getElementById('sgNotificationCount');
     const trigger = document.getElementById('sgNotificationsButton');
-    const total = recent.filter((item) => item.unread).length;
+    const total = recent.filter((item) => item.unread).length + projectChecks.filter((item) => !item.read).length;
     const approvals = tools.length + actions.length;
     const approvalBadge = document.getElementById('sgApprovalCount');
     updateBadge(approvalBadge, approvals);
@@ -102,13 +89,25 @@
   }
   function renderReplies() {
     replies.replaceChildren();
-    if (!recent.length) {
+    if (!recent.length && !projectChecks.length) {
       const empty = make('p', 'No notifications yet.', 'sg-notification-empty');
       empty.prepend(icon('reply'));
       replies.append(empty);
       return;
     }
-    replies.append(make('h3', 'Agent replies'));
+    if (projectChecks.length) {
+      replies.append(make('h3', 'Project check-ins'));
+      for (const item of projectChecks) {
+        const openCheck = button('', () => {
+          dialog.close();
+          void openProjectCheck(item);
+        });
+        openCheck.className = 'sg-notification-reply';
+        openCheck.append(icon('reply'), make('span', item.title), icon('arrow'));
+        replies.append(openCheck);
+      }
+    }
+    if (recent.length) replies.append(make('h3', 'Agent replies'));
     for (const item of recent) {
       const openReply = button('', async () => {
         dialog.close();
@@ -313,7 +312,16 @@
     if (!dialog.open && !document.querySelector('button.sg-notification-toast'))
       toast('Agent responded');
   }
-  window.SupergenceNotifications = { open, refresh: () => refresh(true), reply, count, toast };
+  function checkIns(items, openItem) {
+    const next = items.slice(0, 20);
+    const changed = next.length !== projectChecks.length ||
+      next.some((item, index) => item.id !== projectChecks[index]?.id || item.read !== projectChecks[index]?.read);
+    projectChecks = next;
+    openProjectCheck = openItem;
+    if (changed && dialog.open && !replies.hidden) renderReplies();
+    count();
+  }
+  window.SupergenceNotifications = { open, refresh: () => refresh(true), reply, checkIns, count, toast };
   document.addEventListener('DOMContentLoaded', count, { once: true });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) void refresh(true);

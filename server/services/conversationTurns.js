@@ -260,6 +260,7 @@ export class ConversationTurns {
       onWorkStep: (event) => {
         if (event?.kind !== 'commentary' || typeof event.text !== 'string') return;
         const step = { kind: 'commentary', text: event.text.slice(0, 600) };
+        if (partial.trim() === event.text.trim()) partial = '';
         workSteps.push(step);
         checkpoint('running');
         emitter.onWorkStep?.(step);
@@ -321,6 +322,12 @@ export class ConversationTurns {
         if (persistenceError) throw persistenceError;
         for (const call of result.toolCalls || []) activity.set(call.id || randomUUID(), call);
         partial = result.response || partial;
+        if (result.success === false && !['blocked', 'cancelled'].includes(result.taskStatus) &&
+            result.completionAudit?.status !== 'blocked') {
+          const failure = new Error(result.error || 'The task ended without a successful result.');
+          failure.code = result.code;
+          throw failure;
+        }
         if (result.completionAudit?.status === 'continue') {
           if (attempt >= this.maxBatches + this.maxRecoveryAttempts) {
             const limit = new Error(
@@ -345,7 +352,8 @@ export class ConversationTurns {
           await new Promise((resolve) => setTimeout(resolve, this.retryDelayMs));
           continue;
         }
-        const taskStatus = result.completionAudit?.status === 'blocked' ? 'blocked' : 'completed';
+        const taskStatus = result.taskStatus === 'cancelled' ? 'cancelled' :
+          (result.taskStatus === 'blocked' || result.completionAudit?.status === 'blocked') ? 'blocked' : 'completed';
         const trace = result.memory?.arem || aremActivity;
         if (trace) {
           trace.agentWrites = [...activity.values()]
@@ -405,6 +413,8 @@ export class ConversationTurns {
         };
       } catch (error) {
         partial = error.partialResponse || partial;
+        const latestCommentary = workSteps.findLast((step) => step.kind === 'commentary');
+        if (latestCommentary?.text.trim() === partial.trim()) partial = '';
         const cancelled = signal.aborted && signal.reason?.code === 'TASK_CANCELLED';
         const budget = error.code === 'TASK_BATCH_LIMIT';
         const progress = createHash('sha256')

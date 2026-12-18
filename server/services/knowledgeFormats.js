@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { load } from 'cheerio';
+import { load } from '../utils/htmlQuery.js';
 import { unzipSync } from 'fflate';
 
 export const MAX_SOURCE_BYTES = 2 * 1024 * 1024;

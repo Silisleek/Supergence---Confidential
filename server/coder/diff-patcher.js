@@ -87,14 +87,16 @@ export class DiffPatcher {
       throw new Error('DiffPatcher: content must be a string');
     }
 
-    const slopCheck = scanCodeForSlop(newString);
-    if (!slopCheck.clean) {
-      const details = slopCheck.unjustified
-        .map((u) => `[${u.id}] ${u.why} ("${u.line}")`)
-        .join('; ');
-      throw new Error(
-        `DiffPatcher Anti-Slop Gate Failed: Replacement contains banned escape hatches: ${details}`,
-      );
+    if (!options.skipSlopGate) {
+      const slopCheck = scanCodeForSlop(newString);
+      if (!slopCheck.clean) {
+        const details = slopCheck.unjustified
+          .map((u) => `[${u.id}] ${u.why} ("${u.line}")`)
+          .join('; ');
+        throw new Error(
+          `DiffPatcher Anti-Slop Gate Failed: Replacement contains banned escape hatches: ${details}`,
+        );
+      }
     }
 
     const oldLines = String(oldString).split(/\r?\n/).length;

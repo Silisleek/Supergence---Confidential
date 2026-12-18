@@ -1,113 +1,51 @@
-# Supergence — Styles
+# Supergence — Styles (X + YouTube + iOS Liquid-Glass System)
 
-Supergence uses pastel surfaces, clear text contrast, and rounded controls. Lilac Mist is the default. Apricot Cream, Mint Glass, and Lavender Dusk use the same component styles.
+Supergence uses a borderless pitch-black `#000000` stage, elevated `#0c0e12` / `#12151a` tonal surfaces, frosted glass popovers/drawers (`rgba(22, 22, 24, 0.82)` + `blur(24px) saturate(180%)`), soft floating shadows, rounded pill controls, and YouTube/iOS-style sliders and segmented controls. Keyboard `:focus-visible` outlines are preserved for accessibility.
 
 ## Source of truth
 
-- `client/styles/supergence-tokens.css` defines the shared palettes, typography, and appearance previews.
-- `client/styles/workspace-shell.css` defines the workspace layout and common controls.
-- `client/styles/workspace-theme.css` styles conversation and navigation surfaces.
-- `client/styles/supergence-guide.css` defines the guide layout.
-- `client/styles/supergence-motion.css` and `client/scripts/supergence-motion.js` handle optional motion and reduced motion.
-- `client/scripts/supergence-icons.js` contains the shared SVG icon primitives.
+- `client/styles/supergence-tokens.css` — Root design tokens (`--sg-void`, `--sg-page`, `--sg-surface-1..3`, `--sg-glass-popover`, `--sg-glass-blur`, `--sg-line`, `--sg-hover-pill`, `--sg-pill-primary-*`, `--sg-accent`, `--sg-ease-out`, `--sg-ease-drawer`, `--sg-ease-spring`).
+- `client/styles/workspace.css` — Reusable UI primitives: `.sg-icon-btn`, `.sg-pill-btn`, `.sg-pill-btn--primary`, `.sg-pill-btn--accent`, `.sg-pill-btn--ghost`, `.sg-hover-pill`, `.sg-search-pill`, `.sg-fab-stack`, `.sg-fab-pill`, `.sg-glass-popover`, `.sg-glass-drawer`, `.sg-segmented`, `.sg-segmented-tab`, `.sg-segmented-indicator`, `.sg-ios-slider`, `.sg-switch`.
+- `client/styles/supergence-glass.css` — Frosted glass material tokens (`rgba(22, 22, 24, 0.82)`, `blur(24px) saturate(180%)`) and dialog/modal glass surfaces.
+- `client/styles/supergence-modern.css` — Workspace HUD overrides (`body.sis-workspace-ui.hud-liquid-glass-pure`) for `#000000` canvas, frosted top bar & drawers, pill mode switch, and composer capsule.
+- `client/styles/workspace-interaction-motion.css` — YouTube + iOS-style `.sg-workbench-range` slider (4px -> 8px track expansion, spring thumb scale) and `.sg-panel-divider`.
+- `client/styles/panel-controls.css` — Pill panel buttons (`:active { transform: scale(0.97) }`) and iOS-style `input[type='checkbox'][role='switch']`.
+- `client/styles/workspace-modern-panels.css` — Frosted glass dialogs (`#supergenceStylesWindow`, `#sgNotifications`, `#sgAppearanceEditor`) and pill navigation tabs.
+- `client/styles/supergence-motion.css` — GPU-composited entrance animations (`.sg-window-enter`, `.sg-popover-enter`, `.sg-pill-press`) and `@media (prefers-reduced-motion: reduce)` guards.
+- `client/styles/silisleek-supergence.css` — Portal header (`rgba(22, 22, 24, 0.82)` + `blur(24px) saturate(180%)`) and `#000000` stage.
 
-Use the shared tokens for new surfaces and appearance previews. The app, sign-in wizard, guide, and storage view all load them.
+## Color, Glass & Hairlines
 
-## Color and hierarchy
+| Token | Value | Usage |
+| --- | --- | --- |
+| `--sg-void` / `--sg-page` | `#000000` | Pitch-black stage & canvas |
+| `--sg-surface-1` | `#07080b` | Recessed containers |
+| `--sg-surface-2` | `#0c0e12` | Elevated cards & panels |
+| `--sg-surface-3` | `#12151a` | Raised interactive surfaces |
+| `--sg-glass-popover` | `rgba(22, 22, 24, 0.82)` | Frosted glass popovers, drawers, FABs (`backdrop-filter: blur(24px) saturate(180%)`) |
+| `--sg-glass-nav` | `rgba(12, 14, 18, 0.72)` | Sticky top bars & navigation rails |
+| `--sg-line` / `--sg-border` | `transparent` | Borderless tonal separation (no visible borders) |
+| `--sg-hover-pill` | `rgba(255, 255, 255, 0.08)` | Clean hover pill fill |
+| `--sg-pill-primary-bg` / `-ink` | `#eff3f4` / `#0f1419` | High-contrast X-style primary pill CTA |
+| `--sg-accent` / `--sg-accent-hover` | `#d97757` / `#c6613f` | Clay/terracotta accent & active sliders/switches |
 
-Use `--shell-page` for the canvas, `--shell-panel` for the reading and working areas, and `--shell-surface` for controls. Use `--shell-tint`, `--shell-mint`, `--shell-blue`, and `--shell-peach` for grouped or selected content. Use `--shell-accent` with `--shell-accent-ink` for primary actions. Use `--shell-shadow` and `--shell-backdrop` for floating layers.
+## Sliders, Segmented Controls & Floating Pills
 
-| Theme         | Saved key  | Page      | Panel     | Accent    |
-| ------------- | ---------- | --------- | --------- | --------- |
-| Lilac Mist    | `obsidian` | `#f0edf8` | `#fefcff` | `#6544a3` |
-| Apricot Cream | `warm`     | `#f8eee7` | `#fffdfb` | `#87442d` |
-| Lavender Dusk | `midnight` | `#252239` | `#2d2844` | `#d9c5ff` |
-| Mint Glass    | `cyber`    | `#eaf5f0` | `#fcfffd` | `#245f55` |
+- **Range Sliders (`.sg-ios-slider`, `.sg-workbench-range`)**: `4px` resting pill track (`rgba(255, 255, 255, 0.22)`) expanding to `8px` on hover/focus/active (`180ms cubic-bezier(0.23, 1, 0.32, 1)`), circular `14px` `#eff3f4` thumb scaling (`1.16` hover, `1.28` active) with `cubic-bezier(0.34, 1.56, 0.64, 1)` spring overshoot.
+- **Segmented Controls (`.sg-segmented`, `.sg-segmented-tab`, `.sg-segmented-indicator`)**: Rounded `9999px` pill container with `1px solid rgba(255, 255, 255, 0.12)` hairline and sliding indicator (`260ms cubic-bezier(0.23, 1, 0.32, 1)`).
+- **Floating Action Pills (`.sg-fab-stack`, `.sg-fab-pill`, `.sg-fab-pill--icon`)**: Fixed bottom-right `20px`, frosted glass surface (`blur(24px) saturate(180%)`), `44px` minimum touch target.
 
-The preference remains `sis-ui-theme`. The previous `neutral` key maps to Lilac Mist. The default palettes use dark text on soft surfaces. Lavender Dusk uses pale lavender and mint accents on deep violet surfaces.
+## Motion Discipline
 
-Pair status colors with a label or icon. Keep telemetry and progress tied to application state.
+- **Ease-out**: `--sg-ease-out: cubic-bezier(0.23, 1, 0.32, 1)` for UI transitions, popovers, and segmented tabs.
+- **Drawer**: `--sg-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)` for slide-out drawers.
+- **Spring**: `--sg-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1)` for slider thumbs and switch thumbs.
+- **Tactile press**: `:active { transform: scale(0.97); }` on interactive pills, buttons, and tabs; hover states gated with `@media (hover: hover) and (pointer: fine)`.
+- **GPU-composited only**: Animate `transform`, `opacity`, and `filter` only. Never animate from `scale(0)` (use `scale(0.95); opacity: 0`).
+- **Reduced motion**: Every interactive component and keyframe honors `@media (prefers-reduced-motion: reduce)`.
 
-## Typography
+## WebGL2 Liquid-Glass Host Contract (`bilalgursen/liquid-glass`)
 
-- UI: `var(--font-ui)` uses locally bundled **Manrope** variable font, weights 200–800, followed by system fallbacks.
-- UI display headings: `var(--font-display)` uses Manrope.
-- Editorial accents: `var(--font-editorial)` uses locally bundled **Instrument Serif**, regular and italic at weight 400. The hero pairs a Manrope first line with an oversized italic Instrument Serif second line.
-- Keep body copy and controls sans-serif. Use Instrument Serif for selected phrases, empty states, or a display accent, with enough whitespace to feel contemporary.
-- Manrope display text: roughly 40–61px, weight 600. Instrument Serif hero accents: roughly 68–100px, weight 400. Adapt these sizes on mobile.
-- Section headings: 28–36px, weight 600. Body copy: 13–16px, line height 1.7–1.85.
-- Both families are served from `client/fonts/`; no external font request is needed at runtime. Sources and OFL license files are included there. See [Instrument Serif](https://github.com/google/fonts/tree/main/ofl/instrumentserif) and [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope).
-
-## Surfaces and spacing
-
-- Use surface color and spacing to communicate grouping. Controls and reading sections stay borderless; use restrained fills for hover and selection.
-- Guide cards and large panels: approximately 18–22px radius. Controls: 9–12px. Do not put every element in a pill.
-- Use 16–24px gaps between related panels and 48–64px between major reading sections.
-- Use 24–30px interior padding in roomy panels; reduce it for small screens.
-- Primary action: the accent fill with its paired accent-ink foreground. Secondary actions use quiet filled surfaces or text.
-- Inputs use a visibly different fill from their parent panel, with a persistent label. Focus uses a clear accent outline.
-- A sticky header can use restrained background translucency and blur. Use translucent layers where they support the visual hierarchy, rather than behind every paragraph.
-- Keep the existing 64px app rail and default 264px conversation sidebar. The guide uses a maximum 1400px layout, secondary navigation, and a flexible reading column.
-- On narrow screens, move section navigation into a horizontal bar and stack multi-column forms and cards. Do not shrink an entire desktop layout.
-- Use the actual logo at `/images/supergence-logo.png`, preserving its aspect ratio.
-
-## Interaction and accessibility
-
-- Use buttons for actions and links for navigation. Label inputs and icon-only controls.
-- Maintain a visible 2px accent keyboard focus outline with roughly 3–4px offset. Never remove focus visibility to achieve a borderless appearance.
-- Use `aria-current` or `aria-pressed` for selection as appropriate. Include clear loading, empty, disabled, success, and failure states.
-- Keep touch targets comfortable, aiming for at least 44px where space permits.
-- Ordinary transitions should be short, around 120–240ms. Scroll reveals may take around 650ms; ambient orbital graphics use slow 9–46 second loops. Respect `prefers-reduced-motion`.
-- Check readability in all four themes, keyboard operation, mobile overflow, and increased zoom.
-- Clipboard controls must report actual success or failure. Do not claim an action occurred because a button was clicked.
-
-## Reuse
-
-```html
-<link rel="stylesheet" href="/styles/supergence-tokens.css" />
-<body class="sis-workspace-ui" data-theme="obsidian">
-  <!-- Add the page's layout using the shared tokens. -->
-</body>
-```
-
-```css
-.panel {
-  padding: 28px;
-  border: 0;
-  border-radius: 22px;
-  color: var(--shell-text);
-  background: var(--shell-panel);
-  font-family: var(--font-ui);
-}
-.action {
-  padding: 12px 18px;
-  border: 0;
-  border-radius: 12px;
-  color: var(--shell-accent-ink);
-  background: var(--shell-accent);
-  font: inherit;
-}
-.action:focus-visible {
-  outline: 2px solid var(--shell-accent);
-  outline-offset: 4px;
-}
-```
-
-For a separate project, include a local copy of the shared token stylesheet and use relative asset paths. Avoid a runtime dependency on the Supergence server unless the page is intended to run inside it.
-
-## Prompt for reusing this style
-
-> Use the shared Supergence tokens for [page or feature]. Group related controls with pastel fills and spacing, and use the accent pair for the primary action. Reuse existing controls. Test desktop and mobile layouts, keyboard focus, and each palette. Respect reduced motion and display application state accurately.
-
-## Delivery check
-
-Open the actual page and app in a real browser. Check desktop and narrow layouts, theme variants, keyboard focus, every interactive control, links and downloads. Confirm that any app feature is accessible from the app rather than stranded in a standalone demo.
-
-## Motion and icons
-
-- Reuse `mountMotionSurface`, `decorateMotion`, `revealOnScroll`, and `bindMotionToggle` from the shared motion module. The guide mounts particles over its hero. The app workspace keeps a static, undecorated surface.
-- Particle motion is decorative. Its initial distribution is mathematical, with no fabricated backend metrics or logs. Pointer movement adds short trails, and pointer presses add a small spark burst.
-- Cap decorative canvas drawing near 30 frames per second and device pixel ratio at 1.5. Use fewer particles on narrow or coarse-pointer devices. Pause when offscreen, when the page is hidden, or when the user disables motion.
-- Ambient motion is configured in the app's Preferences → Ambient motion and stored as `sis-visual-motion`. The guide follows that preference without displaying a motion control. System reduced-motion preferences take precedence. A static orbital graphic remains when motion is reduced.
-- Use the original 24px SVG primitives in `supergence-icons.js`, with currentColor, rounded caps and joins, and accessible control labels. Use actual copy, arrow, compass, layers, check, and sparkle icons instead of Unicode arrow/copy glyphs. Keep decorative SVGs hidden from assistive technology.
-- Motion is progressive enhancement. Content, prompt copying, forms, navigation, and keyboard focus must work with effects turned off.
+- `[data-glass-host]`: Sets `position: relative; isolation: isolate; -webkit-tap-highlight-color: transparent;` with a borderless CSS fallback (`rgba(22, 22, 24, 0.82)` + `blur(24px) saturate(180%)` + `border: none`).
+- `[data-glass-host][data-glass-ready]`: Strips CSS `background`, `border-color`, `box-shadow`, and `backdrop-filter` (`!important`) once WebGL2 draws frame 1.
+- `[data-glass-in]` / `@keyframes glass-in`: `380ms cubic-bezier(0.2, 0.8, 0.2, 1)` (`blur(3px) translateY(4px)` -> `blur(0) translateY(0)`), disabled under `@media (prefers-reduced-motion: reduce)`.

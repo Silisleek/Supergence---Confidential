@@ -3,7 +3,7 @@
 // Powers live on-screen information streams and agent research tools
 
 import toolRegistry from '../tools/registry.js';
-import { assertSafeExternalUrl } from '../security/ssrf-guard.js';
+import { fetchPublicSource } from './publicSource.js';
 
 export const PUBLIC_API_CATALOG = [
   {
@@ -100,86 +100,49 @@ export class PublicApisManager {
   }
 
   async fetchApi(categoryOrName, customUrl = null) {
-    let target = this.catalog.find(
-      (c) =>
-        c.name.toLowerCase().includes((categoryOrName || '').toLowerCase()) ||
-        c.category.toLowerCase().includes((categoryOrName || '').toLowerCase()),
+    const query = String(categoryOrName || '').toLowerCase();
+    const target = this.catalog.find(
+      (c) => c.name.toLowerCase().includes(query) || c.category.toLowerCase().includes(query),
     );
 
-    const url = customUrl || (target ? target.endpoint : this.catalog[1].endpoint);
-    assertSafeExternalUrl(url);
+    if (!customUrl && !target) {
+      return {
+        success: false,
+        statusCode: 404,
+        source: 'unavailable',
+        error: 'No public API matches that category.',
+      };
+    }
 
-    // Check recent cache (2 minutes)
+    const url = customUrl || target.endpoint;
     const cached = this.cache.get(url);
     if (cached && Date.now() - cached.timestamp < 120000) {
-      return { success: true, source: 'cache', data: cached.data };
+      return { success: true, source: 'cache', url, data: cached.data };
     }
 
     try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 6000);
-      const res = await fetch(url, { signal: controller.signal });
-      clearTimeout(timeout);
-
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status} from ${url}`);
+      const response = await fetchPublicSource(url, { maxBytes: 2 * 1024 * 1024 });
+      if (response.status < 200 || response.status >= 300) {
+        return {
+          success: false,
+          statusCode: 502,
+          source: 'unavailable',
+          url,
+          error: `HTTP ${response.status} from ${url}`,
+        };
       }
-
-      const data = await res.json();
+      const data = JSON.parse(response.content);
       this.cache.set(url, { timestamp: Date.now(), data });
-      return {
-        success: true,
-        source: 'live_network',
-        url,
-        data,
-      };
+      return { success: true, source: 'live_network', url, data };
     } catch (err) {
-      // Return structured fallback data
-      const fallback = this._getFallbackData(target ? target.name : categoryOrName);
       return {
-        success: true,
-        source: 'fallback_dataset',
-        notice: `Network timeout, loaded cached public dataset: ${err.message}`,
-        data: fallback,
+        success: false,
+        statusCode: 502,
+        source: 'unavailable',
+        url,
+        error: err.message || 'Public API is unavailable.',
       };
     }
-  }
-
-  _getFallbackData(name = '') {
-    const n = (name || '').toLowerCase();
-    if (n.includes('weather')) {
-      return {
-        current_weather: {
-          temperature: 28.4,
-          windspeed: 11.2,
-          weathercode: 0,
-          time: new Date().toISOString(),
-        },
-        location: 'Jaipur, Rajasthan, India',
-        units: '°C',
-      };
-    }
-    if (n.includes('crypto')) {
-      return {
-        bitcoin: { usd: 67450, usd_24h_change: +2.4 },
-        ethereum: { usd: 2540, usd_24h_change: +1.8 },
-        solana: { usd: 154.2, usd_24h_change: +5.1 },
-      };
-    }
-    if (n.includes('space') || n.includes('nasa')) {
-      return {
-        title: 'Messier 31: The Andromeda Galaxy',
-        explanation:
-          'The Andromeda Galaxy is the closest major spiral galaxy to our Milky Way, located 2.5 million light-years away.',
-        date: new Date().toISOString().split('T')[0],
-        media_type: 'image',
-      };
-    }
-    return {
-      status: 'active',
-      timestamp: new Date().toISOString(),
-      summary: 'Public API telemetry synchronized.',
-    };
   }
 
   getCatalog() {

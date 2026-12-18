@@ -1,5 +1,5 @@
 /**
- * Curated metadata and categories for 1,500+ Composio connectors.
+ * Curated connector metadata shipped with Supergence.
  * Powers the Connectors Hub in Supergence Settings and the tool router.
  */
 

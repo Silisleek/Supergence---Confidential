@@ -30,11 +30,23 @@
     option.value = value;
     mode.append(option);
   }
-  const description = make(
-    'p',
-    'Full access runs enabled tools. Approve for me allows reading, shared-browser navigation and routine workspace edits, and asks before terminal or unclassified actions. Ask before executing pauses actions for your decision.',
-    'access-note',
-  );
+  const guidance = {
+    'full-access': 'Runs enabled tools without routine approvals.',
+    'approve-for-me': 'Allows reading, browser navigation, and routine workspace edits. Other actions may need approval.',
+    'ask-before-executing': 'Pauses actions that require your decision.',
+  };
+  const description = make('span', '', 'access-note');
+  description.id = 'workspaceAccessModeDescription';
+  mode.setAttribute('aria-describedby', description.id);
+  const modeRow = make('div', '', 'access-mode-row');
+  const modeCopy = make('div');
+  const modeLabel = make('label', 'Approval mode');
+  modeLabel.htmlFor = mode.id;
+  modeCopy.append(modeLabel, description);
+  modeRow.append(modeCopy, mode);
+  const updateModeDescription = () => { description.textContent = guidance[mode.value] || ''; };
+  mode.addEventListener('change', updateModeDescription);
+  updateModeDescription();
   const switches = make('div', '', 'access-switches');
   const inputs = {};
   for (const [key, label] of Object.entries({
@@ -53,10 +65,11 @@
   }
   const save = make('button', 'Save access settings', 'access-button');
   save.type = 'button';
+  save.disabled = true;
   const status = make('p', '', 'access-note');
   status.setAttribute('role', 'status');
   const controls = make('div', '', 'workspace-access-controls');
-  controls.append(description, mode, switches, save, status);
+  controls.append(modeRow, switches, save, status);
   dialog.append(header, controls);
   document.body.append(dialog);
   const trigger = make('button', 'Access', 'access-trigger');
@@ -89,6 +102,7 @@
     trigger.dataset.mode = data.settings.mode;
     if (!dialog.open && !controls.closest('.sw-pane:not([hidden])')?.closest('dialog[open]')) {
       mode.value = data.settings.mode;
+      updateModeDescription();
       for (const [key, input] of Object.entries(inputs)) input.checked = data.settings[key];
     }
     const ids = data.pending.map((entry) => entry.id).join(':');
@@ -144,10 +158,18 @@
   }
 
   async function loadControls() {
-    await refresh();
-    if (snapshot) {
-      mode.value = snapshot.settings.mode;
-      for (const [key, input] of Object.entries(inputs)) input.checked = snapshot.settings[key];
+    save.disabled = true;
+    status.textContent = 'Loading permissions…';
+    try {
+      const data = await api('/api/access');
+      mode.value = data.settings.mode;
+      updateModeDescription();
+      for (const [key, input] of Object.entries(inputs)) input.checked = data.settings[key];
+      render(data);
+      status.textContent = '';
+      save.disabled = false;
+    } catch (error) {
+      status.textContent = error.message;
     }
   }
   trigger.onclick = open;

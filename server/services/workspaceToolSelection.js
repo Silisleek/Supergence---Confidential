@@ -7,6 +7,9 @@ const core = [
   'list_files',
   'search_files',
   'grep_search',
+  'get_repo_map',
+  'verify_code',
+  'analyze_impact',
   'file_stat',
   'workspace_git_inspect',
   'create_folder',
@@ -173,13 +176,18 @@ export function selectWorkspaceTools(definitions, query = '', reusableTools = []
     'delegate_team_tasks',
     'read_agent_conversation',
     'read_team_board',
+    'update_team_message',
     'broadcast_team_message',
     'swarm_parallel_execute',
   ]);
   if (/\b(?:audit|refactor|architecture|red.?team|adversarial|swarm|dual.?path|complex)\b/i.test(query))
     selected.add('dual_path_swarm_execute');
-  if (/connector|composio|gmail|calendar/i.test(query))
+  if (/\b(?:screen|desktop|window|gui|mouse|keyboard|hotkey|click|type|see.*screen|on.?screen|region|overlay|ui)\b/i.test(query))
+    add(['screen_see', 'screen_act', 'screen_write', 'screen_inspect_region']);
+  if (/connector|composio|gmail|email|inbox|calendar|meeting|slack|notion|linear|jira|trello|github/i.test(query))
     add(['composio_discover', 'composio_request_action']);
+  if (/schedule|routine|remind|recurring|every\s+(?:day|hour|morning|evening|week)|cron|automate/i.test(query))
+    selected.add('schedule_autonomous_routine');
   if (
     /\b(?:fix|repair|improve)\b/i.test(query) &&
     /\bexisting\b/i.test(query) &&

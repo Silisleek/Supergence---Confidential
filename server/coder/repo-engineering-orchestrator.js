@@ -242,8 +242,23 @@ export class RepoEngineeringOrchestrator {
         writtenFiles.push({ path: testSpec.path, isTest: true, hazards: [] });
 
         if (executeTests) {
-          const execRes = await this._runNodeTest(absTestPath, projectDir);
-          testRunResults.push({ path: testSpec.path, ...execRes });
+          let execRes = await this._runNodeTest(absTestPath, projectDir);
+          const MAX_TEST_REPAIRS = 2;
+          let repairAttempt = 0;
+          while (!execRes.passed && repairAttempt < MAX_TEST_REPAIRS) {
+            repairAttempt++;
+            const repaired = await this._repairFailedTest({
+              absTestPath,
+              testSpec,
+              execRes,
+              writtenFiles,
+              projectDir,
+              specification,
+            });
+            if (!repaired) break;
+            execRes = await this._runNodeTest(absTestPath, projectDir);
+          }
+          testRunResults.push({ path: testSpec.path, repairAttempts: repairAttempt, ...execRes });
           if (!execRes.passed) {
             throw new Error(`Test execution failed for ${testSpec.path}: ${execRes.stderr || execRes.stdout}`);
           }
@@ -348,6 +363,64 @@ PURPOSE: ${testSpec.purpose}
 MODULES IN PROJECT: ${writtenFiles.map((f) => `${f.path} (exports: ${f.exports.join(', ')})`).join('; ')}
 PROJECT SPEC: ${specification}
 Output ONLY valid JavaScript test code without markdown fences.`;
+  }
+
+  async _repairFailedTest({ absTestPath, testSpec, execRes, writtenFiles, projectDir, specification }) {
+    const testCode = fs.existsSync(absTestPath) ? fs.readFileSync(absTestPath, 'utf8') : '';
+    const failureOutput = [execRes.stderr, execRes.stdout].filter(Boolean).join('\n').slice(0, 3000);
+    const sourceFiles = writtenFiles.filter((f) => !f.isTest);
+    const sourceSnippets = sourceFiles
+      .map((f) => {
+        const p = resolveWithinRoot(projectDir, f.path);
+        const content = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '';
+        return `### ${f.path}\n\`\`\`javascript\n${content}\n\`\`\``;
+      })
+      .join('\n\n');
+
+    const prompt = `A generated test failed at runtime. Diagnose whether the bug is in a source module or the test file, and fix the root cause.
+OUTPUT ONLY VALID JSON:
+{ "targetPath": "relative/path/to/file.js", "code": "complete fixed file content" }
+
+PROJECT SPEC: ${specification}
+FAILING TEST: ${testSpec.path}
+TEST OUTPUT:
+${failureOutput}
+
+CURRENT TEST CODE:
+\`\`\`javascript
+${testCode}
+\`\`\`
+
+SOURCE MODULES:
+${sourceSnippets}`;
+
+    try {
+      const raw = await this.aiFn(prompt, PREMIUM_MODEL);
+      const text = typeof raw === 'string' ? raw : raw?.content || '';
+      const match = text.match(/\{[\s\S]*\}/);
+      if (!match) return false;
+      const parsed = JSON.parse(match[0]);
+      if (!parsed.targetPath || !parsed.code) return false;
+
+      const targetAbs = resolveWithinRoot(projectDir, parsed.targetPath);
+      if (!fs.existsSync(targetAbs)) return false;
+
+      const fixedCode = stripCodeFences(parsed.code);
+      const hasRel = /(?:from|import)\s+['"]\.\.?\//.test(fixedCode);
+      const loopRes = await this.correctionLoop.execute({
+        requirement: `Fix runtime test failure in ${testSpec.path}: ${failureOutput.slice(0, 200)}`,
+        code: fixedCode,
+        language: this._languageFromPath(parsed.targetPath),
+        filename: path.basename(parsed.targetPath),
+        skipSmokeImport: hasRel,
+      });
+      if (!loopRes.success) return false;
+
+      fs.writeFileSync(targetAbs, loopRes.code, 'utf8');
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   async _runNodeTest(absTestPath, cwd) {

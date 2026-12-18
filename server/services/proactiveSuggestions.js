@@ -3,6 +3,8 @@ import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { desktopFolders, foregroundActivity, notifyDesktop } from './desktopContext.js';
 
+import { checkProjectPage, reviewPageUrl } from './projectPageCheck.js';
+
 const keys = ['workspace', 'desktop', 'documents', 'downloads'];
 const excluded =
   /^(?:node_modules|\.git|\.cache|data|test-results|dist|build|release|AppData|\.ssh|\.aws|\.config|\.codex|\.agents|\.env(?:\..*)?|.*(?:secret|credential|password|token|private.?key).*|.*\.(?:pem|key|pfx|kdbx))$/i;
@@ -65,6 +67,9 @@ export class ProactiveSuggestions {
     busy = () => false,
     clock = () => Date.now(),
     scan = scanSuggestionFolders,
+    inspectPage = checkProjectPage,
+    reviewFinding,
+    publish,
     activity = foregroundActivity,
     notify = notifyDesktop,
     folders = desktopFolders,
@@ -77,6 +82,9 @@ export class ProactiveSuggestions {
       busy,
       clock,
       scan,
+      inspectPage,
+      reviewFinding,
+      publish,
       activity,
       notify,
       folders,
@@ -88,6 +96,7 @@ export class ProactiveSuggestions {
         enabled: false,
         folders: ['workspace'],
         intervalMinutes: 90,
+        pageUrl: '',
         activity: false,
         desktopNotifications: false,
       },
@@ -109,6 +118,11 @@ export class ProactiveSuggestions {
       if (error.code !== 'ENOENT') throw error;
     }
     this.state.consentVersion = 1;
+    if (this.state.settings.enabled && this.publish) {
+      for (const item of this.state.inbox) {
+        if (!item.read && !item.conversationId) this.publish(item);
+      }
+    }
     this.roots = await this.folders(this.workspace);
     if (!this.state.nextCheckAt)
       this.state.nextCheckAt = this.clock() + this.state.settings.intervalMinutes * 60000;
@@ -141,8 +155,9 @@ export class ProactiveSuggestions {
       next.folders.some((key) => !keys.includes(key))
     )
       throw new Error('Select at least one supported folder.');
+    next.pageUrl = reviewPageUrl(next.pageUrl);
     return Object.fromEntries(
-      ['enabled', 'activity', 'desktopNotifications', 'intervalMinutes', 'folders'].map((key) => [
+      ['enabled', 'activity', 'desktopNotifications', 'intervalMinutes', 'folders', 'pageUrl'].map((key) => [
         key,
         next[key],
       ]),
@@ -169,9 +184,11 @@ export class ProactiveSuggestions {
     };
   }
   async update(patch) {
+    const previous = this.state.settings;
     this.state.settings = this.validate(patch);
     if (!this.state.settings.activity) this.appActivity = null;
-    this.state.nextCheckAt = this.clock() + this.state.settings.intervalMinutes * 60000;
+    const firstReview = this.state.settings.enabled && (!previous.enabled || previous.pageUrl !== this.state.settings.pageUrl);
+    this.state.nextCheckAt = this.clock() + (firstReview ? 0 : this.state.settings.intervalMinutes * 60000);
     this.generation = (this.generation || 0) + 1;
     await this.persist();
     return this.snapshot();
@@ -214,6 +231,35 @@ export class ProactiveSuggestions {
     const settings = { ...this.state.settings, folders: [...this.state.settings.folders] };
     const current = () => generation === (this.generation || 0) && this.state.settings.enabled;
     try {
+      let pageFinding;
+      if (settings.pageUrl) {
+        try {
+          const page = await this.inspectPage(settings.pageUrl);
+          if (!current()) return this.snapshot();
+          const signature = JSON.stringify([page.url, page.finalUrl, page.status, page.finding, page.title]);
+          if (this.state.lastPageCheck?.signature !== signature) {
+            const title = page.finding || 'Project page checked';
+            const why = page.finding || `The signed-out page returned HTTP ${page.status}. Its title is "${page.title}".`;
+            const item = {
+              id: randomUUID(), title, why, prompt: `Review ${page.url} and help me with the next step.`,
+              evidence: [page], createdAt: this.clock(), read: false,
+            };
+            this.publish?.(item);
+            if (page.finding) pageFinding = item;
+            this.state.inbox = [item, ...this.state.inbox].slice(0, 50);
+            this.broadcast('proactive-suggestion', { suggestions: [item] });
+          }
+          this.state.lastPageCheck = { ...page, signature, checkedAt: this.clock() };
+        } catch (error) {
+          if (current()) this.state.lastPageCheck = { url: settings.pageUrl, error: error.message, checkedAt: this.clock() };
+        }
+        if (!current()) return this.snapshot();
+        await this.persist();
+        if (pageFinding && this.reviewFinding && current()) {
+          await this.reviewFinding(pageFinding, current);
+          if (!current()) return this.snapshot();
+        }
+      }
       const scan = await this.scan(this.roots, settings.folders);
       if (!current()) return this.snapshot();
       const foreground = settings.activity
@@ -299,6 +345,7 @@ export class ProactiveSuggestions {
           read: false,
         });
       }
+      for (const item of fresh) this.publish?.(item);
       this.state.inbox = [...fresh, ...this.state.inbox].slice(0, 50);
       this.state.lastError = null;
       this.state.lastResult = {
@@ -327,10 +374,12 @@ export class ProactiveSuggestions {
         } catch (_) {}
       }
     } catch (error) {
-      this.state.lastError = error.message.slice(0, 500);
+      if (current()) this.state.lastError = error.message.slice(0, 500);
     } finally {
-      this.state.lastCheckAt = this.clock();
-      this.state.nextCheckAt = this.clock() + this.state.settings.intervalMinutes * 60000;
+      if (current()) {
+        this.state.lastCheckAt = this.clock();
+        this.state.nextCheckAt = this.clock() + this.state.settings.intervalMinutes * 60000;
+      }
       await this.persist();
     }
     return this.snapshot();

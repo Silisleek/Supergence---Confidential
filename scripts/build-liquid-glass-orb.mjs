@@ -9,7 +9,7 @@ if (!fs.existsSync(sourcePath)) {
 }
 
 const rawTsx = fs.readFileSync(sourcePath, 'utf8');
-const { code: transpiled } = esbuild.transformSync(rawTsx, { loader: 'tsx', format: 'esm' });
+const { code: transpiled } = await esbuild.transform(rawTsx, { loader: 'tsx', format: 'esm' });
 
 // Find the start of createFluidAgentOrbEntrance
 const coreEnd = transpiled.indexOf('function createFluidAgentOrbEntrance');

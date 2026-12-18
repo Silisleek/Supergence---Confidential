@@ -1,21 +1,21 @@
 /* Material shared by the workspace, setup and provider controls. */
 :root {
   --sg-glass-type: 'Instrument Serif', Georgia, serif;
-  --sg-material-page: #101012;
-  --sg-material-pane: #151517;
-  --sg-material-raised: #202023;
-  --sg-glass-ink: #f2f1f3;
-  --sg-glass-muted: #b9b7bd;
-  --sg-glass-accent: #e8b38b;
-  --sg-glass-edge: rgb(255 255 255 / 12%);
-  --sg-glass-rim: rgb(234 180 140 / 42%);
-  --sg-glass-wash: rgb(255 255 255 / 6%);
-  --sg-glass-selected: #543829;
-  --sg-glass-field: #111113;
-  --sg-glass-surface: var(--sg-material-pane);
-  --sg-glass-control: #e8b38b;
-  --sg-glass-depth: none;
-  --sg-glass-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --sg-material-page: #000000;
+  --sg-material-pane: #0c0e12;
+  --sg-material-raised: #12151a;
+  --sg-glass-ink: #f4f4f5;
+  --sg-glass-muted: #94a3b8;
+  --sg-glass-accent: #d97757;
+  --sg-glass-edge: var(--sg-line, rgb(255 255 255 / 8%));
+  --sg-glass-rim: transparent;
+  --sg-glass-wash: rgba(255, 255, 255, 0.08);
+  --sg-glass-selected: rgba(255, 255, 255, 0.12);
+  --sg-glass-field: #07080b;
+  --sg-glass-surface: rgba(22, 22, 24, 0.82);
+  --sg-glass-control: #eff3f4;
+  --sg-glass-depth: 0 18px 48px rgba(0, 0, 0, 0.58);
+  --sg-glass-ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 body.sg-setup-page {
@@ -24,9 +24,9 @@ body.sg-setup-page {
 }
 
 :is(body[data-theme='obsidian'], [data-palette-preview='obsidian']) {
-  --sg-material-page: #0c0c0e;
-  --sg-material-pane: #121214;
-  --sg-material-raised: #1a1a1d;
+  --sg-material-page: #000000;
+  --sg-material-pane: #0c0e12;
+  --sg-material-raised: #12151a;
 }
 
 :is(body[data-theme='midnight'], [data-palette-preview='midnight']) {
@@ -111,10 +111,11 @@ body:is(.sis-workspace-ui, .sg-setup-page):is([data-theme], :not([data-theme])) 
   color-scheme: dark;
   color: var(--sg-glass-ink);
   background: var(--sg-glass-surface) !important;
-  backdrop-filter: blur(22px) saturate(120%) !important;
-  border-color: transparent !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border: none !important;
   box-shadow: var(--sg-glass-depth) !important;
-  border-radius: clamp(22px, 3vw, 34px);
+  border-radius: 18px;
 }
 
 :is(.sg-setup-page, .sis-onboarding-card, .supergence-styles-dialog) {
@@ -1063,19 +1064,53 @@ body[data-sg-dark-panel-text]
 }
 
 #sgCardMessages .response-synthesis-card:not([hidden]) {
-  width: fit-content !important;
-  max-width: min(92%, 70ch) !important;
-  min-width: 120px !important;
-  padding: 15px 22px !important;
-  border-radius: 18px !important;
-  background: #252528 !important;
-  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  width: 100% !important;
+  max-width: min(94%, 72ch) !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
   color: #f4f4f5 !important;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28) !important;
-  margin: 16px auto 26px 0 !important;
+  box-shadow: none !important;
+  margin: 10px auto 18px 0 !important;
   align-self: flex-start !important;
   position: relative !important;
   backdrop-filter: none !important;
+}
+
+#sgCardMessages .response-body-markdown {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+#sgCardMessages .response-body-markdown > p,
+#sgCardMessages .response-body-markdown > ul,
+#sgCardMessages .response-body-markdown > ol,
+#sgCardMessages .response-body-markdown > blockquote,
+#sgCardMessages .response-body-markdown > h1,
+#sgCardMessages .response-body-markdown > h2,
+#sgCardMessages .response-body-markdown > h3 {
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 0 10px 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #f4f4f5 !important;
+  border: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-sizing: border-box !important;
+}
+
+#sgCardMessages .response-body-markdown > :last-child {
+  margin-bottom: 0 !important;
+}
+
+#sgCardMessages .response-body-markdown > ul,
+#sgCardMessages .response-body-markdown > ol {
+  padding-left: 20px !important;
 }
 
 #sgCardMessages .user-query-pill-wrap {
@@ -1087,19 +1122,20 @@ body[data-sg-dark-panel-text]
 }
 
 #sgCardMessages .user-query-pill {
-  border-radius: 18px !important;
+  border-radius: 22px !important;
   padding: 13px 20px !important;
   font-size: 14.5px !important;
-  font-weight: 450 !important;
+  font-weight: 500 !important;
   line-height: 1.5 !important;
   letter-spacing: -0.01em !important;
-  background: #e2e2e5 !important;
-  color: #18181b !important;
+  background: #f2f2f5 !important;
+  border: none !important;
+  color: #141413 !important;
   width: fit-content !important;
   max-width: min(88%, 62ch) !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
   position: relative !important;
-  backdrop-filter: none !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
 }
 
 body[data-sg-dark-panel-text] .sg-dual-workspace-wrapper .sg-space-nav-tab:not(.active) {
@@ -1408,8 +1444,144 @@ body.hud-liquid-glass-pure
   backdrop-filter: none !important;
   cursor: pointer;
 }
-#sgActiveConversationCard .sg-composer-tools button:hover {
+#sgActiveConversationCard .sg-composer-tools button:hover:not(.sg-effort-dial) {
   background: #3b3b41 !important;
+}
+
+.sg-effort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-width: 0;
+  margin-inline-start: 4px;
+}
+.sg-effort-dial {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.14), rgba(16, 18, 22, 0.9) 72%);
+  color: inherit;
+  cursor: pointer;
+  touch-action: none;
+  flex: none;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.08),
+    0 3px 10px rgba(0, 0, 0, 0.38);
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.sg-effort-dial:focus-visible {
+  outline: 2px solid var(--sg-brown-pill, #6a4b3c);
+  outline-offset: 2px;
+}
+.sg-effort-dial:active {
+  transform: scale(0.95);
+}
+.sg-effort-well {
+  position: absolute;
+  inset: 2px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgba(5, 6, 8, 0.72);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.65);
+}
+.sg-effort-well::after {
+  content: '';
+  position: absolute;
+  inset: 1px 2px auto;
+  height: 45%;
+  border-radius: 50% 50% 42% 42%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, transparent 100%);
+  pointer-events: none;
+}
+.sg-effort-liquid {
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  bottom: 0;
+  height: var(--sg-effort-fill, 60%);
+  border-radius: 40% 40% 0 0;
+  background: linear-gradient(to top, var(--sg-brown, #5c3a24), var(--sg-brown-pill, #6a4b3c));
+  transition: height 300ms cubic-bezier(0.32, 1.15, 0.6, 1);
+}
+.sg-effort-liquid::before {
+  content: "";
+  position: absolute;
+  left: -20%;
+  top: -5px;
+  width: 140%;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sg-brown-pill, #6a4b3c);
+  animation: sg-effort-wave 2.8s ease-in-out infinite;
+}
+.sg-effort-needle {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 2px;
+  height: 11px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: #f4f4f5;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  transform-origin: 50% 11px;
+  transform: rotate(var(--sg-effort-angle, 0deg));
+  transition: transform 300ms cubic-bezier(0.32, 1.15, 0.6, 1);
+  pointer-events: none;
+}
+.sg-effort-name {
+  color: var(--sg-text-dim, #94a3b8);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+#sgActiveConversationCard .sg-effort-dial,
+#sgActiveConversationCard .sg-effort-dial:hover {
+  width: 30px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.16), rgba(16, 18, 22, 0.9) 72%) !important;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.08),
+    0 3px 10px rgba(0, 0, 0, 0.4) !important;
+}
+@keyframes sg-effort-wave {
+  50% { transform: translateX(12%); }
+}
+@media (max-width: 640px) {
+  .sg-effort-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sg-effort-liquid::before {
+    animation: none;
+  }
+  .sg-effort-dial:active {
+    scale: none;
+  }
 }
 #sgActiveConversationCard .sg-composer-tools .sg-composer-dictate[aria-pressed='true'] {
   background: var(--sg-glass-selected) !important;
@@ -1524,4 +1696,70 @@ body.hud-liquid-glass-pure
 
 #sgActiveConversationCard #sgVoiceStage .sg-mascot-action-bar {
   flex-wrap: wrap;
+}
+
+
+/* Match notifications and pending approvals to Settings without restyling the workspace. */
+body.sis-workspace-ui #sgNotifications:not([data-sg-item-finish]) {
+  background: #000000 !important;
+  color: var(--sg-text, #f4f4f5);
+  font-family: "Geist Sans", "Instrument Sans", "Segoe UI", sans-serif;
+}
+#sgNotifications h2 {
+  font: 600 20px/1.3 "Geist Sans", "Instrument Sans", "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+}
+#sgNotifications .sg-notification-reply:not([data-sg-item-finish]) {
+  border: 0;
+  border-radius: var(--sg-radius-control, 8px);
+  background: var(--sg-control-surface, #1a1a1a);
+}
+
+/* ── bilalgursen/liquid-glass WebGL2 Host Contract ── */
+[data-glass-host] {
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--sg-glass-popover, rgba(22, 22, 24, 0.82));
+  backdrop-filter: var(--sg-glass-blur, blur(24px) saturate(180%));
+  -webkit-backdrop-filter: var(--sg-glass-blur, blur(24px) saturate(180%));
+  border: none;
+}
+
+[data-glass-host][data-glass-ready] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-glass-host] > canvas[data-glass-canvas],
+[data-glass-host] > canvas:first-child {
+  pointer-events: none;
+}
+
+[data-glass-in] {
+  animation: glass-in 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes glass-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-glass-in] {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
 }

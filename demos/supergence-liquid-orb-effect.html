@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUPERGENCE — Autonomous Engineering Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'Instrument Sans';
+      src: url('../fonts/instrument-sans-latin-400-normal.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Instrument Sans';
+      src: url('../fonts/instrument-sans-latin-600-normal.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Instrument Serif';
+      src: url('../fonts/InstrumentSerif-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --sg-void: #050608;
+      --sg-material-pane: #07080b;
+      --sg-surface-2: #0c0e12;
+      --sg-surface-3: #12151a;
+      --sg-brown: #5c3a24;
+      --sg-brown-hover: #4a2e1c;
+      --sg-brown-pill: #6a4b3c;
+      --sg-text: #f4f4f5;
+      --sg-text-dim: #94a3b8;
+      --sg-text-muted: #8b939e;
+      --sg-line: rgba(255, 255, 255, 0.08);
+      --sg-line-strong: rgba(255, 255, 255, 0.14);
+      --sg-spring-control: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--sg-void);
+      color: var(--sg-text);
+      font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--sg-void);
+      overflow-x: hidden;
+    }
+
+    /* Fixed minimal header bar */
+    .sg-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(5, 6, 8, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .sg-brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .sg-brand-lockup img {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .sg-wordmark {
+      font-family: 'Instrument Sans', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--sg-text);
+      text-transform: uppercase;
+    }
+
+    .sg-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .sg-topbar-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--sg-text-dim);
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+
+    .sg-topbar-link:hover {
+      color: var(--sg-text);
+    }
+
+    /* Spell UI Rich Button */
+    .sg-rich-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 0 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f7f4f1;
+      text-decoration: none;
+      background: linear-gradient(to top, #5c3a24, rgba(139, 90, 58, 0.85));
+      border: 1px solid rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 14px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 1px 0 #3a2416;
+      transition: filter 160ms var(--sg-spring-control);
+      cursor: pointer;
+    }
+
+    .sg-rich-btn:hover { filter: brightness(1.1); }
+    .sg-rich-btn:active { filter: brightness(0.95); }
+    .sg-rich-btn--lg { height: 38px; padding: 0 20px; font-size: 14px; }
+
+    .sg-scroll-rail {
+      position: fixed;
+      top: 52px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.04);
+      z-index: 41;
+      pointer-events: none;
+    }
+
+    .sg-scroll-rail-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--sg-brown), var(--sg-brown-pill), rgba(244, 244, 245, 0.7));
+    }
+
+    /* ============================================================
+       SCROLL STORYTELLING RUNWAY
+       ============================================================ */
+    .sg-scroll-hero {
+      position: relative;
+      height: 460vh;
+      background: var(--sg-void);
+    }
+
+    .sg-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--sg-void);
+    }
+
+    #sgShaderCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .sg-arch-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 96px 96px;
+      mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, black 20%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, black 20%, transparent 85%);
+    }
+
+    .sg-stage-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      pointer-events: none;
+      background: linear-gradient(to bottom, transparent 80%, var(--sg-void) 100%);
+    }
+
+    .sg-beats {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1220px;
+      height: 100%;
+      padding: 68px 28px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ACT I: Autonomous Engineering */
+    .sg-act-1 {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 24px;
+      will-change: transform, opacity, filter;
+    }
+
+    .sg-eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sg-text-dim);
+      margin-bottom: 18px;
+    }
+
+    .sg-hero-serif {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(42px, 6vw, 80px);
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      color: var(--sg-text);
+      max-width: 860px;
+    }
+
+    .sg-hero-serif em {
+      font-style: italic;
+      color: #d6c5b8;
+    }
+
+    .sg-hero-sub {
+      margin-top: 20px;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--sg-text-dim);
+      max-width: 540px;
+    }
+
+    .sg-scroll-cue {
+      position: absolute;
+      bottom: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sg-text-muted);
+    }
+
+    .sg-scroll-line {
+      width: 1px;
+      height: 28px;
+      background: linear-gradient(to bottom, var(--sg-brown-pill), transparent);
+    }
+
+    /* ============================================================
+       ACT II: REAL SUPERGENCE WORKBENCH SHELL (client/index.html)
+       ============================================================ */
+    .sg-act-2 {
+      position: absolute;
+      width: min(1080px, calc(100% - 36px));
+      will-change: transform, opacity, filter;
+      pointer-events: none;
+    }
+
+    .sg-act-2-caption {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .sg-caption-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(24px, 2.7vw, 34px);
+      font-weight: 400;
+      color: var(--sg-text);
+      line-height: 1.1;
+    }
+
+    .sg-caption-desc {
+      font-size: 13px;
+      color: var(--sg-text-dim);
+      max-width: 440px;
+      text-align: right;
+      line-height: 1.45;
+    }
+
+    /* Real 3-column Supergence shell: Left Rail + Main Chat + Right Panel */
+    .sg-real-shell {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      background: var(--sg-void);
+      border: 1px solid var(--sg-line-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 42px 110px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    /* Real Left Workspace Rail */
+    .sg-real-rail {
+      background: var(--sg-material-pane);
+      border-right: 1px solid var(--sg-line);
+      padding: 12px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sg-rail-brand {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--sg-line);
+      margin-bottom: 6px;
+    }
+
+    .sg-rail-brand img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .sg-rail-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sg-text-muted);
+      border: 1px solid transparent;
+    }
+
+    .sg-rail-btn.is-active {
+      background: var(--sg-surface-2);
+      color: var(--sg-text);
+      border-color: var(--sg-line);
+    }
+
+    .sg-rail-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .sg-real-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Real Top Bar */
+    .sg-real-topbar {
+      height: 48px;
+      padding: 0 16px;
+      background: var(--sg-void);
+      border-bottom: 1px solid var(--sg-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sg-real-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--sg-text);
+    }
+
+    .sg-real-topbar-left svg {
+      width: 16px;
+      height: 16px;
+      color: var(--sg-text-dim);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+    }
+
+    .sg-real-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sg-model-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sg-surface-2);
+      border: 1px solid var(--sg-line);
+      font-size: 12px;
+      color: var(--sg-text);
+    }
+
+    .sg-model-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+    }
+
+    .sg-mode-well {
+      height: 28px;
+      padding: 3px;
+      background: var(--sg-surface-2);
+      border: 1px solid var(--sg-line);
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .sg-mode-pill {
+      height: 20px;
+      padding: 0 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--sg-text-muted);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .sg-mode-pill.is-active {
+      background: var(--sg-brown-pill);
+      color: #f7f4f1;
+    }
+
+    /* Real Workspace Columns */
+    .sg-real-columns {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      min-height: 390px;
+    }
+
+    .sg-chat-column {
+      padding: 22px 24px;
+      background: var(--sg-void);
+      border-right: 1px solid var(--sg-line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .sg-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Real light query bubble */
+    .sg-user-pill {
+      align-self: flex-end;
+      background: #e2e2e5;
+      color: #18181b;
+      padding: 10px 16px;
+      border-radius: 18px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      max-width: 84%;
+      font-weight: 500;
+    }
+
+    /* Real .response-synthesis-card with perched avatar badge */
+    .sg-response-card {
+      position: relative;
+      align-self: flex-start;
+      background: #252528;
+      color: #f4f4f5;
+      padding: 16px 18px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--sg-line);
+      font-size: 13px;
+      line-height: 1.55;
+      max-width: 94%;
+    }
+
+    .sg-bubble-avatar-badge {
+      position: absolute;
+      top: -10px;
+      left: 14px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #18181b;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .sg-bubble-avatar-badge img {
+      width: 18px;
+      height: 18px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .sg-tasks-running {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--sg-text-dim);
+      margin-bottom: 6px;
+      margin-top: 2px;
+    }
+
+    .sg-reaction-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .sg-reaction-capsule {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #1c1c1f;
+      border: 1px solid var(--sg-line);
+      color: var(--sg-text-dim);
+    }
+
+    /* Real Composer Pill + Chromatic Send Button from workspace-controls.css */
+    .sg-composer-pill {
+      min-height: 52px;
+      padding: 7px 9px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(52, 50, 49, 0.88), rgba(28, 27, 26, 0.94));
+      border: 1px solid var(--sg-line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .sg-composer-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 4px;
+    }
+
+    .sg-composer-plus {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--sg-surface-2);
+      border: 1px solid var(--sg-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sg-text-dim);
+    }
+
+    .sg-composer-placeholder {
+      font-size: 13.5px;
+      color: #9a928c;
+    }
+
+    /* Exact Chromatic Spectrum Circle Send Button */
+    .sg-composer-circle-send {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      background:
+        radial-gradient(circle at 35% 20%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 38%),
+        radial-gradient(circle at 80% 82%, rgba(53, 211, 255, 0.5) 0%, rgba(53, 211, 255, 0) 48%),
+        linear-gradient(135deg, #b126ff 0%, #d91bbf 30%, #ff177c 65%, #35d3ff 100%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-top-color: rgba(255, 255, 255, 0.55);
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.5),
+        inset 0 -2px 7px rgba(177, 38, 255, 0.65),
+        0 4px 16px rgba(177, 38, 255, 0.4);
+    }
+
+    /* Right Panel: Real Capabilities & Execution */
+    .sg-right-panel {
+      background: var(--sg-material-pane);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sg-tabs-well {
+      display: flex;
+      gap: 3px;
+      padding: 3px;
+      background: var(--sg-surface-2);
+      border: 1px solid var(--sg-line);
+      border-radius: 9px;
+      align-self: flex-start;
+    }
+
+    .sg-tab-item {
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--sg-text-muted);
+    }
+
+    .sg-tab-item.is-active {
+      background: var(--sg-brown-pill);
+      color: #f7f4f1;
+    }
+
+    .sg-cap-card {
+      padding: 12px 14px;
+      background: var(--sg-surface-2);
+      border: 1px solid var(--sg-line);
+      border-radius: 10px;
+    }
+
+    .sg-cap-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sg-text-dim);
+      margin-bottom: 8px;
+    }
+
+    .sg-cap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--sg-text-dim);
+    }
+
+    .sg-cap-list strong {
+      color: var(--sg-text);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       ACT III: REAL VOICE STAGE + LIQUID GLASS ORB
+       ============================================================ */
+    .sg-act-3 {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 24px;
+      pointer-events: none;
+      will-change: transform, opacity, filter;
+    }
+
+    .sg-voice-showcase-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+
+    /* Real Fluid Mascot SVG animation from workspace-liquid-glass.css */
+    .sg-fluid-mascot {
+      width: 170px;
+      height: 170px;
+      overflow: visible;
+    }
+    .sg-fluid-arm { transform-origin: 250px 250px; animation: sgArm1 9s linear infinite; }
+    .sg-fluid-arm2 { transform-origin: 350px 250px; animation: sgArm2 7s linear infinite; }
+    .sg-fluid-arm3 { transform-origin: 400px 250px; animation: sgArm3 5s linear infinite; }
+    .sg-fluid-arm circle { fill: var(--fluid-color, #6a4b3c); }
+
+    @keyframes sgArm1 { to { transform: rotate(360deg); } }
+    @keyframes sgArm2 { to { transform: rotate(-360deg); } }
+    @keyframes sgArm3 { to { transform: rotate(360deg); } }
+
+    .sg-lgo-mount {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sg-voice-controls-toolbar {
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      background: var(--sg-surface-2);
+      border: 1px solid var(--sg-line);
+      border-radius: 999px;
+    }
+
+    .sg-voice-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--sg-surface-3);
+      border: 1px solid var(--sg-line);
+      color: var(--sg-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sg-voice-circle-btn.is-active {
+      background: var(--sg-brown-pill);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ============================================================
+       ACT IV: SETTLED HERO & CAPABILITIES MATRIX
+       ============================================================ */
+    .sg-act-4 {
+      position: absolute;
+      width: min(1080px, calc(100% - 40px));
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 48px;
+      will-change: transform, opacity, filter;
+    }
+
+    .sg-act-4-copy {
+      text-align: left;
+    }
+
+    .sg-act-4-actions {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sg-ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--sg-text-dim);
+      text-decoration: none;
+      background: var(--sg-surface-2);
+      border: 1px solid var(--sg-line-strong);
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+
+    .sg-ghost-btn:hover {
+      color: var(--sg-text);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .sg-cap-matrix {
+      padding: 22px;
+      background: var(--sg-material-pane);
+      border: 1px solid var(--sg-line-strong);
+      border-radius: 14px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
+    }
+
+    .sg-matrix-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--sg-line);
+      align-items: center;
+    }
+
+    .sg-matrix-row:last-child {
+      border-bottom: none;
+    }
+
+    .sg-matrix-name {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--sg-text);
+    }
+
+    .sg-matrix-sub {
+      font-size: 12px;
+      color: var(--sg-text-muted);
+      margin-top: 2px;
+    }
+
+    .sg-matrix-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #d6c5b8;
+      background: var(--sg-surface-2);
+      border: 1px solid var(--sg-line);
+      padding: 4px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .sg-below-fold {
+      position: relative;
+      z-index: 30;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 96px 24px 140px;
+      border-top: 1px solid var(--sg-line);
+    }
+
+    .sg-below-fold h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 36px;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .sg-below-fold p {
+      color: var(--sg-text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    @media (max-width: 860px) {
+      .sg-real-columns { grid-template-columns: 1fr; }
+      .sg-right-panel { display: none; }
+      .sg-act-4 { grid-template-columns: 1fr; gap: 28px; }
+      .sg-act-2-caption { flex-direction: column; align-items: flex-start; }
+      .sg-caption-desc { text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sg-scroll-hero { height: auto; }
+      .sg-stage { position: relative; height: auto; min-height: 92vh; padding: 96px 0; }
+      .sg-act-1, .sg-act-2, .sg-act-3, .sg-scroll-cue { display: none !important; }
+      .sg-act-4 { position: relative; opacity: 1 !important; transform: none !important; filter: none !important; }
+      .sg-fluid-arm, .sg-fluid-arm2, .sg-fluid-arm3 { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sg-topbar">
+    <a href="#" class="sg-brand-lockup">
+      <img src="../client/images/supergence-logo.png" alt="Supergence" />
+      <span class="sg-wordmark">SUPERGENCE</span>
+    </a>
+    <nav class="sg-topbar-right">
+      <a href="#capabilities" class="sg-topbar-link">Capabilities</a>
+      <a href="#launch" class="sg-rich-btn">Open Workbench</a>
+    </nav>
+  </header>
+  <div class="sg-scroll-rail"><div class="sg-scroll-rail-fill" id="sgRailFill"></div></div>
+
+  <!-- ============================================================
+       SCROLL STORYTELLING HEADER (silisleek.com/supergence)
+       ============================================================ -->
+  <section class="sg-scroll-hero" id="sgScrollHero" aria-label="Supergence capabilities">
+    <div class="sg-stage">
+      <canvas id="sgShaderCanvas" aria-hidden="true"></canvas>
+      <div class="sg-arch-grid" id="sgArchGrid" aria-hidden="true"></div>
+
+      <div class="sg-beats">
+        <!-- ACT I: Autonomous Engineering -->
+        <div class="sg-act-1" id="sgAct1">
+          <div class="sg-eyebrow">Closed-Loop Autonomous Engineering</div>
+          <h1 class="sg-hero-serif">From intent to <em>verified</em> execution.</h1>
+          <p class="sg-hero-sub">
+            Supergence indexes your codebase by AST centrality, explores parallel hypotheses, runs real browser and unit verification, and commits only what passes.
+          </p>
+        </div>
+
+        <div class="sg-scroll-cue" id="sgScrollCue">
+          <span>Scroll</span>
+          <div class="sg-scroll-line"></div>
+        </div>
+
+        <!-- ACT II: REAL SUPERGENCE WORKBENCH UI -->
+        <div class="sg-act-2" id="sgAct2">
+          <div class="sg-act-2-caption">
+            <div class="sg-caption-title">One closed-loop workbench.</div>
+            <div class="sg-caption-desc">
+              PageRank AST mapping, 5-stage retrieval, and 3-tier diagnostic verification running inside one unified workspace.
+            </div>
+          </div>
+
+          <div class="sg-real-shell">
+            <!-- Real Left Rail -->
+            <nav class="sg-real-rail" aria-hidden="true">
+              <div class="sg-rail-brand">
+                <img src="../client/images/supergence-logo.png" alt="" />
+              </div>
+              <div class="sg-rail-btn is-active" title="Conversations">
+                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+              </div>
+              <div class="sg-rail-btn" title="Agent browsers">
+                <svg viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="14" rx="4" /><path d="M12 3v3M2 12h3m14 0h3M9 11v3m6-3v3m-6 3h6" /></svg>
+              </div>
+              <div class="sg-rail-btn" title="Artifacts">
+                <svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2" /><path d="M3 7h18V4H3v3m6 5h6" /></svg>
+              </div>
+              <div class="sg-rail-btn" title="Memory and reasoning">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5" /><circle cx="5" cy="18" r="2.5" /><circle cx="19" cy="18" r="2.5" /><path d="M12 7.5v4m0 0-7 4m7-4 7 4" /></svg>
+              </div>
+            </nav>
+
+            <div class="sg-real-main">
+              <!-- Real Topbar -->
+              <div class="sg-real-topbar">
+                <div class="sg-real-topbar-left">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M14 4v16" /></svg>
+                  <span>Autonomous Refactor &amp; Verification</span>
+                </div>
+                <div class="sg-real-topbar-right">
+                  <div class="sg-model-pill">
+                    <span class="sg-model-dot"></span>
+                    <span>Multi-Agent Engine</span>
+                  </div>
+                  <div class="sg-mode-well">
+                    <span class="sg-mode-pill is-active">Chat</span>
+                    <span class="sg-mode-pill">Voice</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Real Columns -->
+              <div class="sg-real-columns">
+                <div class="sg-chat-column">
+                  <div class="sg-thread">
+                    <div class="sg-user-pill">
+                      Diagnose the race condition in the worker pool, patch it, and verify in real Chrome.
+                    </div>
+                    <div class="sg-response-card">
+                      <div class="sg-bubble-avatar-badge">
+                        <img src="../client/images/supergence-logo.png" alt="" />
+                      </div>
+                      <div class="sg-tasks-running">Executing 3-tier verification &amp; browser check…</div>
+                      Located unguarded lock release via <strong>AST Impact Analyzer</strong>. Applied a 14-line surgical patch, verified with <strong>Best-of-N Reranker</strong> and <strong>node:test</strong>, and confirmed zero regressions in headless Chrome.
+                      <div class="sg-reaction-row">
+                        <span class="sg-reaction-capsule">✓ Syntax</span>
+                        <span class="sg-reaction-capsule">✓ Semantic</span>
+                        <span class="sg-reaction-capsule">✓ Chrome E2E</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Real Composer Pill + Chromatic Send Button -->
+                  <div class="sg-composer-pill">
+                    <div class="sg-composer-left">
+                      <div class="sg-composer-plus">+</div>
+                      <span class="sg-composer-placeholder">Ask Supergence to build, debug, or verify…</span>
+                    </div>
+                    <div class="sg-composer-circle-send" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 10 4 15 9 20"></polyline>
+                        <path d="M20 4v7a4 4 0 0 1-4 4H4"></path>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Real Right Panel -->
+                <div class="sg-right-panel">
+                  <div class="sg-tabs-well">
+                    <span class="sg-tab-item is-active">Activity</span>
+                    <span class="sg-tab-item">Browser</span>
+                    <span class="sg-tab-item">Files</span>
+                    <span class="sg-tab-item">Team</span>
+                    <span class="sg-tab-item">Memory</span>
+                  </div>
+
+                  <div class="sg-cap-card">
+                    <div class="sg-cap-title">Active Reasoning Pipeline</div>
+                    <div class="sg-cap-list">
+                      <div><strong>01</strong> PageRank AST Repo Map</div>
+                      <div><strong>02</strong> 5-Stage BM25 + TF-IDF Context</div>
+                      <div><strong>03</strong> UCB1 Hypothesis Tree Search</div>
+                      <div><strong>04</strong> Atomic Git Checkpoint &amp; Rollback</div>
+                    </div>
+                  </div>
+
+                  <div class="sg-cap-card">
+                    <div class="sg-cap-title">Hard Quality Gates</div>
+                    <div class="sg-cap-list">
+                      <div><strong>Anti-Slop</strong> Zero blind suppressions</div>
+                      <div><strong>Mutation</strong> Deterministic mutant scoring</div>
+                      <div><strong>AREM</strong> Episodic lesson recall</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACT III: REAL VOICE STAGE + LIQUID GLASS ORB -->
+        <div class="sg-act-3" id="sgAct3">
+          <div class="sg-voice-showcase-stage">
+            <!-- Real Supergence Fluid Mascot SVG -->
+            <svg class="sg-fluid-mascot" viewBox="0 0 500 500" aria-hidden="true" style="--fluid-color:#6a4b3c;">
+              <defs>
+                <filter id="sgHeroFluid" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="17" result="blur" />
+                  <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 100 -7" result="fluid" />
+                  <feComposite in="SourceGraphic" in2="fluid" operator="atop" />
+                </filter>
+              </defs>
+              <g transform="translate(250 250) scale(.58) translate(-250 -250)">
+                <g filter="url(#sgHeroFluid)">
+                  <g class="sg-fluid-arm">
+                    <circle cx="250" cy="250" r="14" />
+                    <circle cx="350" cy="250" r="12" />
+                    <g class="sg-fluid-arm2">
+                      <circle cx="400" cy="250" r="8" />
+                      <g class="sg-fluid-arm3"><circle cx="490" cy="250" r="8" /></g>
+                    </g>
+                  </g>
+                </g>
+                <g transform="translate(500 500) scale(-1 -1)">
+                  <g filter="url(#sgHeroFluid)">
+                    <g class="sg-fluid-arm">
+                      <circle cx="250" cy="250" r="14" />
+                      <circle cx="350" cy="250" r="12" />
+                      <g class="sg-fluid-arm2">
+                        <circle cx="400" cy="250" r="8" />
+                        <g class="sg-fluid-arm3"><circle cx="490" cy="250" r="8" /></g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </svg>
+
+            <!-- Real WebGL Liquid Glass Orb (mounted from client/scripts/liquid-glass-orb.js) -->
+            <div class="sg-lgo-mount" id="sgHeroLiquidOrb"></div>
+          </div>
+
+          <h2 class="sg-hero-serif" style="font-size: clamp(34px, 4.6vw, 58px);">
+            Real-time Voice &amp; <em>Multi-Agent</em> Swarm.
+          </h2>
+          <p class="sg-hero-sub">
+            Command Architect, Dev, QA, and Integrator agents by voice. Watch live browser automation, tool execution, and spoken synthesis in real time.
+          </p>
+          <div class="sg-voice-controls-toolbar">
+            <span class="sg-voice-circle-btn is-active" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-4 0h8"/>
+              </svg>
+            </span>
+            <span class="sg-voice-circle-btn" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- ACT IV: Settled Hero & Capability Matrix -->
+        <div class="sg-act-4" id="sgAct4">
+          <div class="sg-act-4-copy">
+            <div class="sg-eyebrow">Supergence &middot; Silisleek</div>
+            <h2 class="sg-hero-serif" style="font-size: clamp(38px, 4.8vw, 64px);">
+              Autonomous code that <em>proves</em> itself.
+            </h2>
+            <p class="sg-hero-sub" style="margin-left: 0;">
+              Built for production repositories: AST-ranked context, MCTS hypothesis search, atomic rollbacks, and live browser verification.
+            </p>
+            <div class="sg-act-4-actions">
+              <a href="#launch" class="sg-rich-btn sg-rich-btn--lg">Launch Supergence</a>
+              <a href="#capabilities" class="sg-ghost-btn">Explore Capabilities</a>
+            </div>
+          </div>
+
+          <div class="sg-cap-matrix">
+            <div class="sg-cap-title" style="margin-bottom: 10px;">Core Engine Subsystems</div>
+            <div class="sg-matrix-row">
+              <div>
+                <div class="sg-matrix-name">PageRank AST Repo Map</div>
+                <div class="sg-matrix-sub">Ranks critical files &amp; symbols by call-graph centrality</div>
+              </div>
+              <span class="sg-matrix-tag">repo-map</span>
+            </div>
+            <div class="sg-matrix-row">
+              <div>
+                <div class="sg-matrix-name">Self-Correction &amp; Model Escalation</div>
+                <div class="sg-matrix-sub">Plan &rarr; Code &rarr; 3-Tier Verify &rarr; Fix closed loop</div>
+              </div>
+              <span class="sg-matrix-tag">3-tier gate</span>
+            </div>
+            <div class="sg-matrix-row">
+              <div>
+                <div class="sg-matrix-name">Hypothesis Tree Search &amp; Best-of-N</div>
+                <div class="sg-matrix-sub">UCB1 MCTS exploration with execution-based reranking</div>
+              </div>
+              <span class="sg-matrix-tag">MCTS + BoN</span>
+            </div>
+            <div class="sg-matrix-row">
+              <div>
+                <div class="sg-matrix-name">Real Browser &amp; Mutation Testing</div>
+                <div class="sg-matrix-sub">Verifies live DOM/Audio state &amp; scores test strength</div>
+              </div>
+              <span class="sg-matrix-tag">Chrome E2E</span>
+            </div>
+            <div class="sg-matrix-row">
+              <div>
+                <div class="sg-matrix-name">Episodic Memory &amp; Git Checkpoints</div>
+                <div class="sg-matrix-sub">CoALA lesson recall with instant atomic rollback</div>
+              </div>
+              <span class="sg-matrix-tag">AREM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-stage-vignette" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <main class="sg-below-fold" id="capabilities">
+    <h2>Built for real engineering teams.</h2>
+    <p>
+      Every capability shown above runs live inside Supergence—with zero simulated metrics, zero blind lint suppressions, and full browser-level verification.
+    </p>
+  </main>
+
+  <!-- Real Supergence Liquid Glass Orb -->
+  <script src="../client/scripts/liquid-glass-orb.js"></script>
+  <script>
+    (() => {
+      const hero = document.getElementById('sgScrollHero');
+      const railFill = document.getElementById('sgRailFill');
+      const archGrid = document.getElementById('sgArchGrid');
+      const scrollCue = document.getElementById('sgScrollCue');
+      const act1 = document.getElementById('sgAct1');
+      const act2 = document.getElementById('sgAct2');
+      const act3 = document.getElementById('sgAct3');
+      const act4 = document.getElementById('sgAct4');
+
+      // Mount real Supergence WebGL Liquid Glass Orb
+      const orbMount = document.getElementById('sgHeroLiquidOrb');
+      let heroOrb = null;
+      if (orbMount && window.LiquidGlassOrb?.mount) {
+        heroOrb = window.LiquidGlassOrb.mount(orbMount, {
+          preset: 'honey',
+          state: 'speaking',
+          size: 140,
+          shape: 'circle',
+          intensity: 1.15,
+        });
+      }
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const smoothstep = (e0, e1, x) => {
+        const t = clamp01((x - e0) / (e1 - e0));
+        return t * t * (3 - 2 * t);
+      };
+      const band = (p, inStart, inEnd, outStart, outEnd) =>
+        smoothstep(inStart, inEnd, p) * (1 - smoothstep(outStart, outEnd, p));
+
+      // WebGL atmospheric background shader
+      const canvas = document.getElementById('sgShaderCanvas');
+      const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' });
+      let uTimeLoc, uProgressLoc, uResLoc;
+
+      if (gl) {
+        const vsSource = `attribute vec2 aPos; void main() { gl_Position = vec4(aPos, 0.0, 1.0); }`;
+        const fsSource = `
+          precision highp float;
+          uniform vec2 uRes;
+          uniform float uTime;
+          uniform float uProgress;
+
+          float hash(vec2 p) {
+            return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+          }
+
+          float noise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            vec2 u = f * f * (3.0 - 2.0 * f);
+            return mix(
+              mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+              mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+              u.y
+            );
+          }
+
+          void main() {
+            vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y);
+            vec2 center = vec2(mix(0.0, 0.24, smoothstep(0.68, 1.0, uProgress)), 0.0);
+            float d = length(p - center);
+
+            float n = noise(p * 2.2 + vec2(uTime * 0.07, -uTime * 0.05));
+            float field = mix(n, noise(p * 4.2 - vec2(uTime * 0.05)), 0.35);
+
+            vec3 voidCol = vec3(0.0196, 0.0235, 0.0314);
+            vec3 umber = vec3(0.3608, 0.2275, 0.1412);
+            vec3 pillBrown = vec3(0.4157, 0.2941, 0.2353);
+
+            float radius = mix(0.46, 0.72, sin(uProgress * 3.14159));
+            float glow = exp(-d * d / (radius * radius * 0.55));
+            float intensity = glow * (0.26 + 0.20 * field) * (0.45 + 0.55 * sin(uProgress * 3.14159));
+
+            vec3 col = voidCol + mix(umber, pillBrown, field) * intensity;
+            float dither = (hash(gl_FragCoord.xy) - 0.5) / 255.0;
+            gl_FragColor = vec4(col + dither, 1.0);
+          }
+        `;
+
+        const compile = (type, src) => {
+          const s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          return s;
+        };
+
+        const prog = gl.createProgram();
+        gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSource));
+        gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSource));
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, 'aPos');
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+        uTimeLoc = gl.getUniformLocation(prog, 'uTime');
+        uProgressLoc = gl.getUniformLocation(prog, 'uProgress');
+        uResLoc = gl.getUniformLocation(prog, 'uRes');
+
+        const resize = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(window.innerWidth * dpr);
+          canvas.height = Math.floor(window.innerHeight * dpr);
+          gl.viewport(0, 0, canvas.width, canvas.height);
+        };
+        window.addEventListener('resize', resize, { passive: true });
+        resize();
+      }
+
+      if (reducedMotion) {
+        if (gl) {
+          gl.uniform1f(uTimeLoc, 0);
+          gl.uniform1f(uProgressLoc, 0.95);
+          gl.uniform2f(uResLoc, canvas.width, canvas.height);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+        return;
+      }
+
+      let targetProgress = 0;
+      let currentProgress = 0;
+
+      const updateTarget = () => {
+        const rect = hero.getBoundingClientRect();
+        const scrollable = Math.max(1, hero.offsetHeight - window.innerHeight);
+        targetProgress = clamp01(-rect.top / scrollable);
+      };
+
+      window.addEventListener('scroll', updateTarget, { passive: true });
+      updateTarget();
+
+      const render = (now) => {
+        const t = now * 0.001;
+        currentProgress = lerp(currentProgress, targetProgress, 0.085);
+        const p = currentProgress;
+
+        railFill.style.transform = `scaleX(${p.toFixed(4)})`;
+        archGrid.style.transform = `scale(${lerp(1.0, 1.12, p).toFixed(4)})`;
+        archGrid.style.opacity = (1 - smoothstep(0.75, 1.0, p) * 0.5).toFixed(3);
+
+        const cueOpacity = 1 - smoothstep(0.0, 0.09, p);
+        scrollCue.style.opacity = cueOpacity.toFixed(3);
+        scrollCue.style.transform = `translate(-50%, ${(p * 40).toFixed(1)}px)`;
+
+        // ACT I
+        const a1Opacity = 1 - smoothstep(0.14, 0.25, p);
+        const a1Scale = lerp(1.0, 0.94, smoothstep(0.08, 0.25, p));
+        const a1Blur = smoothstep(0.15, 0.25, p) * 10;
+        act1.style.opacity = a1Opacity.toFixed(3);
+        act1.style.transform = `scale(${a1Scale.toFixed(4)}) translateY(${(-p * 60).toFixed(1)}px)`;
+        act1.style.filter = `blur(${a1Blur.toFixed(2)}px)`;
+
+        // ACT II: Real Workbench
+        const a2Vis = band(p, 0.20, 0.30, 0.50, 0.60);
+        const a2Enter = smoothstep(0.20, 0.32, p);
+        const a2Exit = smoothstep(0.50, 0.60, p);
+        const a2Scale = lerp(0.93, 1.0, a2Enter) - a2Exit * 0.05;
+        const a2Y = lerp(34, 0, a2Enter) - a2Exit * 28;
+        const a2Blur = (1 - a2Enter) * 10 + a2Exit * 10;
+        act2.style.opacity = a2Vis.toFixed(3);
+        act2.style.transform = `translateY(${a2Y.toFixed(1)}px) scale(${a2Scale.toFixed(4)})`;
+        act2.style.filter = `blur(${a2Blur.toFixed(2)}px)`;
+
+        // ACT III: Real Voice + Liquid Glass Orb
+        const a3Vis = band(p, 0.54, 0.64, 0.76, 0.85);
+        const a3Enter = smoothstep(0.54, 0.65, p);
+        const a3Exit = smoothstep(0.76, 0.85, p);
+        const a3Scale = lerp(0.91, 1.0, a3Enter) + a3Exit * 0.06;
+        const a3Blur = (1 - a3Enter) * 10 + a3Exit * 10;
+        act3.style.opacity = a3Vis.toFixed(3);
+        act3.style.transform = `scale(${a3Scale.toFixed(4)})`;
+        act3.style.filter = `blur(${a3Blur.toFixed(2)}px)`;
+
+        // ACT IV: Settled Hero & Capability Matrix
+        const a4Enter = smoothstep(0.80, 0.92, p);
+        const a4Y = lerp(26, 0, a4Enter);
+        const a4Blur = (1 - a4Enter) * 10;
+        act4.style.opacity = a4Enter.toFixed(3);
+        act4.style.transform = `translateY(${a4Y.toFixed(1)}px)`;
+        act4.style.filter = `blur(${a4Blur.toFixed(2)}px)`;
+        act4.style.pointerEvents = a4Enter > 0.5 ? 'auto' : 'none';
+
+        if (gl) {
+          gl.uniform1f(uTimeLoc, t);
+          gl.uniform1f(uProgressLoc, p);
+          gl.uniform2f(uResLoc, canvas.width, canvas.height);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+
+        requestAnimationFrame(render);
+      };
+
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+import { modelFetch } from '../security/first-user-guards.js';
 // SIS 1.0 — Unified Provider AI Gateway
 // Wraps the OpenAI-compatible API for all AI components with reactive runtime configuration
 
@@ -136,6 +137,7 @@ function buildOpenCodeHeaders(orgId) {
 const openCodeClient = opencodeCreds.apiKey
   ? new OpenAI({
       maxRetries: 0,
+      fetch: modelFetch,
       baseURL: opencodeCreds.baseURL,
       apiKey: opencodeCreds.apiKey,
       defaultHeaders: buildOpenCodeHeaders(opencodeCreds.orgId),
@@ -158,13 +160,13 @@ const localRouterFetch = async (url, init) => {
   } catch {
     /* Never log raw request content or credentials. */
   }
-  console.log('[localRouterFetch] Calling:', url, JSON.stringify(requestMetadata));
+  console.log('[localRouterFetch] Calling:', JSON.stringify(requestMetadata));
   const t0 = Date.now();
   // Let native fetch calculate framing. Forwarding the older SDK's explicit
   // length through a newer global Undici dispatcher can reject valid bodies.
   const headers = new Headers(init?.headers);
   headers.delete('content-length');
-  const res = await fetch(url, { ...init, headers });
+  const res = await modelFetch(url, { ...init, headers });
   console.log(
     `[localRouterFetch] Response headers in ${Date.now() - t0}ms, status: ${res.status}, content-type: ${res.headers.get('content-type')}`,
   );
@@ -242,6 +244,7 @@ const localRouterFetch = async (url, init) => {
 };
 
 function createLocalRouterClient(baseURL) {
+  if (!defaultProviderKey) return null;
   return new OpenAI({
     maxRetries: 0,
     baseURL,
@@ -451,6 +454,7 @@ export function resolveClientAndModel(byok = null, requestedModel = null) {
     if (!clientInstance) {
       clientInstance = new OpenAI({
         maxRetries: 0,
+        fetch: modelFetch,
         baseURL: cleanUrl,
         apiKey: cleanKey,
         defaultHeaders: orgId ? { 'OpenAI-Organization': orgId } : undefined,
@@ -489,7 +493,55 @@ function canMakeRequest() {
   return rateLimiter.requests.length < rateLimiter.maxPerMinute;
 }
 
+async function tryLocalOllamaFallback(params, signal, deadline) {
+  if (Date.now() >= deadline) return null;
+  const ollamaOrigin = 'http://127.0.0.1:11434';
+  try {
+    const tagsRes = await fetch(`${ollamaOrigin}/api/tags`, {
+      signal: signal
+        ? AbortSignal.any([signal, AbortSignal.timeout(1500)])
+        : AbortSignal.timeout(1500),
+    });
+    if (!tagsRes.ok) return null;
+    const data = await tagsRes.json();
+    const models = (data?.models || [])
+      .map((m) => m?.name || m?.model)
+      .filter((name) => name && !/embed/i.test(name));
+    if (!models.length) return null;
+
+    const chosenModel = models[0];
+    const cacheKey = `${ollamaOrigin}/v1::ollama::`;
+    let ollamaClient = dynamicClients.get(cacheKey);
+    if (!ollamaClient) {
+      ollamaClient = new OpenAI({
+        maxRetries: 0,
+        fetch: modelFetch,
+        baseURL: `${ollamaOrigin}/v1`,
+        apiKey: 'ollama',
+      });
+      dynamicClients.set(cacheKey, ollamaClient);
+    }
+    console.warn(`[AI Gateway] Falling back to local Ollama model "${chosenModel}" at ${ollamaOrigin}/v1`);
+    const timeout = Math.max(1000, deadline - Date.now());
+    return await compatibleCompletion(
+      ollamaClient,
+      { ...params, model: chosenModel },
+      {
+        timeout,
+        signal: signal
+          ? AbortSignal.any([signal, AbortSignal.timeout(timeout)])
+          : AbortSignal.timeout(timeout),
+      },
+    );
+  } catch (err) {
+    console.warn('[AI Gateway] Local Ollama fallback failed:', err?.message || err);
+    return null;
+  }
+}
+
 async function createCompletionWithRetry(params, signal) {
+  if (!localRouterClient && !openCodeClient)
+    throw new Error('Set up a model in Models & providers before sending a message.');
   const clientEntries = [{ name: 'configuredRouter', client: localRouterClient }];
   if (
     openCodeClient &&
@@ -504,9 +556,10 @@ async function createCompletionWithRetry(params, signal) {
     params.model,
     ...FALLBACK_MODELS.filter((mod) => mod !== params.model),
   ].filter(Boolean);
-  const uniqueModels = [...new Set(modelCandidates.map(normalizeRouterModel))];
+  const uniqueModels = [...new Set(modelCandidates.map(normalizeRouterModel))].slice(0, 3);
 
   let lastError = null;
+  let primaryHttpError = null;
   const deadline = Date.now() + 180000; // 180s max deadline for full dynamic code compilation and fallback
 
   for (const entry of clientEntries) {
@@ -539,19 +592,32 @@ async function createCompletionWithRetry(params, signal) {
         if (parseContextLimitError(error)) {
           throw error;
         }
+        const status = error.status || error.statusCode;
+        if (status === 422) {
+          throw error;
+        }
+        if ((status === 401 || status === 403) && !primaryHttpError) {
+          primaryHttpError = error;
+        }
         lastError = error;
+        const errM = String(lastError?.message || '').toLowerCase();
+        const isHostDown =
+          lastError?.name === 'APIConnectionError' ||
+          lastError?.code === 'ECONNREFUSED' ||
+          errM.includes('connection error') ||
+          errM.includes('econnrefused') ||
+          errM.includes('fetch failed') ||
+          errM.includes('connect econnrefused');
+        if (isHostDown) {
+          console.warn(
+            `[AI Gateway] ${entry.name} unreachable (${lastError.message}). Skipping remaining models on this host...`,
+          );
+          break;
+        }
         if (entry.name === 'configuredRouter') {
-          const errM = String(lastError?.message || '').toLowerCase();
-          const isHostDown =
-            lastError?.name === 'APIConnectionError' ||
-            lastError?.code === 'ECONNREFUSED' ||
-            errM.includes('connection error') ||
-            errM.includes('econnrefused') ||
-            errM.includes('fetch failed') ||
-            errM.includes('connect econnrefused');
-          if (isHostDown) {
+          if (status === 401 || status === 403) {
             console.warn(
-              `[AI Gateway] Local router (${cleanBaseURL}) unreachable (${lastError.message}). Skipping remaining models on this host and falling back to alternative provider...`,
+              `[AI Gateway] Router (${cleanBaseURL}) rejected auth (${status}). Skipping remaining models on this host...`,
             );
             break;
           }
@@ -617,7 +683,10 @@ async function createCompletionWithRetry(params, signal) {
     }
   }
 
-  throw lastError || new Error('All configured AI gateways and fallback models exhausted');
+  const ollamaRes = await tryLocalOllamaFallback(params, signal, deadline);
+  if (ollamaRes) return ollamaRes;
+
+  throw primaryHttpError || lastError || new Error('All configured AI gateways and fallback models exhausted');
 }
 
 /** Check if the error indicates the model itself is down, rate limited, quota exhausted, or client-blocked. */
@@ -715,7 +784,8 @@ export async function getLocalProviderContextLimit(byok = null, requestedModel =
   let parsed;
   try {
     parsed = new URL(resolved.baseURL);
-  } catch {
+  } catch (err) {
+    console.warn('[AI Gateway] Local Ollama fallback failed:', err?.message || err);
     return null;
   }
   if (!loopbackHosts.has(parsed.hostname) || parsed.port !== '11434') {
@@ -738,7 +808,8 @@ export async function getLocalProviderContextLimit(byok = null, requestedModel =
     const limit = Number(match?.context_length) || null;
     localOllamaContextCache.set(cacheKey, { ts: Date.now(), limit });
     return limit;
-  } catch {
+  } catch (err) {
+    console.warn('[AI Gateway] Local Ollama fallback failed:', err?.message || err);
     return null;
   }
 }
@@ -815,6 +886,9 @@ export async function callAI({
       } catch (customErr) {
         signal?.throwIfAborted();
         if (parseContextLimitError(customErr)) {
+          throw customErr;
+        }
+        if ((customErr.status || customErr.statusCode) === 422) {
           throw customErr;
         }
         console.warn(

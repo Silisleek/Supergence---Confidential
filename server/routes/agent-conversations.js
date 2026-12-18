@@ -1,5 +1,18 @@
 import conversations from '../services/agentConversations.js';
 
+const groups = {
+  Marketing: ['agent-economics', 'agent-dialectics'],
+  Socials: ['core-astra', 'agent-economics'],
+  Coding: ['agent-cs', 'agent-dialectics'],
+  Testing: ['agent-dialectics', 'agent-cs'],
+};
+
+function readGroup(value) {
+  if (!value) return null;
+  if (!Object.hasOwn(groups, value)) throw new Error('Unknown team.');
+  return value;
+}
+
 export function registerAgentConversationRoutes(app) {
   const route = (method, url, handler) =>
     app[method](url, async (req, res) => {
@@ -13,13 +26,25 @@ export function registerAgentConversationRoutes(app) {
     });
   route('get', '/api/team-chat', (req) => {
     const convId = String(req.query.conversationId || '').trim();
-    const thread = convId ? conversations.team(convId) : null;
+    const group = readGroup(req.query.group);
+    let thread = convId ? conversations.team(convId, group) : null;
+    const allMessages = conversations.getAllTeamMessages({ limit: 200 });
+    if (convId && !group) {
+      const auxiliary = allMessages.filter((message) =>
+        message.projectId === convId && !message.group && message.threadId !== thread?.id,
+      );
+      if (auxiliary.length) {
+        thread = { ...(thread || { id: null, status: 'idle', projectId: convId }),
+          messages: [...(thread?.messages || []), ...auxiliary]
+            .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt))),
+        };
+      }
+    }
     return {
       thread,
-      allMessages: conversations.getAllTeamMessages({
-        limit: 200,
-        agentId: req.query.agentId || null,
-      }),
+      allMessages: req.query.agentId && req.query.agentId !== 'all'
+        ? allMessages.filter((message) => message.senderId === req.query.agentId || message.targetAgentId === req.query.agentId)
+        : allMessages,
     };
   });
   route('get', '/api/team-chat/all', (req) => ({
@@ -31,11 +56,16 @@ export function registerAgentConversationRoutes(app) {
   route('post', '/api/team-chat/reactions', async (req) => {
     const messageId = req.body?.messageId;
     const emoji = req.body?.emoji;
-    const actorId = req.body?.actorId || req.body?.userId || req.body?.agentId || 'user';
-    return conversations.toggleReaction(messageId, emoji, actorId);
+    return conversations.toggleReaction(messageId, emoji, 'user');
+  });
+  route('post', '/api/team-chat/message-action', (req) => {
+    const { operation, messageId, content } = req.body || {};
+    if (!['edit', 'reply'].includes(operation)) throw new Error('Unknown team message action.');
+    return conversations.updateTeamMessage({ messageId, operation, content, actorId: 'user' });
   });
   route('post', '/api/team-chat/messages', async (req) => {
     const conversationId = String(req.body?.conversationId || 'team-global').trim();
+    let group = readGroup(req.body?.group);
     let targetAgentId = req.body?.targetAgentId;
     const content = typeof req.body?.content === 'string' ? req.body.content.trim() : '';
     const replyTo = req.body?.replyTo || null;
@@ -67,40 +97,36 @@ export function registerAgentConversationRoutes(app) {
       }
     }
 
-    if (mentionedAgents.length > 1) {
-      const outcome = await conversations.consultTeamParallel(conversationId, {
-        content,
-        targetAgentIds: mentionedAgents.map((a) => a.id),
-        replyTo,
-      });
-      return { thread: outcome.thread, broadcast: true, results: outcome.results };
-    }
-
-    if (targetAgentId === 'all' || targetAgentId === 'broadcast' || targetAgentId === 'team') {
-      const { default: agentTeamManager } = await import('../services/agentTeam.js');
-      const wantsMulti = /@(?:all|team)\b|\b(?:everyone|all agents|whole team)\b/i.test(content);
-      const matched = agentTeamManager.matchAgentsForMessage(content, wantsMulti ? 3 : 1);
-      if (matched.length > 1) {
-        const outcome = await conversations.consultTeamParallel(conversationId, {
-          content,
-          targetAgentIds: matched.map((a) => a.id),
-          replyTo,
-        });
-        return { thread: outcome.thread, broadcast: true, results: outcome.results };
+    if (mentionedAgents.length > 1 || ['all', 'broadcast', 'team'].includes(targetAgentId)) {
+      if (!group && !mentionedAgents.length) {
+        const brief = content.toLowerCase();
+        const specialties = [
+          ['Testing', /\b(qa|testers?|testing|regression)\b/],
+          ['Socials', /\b(socials?|social media|posts?|linkedin|instagram)\b/],
+          ['Marketing', /\b(marketing|campaign|positioning|launch|growth)\b/],
+          ['Coding', /\b(coding|implement|debug|refactor|bug)\b/],
+        ];
+        group = specialties.find(([, matches]) => matches.test(brief))?.[0] || null;
       }
-      const resolvedTarget = matched[0]?.id || 'agent-cs';
-      const thread = await conversations.sendTeam(conversationId, {
-        content,
-        targetAgentId: resolvedTarget,
-        replyTo,
+      const { default: manager } = await import('../services/agentTeam.js');
+      const available = roster.filter((a) => a.active !== false && a.enabled !== false &&
+        !['OFFLINE', 'DISABLED', 'INACTIVE'].includes(String(a.status).toUpperCase()));
+      const preferred = group ? groups[group] : manager.matchAgentsForMessage(content, 2).map((a) => a.id);
+      const ids = mentionedAgents.length > 1 ? mentionedAgents.map((a) => a.id) :
+        [...new Set([...preferred, 'agent-dialectics', 'agent-cs'])].slice(0, 4);
+      const agents = ids.map((id) => available.find((a) => a.id === id)).filter(Boolean);
+      const selected = mentionedAgents.length > 2 ? agents : agents.slice(0, 2);
+      const { thread, results } = await conversations.consultTeam(conversationId, {
+        content, targetAgentIds: selected.map((agent) => agent.id), replyTo, group,
       });
-      return { thread, broadcast: true, agent: matched[0] || null };
+      return { thread, broadcast: true, results, agent: selected[0] };
     }
 
     return {
       thread: await conversations.sendTeam(conversationId, {
         content,
         targetAgentId,
+        group,
         replyTo,
       }),
     };

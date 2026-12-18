@@ -73,6 +73,14 @@ button:focus-visible, textarea:focus-visible {
   background: var(--clay);
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
 }
+.mark-logo {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+}
 .word { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; }
 .chat-name { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 

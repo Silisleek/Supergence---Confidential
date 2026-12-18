@@ -107,11 +107,11 @@ export function mountTeamChat(root) {
   root.innerHTML = `
     <header class="sg-team-heading">
       <div class="sg-team-heading-main">
-        <h2>Team Collaboration Hub</h2>
-        <p>Every message across the whole team &bull; Shared collective memory</p>
+        <h2>Team</h2>
+
       </div>
       <div class="sg-team-heading-actions">
-        <button type="button" class="sg-team-add-btn" aria-label="Add specialized teammate" title="Awaken new specialized teammate">
+        <button type="button" class="sg-team-add-btn" aria-label="Add specialized teammate" title="Add a teammate">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 5v14M5 12h14"/>
           </svg>
@@ -126,15 +126,18 @@ export function mountTeamChat(root) {
     </header>
 
     <div class="sg-team-scope-switcher" role="tablist">
-      <button type="button" class="sg-team-scope-btn active" data-scope="all">All Team Activity</button>
-      <button type="button" class="sg-team-scope-btn" data-scope="project">Current Project</button>
+      <button type="button" class="sg-team-scope-btn" data-scope="all">All activity</button>
+      <button type="button" class="sg-team-scope-btn active" data-scope="project">This project</button>
+      <select class="sg-team-group" aria-label="Task team">
+        <option value="">Project team</option><option>Marketing</option><option>Socials</option><option>Coding</option><option>Testing</option>
+      </select>
     </div>
 
     <div class="sg-team-pills-bar" id="sgTeamPillsBar">
-      <button type="button" class="sg-team-pill active" data-agent="all">All Agents</button>
+      <button type="button" class="sg-team-pill active" data-agent="all">All messages</button>
     </div>
 
-    <div class="sg-team-status" role="status">Connecting to team swarm…</div>
+    <div class="sg-team-status" role="status">Loading team messages…</div>
     <div class="sg-team-messages" role="log" aria-label="Team messages"></div>
 
     <form class="sg-team-compose-form">
@@ -153,7 +156,7 @@ export function mountTeamChat(root) {
           </button>
         </div>
 
-        <!-- The Capsule -->
+        <div class="sg-composer-lens-wash" aria-hidden="true"></div>
         <div class="sg-card-composer-capsule workspace-composer-inner sg-team-composer-inner">
           <!-- Context / Add Actions Button -->
           <button type="button" class="sg-composer-context-button sg-team-context-btn" id="sgTeamContextBtn" aria-label="Team actions" title="Team actions">
@@ -168,7 +171,7 @@ export function mountTeamChat(root) {
             aria-label="Team message"
             rows="1"
             maxlength="16000"
-            placeholder="Ask the whole team or message a specific teammate... (Enter to send, Shift+Enter for newline)"
+            placeholder="Give the team a task"
             required
           ></textarea>
 
@@ -206,21 +209,21 @@ export function mountTeamChat(root) {
             <!-- Luxury Recipient Pill Button -->
             <button type="button" class="sg-composer-model-pill composer-agent-select sg-team-recipient-pill" id="sgTeamRecipientPill" aria-haspopup="listbox" aria-expanded="false" title="Choose message recipient">
               <img class="sg-recipient-avatar" src="/images/mascots/superbit.png" alt="Recipient avatar" />
-              <span class="sg-model-name-text sg-recipient-name">🌟 Whole Team</span>
+              <span class="sg-model-name-text sg-recipient-name">Whole Team</span>
               <svg class="sg-composer-model-chevron" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m7 10 5 5 5-5"/>
               </svg>
             </button>
             <!-- Native select kept synchronized -->
             <select class="sg-recipient-native-select" aria-label="Team recipient" style="display:none;" required>
-              <option value="all">🌟 Whole Team (Broadcast)</option>
+              <option value="all">Project team</option>
             </select>
 
             <!-- Recipient Selector Popover (Kokonut UI team-selector) -->
             <div class="sg-team-recipient-popup" id="sgTeamRecipientPopup" hidden>
               <div class="sg-recipient-popup-header">
                 <span class="sg-recipient-popup-title">Direct Message Teammate</span>
-                <span class="sg-recipient-popup-count" id="sgRecipientPopupCount">11 Specialists</span>
+                <span class="sg-recipient-popup-count" id="sgRecipientPopupCount"></span>
               </div>
               <div class="sg-recipient-popup-search-wrap">
                 <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -255,7 +258,7 @@ export function mountTeamChat(root) {
 
         <!-- Modern Composer Hint -->
         <div class="shell-composer-hint sg-team-composer-hint">
-          <span class="sg-team-hint-status">A shared workspace for autonomous teammates.</span>
+          <span class="sg-team-hint-status">Enter to send</span>
           <span><kbd>Enter</kbd> to send <span class="shell-hint-divider">/</span> <kbd>Shift Enter</kbd> for a new line</span>
         </div>
       </div>
@@ -344,16 +347,30 @@ export function mountTeamChat(root) {
   const createForm = createDialog.querySelector('form');
   const createCancel = createDialog.querySelector('.sg-create-agent-cancel');
 
-  let activeScope = 'all';
+  let activeScope = 'project';
+  const group = root.querySelector('.sg-team-group');
+  const groupKey = (id) => 'sg_team_group_' + (id || 'team-global');
+  group.addEventListener('change', () => {
+    localStorage.setItem(groupKey(window.__activeWorkspaceConvId), group.value);
+    root.querySelector('[data-scope=project]').click();
+    thread = null;
+    setReplyTarget(null);
+    fingerprint = '';
+    render();
+    void refresh();
+  });
   let activeAgentFilter = 'all';
   let project = null;
   let version = 0;
   let busy = false;
   let roster = [];
   let allMessages = [];
+  const localErrors = [];
   let thread = null;
   let fingerprint = '';
   let activeReplyTarget = null;
+  let editTarget = null;
+  let draftBeforeEdit = '';
   let mentionQuery = null;
   let mentionSelectedIndex = 0;
   let speechRecognition = null;
@@ -409,8 +426,19 @@ export function mountTeamChat(root) {
         emoji,
         conversationId: convId,
       });
-    } catch (_) {
-      // Optimistic updates keep experience instantaneous
+    } catch (error) {
+      if (current.userReacted) {
+        current.count = Math.max(0, current.count - 1);
+        current.userReacted = false;
+        if (current.count === 0) map.delete(emoji);
+      } else {
+        current.count += 1;
+        current.userReacted = true;
+        map.set(emoji, current);
+      }
+      docks.forEach((dock) => renderReactionsDock(dock, messageId));
+      status.textContent = `Could not save reaction: ${error.message}`;
+      status.dataset.error = 'true';
     }
   }
 
@@ -512,7 +540,7 @@ export function mountTeamChat(root) {
     if (nextStructureKey !== pillsStructureKey) {
       pillsStructureKey = nextStructureKey;
       pillsBar.replaceChildren();
-      const allText = `All Agents (${currentList.length})`;
+      const allText = `All messages (${currentList.length})`;
       const allBtn = element(
         'button',
         `sg-team-pill ${activeAgentFilter === 'all' ? 'active' : ''}`,
@@ -564,7 +592,7 @@ export function mountTeamChat(root) {
       const agentId = pill.dataset.agent;
       pill.classList.toggle('active', activeAgentFilter === agentId);
       if (agentId === 'all') {
-        const nextText = `All Agents (${currentList.length})`;
+        const nextText = `All messages (${currentList.length})`;
         if (pill.dataset.pillText !== nextText) {
           pill.dataset.pillText = nextText;
           pill.textContent = nextText;
@@ -595,6 +623,12 @@ export function mountTeamChat(root) {
   }
 
   function setReplyTarget(target) {
+    if (!target && editTarget) {
+      editTarget = null;
+      input.value = draftBeforeEdit;
+      syncComposerState();
+    }
+    if (target && editTarget) setReplyTarget(null);
     activeReplyTarget = target;
     if (target) {
       replyText.innerHTML = `Replying to <strong>@${escapeHtml(target.senderName)}</strong>: "${escapeHtml(target.snippet)}"`;
@@ -629,12 +663,26 @@ export function mountTeamChat(root) {
   function syncComposerState() {
     const hasText = Boolean(input.value.trim());
     const locked = busy || thread?.status === 'replying';
-    submit.disabled = locked || !select.value || !hasText;
+    submit.disabled = locked || (!select.value && !editTarget && !activeReplyTarget) || !hasText;
     submit.classList.toggle('is-ready', hasText && !locked);
   }
 
   function render() {
-    const listToDisplay = activeScope === 'project' ? (thread?.messages || []) : allMessages;
+    const scopeErrors = localErrors.filter((message) =>
+      activeScope !== 'project' ||
+      (message.projectId === (window.__activeWorkspaceConvId || 'team-global') && message.group === group.value),
+    );
+    const listToDisplay = [...(activeScope === 'project' ? (thread?.messages || []) : allMessages), ...scopeErrors]
+      .sort((first, second) => String(first.createdAt).localeCompare(String(second.createdAt)));
+    if (activeScope === 'project' && ['error', 'interrupted'].includes(thread?.status) &&
+        thread.error && thread.messages.at(-1)?.provenance !== 'reply-error') {
+      listToDisplay.push({
+        id: `${thread.id}-error-${thread.updatedAt}`,
+        targetAgentId: thread.replyingAgentId,
+        content: thread.error,
+        provenance: 'reply-error',
+      });
+    }
     const filtered =
       activeAgentFilter === 'all'
         ? listToDisplay
@@ -642,21 +690,14 @@ export function mountTeamChat(root) {
             (m) => m.senderId === activeAgentFilter || m.targetAgentId === activeAgentFilter,
           );
 
-    const nextStatusText =
-      thread?.status === 'error'
-        ? thread.error || 'The agent could not reply.'
-        : thread?.status === 'interrupted'
-          ? thread.error || 'The previous reply was interrupted.'
-          : thread?.status === 'replying'
-            ? 'Teammate synthesizing response…'
-            : activeScope === 'project'
-              ? `Project thread (${filtered.length} msgs)`
-              : `Shared team board (${filtered.length} msgs · readable by all agents)`;
+    const nextStatusText = thread?.status === 'replying'
+      ? 'Teammate working…'
+      : activeScope === 'project' ? '' : 'Activity across projects';
     if (status.dataset.statusText !== nextStatusText) {
       status.dataset.statusText = nextStatusText;
       status.textContent = nextStatusText;
     }
-    status.dataset.error = String(thread?.status === 'error' || thread?.status === 'interrupted');
+    status.dataset.error = 'false';
     syncComposerState();
 
     const next = JSON.stringify([
@@ -664,14 +705,24 @@ export function mountTeamChat(root) {
       activeAgentFilter,
       thread?.id,
       thread?.status,
-      thread?.streamingReply,
+      thread?.replyingAgentId,
       filtered.length,
       filtered.at(-1)?.id,
       filtered.at(-1)?.content,
       filtered.at(-1)?.replyTo,
+      filtered.map((message) => message.editedAt),
     ]);
 
-    if (next === fingerprint) return;
+    if (next === fingerprint) {
+      const draft = messages.querySelector('.sg-team-working .sg-team-message-text');
+      if (draft && thread?.streamingReply && draft.dataset.draft !== thread.streamingReply) {
+        const atBottom = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 60;
+        draft.dataset.draft = thread.streamingReply;
+        draft.innerHTML = renderFormattedContent(thread.streamingReply);
+        if (atBottom) messages.scrollTop = messages.scrollHeight;
+      }
+      return;
+    }
     fingerprint = next;
 
     const previousScroll = messages.scrollTop;
@@ -681,12 +732,25 @@ export function mountTeamChat(root) {
     if (!filtered.length) {
       const emptyNote =
         activeScope === 'project'
-          ? 'No messages in this project thread yet. Post a directive or switch to All Team Activity.'
-          : 'No team messages yet. Broadcast a directive to the whole team or ask a specialist.';
+          ? 'Give this team a task to start its conversation.'
+          : 'Team messages will appear here.';
       messages.append(element('p', 'sg-team-empty', emptyNote));
     }
 
     for (const message of filtered) {
+      if (message.provenance === 'reply-error') {
+        const notice = element('article', 'sg-team-message sis-turn-error-banner');
+        notice.dataset.messageId = message.id;
+        notice.setAttribute('role', 'alert');
+        const detail = element('div', 'sis-turn-error-content');
+        detail.append(
+          element('div', 'sis-turn-error-title', message.failedAgentName ? `${message.failedAgentName} could not finish` : 'Team message interrupted'),
+          element('div', 'sis-turn-error-desc', message.content),
+        );
+        notice.append(detail);
+        messages.append(notice);
+        continue;
+      }
       getMessageReactions(message);
       const isUser = message.senderId === 'user';
       const targetAgent = roster.find((a) => a.id === message.targetAgentId);
@@ -739,7 +803,24 @@ export function mountTeamChat(root) {
             snippet: (message.content || '').slice(0, 70),
           });
         });
-        actions.append(replyBtn);
+        if (!message.id.startsWith('opt-')) {
+          actions.append(replyBtn);
+          const edit = element('button', 'sg-bubble-action-btn', 'Edit');
+          edit.type = 'button';
+          edit.setAttribute('aria-label', 'Edit your message');
+          edit.addEventListener('click', () => {
+            if (!editTarget) draftBeforeEdit = input.value;
+            editTarget = message.id;
+            activeReplyTarget = null;
+            input.value = message.content;
+            replyText.textContent = 'Editing your message';
+            replyBar.hidden = false;
+            input.focus();
+            syncComposerState();
+          });
+          actions.append(edit);
+        }
+        if (message.editedAt) actions.append(element('span', 'sg-team-time', 'Edited'));
         header.append(meta, actions);
         bubble.append(header);
 
@@ -828,7 +909,8 @@ export function mountTeamChat(root) {
             snippet: (message.content || '').slice(0, 70),
           });
         });
-        actions.append(replyBtn);
+        if (message.threadId !== 'team-stream') actions.append(replyBtn);
+        if (message.editedAt) actions.append(element('span', 'sg-team-time', 'Edited'));
         header.append(meta, actions);
         card.append(header);
 
@@ -852,7 +934,7 @@ export function mountTeamChat(root) {
         card.append(body);
 
         // Tool execution details if present
-        const activities = message.activity || (message.id === thread?.messages?.at(-1)?.id ? thread?.activity : []);
+        const activities = message.activity || [];
         if (Array.isArray(activities) && activities.length > 0) {
           const details = element('details', 'sg-team-activity');
           details.append(element('summary', '', `Tool executions (${activities.length})`));
@@ -909,6 +991,7 @@ export function mountTeamChat(root) {
 
       const body = element('div', 'response-body-markdown sg-team-message-text');
       if (thread.streamingReply) {
+        body.dataset.draft = thread.streamingReply;
         body.innerHTML = renderFormattedContent(thread.streamingReply);
       } else {
         body.innerHTML = `
@@ -936,7 +1019,7 @@ export function mountTeamChat(root) {
     const val = select.value;
     if (val === 'all' || !val) {
       recipientAvatar.src = '/images/mascots/superbit.png';
-      if (recipientNameText) recipientNameText.textContent = '🌟 Whole Team';
+      if (recipientNameText) recipientNameText.textContent = 'Whole Team';
     } else {
       const agent = roster.find((a) => a.id === val);
       const name = agent?.name || val;
@@ -978,7 +1061,7 @@ export function mountTeamChat(root) {
       const info = document.createElement('div');
       info.className = 'sg-recipient-row-info';
       info.innerHTML = `
-        <div class="sg-recipient-row-name">${it.id === 'all' ? '🌟 Whole Team (Broadcast)' : escapeHtml(it.name)}</div>
+        <div class="sg-recipient-row-name">${it.id === 'all' ? 'Project team' : escapeHtml(it.name)}</div>
         <div class="sg-recipient-row-role">${escapeHtml(it.role)}</div>
       `;
 
@@ -1089,12 +1172,15 @@ export function mountTeamChat(root) {
     const id = window.__activeWorkspaceConvId || '';
     if (project !== id) {
       project = id;
+      group.value = localStorage.getItem(groupKey(id)) || '';
+      if (group.selectedIndex < 0) group.value = '';
+      setReplyTarget(null);
       fingerprint = '';
     }
 
     const requestVersion = ++version;
     try {
-      const convParam = id ? `conversationId=${encodeURIComponent(id)}` : 'scope=all';
+      const convParam = new URLSearchParams({ conversationId: id || 'team-global', group: group.value });
       const [teamRes, membersRes] = await Promise.all([
         request(`/api/team-chat?${convParam}`),
         request('/api/agents/team'),
@@ -1114,7 +1200,7 @@ export function mountTeamChat(root) {
       select.dataset.rosterKey = nextRosterIds;
       const currentVal = select.value;
       const opts = [
-        '<option value="all">🌟 Whole Team (Broadcast)</option>',
+        '<option value="all">Project team</option>',
         ...roster.map((agent) => `<option value="${escapeHtml(agent.id)}">${escapeHtml(agent.name || agent.id)}</option>`),
       ];
       select.innerHTML = opts.join('');
@@ -1573,17 +1659,53 @@ export function mountTeamChat(root) {
     const content = input.value.trim();
     const id = window.__activeWorkspaceConvId || '';
     const conversationId = activeScope === 'project' && id ? id : (id || 'team-global');
+    const submittedGroup = group.value;
+    const showSendError = (error) => {
+      localErrors.push({
+        id: crypto.randomUUID(),
+        projectId: conversationId,
+        group: submittedGroup,
+        targetAgentId: select.value,
+        provenance: 'reply-error',
+        content: error.message,
+        createdAt: new Date().toISOString(),
+      });
+      if (localErrors.length > 30) localErrors.shift();
+      render();
+    };
 
     if (!content || busy || thread?.status === 'replying') return;
 
     busy = true;
     submit.disabled = true;
     input.readOnly = true;
+    if (editTarget || activeReplyTarget) {
+      try {
+        await request('/api/team-chat/message-action', {
+          operation: editTarget ? 'edit' : 'reply',
+          messageId: editTarget || activeReplyTarget.messageId,
+          content,
+        });
+        const draft = editTarget ? draftBeforeEdit : '';
+        editTarget = null;
+        input.value = draft;
+        setReplyTarget(null);
+        await refresh();
+      } catch (error) {
+        showSendError(error);
+      } finally {
+        busy = false;
+        input.readOnly = false;
+        syncComposerState();
+      }
+      return;
+    }
     status.textContent = 'Sending to team…';
 
     const targetReplyTo = activeReplyTarget?.messageId || undefined;
     const payload = {
       conversationId,
+      group: group.value,
       targetAgentId: select.value,
       content,
       replyTo: targetReplyTo,
@@ -1609,11 +1731,22 @@ export function mountTeamChat(root) {
 
     try {
       const result = await request('/api/team-chat/messages', payload);
-      if (result.thread) thread = result.thread;
+      if (result.thread && (window.__activeWorkspaceConvId || 'team-global') === conversationId &&
+          group.value === payload.group) {
+        thread = result.thread;
+        if (thread.group) {
+          group.value = thread.group;
+          localStorage.setItem(groupKey(conversationId), group.value);
+        }
+        fingerprint = '';
+        render();
+      }
       void refresh();
     } catch (error) {
-      status.textContent = error.message;
-      status.dataset.error = 'true';
+      allMessages = allMessages.filter((message) => message.id !== optMsg.id);
+      if (thread?.messages) thread.messages = thread.messages.filter((message) => message.id !== optMsg.id);
+      showSendError(error);
+      input.value = content;
     } finally {
       busy = false;
       input.readOnly = false;

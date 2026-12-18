@@ -4,10 +4,15 @@
 // With hard exit after N iterations to prevent infinite loops.
 // Integrates DiagnosticVerifier, DiffPatcher, and TrajectoryLogger.
 
+import { createHash } from 'node:crypto';
 import { DiagnosticVerifier } from './diagnostic-verifier.js';
 import { DiffPatcher } from './diff-patcher.js';
 import { scanCodeForSlop } from '../improvement/anti-slop.js';
 import { quickAI, DEFAULT_MODEL, PREMIUM_MODEL } from '../api/provider.js';
+
+function hashCode(text) {
+  return createHash('sha256').update(String(text || '')).digest('hex');
+}
 
 const MAX_ITERATIONS = 5;
 const ESCALATION_THRESHOLD = 3; // After 3 fails, escalate to premium model
@@ -50,6 +55,8 @@ export class SelfCorrectionLoop {
     let currentCode = code;
     let iteration = 0;
     let lastErrorSignature = null;
+    let lastPatchWarning = '';
+    const seenHashes = new Set([hashCode(code)]);
     const trajectory = [];
 
     while (iteration < MAX_ITERATIONS) {
@@ -98,12 +105,15 @@ export class SelfCorrectionLoop {
       }
 
       // Step 3: Diagnose and Fix (with stagnation/oscillation escalation)
-      const errorContext = verifyResult.diagnostics.join('\n');
+      const errorContext = [
+        ...verifyResult.diagnostics,
+        ...(lastPatchWarning ? [`[Patch Warning] ${lastPatchWarning}`] : []),
+      ].join('\n');
       const stagnated = errorContext === lastErrorSignature;
       lastErrorSignature = errorContext;
       const hints = verifyResult.fixHints || [];
 
-      currentCode = await this._requestFix({
+      const fixResult = await this._requestFix({
         code: currentCode,
         error: errorContext,
         hints,
@@ -111,9 +121,33 @@ export class SelfCorrectionLoop {
         language,
         iteration,
         stagnated,
+        oscillating: false,
       });
 
-      trajectory.push({ ...stepLog, phase: 'diagnostic-fix', fixed: true, stagnated });
+      const nextCode = typeof fixResult === 'string' ? fixResult : fixResult.code;
+      lastPatchWarning = typeof fixResult === 'object' ? (fixResult.patchWarning || '') : '';
+      const nextHash = hashCode(nextCode);
+      const oscillating = nextCode !== currentCode && seenHashes.has(nextHash);
+      seenHashes.add(nextHash);
+
+      if (oscillating) {
+        const pivotResult = await this._requestFix({
+          code: nextCode,
+          error: errorContext,
+          hints,
+          requirement,
+          language,
+          iteration,
+          stagnated: true,
+          oscillating: true,
+        });
+        currentCode = typeof pivotResult === 'string' ? pivotResult : pivotResult.code;
+        seenHashes.add(hashCode(currentCode));
+      } else {
+        currentCode = nextCode;
+      }
+
+      trajectory.push({ ...stepLog, phase: 'diagnostic-fix', fixed: true, stagnated, oscillating });
     }
 
     // Exhausted iterations — return best effort
@@ -132,8 +166,9 @@ export class SelfCorrectionLoop {
     language,
     iteration,
     stagnated = false,
+    oscillating = false,
   }) {
-    const escalated = iteration >= ESCALATION_THRESHOLD || stagnated;
+    const escalated = iteration >= ESCALATION_THRESHOLD || stagnated || oscillating;
     const model = escalated ? PREMIUM_MODEL : DEFAULT_MODEL;
     const lineCount = String(code || '').split(/\r?\n/).length;
     const useSurgicalDiff = lineCount > SURGICAL_DIFF_LINE_THRESHOLD;
@@ -169,6 +204,7 @@ ${hints.length ? `## FIX HINTS\n${hints.map((h, i) => `${i + 1}. ${h}`).join('\n
 ## ITERATION ${iteration}/${MAX_ITERATIONS}
 ${escalated ? '⚠️ ESCALATED to premium reasoning — be thorough and precise.' : ''}
 ${stagnated ? '⚠️ STAGNATION DETECTED: Your previous fix produced the exact same error. Pivot your strategy and fix the root cause.' : ''}
+${oscillating ? '⚠️ OSCILLATION DETECTED: Your fix reverted to a previously seen broken state. Do NOT repeat prior edits; use a genuinely different fix.' : ''}
 
 ## RULES
 ${outputRules}
@@ -190,13 +226,28 @@ ${outputRules}
         const blocks = DiffPatcher.parseSearchReplaceBlocks(fixed);
         if (blocks.length > 0) {
           let working = code;
+          const failedBlocks = [];
           for (const block of blocks) {
-            working = DiffPatcher.applyInMemoryReplace(working, block.oldString, block.newString, {
-              maxDiffLines: 120,
-              isRefactor: true,
-            }).updated;
+            try {
+              working = DiffPatcher.applyInMemoryReplace(working, block.oldString, block.newString, {
+                maxDiffLines: 120,
+                isRefactor: true,
+              }).updated;
+            } catch (patchErr) {
+              failedBlocks.push(patchErr.message);
+            }
           }
-          return working;
+          return {
+            code: working,
+            patchWarning: failedBlocks.length ? `Unapplied SEARCH/REPLACE blocks: ${failedBlocks.join('; ')}` : '',
+          };
+        }
+        // Anti-truncation guard: reject tiny snippets when full-file fallback is returned for large files
+        if (fixed.split(/\r?\n/).length < Math.floor(lineCount * 0.4)) {
+          return {
+            code,
+            patchWarning: 'Rejected truncated replacement on large file; output SEARCH/REPLACE blocks.',
+          };
         }
       }
       return fixed;

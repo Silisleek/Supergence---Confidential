@@ -57,6 +57,7 @@ The streaming caret is off. `createSmoothTokenStreamer` delivers the text it has
 
 - New chat words, new status phrases, new list rows, new titles
 - Chat/Voice thumb and workspace tab thumb
+- Effort dial: the brown liquid level and the needle follow the stop immediately. The liquid crest drifts on a 2.8s loop. Dragging up raises the stop.
 - Panel content: 8px rise and 8px blur, using the panel spring
 - Copy, Listen, and Retry under a finished reply
 - Voice fluid orb only. Dock and picker orbs stay still
@@ -68,9 +69,13 @@ The streaming caret is off. `createSmoothTokenStreamer` delivers the text it has
 - The elapsed-time counter
 - Code blocks
 
+## Light rails
+
+The empty conversation carries a perspective fan. Fine lines of brown and warm reflected text color gather at the welcome mark. Three staggered highlights travel inward over 7, 9 and 12 seconds, beneath a still logo, heading and controls. Keep the strokes above the reading area. Hide the fan in voice, in short windows and as soon as there is a transcript. Pause when the page is hidden. With motion off or reduced, show the still lines alone.
+
 ## Reduced motion
 
-`prefers-reduced-motion: reduce` removes the stagger, the panel morph, and the orb spin. Do not ship a path that ignores it.
+`prefers-reduced-motion: reduce` removes the stagger, the panel morph, the orb spin, and the effort dial crest. The dial level still changes immediately. Do not ship a path that ignores it.
 
 ## Voice orb
 

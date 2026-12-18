@@ -14,6 +14,7 @@ initializeStorageEnvironment();
 import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { injectImportmapIfNeeded } from './workspace/preview-importmap.js';
 import { resolveWithinRoot } from './utils/path-confinement.js';
+import { firstUserGuards, requestLog } from './security/first-user-guards.js';
 import { sessionAuth, isPublicRoute, cookieName } from './security/session-auth.js';
 import { globalInputValidator } from './security/input-validator.js';
 import { sleekIdentity } from './security/sleek-identity.js';
@@ -42,11 +43,14 @@ import { registerPageRoutes } from './routes/pages.js';
 import { registerStorageRoutes } from './routes/storage-dashboard.js';
 import { registerAutostartRoutes } from './routes/autostart.js';
 import { registerUpdateRoutes } from './routes/updates.js';
+import { registerInstanceRoutes } from './routes/instances.js';
 import { registerAremRoutes } from './routes/arem.js';
 import { syncAremCatalog } from './arem/arem-catalog.js';
 import { registerSupergenceTeamsRoutes } from './routes/teams.js';
 import { registerSuperlinkChatRoutes } from './routes/superlink-chat.js';
 import { registerVoiceTranscribeRoutes } from './routes/voice-transcribe.js';
+import { registerTaskRoutes } from './routes/tasks.js';
+import taskScheduler from './services/taskScheduler.js';
 import aremEngine, { automaticSleepEnabled } from './arem/arem-engine.js';
 import superbox from './services/superbox.js';
 // SIS 1.0 — Main Server
@@ -85,6 +89,7 @@ import {
   getFallbackModel,
 } from './api/provider.js';
 import { evolutionSettings } from './services/evolutionSettings.js';
+import { registerScreenRoutes } from './routes/screen.js';
 import possap from './possap/index.js';
 import uiSelfModification from './services/uiSelfModification.js';
 import systemManager from './systems/manager.js';
@@ -269,10 +274,14 @@ runtimeAccess.onChange((next, previous) => {
 app.use('/__project-preview', projectPreview.serve);
 app.use(localBoundary);
 app.use(sessionAuth.middleware);
+app.use(requestLog);
+app.use('/api/silisleek/auth', express.json({ limit: '16kb' }));
 app.use(express.json({ limit: '50mb' }));
+app.use(firstUserGuards());
 function resolveBundledHtml(filename) {
   const distFile = path.join(__dirname, '../dist', filename);
-  return fs.existsSync(distFile) ? distFile : path.join(__dirname, '../client', filename);
+  const source = path.join(__dirname, '../client', filename);
+  return fs.existsSync(distFile) && (isProductionSession || !fs.existsSync(source)) ? distFile : source;
 }
 app.get(['/sleek-login', '/setup', '/onboarding'], (_req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -326,8 +335,6 @@ app.post('/api/silisleek/auth', async (req, res) => {
         success: true,
         status: 'complete',
         user: sessionResult.user,
-        token: sessionResult.key,
-        sessionToken: sessionAuth.secret,
         redirect: '/',
       });
     } catch (err) {
@@ -363,12 +370,13 @@ app.post('/api/silisleek/auth', async (req, res) => {
         success: true,
         status: 'complete',
         user: sessionResult.user,
-        token: sessionResult.key,
-        sessionToken: sessionAuth.secret,
         redirect:
           req.body?.redirect &&
           String(req.body.redirect).startsWith('/') &&
-          !String(req.body.redirect).startsWith('//')
+          !String(req.body.redirect).startsWith('//') &&
+          typeof req.body.redirect === 'string' &&
+          !req.body.redirect.includes('\\') &&
+          ![...req.body.redirect].some(char => char.charCodeAt(0) < 32)
             ? String(req.body.redirect)
             : '/',
       });
@@ -403,7 +411,6 @@ app.post('/api/silisleek/auth', async (req, res) => {
     }
     return res.json({
       status: result.status,
-      ...(result.key ? { token: result.key, sessionToken: sessionAuth.secret } : {}),
       ...(result.user ? { user: result.user } : {}),
       ...(result.message ? { message: result.message } : {}),
     });
@@ -446,6 +453,7 @@ app.get('/__sleek/callback', async (req, res) => {
 });
 
 app.get('/api/silisleek/session', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
   try {
     const session = sessionAuth.authorized(req) ? sleekIdentity.getSession(req) : null;
     res.json({
@@ -459,10 +467,10 @@ app.get('/api/silisleek/session', (req, res) => {
 
 app.post('/api/silisleek/logout', (req, res) => {
   try {
-    if (!sessionAuth.authorized(req)) return res.status(401).end();
+    if (!sessionAuth.authorized(req) || !sleekIdentity.getSession(req)) return res.status(401).end();
     sleekIdentity.logout(req);
     projectPreview.revokeAll();
-    for (const client of wss.clients) client.close(1008, 'Signed out');
+    for (const client of wss.clients) if (client.identitySignal?.aborted) client.close(1008, 'Signed out');
     res.append(
       'Set-Cookie',
       'sis_sleek_identity=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0',
@@ -481,33 +489,7 @@ app.post('/api/silisleek/logout', (req, res) => {
 app.use(globalInputValidator);
 app.use((req, res, next) => {
   if (isPublicRoute(req)) return next();
-  let sleekSession = sleekIdentity.getSession(req);
-  if (!sleekSession && sessionAuth.authorized(req)) {
-    const localUser = {
-      id: 'local-offline',
-      sleekId: 'local-offline',
-      name: 'Local offline',
-      role: 'local',
-      localOffline: true,
-      accountOrigin: 'local',
-      supergenceActivated: false,
-    };
-    const s = sleekIdentity.createSession(localUser, 365 * 24 * 60 * 60 * 1000);
-    req.headers = req.headers || {};
-    req.headers.cookie = `${req.headers.cookie ? req.headers.cookie + '; ' : ''}sis_sleek_identity=${s.key}`;
-    req.__sleekUser = localUser;
-    req.__sleekSignal = new AbortController().signal;
-    res.append(
-      'Set-Cookie',
-      `sis_sleek_identity=${s.key}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${365 * 24 * 3600}`,
-    );
-    const sName = cookieName(req);
-    res.append(
-      'Set-Cookie',
-      `${sName}=${sessionAuth.secret}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${365 * 24 * 3600}`,
-    );
-    sleekSession = localUser;
-  }
+  const sleekSession = sleekIdentity.getSession(req);
   if (sessionAuth.authorized(req) && sleekSession) {
     return runtimeAccess.run({ signal: sleekIdentity.getSignal(req) }, next);
   }
@@ -518,6 +500,8 @@ app.use((req, res, next) => {
 registerStorageRoutes(app);
 registerAutostartRoutes(app);
 registerUpdateRoutes(app);
+registerInstanceRoutes(app);
+registerScreenRoutes(app);
 app.use('/api/browser', browserAccessMiddleware);
 app.use('/api/workspace', (req, res, next) => {
   if (req.path !== '/command' && !runtimeAccess.settings.files)
@@ -576,6 +560,12 @@ app.use(
   '/vendor/dompurify',
   express.static(path.join(__dirname, '../node_modules/dompurify/dist')),
 );
+const thinkingOrbsDist = path.join(__dirname, '../node_modules/thinking-orbs/dist');
+app.use('/vendor/thinking-orbs', express.static(
+  fs.existsSync(thinkingOrbsDist)
+    ? thinkingOrbsDist
+    : path.resolve(process.cwd(), 'node_modules/thinking-orbs/dist'),
+));
 app.use(
   '/vendor/ace',
   express.static(path.join(__dirname, '../node_modules/ace-builds/src-min-noconflict')),
@@ -949,6 +939,7 @@ registerAgentProfileRoutes(app, agentTeamManager);
 registerAgentConversationRoutes(app);
 registerSuperlinkChatRoutes(app, { authorize: (req) => sessionAuth.authorized(req) });
 registerVoiceTranscribeRoutes(app);
+registerTaskRoutes(app);
 
 configureAgentConversationRuntime({
   reply: async ({
@@ -957,11 +948,22 @@ configureAgentConversationRuntime({
     senderName,
     threadId,
     projectId,
+    parent,
+    peerReview,
     onToken,
+    onWorkStep,
     onToolCall,
     onToolResult,
   }) => {
-    const latest = messages.at(-1);
+    const latest = parent || messages.at(-1);
+    const brief = messages.findLast((message) => message.senderId === 'user');
+    const query = peerReview
+      ? `Continue the team's work on the original request. Check your teammate's result against the request and contribute a concrete correction or next step. Use available tools where appropriate, and report what you actually verified.\n\n${JSON.stringify({
+          request: brief?.content,
+          teammate: senderName,
+          contribution: latest.content,
+        })}`
+      : latest.content;
     const parentWorkspace = currentWorkspace();
     const internal = projectId
       ? {
@@ -977,11 +979,11 @@ configureAgentConversationRuntime({
       () =>
         sisUnifiedSystem.executeUnifiedTurnStream(
           {
-            query: latest.content,
+            query,
             agentId: agent.id,
             conversationId: `side-${threadId}`,
             persistConversation: false,
-            history: messages.slice(0, -1).map((message) => ({
+            history: messages.filter((message) => message.id !== latest.id).map((message) => ({
               role: message.senderId === agent.id ? 'assistant' : 'user',
               content: `${message.senderName}: ${message.content}`,
             })),
@@ -989,6 +991,7 @@ configureAgentConversationRuntime({
           },
           {
             onStreamToken: (_token, text) => onToken?.(text),
+            onWorkStep: (step) => onWorkStep?.(step),
             onToolCall: (activity) => onToolCall?.(activity),
             onToolResult: (activity) => onToolResult?.(activity),
           },
@@ -2662,7 +2665,12 @@ app.post('/api/methods/execute', async (req, res) => {
 // ─── OpenAI-Compatible Endpoint for Blender Add-on / External Clients ───
 const handleChatCompletions = async (req, res) => {
   try {
-    const { messages = [], model, temperature = 0.2 } = req.body;
+    const { messages = [], model, temperature = 0.2 } = req.body || {};
+    if (!Array.isArray(messages) || !messages.length || messages.length > 1000 ||
+        messages.some(item => !item || typeof item.role !== 'string') ||
+        !messages.some(item => item.role === 'user' && typeof item.content === 'string' && item.content.trim())) {
+      return res.status(400).json({ error: { message: 'Include a nonempty user message.', type: 'invalid_request_error' } });
+    }
     const lastUserMsg = [...messages].reverse().find((m) => m.role === 'user')?.content || '';
 
     // Check if request is asking for Blender bpy code
@@ -2807,7 +2815,9 @@ app.get('/api/conversations/search', (req, res) => {
 
 app.post('/api/conversations', (req, res) => {
   const { title } = req.body || {};
-  const conv = conversations.create(title || '');
+  if (title != null && (typeof title !== 'string' || title.length > 500))
+    return res.status(400).json({ error: 'Use a title of up to 500 characters.' });
+  const conv = conversations.create(title?.trim() || '');
   res.json(conv);
 });
 
@@ -2855,9 +2865,10 @@ app.delete('/api/conversations/:id', (req, res) => {
 });
 
 app.patch('/api/conversations/:id', (req, res) => {
-  const { title } = req.body;
-  if (!title) return res.status(400).json({ error: 'Title required' });
-  const conv = conversations.rename(req.params.id, title);
+  const { title } = req.body || {};
+  if (typeof title !== 'string' || !title.trim() || title.length > 500)
+    return res.status(400).json({ error: 'Enter a title of up to 500 characters.' });
+  const conv = conversations.rename(req.params.id, title.trim());
   if (!conv) return res.status(404).json({ error: 'Conversation not found' });
   res.json(conv);
 });
@@ -3230,9 +3241,12 @@ app.post('/api/chat', async (req, res) => {
     if (!message) return res.status(400).json({ error: 'Message required' });
     if (conversationId) brain.setConversation(conversationId);
     const result = await brain.process(message, null, { byok: byok || null });
+    if (result?.error) {
+      return res.status(500).json({ success: false, error: result.error });
+    }
     res.json({ success: true, ...result });
   } catch (err) {
-    console.error('[API] /api/chat error:', err);
+    res.locals.turnFailed = true;
     res.status(500).json({ error: err.message });
   }
 });
@@ -3907,7 +3921,8 @@ app.get('/api/public-apis/query', async (req, res) => {
   try {
     const { category, customUrl } = req.query || {};
     const result = await publicApisManager.fetchApi(category, customUrl);
-    res.json(result);
+    const status = result.success ? 200 : result.statusCode || 502;
+    res.status(status).json(result);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -3980,7 +3995,7 @@ app.post('/api/sis/unified-turn-stream', async (req, res) => {
     res.end();
   } catch (err) {
     clearInterval(heartbeatTimer);
-    console.error('[Unified Stream Error]:', err.message);
+    res.locals.turnFailed = true;
     sendEvent('error', {
       error: err.message,
       conversationId: err.conversationId,
@@ -4839,12 +4854,17 @@ app.use('/api', (req, res) =>
 
 // ─── WebSocket Server ───
 const wss = new WebSocketServer({
+  maxPayload: 50 * 1024 * 1024,
   server,
   verifyClient: ({ req }) =>
     isLocalRequest(req) && sessionAuth.authorized(req) && Boolean(sleekIdentity.getSession(req)),
 });
 
 wss.on('connection', (ws, req) => {
+  ws.identitySignal = sleekIdentity.getSignal(req);
+  const closeIdentity = () => ws.close(1008, 'Signed out');
+  ws.identitySignal.addEventListener('abort', closeIdentity, { once: true });
+  ws.once('close', () => ws.identitySignal.removeEventListener('abort', closeIdentity));
   const identityTimeout = setTimeout(
     () => ws.close(1008, 'Sleek ID session expired'),
     sleekIdentity.remainingMs(req),
@@ -5084,6 +5104,11 @@ wss.on('connection', (ws, req) => {
             brain.steer(msg.content || msg.message || '', { images: msg.images || [] });
             break;
           case 'message':
+            if (typeof (msg.content || msg.message) !== 'string' ||
+                !(msg.content || msg.message).trim() || (msg.content || msg.message).length > 200000) {
+              ws.send(JSON.stringify({type: 'error', error: 'Enter a message of up to 200,000 characters.'}));
+              break;
+            }
             // If conversationId is provided, load that conversation into the brain
             if (msg.conversationId) {
               brain.setConversation(msg.conversationId, { userEngaged: true });
@@ -5379,11 +5404,6 @@ wss.on('connection', (ws, req) => {
       console.log(`📁 Workspace at ${workspace.baseRoot}`);
       console.log(`⚡ Real-Time Mid-Task Steering Active`);
       console.log(`\nReady for connections...\n`);
-      if (process.env.SIS_DESKTOP_SESSION !== '1')
-        console.log(
-          `Open this private session link: http://127.0.0.1:${activePort}/__session?token=${sessionAuth.secret}`,
-        );
-
       if (process.env.ENABLE_BACKGROUND_LLM_LOOPS === 'true') {
         try {
           rsiOrchestrator.start();
@@ -5417,6 +5437,9 @@ wss.on('connection', (ws, req) => {
 
       const cleanupRuntime = () => {
         try {
+          taskScheduler.shutdown();
+        } catch (_) {}
+        try {
           const runtimeFile = path.join(dataRoot, 'runtime.json');
           if (fs.existsSync(runtimeFile)) fs.unlinkSync(runtimeFile);
         } catch (_) {}
@@ -5434,6 +5457,8 @@ wss.on('connection', (ws, req) => {
       process.env.SIS_DESKTOP_SESSION === '1' ||
       Boolean(process.env.SUPERGENCE_PROTECTED);
     const status = Number.isInteger(err?.status) && err.status >= 400 ? err.status : 500;
+    if (err.type === 'entity.too.large') return res.status(413).json({ error: 'Request too large. Send less data or a smaller attachment.' });
+    if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Invalid JSON request.' });
     if (isProd) {
       res.status(status).json({
         error: status === 500 ? 'Internal Server Error' : err.message || 'Request failed',

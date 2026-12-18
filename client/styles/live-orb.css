@@ -1,0 +1,126 @@
+.live-orb-stage {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+.live-orb-stage button {
+  justify-content: center;
+  padding: 0;
+  border: 1px solid transparent;
+  color: var(--sg-text);
+  font: inherit;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.live-orb-stage button:focus-visible {
+  outline: 2px solid var(--sg-text);
+  outline-offset: 2px;
+}
+
+.live-orb-stage button:active {
+  transform: scale(0.94);
+}
+
+.live-orb-stage svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.live-orb-stage .live-orb-button {
+  width: 64px;
+  height: 64px;
+  border-color: var(--sg-line-strong);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 24%,
+    color-mix(in srgb, var(--sg-text) 34%, var(--sg-brown-pill)),
+    var(--sg-brown-pill) 44%,
+    var(--sg-material-pane) 100%
+  );
+  transition: transform 80ms ease-out, box-shadow 140ms ease-out, border-color 140ms ease-out, filter 120ms ease-out;
+}
+
+.live-orb-stage .live-orb-button:hover { filter: brightness(1.1); }
+.live-orb-stage[data-phase='listening'] .live-orb-button {
+  border-color: var(--sg-text-dim);
+  transform: scale(calc(1 + var(--live-level, 0) * 0.16));
+  box-shadow: 0 0 calc(8px + var(--live-level, 0) * 18px) color-mix(in srgb, var(--sg-brown) 42%, transparent);
+}
+.live-orb-stage[data-phase='thinking'] .live-orb-button,
+.live-orb-stage[data-phase='working'] .live-orb-button,
+.live-orb-stage[data-speaking='true'] .live-orb-button {
+  border-color: var(--sg-brown);
+  animation: liveOrbPulse 1.4s ease-in-out infinite;
+}
+.live-orb-stage .live-orb-button svg { width: 24px; height: 24px; }
+
+@keyframes liveOrbPulse {
+  0%, 100% { box-shadow: 0 0 6px color-mix(in srgb, var(--sg-brown) 30%, transparent); }
+  50% { box-shadow: 0 0 18px color-mix(in srgb, var(--sg-brown) 62%, transparent); }
+}
+
+.live-orb-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+  gap: 8px;
+  padding: 4px 4px 4px 12px;
+  border: 1px solid var(--sg-line-strong);
+  border-radius: 22px;
+  background: var(--sg-surface-2);
+  -webkit-app-region: drag;
+}
+
+.live-orb-status {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.live-orb-status p { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.live-orb-status [role='status'] { font-weight: 600; }
+.live-orb-status .live-orb-caption,
+.live-orb-status .live-orb-device,
+.live-orb-status .live-orb-detail { margin-top: 4px; color: var(--sg-text-dim); }
+.live-orb-status .live-orb-caption {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live-orb-status [tabindex] {
+  max-height: 148px;
+  overflow: auto;
+  -webkit-app-region: no-drag;
+}
+
+.live-orb-actions { display: flex; align-items: center; gap: 4px; }
+.live-orb-actions button {
+  min-height: 44px;
+  border-radius: 22px;
+  background: transparent;
+}
+
+.live-orb-actions .live-orb-allow { padding: 0 10px; background: var(--sg-brown); }
+.live-orb-actions .live-orb-mute,
+.live-orb-actions .live-orb-end { width: 44px; color: var(--sg-text-dim); }
+.live-orb-actions .live-orb-mute[aria-pressed='true'] { color: var(--sg-brown); }
+.live-orb-actions button:hover { background: var(--sg-surface-3); color: var(--sg-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .live-orb-stage button:active,
+  .live-orb-stage[data-phase='listening'] .live-orb-button { transform: none; }
+  .live-orb-stage[data-phase='thinking'] .live-orb-button,
+  .live-orb-stage[data-phase='working'] .live-orb-button,
+  .live-orb-stage[data-speaking='true'] .live-orb-button { animation: none; }
+  .live-orb-stage .live-orb-button { transition: none; }
+}

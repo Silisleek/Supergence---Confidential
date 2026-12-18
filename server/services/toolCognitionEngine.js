@@ -5,6 +5,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { PREBUILT_CONNECTORS } from './composioCatalog.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '../../');
@@ -390,12 +391,11 @@ export class ToolCognitionEngine {
       },
 
       // ═══════════════════════════════════════════════════════════════════════
-      // 7. PRE-BUILT CONNECTORS & SAAS INTEGRATIONS (1,500+ APPS VIA COMPOSIO)
+      // 7. SHIPPED CONNECTORS & SAAS INTEGRATIONS (COMPOSIO)
       // ═══════════════════════════════════════════════════════════════════════
       composio_discover: {
-        domain: '1500+ SaaS Connectors & Tools',
-        description:
-          'Fetch actual app tool schemas from the active Composio session. Connects Supergence to GitHub, Gmail, Slack, Google Calendar, Notion, Jira, Linear, Discord, Salesforce, Twitter, and 1,500+ other apps.',
+        domain: 'SaaS Connectors & Tools',
+        description: `Fetch actual app tool schemas from the active Composio session. Connects Supergence to the ${PREBUILT_CONNECTORS.length} shipped connectors, including GitHub, Gmail, Slack, Google Calendar, Notion, Jira, Linear, Discord, and Salesforce.`,
         whenToUse: [
           'Discovering available schemas and actions for connected user accounts',
           'User asks what external app integrations are currently available',
@@ -404,9 +404,8 @@ export class ToolCognitionEngine {
       },
 
       composio_request_action: {
-        domain: '1500+ SaaS Connectors & Tools',
-        description:
-          'Execute or propose an external app action across 1,500+ connected services (GitHub issues/PRs, Gmail emails, Slack messages, Google Calendar events, Notion pages, Jira tickets, Linear issues, Salesforce leads, etc.).',
+        domain: 'SaaS Connectors & Tools',
+        description: `Execute or propose an external app action across the ${PREBUILT_CONNECTORS.length} shipped connectors (GitHub issues/PRs, Gmail emails, Slack messages, Google Calendar events, Notion pages, Jira tickets, Linear issues, Salesforce leads, etc.).`,
         whenToUse: [
           'Interacting with external services (e.g. creating GitHub issues, sending Slack notifications, drafting emails, reading calendar, querying CRM)',
           'Automating cross-platform workflows requested by the user',
@@ -494,10 +493,10 @@ Supergence has direct sovereign access to a comprehensive suite of native tools.
 - **ast_syntax_verifier**: Validate syntax invariants across C++, Python, JavaScript.
 - **web_search** / **web_fetch**: Real-time live web browsing and data extraction.
 
-#### 6. 1,500+ PRE-BUILT CONNECTORS & SAAS INTEGRATIONS (COMPOSIO):
+#### 6. SHIPPED CONNECTORS & SAAS INTEGRATIONS (COMPOSIO):
 - **composio_discover**: Discover available schemas from connected apps (GitHub, Gmail, Slack, Google Calendar, Notion, Jira, Linear, Discord, Salesforce, Twitter, Google Drive, Sheets, Airtable, etc.).
   * Call: \`{"tool": "composio_discover", "args": {}}\`
-- **composio_request_action**: Execute actions across 1,500+ connected SaaS platforms with managed OAuth.
+- **composio_request_action**: Execute actions across the ${PREBUILT_CONNECTORS.length} shipped connectors with managed OAuth.
   * Call: \`{"tool": "composio_request_action", "args": {"tool": "GITHUB_CREATE_ISSUE", "arguments": {"title": "Refactor router", "body": "Issue details"}}}\`
   * Call: \`{"tool": "composio_request_action", "args": {"tool": "SLACK_SEND_MESSAGE", "arguments": {"channel": "#general", "text": "Deployment verified."}}}\`
   * Call: \`{"tool": "composio_request_action", "args": {"tool": "GMAIL_SEND_EMAIL", "arguments": {"recipient": "team@example.com", "subject": "Launch Ready", "body": "Ready."}}}\`

@@ -1,3 +1,4 @@
+import { modelFetch } from '../security/first-user-guards.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
@@ -15,6 +16,7 @@ import {
   validateProviderEndpoint,
 } from '../api/provider.js';
 import { checkProviderConnection } from '../services/providerConnection.js';
+import { registerLivePlanner } from './live-planner.js';
 
 function current() {
   const saved = evolutionSettings.provider();
@@ -78,6 +80,7 @@ export async function detectProviderModels({ baseURL, apiKey, timeoutMs = 6000 }
   try {
     const { endpoint } = validateProviderEndpoint(String(baseURL || '').trim());
     const client = new OpenAI({
+      fetch: modelFetch,
       baseURL: endpoint,
       apiKey: String(apiKey || '').trim() || 'local',
       maxRetries: 0,
@@ -95,6 +98,11 @@ export async function detectProviderModels({ baseURL, apiKey, timeoutMs = 6000 }
 }
 
 export function registerProviderRoutes(app) {
+  if (process.env.SIS_LIVE_CONTROL === '1' && process.env.SIS_DESKTOP_SESSION === '1')
+    registerLivePlanner(app, {
+      current, validateProviderEndpoint, resolveProviderKey,
+      modelFile: path.join(evolutionSettings.directory, 'live-model.json'),
+    });
   const file = path.join(evolutionSettings.directory, 'provider-check.json');
   const profilesFile = path.join(evolutionSettings.directory, 'provider-profiles.json');
 
@@ -270,6 +278,7 @@ export function registerProviderRoutes(app) {
           : resolveProviderKey(endpoint, apiKey, { useActiveKey: profileId === undefined });
       const testModel = String(model || 'gpt-4o-mini').trim();
       const client = new OpenAI({
+        fetch: modelFetch,
         baseURL: endpoint,
         apiKey: key,
         maxRetries: 0,

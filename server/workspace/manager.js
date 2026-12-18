@@ -16,6 +16,9 @@ import { isCatastrophicCommand } from './command-policy.js';
 import { runtimeAccess } from '../services/runtimeAccess.js';
 import { resolveStorageLocations } from '../services/storageLocations.js';
 import * as acorn from 'acorn';
+import { AstParser } from '../lsp/ast-parser.js';
+import { DiffPatcher } from '../coder/diff-patcher.js';
+import { scanCodeForSlop } from '../improvement/anti-slop.js';
 
 const IGNORED_SEARCH_DIRS = new Set([
   'node_modules',
@@ -40,6 +43,13 @@ const WORKSPACE_ROOT = WORKSPACE_DIR;
 
 if (!fs.existsSync(WORKSPACE_ROOT)) {
   fs.mkdirSync(WORKSPACE_ROOT, { recursive: true });
+}
+
+function applyRegexReplace(source, pattern, replacement, global) {
+  const flags = global ? 'g' : '';
+  const probe = new RegExp(pattern, flags);
+  if (!probe.test(source)) return null;
+  return source.replace(new RegExp(pattern, flags), () => replacement);
 }
 
 export class WorkspaceManager {
@@ -309,6 +319,7 @@ export class WorkspaceManager {
     const lineCount = typeof content === 'string' ? content.split(/\r?\n/).length : 1;
     this._notifyFileSaved(relPath, fullPath, stat, lineCount, lineCount, 0);
     const syntaxWarning = Buffer.isBuffer(content) ? null : this._checkSyntaxHint(fullPath, String(content));
+    const slopWarning = Buffer.isBuffer(content) ? null : this._checkSlopHint(fullPath, String(content));
     return {
       success: true,
       path: relPath,
@@ -321,6 +332,7 @@ export class WorkspaceManager {
       linesDeleted: 0,
       mtime: stat.mtime,
       ...(syntaxWarning ? { syntaxWarning } : {}),
+      ...(slopWarning ? { slopWarning } : {}),
     };
   }
 
@@ -454,11 +466,10 @@ export class WorkspaceManager {
 
       let newBlock;
       if (isRegex) {
-        const regex = new RegExp(targetContent, allowMultiple ? 'g' : '');
-        if (!regex.test(targetBlock)) {
+        newBlock = applyRegexReplace(targetBlock, targetContent, replacementContent, allowMultiple);
+        if (newBlock === null) {
           throw new Error(`Regex pattern "${targetContent}" not found between lines ${s} and ${e}`);
         }
-        newBlock = targetBlock.replace(regex, replacementContent);
       } else {
         if (!targetBlock.includes(targetContent)) {
           throw new Error(`Target content not found between lines ${s} and ${e}`);
@@ -469,7 +480,7 @@ export class WorkspaceManager {
           if (secondIdx !== -1) {
             throw new Error(`Multiple occurrences of targetContent found in lines ${s}-${e}. Provide more unique context or set allowMultiple: true.`);
           }
-          newBlock = targetBlock.replace(targetContent, replacementContent);
+          newBlock = targetBlock.replace(targetContent, () => replacementContent);
         } else {
           newBlock = targetBlock.split(targetContent).join(replacementContent);
         }
@@ -481,22 +492,38 @@ export class WorkspaceManager {
     } else {
       // Entire file search & replace
       if (isRegex) {
-        const regex = new RegExp(targetContent, allowMultiple ? 'g' : '');
-        if (!regex.test(text)) {
+        const replaced = applyRegexReplace(text, targetContent, replacementContent, allowMultiple);
+        if (replaced === null) {
           throw new Error(`Regex pattern "${targetContent}" not found in ${filepath}`);
         }
-        text = text.replace(regex, replacementContent);
+        text = replaced;
       } else {
         if (!text.includes(targetContent)) {
-          throw new Error(`Target content not found in "${filepath}"`);
-        }
-        if (!allowMultiple) {
+          if (!allowMultiple) {
+            // Fall back to CRLF-normalized and unique trimmed-indent matching
+            const patched = DiffPatcher.applyInMemoryReplace(text, targetContent, replacementContent, {
+              isRefactor: true,
+              skipSlopGate: true,
+            });
+            text = patched.updated;
+          } else {
+            const normTarget = String(targetContent).replace(/\r\n/g, '\n');
+            const normText = text.replace(/\r\n/g, '\n');
+            if (!normText.includes(normTarget)) {
+              throw new Error(`Target content not found in "${filepath}"`);
+            }
+            const eol = text.includes('\r\n') ? '\r\n' : '\n';
+            const normReplacement = String(replacementContent).replace(/\r\n/g, '\n');
+            text = normText.split(normTarget).join(normReplacement);
+            if (eol === '\r\n') text = text.replace(/\n/g, '\r\n');
+          }
+        } else if (!allowMultiple) {
           const firstIdx = text.indexOf(targetContent);
           const secondIdx = text.indexOf(targetContent, firstIdx + 1);
           if (secondIdx !== -1) {
             throw new Error(`Multiple occurrences of targetContent found in "${filepath}". Provide more unique context or set allowMultiple: true.`);
           }
-          text = text.replace(targetContent, replacementContent);
+          text = text.replace(targetContent, () => replacementContent);
         } else {
           text = text.split(targetContent).join(replacementContent);
         }
@@ -515,6 +542,7 @@ export class WorkspaceManager {
     const relPath = this._toRelative(fullPath);
     this._notifyFileSaved(relPath, fullPath, newStat, newLines, linesAdded, linesDeleted);
     const syntaxWarning = this._checkSyntaxHint(fullPath, text);
+    const slopWarning = this._checkSlopHint(fullPath, text);
     return {
       success: true,
       path: relPath,
@@ -526,6 +554,7 @@ export class WorkspaceManager {
       linesDeleted,
       mtime: newStat.mtime,
       ...(syntaxWarning ? { syntaxWarning } : {}),
+      ...(slopWarning ? { slopWarning } : {}),
     };
   }
 
@@ -1030,7 +1059,35 @@ export class WorkspaceManager {
         return `JavaScript syntax error (${path.basename(fullPath)}:${modErr.loc?.line || '?'}:${modErr.loc?.column ?? '?'}): ${modErr.message}`;
       }
     }
+    if (['.ts', '.mts', '.cts', '.tsx', '.jsx', '.py'].includes(ext)) {
+      const langMap = {
+        '.ts': 'typescript',
+        '.mts': 'typescript',
+        '.cts': 'typescript',
+        '.tsx': 'tsx',
+        '.jsx': 'javascript',
+        '.py': 'python',
+      };
+      const astCheck = AstParser.checkSyntax(content, langMap[ext]);
+      if (!astCheck.valid && astCheck.errors.length > 0) {
+        const first = astCheck.errors[0];
+        return `Syntax error (${path.basename(fullPath)}:${first.line}:${first.column}): ${first.message}`;
+      }
+    }
     return null;
+  }
+
+  _checkSlopHint(fullPath, content) {
+    const ext = path.extname(fullPath).toLowerCase();
+    if (!['.js', '.mjs', '.cjs', '.jsx', '.ts', '.mts', '.cts', '.tsx', '.py'].includes(ext)) return null;
+    if (!content || typeof content !== 'string') return null;
+    const report = scanCodeForSlop(content);
+    if (report.clean || !report.unjustified?.length) return null;
+    const summary = report.unjustified
+      .slice(0, 3)
+      .map((v) => `L${v.lineNumber} [${v.id}] ${v.why}`)
+      .join('; ');
+    return `Anti-slop warning (${path.basename(fullPath)}): ${summary}`;
   }
 
   async inspectGitStatusDiff({ filepath = '', maxDiffChars = 8000 } = {}) {

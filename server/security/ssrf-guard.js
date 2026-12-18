@@ -121,6 +121,12 @@ export function assertSafeExternalUrl(rawUrl) {
     throw new Error('SSRF Guard: URL missing host.');
   }
 
+  // Decimal, hex, octal, and shortened forms (2130706433, 0x7f000001, 127.1)
+  // are not canonical IPs, and some clients still route them to loopback.
+  if ((/^[\d.]+$/.test(host) || /^0x[0-9a-f.]+$/i.test(host)) && !net.isIP(host)) {
+    throw new Error(`SSRF Guard: Blocked non-canonical numeric host: ${host}`);
+  }
+
   // Reject local, internal, and wildcard-loopback hostnames
   if (
     host === 'localhost' ||

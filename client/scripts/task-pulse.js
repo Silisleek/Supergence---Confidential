@@ -134,9 +134,18 @@
       if (samples[i] > max) max = samples[i];
     }
     var mean = sum / n;
-    var spread = n > 1 ? 'range ' + formatDuration(min) + '–' + formatDuration(max) : 'single sample';
+    var spread =
+      n > 1 ? 'range ' + formatDuration(min) + '–' + formatDuration(max) : 'single sample';
     var perStep =
-      'avg ' + formatDuration(mean) + '/step from ' + n + ' step' + (n === 1 ? '' : 's') + ' (' + spread + ')';
+      'avg ' +
+      formatDuration(mean) +
+      '/step from ' +
+      n +
+      ' step' +
+      (n === 1 ? '' : 's') +
+      ' (' +
+      spread +
+      ')';
 
     if (remaining == null) {
       var assumedLo = min * 1;
@@ -149,9 +158,7 @@
         samples: n,
         confidence: 'none',
         assumed: true,
-        basis:
-          perStep +
-          ' · no step ceiling reported, so this is one average step, not a total',
+        basis: perStep + ' · no step ceiling reported, so this is one average step, not a total',
       };
     }
 
@@ -355,9 +362,7 @@
   Model.prototype.snapshot = function () {
     var done = this.samples.length;
     var remaining =
-      this.maxSteps != null
-        ? Math.max(0, this.maxSteps - Math.max(this.step || 0, done))
-        : null;
+      this.maxSteps != null ? Math.max(0, this.maxSteps - Math.max(this.step || 0, done)) : null;
     var eta = estimateEta(this.samples, remaining, this.priorSamples);
     var flying = this.inFlight();
     var current = flying.length ? flying[flying.length - 1] : null;
@@ -654,7 +659,13 @@
     function watchCounter() {
       if (counterObserver) return;
       counterObserver = new MutationObserver(function (records) {
-        if (records && records.length && records.every(function (r) { return el.contains(r.target); })) {
+        if (
+          records &&
+          records.length &&
+          records.every(function (r) {
+            return el.contains(r.target);
+          })
+        ) {
           return;
         }
         var label = document.querySelector('.tasks-running-label');
@@ -755,20 +766,7 @@
 
     if (closeBtn) {
       closeBtn.addEventListener('click', function () {
-        // Toggles visibility to hidden (revealing the launcher pill so it's easily restored)
-        // and cleans up when called as teardown
-        stopTicker();
-        if (stateObserver) stateObserver.disconnect();
-        if (counterObserver) counterObserver.disconnect();
-        if (tokenObserver) tokenObserver.disconnect();
-        root.removeEventListener('workspace-tool-activity', onToolActivity);
-        root.removeEventListener('workspace-turn-finish', onTurnFinish);
-        root.removeEventListener('keydown', onKey, true);
-        try { delete el._tpController; } catch (_) {}
-        root.TaskPulseInstance = null;
-        root.toggleTaskPulse = null;
-        el.remove();
-        root.TaskPulse = null;
+        setVisible(false);
       });
     }
 
@@ -779,8 +777,13 @@
     }
 
     function onKey(ev) {
-      if (ev.altKey && (ev.key === 'p' || ev.key === 'P' || ev.code === 'KeyP' || ev.keyCode === 80)) {
-        try { ev.preventDefault(); } catch (_) {}
+      if (
+        ev.altKey &&
+        (ev.key === 'p' || ev.key === 'P' || ev.code === 'KeyP' || ev.keyCode === 80)
+      ) {
+        try {
+          ev.preventDefault();
+        } catch (_) {}
         var current = el.style.display !== 'none';
         setVisible(!current);
       }
@@ -798,10 +801,13 @@
     if (readJson(MIN_KEY) === true) setMin(true);
 
     var savedVis = readJson(VIS_KEY);
-    if (savedVis === false) {
-      setVisible(false);
-    } else {
+    if (document.body.classList.contains('sg-live-enabled') || root.electronAPI?.liveControlEnabled || readJson('sg_live_control') === 1) {
+      el.style.display = 'none';
+      document.getElementById('sgTaskPulseToggleBtn')?.setAttribute('aria-pressed', 'false');
+    } else if (savedVis === true) {
       setVisible(true);
+    } else {
+      setVisible(false);
     }
 
     paint();

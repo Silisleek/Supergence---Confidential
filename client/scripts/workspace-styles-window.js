@@ -1,5 +1,5 @@
-import { mountWorkspaceAppearance } from './workspace-appearance.js';
-import { mountComponentAppearance } from './workspace-component-appearance.js';
+import { mountWorkspaceAppearance } from './workspace-appearance.js?v=workbench-2';
+import { mountComponentAppearance } from './workspace-component-appearance.js?v=workbench-2';
 
 (() => {
   let dialog = null;
@@ -12,22 +12,7 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
   let connectorCatalog = [];
   let connectorStatus = null;
 
-  const svgIcons = {
-    general: '<path d="M4 7h16M4 12h16M4 17h16M8 4v6m8-1v6m-5-1v6"/>',
-    styles: '<path d="M12 2v20M2 12h20M7 7l10 10M17 7 7 17"/>',
-    provider: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',
-    paths: '<path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9H3Z"/>',
-    runtime: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-    connectors: '<rect width="14" height="8" x="5" y="12" rx="2"/><path d="M9 12V8m6 4V8m-3 12v2"/>',
-    system: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
-    close: '<path d="m6 6 12 12M6 18 18 6"/>',
-    check: '<path d="M20 6 9 17l-5-5"/>',
-    spark:
-      '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
-  };
-
-  const getSvg = (name) =>
-    `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svgIcons[name] || svgIcons.spark}</svg>`;
+  const getSvg = window.SupergencePanelIcons.markup;
 
   function mount() {
     if (dialog) return dialog;
@@ -43,16 +28,28 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
         <button type="button" class="sw-close-btn" id="swCloseBtn" aria-label="Close settings window">${getSvg('close')}</button>
       </header>
 
-      <nav class="sw-nav" role="tablist" aria-label="Settings categories">
-        <button type="button" class="sw-nav-tab" role="tab" data-tab="general" aria-selected="true">${getSvg('general')}<span>General</span></button>
-        <button type="button" class="sw-nav-tab" role="tab" data-tab="styles" aria-selected="false">${getSvg('styles')}<span>Appearance</span></button>
-        <button type="button" class="sw-nav-tab" role="tab" data-tab="provider" aria-selected="false">${getSvg('provider')}<span>Models &amp; providers</span></button>
-        <button type="button" class="sw-nav-tab" role="tab" data-tab="connectors" aria-selected="false">${getSvg('connectors')}<span>Connectors &amp; Apps</span></button>
-        <button type="button" class="sw-nav-tab" role="tab" data-tab="paths" aria-selected="false">${getSvg('paths')}<span>Storage</span></button>
-        <button type="button" class="sw-nav-tab" role="tab" data-tab="runtime" aria-selected="false">${getSvg('runtime')}<span>Access &amp; autonomy</span></button>
-        <button type="button" class="sw-nav-tab" role="tab" data-tab="system" aria-selected="false">${getSvg('system')}<span>System</span></button>
-      </nav>
+      <div class="sw-navigation">
+        <div class="sw-search">
+          ${getSvg('search')}
+          <input type="search" id="swSearch" aria-label="Search settings" aria-controls="swSearchResults" placeholder="Find a setting" aria-keyshortcuts="/">
+          <kbd class="sw-search-key" aria-hidden="true">/</kbd>
+        </div>
+        <div class="sw-search-results" id="swSearchResults" hidden></div>
+        <nav class="sw-nav" role="tablist" aria-label="Settings categories">
+          <button type="button" class="sw-nav-tab" role="tab" data-tab="general" aria-selected="true">${getSvg('general')}<span>General</span></button>
+          <button type="button" class="sw-nav-tab" role="tab" data-tab="styles" aria-selected="false">${getSvg('styles')}<span>Appearance</span></button>
+          <button type="button" class="sw-nav-tab" role="tab" data-tab="runtime" aria-selected="false">${getSvg('runtime')}<span>Access &amp; autonomy</span></button>
+          <button type="button" class="sw-nav-tab" role="tab" data-tab="provider" aria-selected="false">${getSvg('provider')}<span>Models &amp; providers</span></button>
+          <button type="button" class="sw-nav-tab" role="tab" data-tab="connectors" aria-selected="false">${getSvg('connectors')}<span>Connectors</span></button>
+          <button type="button" class="sw-nav-tab" role="tab" data-tab="paths" aria-selected="false">${getSvg('paths')}<span>Storage</span></button>
+          <button type="button" class="sw-nav-tab" role="tab" data-tab="system" aria-selected="false">${getSvg('system')}<span>System</span></button>
+        </nav>
 
+        <div class="sw-mobile-nav">
+          <label for="swCategory">Settings section</label>
+          <select id="swCategory"></select>
+        </div>
+      </div>
       <div class="sw-body">
         <section class="sw-pane" id="swPaneGeneral" role="tabpanel">
           <div class="sw-card">
@@ -69,15 +66,14 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
             </div>
           </div>
           <details class="sw-card" id="swGeneralPins">
-            <summary>Agent pins <span class="sg-agent-pin-count" role="status"></span></summary>
+            <summary>${getSvg('chevron')}<span>Agent pins</span><span class="sg-agent-pin-count" role="status"></span></summary>
             <div class="sg-agent-pin-list"></div>
           </details>
         </section>
         <section class="sw-pane" id="swPaneStyles" role="tabpanel" hidden>
           <div class="sw-card" id="swWorkspaceAppearance"></div>
           <div class="sw-card">
-            <h3 class="sw-card-title">UI Style &amp; Workspace Architecture</h3>
-            <p class="sw-card-desc">Select your workspace layout and agent interaction style.</p>
+            <h4 class="sw-card-title">Workspace layout</h4>
             <div class="sw-theme-grid" role="radiogroup" aria-label="UI style selection">
               <button type="button" class="sw-font-btn sw-ui-style-btn" data-ui-style="flow-canvas" role="radio" aria-checked="false">
                 <strong style="display:block; font-size:13.5px; margin:4px 0 2px 0;">Agent Flow Canvas</strong>
@@ -91,8 +87,7 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
           </div>
 
           <div class="sw-card">
-            <h3 class="sw-card-title">Theme Palette</h3>
-            <p class="sw-card-desc">Choose a dark palette for your workspace.</p>
+            <h4 class="sw-card-title">Color palette</h4>
             <div class="sw-theme-grid sw-palette-grid" role="radiogroup" aria-label="Theme palette">
               <button type="button" class="sw-theme-btn" data-theme-val="obsidian" role="radio" aria-checked="true">
                 <div class="sw-theme-swatches" data-palette-preview="obsidian" aria-hidden="true">
@@ -134,8 +129,7 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
           </div>
 
           <div class="sw-card">
-            <h3 class="sw-card-title">Typography &amp; Font</h3>
-            <p class="sw-card-desc">Select the font pairing used across conversations, agent tools, and code.</p>
+            <h4 class="sw-card-title">Typography</h4>
             <div class="sw-theme-grid">
               <button type="button" class="sw-font-btn" data-font-val="editorial" role="radio" aria-checked="true" style="padding:12px; border-radius:12px; background:var(--shell-surface); border:0; color:inherit; text-align:left; cursor:pointer;">
                 <strong style="display:block; font-family:'Instrument Serif', serif; font-size:15px; margin-bottom:4px;">Editorial Luxury</strong>
@@ -157,10 +151,10 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
           </div>
 
           <div class="sw-card">
-            <h3 class="sw-card-title">Setup &amp; Sleek Account Connection</h3>
+            <h3 class="sw-card-title">Setup and Sleek account</h3>
             <p class="sw-card-desc">Review your onboarding personalization or reconnect your verified Sleek ID.</p>
             <button type="button" id="swOpenSetupWizardBtn" class="sw-btn sw-btn-secondary" style="margin-top:6px;">
-              Reopen Theme, Font &amp; Sleek Connect Wizard
+              Open setup
             </button>
           </div>
 
@@ -168,17 +162,17 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
 
         <section class="sw-pane" id="swPaneProvider" role="tabpanel" hidden>
           <div id="swModelProfiles"></div>
-          <div class="sw-card">
-            <h3 class="sw-card-title">Custom Inference &amp; Developer Gateway</h3>
-            <p class="sw-card-desc">Configure custom inference settings (Claude Desktop / OpenAI-compatible). Enter Base URL, API key, and Default Model ID — models auto-detect on save, or add them manually.</p>
+          <details class="sw-card sw-gateway" id="swGateway">
+            <summary>${getSvg('chevron')}<span>Advanced gateway settings</span></summary>
+            <p class="sw-card-desc">Configure the installation’s default endpoint and fallback model.</p>
 
             <div class="sw-field-group">
-              <label class="sw-field-label" for="swBaseUrl">Provider Base URL (BASE_URL)</label>
+              <label class="sw-field-label" for="swBaseUrl">Endpoint URL</label>
               <input type="text" class="sw-input" id="swBaseUrl" placeholder="https://openrouter.ai/api/v1" autocomplete="off" spellcheck="false">
             </div>
 
             <div class="sw-field-group">
-              <label class="sw-field-label" for="swApiKey">API Key (API_KEY)</label>
+              <label class="sw-field-label" for="swApiKey">API key</label>
               <div class="sw-input-row">
                 <input type="password" class="sw-input" id="swApiKey" placeholder="Enter provider API key (optional for local)" autocomplete="off" spellcheck="false">
                 <button type="button" class="sw-btn sw-btn-secondary" id="swToggleKeyVisibility" style="padding:10px 14px;">Show</button>
@@ -186,10 +180,10 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
             </div>
 
             <div class="sw-field-group">
-              <label class="sw-field-label" for="swDefaultModel">Default Model ID (DEFAULT_MODEL)</label>
+              <label class="sw-field-label" for="swDefaultModel">Default model ID</label>
               <div class="sw-input-row">
                 <input type="text" class="sw-input" id="swDefaultModel" placeholder="openai/gpt-4o-mini" autocomplete="off" spellcheck="false">
-                <button type="button" class="sw-btn sw-btn-secondary" id="swDetectModelsBtn" style="padding:10px 14px;">Detect Models</button>
+                <button type="button" class="sw-btn sw-btn-secondary" id="swDetectModelsBtn" style="padding:10px 14px;">Detect models</button>
               </div>
             </div>
 
@@ -199,48 +193,77 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
             </div>
 
             <div class="sw-field-group">
-              <label class="sw-field-label" for="swFallbackModel">Fallback Model (FALLBACK_MODEL)</label>
+              <label class="sw-field-label" for="swFallbackModel">Fallback model ID</label>
               <input type="text" class="sw-input" id="swFallbackModel" placeholder="Optional secondary fallback model" autocomplete="off" spellcheck="false">
             </div>
 
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:12px; flex-wrap:wrap;">
-              <button type="button" class="sw-btn sw-btn-secondary" id="swTestConnBtn">Test Provider Connection</button>
+              <button type="button" class="sw-btn sw-btn-secondary" id="swTestConnBtn">Test connection</button>
               <span id="swTestBadge" class="sw-status-badge" style="display:none;"></span>
             </div>
-          </div>
+          </details>
         </section>
 
         <section class="sw-pane" id="swPanePaths" role="tabpanel" hidden>
           <div class="sw-card">
-            <h3 class="sw-card-title">Filesystem Paths &amp; Workspaces</h3>
+            <h3 class="sw-card-title">Local folders</h3>
             <p class="sw-card-desc">Task files are organized in workspaces. Commands run with your operating system permissions and are not OS-isolated.</p>
 
             <div class="sw-path-item">
               <span class="sw-path-label">Workspace Base</span>
               <span class="sw-path-value" id="swPathWorkspace">workspace/</span>
-              <button type="button" class="sw-path-btn" data-folder="workspace" title="Open Workspace folder in Explorer">Open</button>
+              <button type="button" class="sw-path-btn" data-folder="workspace" title="Open Workspace folder in Explorer">${getSvg('folder', 14)}<span>Open</span></button>
             </div>
             <div class="sw-path-item">
               <span class="sw-path-label">Chat Sandboxes</span>
               <span class="sw-path-value" id="swPathChats">workspace/chats/</span>
-              <button type="button" class="sw-path-btn" data-folder="chats" title="Open Chats folder in Explorer">Open</button>
+              <button type="button" class="sw-path-btn" data-folder="chats" title="Open Chats folder in Explorer">${getSvg('folder', 14)}<span>Open</span></button>
             </div>
             <div class="sw-path-item">
               <span class="sw-path-label">Data Directory</span>
               <span class="sw-path-value" id="swPathData">data/</span>
-              <button type="button" class="sw-path-btn" data-folder="data" title="Open Data folder in Explorer">Open</button>
+              <button type="button" class="sw-path-btn" data-folder="data" title="Open Data folder in Explorer">${getSvg('folder', 14)}<span>Open</span></button>
             </div>
             <div class="sw-path-item">
               <span class="sw-path-label">Project Root</span>
               <span class="sw-path-value" id="swPathProject">-</span>
-              <button type="button" class="sw-path-btn" data-folder="root" title="Open Installation folder in Explorer">Open</button>
+              <button type="button" class="sw-path-btn" data-folder="root" title="Open Installation folder in Explorer">${getSvg('folder', 14)}<span>Open</span></button>
             </div>
           </div>
 
+
+        </section>
+
+        <section class="sw-pane" id="swPaneRuntime" role="tabpanel" hidden>
           <div class="sw-card">
-            <h3 class="sw-card-title">Proactive Inspection Folders</h3>
-            <p class="sw-card-desc">Folders reviewed during periodic proactive scans for intelligent task proposals:</p>
-            <div id="swProactiveFoldersList" style="display:flex; flex-direction:column; gap:8px;">
+            <h3 class="sw-card-title">Tool permissions</h3>
+            <div id="swAccessControls"></div>
+          </div>
+
+          <div class="sw-card">
+            <h3 class="sw-card-title">Project check-ins</h3>
+            <label class="sw-toggle-row">
+              <div class="sw-toggle-info">
+                <span class="sw-toggle-title">Scheduled check-ins</span>
+                <span class="sw-toggle-desc">Review your public page and selected folders while Supergence is running.</span>
+              </div>
+              <input type="checkbox" class="sw-checkbox" role="switch" id="swProactiveEnabled" checked>
+            </label>
+            <div class="sw-field-group" style="margin-top:6px;">
+              <label class="sw-field-label" for="swProactiveInterval">Check every</label>
+              <select class="sw-select" id="swProactiveInterval">
+                <option value="60">1 hour</option>
+                <option value="90" selected>90 minutes</option>
+                <option value="120">2 hours</option>
+              </select>
+            </div>
+            <div class="sw-field-group">
+              <label class="sw-field-label" for="swReviewPage">Public project page</label>
+              <input type="url" class="sw-input" id="swReviewPage" placeholder="https://your-project.com">
+              <p class="sw-card-desc">Checks the signed-out page. Findings appear in Notifications and chat history.</p>
+            </div>
+            <fieldset class="sw-folder-list" id="swProactiveFoldersList">
+              <legend>Folders to review</legend>
               <label class="sw-toggle-row">
                 <div class="sw-toggle-info">
                   <span class="sw-toggle-title">Workspace</span>
@@ -269,121 +292,33 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
                 </div>
                 <input type="checkbox" class="sw-checkbox" data-folder="downloads" checked>
               </label>
-            </div>
-          </div>
-        </section>
-
-        <section class="sw-pane" id="swPaneRuntime" role="tabpanel" hidden>
-          <div class="sw-card">
-            <h3 class="sw-card-title">Tool permissions</h3>
-            <div id="swAccessControls"></div>
-          </div>
-
-          <div class="sw-card">
-            <h3 class="sw-card-title">Proactive Task Suggestions</h3>
+            </fieldset>
             <label class="sw-toggle-row">
               <div class="sw-toggle-info">
-                <span class="sw-toggle-title">Enable Periodic Proactive Scans</span>
-                <span class="sw-toggle-desc">Scans selected folders to propose helpful tasks and automations.</span>
+                <span class="sw-toggle-title">Include the foreground window title</span>
+                <span class="sw-toggle-desc">Use the active app and window title when suggesting work.</span>
               </div>
-              <input type="checkbox" class="sw-checkbox" id="swProactiveEnabled" checked>
-            </label>
-            <div class="sw-field-group" style="margin-top:6px;">
-              <label class="sw-field-label" for="swProactiveInterval">Scan Interval</label>
-              <select class="sw-select" id="swProactiveInterval">
-                <option value="60">Every 1 Hour (60 minutes)</option>
-                <option value="90" selected>Every 90 Minutes (Recommended)</option>
-                <option value="120">Every 2 Hours (120 minutes)</option>
-              </select>
-            </div>
-            <label class="sw-toggle-row">
-              <div class="sw-toggle-info">
-                <span class="sw-toggle-title">Foreground Window Activity Context</span>
-                <span class="sw-toggle-desc">Include current active window title to tailor relevant next steps.</span>
-              </div>
-              <input type="checkbox" class="sw-checkbox" id="swProactiveActivity" checked>
+              <input type="checkbox" class="sw-checkbox" role="switch" id="swProactiveActivity" checked>
             </label>
             <div style="margin-top:6px;">
-              <button type="button" class="sw-btn sw-btn-secondary" id="swTriggerProactiveBtn">Trigger Scan Now</button>
+              <button type="button" class="sw-btn sw-btn-secondary" id="swTriggerProactiveBtn">Check now</button>
             </div>
           </div>
         </section>
 
         <section class="sw-pane" id="swPaneConnectors" role="tabpanel" hidden>
-          <!-- Animated Tools Onboarding Hero -->
-          <div class="sw-tools-onboarding">
-            <div class="sw-onboarding-header">
-              <div class="sw-onboarding-title-wrap">
-                <span class="sw-onboarding-eyebrow">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                  1,500+ Connectors &bull; Zero-Config Plugins
-                </span>
-                <h3 class="sw-onboarding-title">Autonomous Tool Synthesis</h3>
-                <p class="sw-onboarding-desc">Connect your software stack in 1 click. Supergence auto-synthesizes tool schemas, validates safety, and executes real actions directly from natural chat.</p>
-              </div>
-              <a href="https://composio.dev" target="_blank" rel="noopener noreferrer" class="sw-connector-pill-link">Platform Portal ↗</a>
-            </div>
-
-            <!-- Floating Tool Badges Strip -->
-            <div class="sw-floating-tools-strip">
-              <span class="sw-floating-tool-pill">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                GitHub Actions &amp; PRs
-              </span>
-              <span class="sw-floating-tool-pill">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                Gmail Inbox &amp; Drafts
-              </span>
-              <span class="sw-floating-tool-pill">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8m-8-4h8m-8 8h4"/></svg>
-                Notion Databases
-              </span>
-              <span class="sw-floating-tool-pill">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                Slack Channels &amp; DMs
-              </span>
-              <span class="sw-floating-tool-pill">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                Google Calendar
-              </span>
-              <span class="sw-floating-tool-pill">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                Linear Issues
-              </span>
-            </div>
-
-            <!-- 3 Step Flow -->
-            <div class="sw-onboarding-steps">
-              <div class="sw-onboarding-step-card">
-                <span class="sw-step-num">Step 01</span>
-                <h4 class="sw-step-title">1-Click Zero-Config Auth</h4>
-                <p class="sw-step-desc">Users click Connect to open a secure OAuth popup. Zero developer accounts or API keys needed.</p>
-              </div>
-              <div class="sw-onboarding-step-card">
-                <span class="sw-step-num">Step 02</span>
-                <h4 class="sw-step-title">Dynamic Tool Synthesis</h4>
-                <p class="sw-step-desc">Supergence instantly inspects authorized schemas and mounts safe tools into its cognition engine.</p>
-              </div>
-              <div class="sw-onboarding-step-card">
-                <span class="sw-step-num">Step 03</span>
-                <h4 class="sw-step-title">Natural Chat Commands</h4>
-                <p class="sw-step-desc">Simply ask: "Review recent PRs", "Draft email to client", or "Post alert to Slack #engineering".</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Active Connected Services Strip (Shown when connected count > 0) -->
+          <!-- Connected apps Strip (Shown when connected count > 0) -->
           <div class="sw-active-connected-box" id="swActiveConnectedBox" style="display:none;">
             <div class="sw-active-connected-head">
               <h4 class="sw-active-connected-title">
                 <span class="sw-active-check-circle">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  ${getSvg('check', 14)}
                 </span>
-                <span>Active Connected Services</span>
+                <span>Connected apps</span>
                 <span class="sg-brand-badge champagne" id="swActiveConnectedBadge">0 ACTIVE</span>
               </h4>
               <button type="button" class="sw-btn sw-btn-secondary" id="swShowOnlyConnectedBtn" style="border-radius:9999px; padding:5px 12px; font-size:11px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); color:#ede0d4;">
-                Show Only Connected in Grid
+                Show connected apps
               </button>
             </div>
             <div class="sw-connected-cards-grid" id="swActiveConnectedCards">
@@ -392,7 +327,7 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
           </div>
 
           <div class="sw-card">
-            <h3 class="sw-card-title">Connector Credentials &amp; Session</h3>
+            <h3 class="sw-card-title">Connector credentials</h3>
             <p class="sw-card-desc">Configure your Composio project API key. Managed authentication (OAuth) handles token refresh and security automatically.</p>
 
             <div class="sw-field-group">
@@ -427,7 +362,7 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
 
             <div class="sw-category-pills" id="swCategoryPills">
               <button type="button" class="sw-category-pill sw-pill-connected" data-cat="Connected">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                ${getSvg('check', 14)}
                 <span>Only Connected (<span id="swConnectedCountPill">0</span>)</span>
               </button>
               <button type="button" class="sw-category-pill active" data-cat="All">All (1,500+)</button>
@@ -447,8 +382,7 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
 
         <section class="sw-pane" id="swPaneSystem" role="tabpanel" hidden>
           <div class="sw-card">
-            <h3 class="sw-card-title">Host &amp; Process Telemetry</h3>
-            <p class="sw-card-desc">Real, measured metrics reported directly from the Node backend.</p>
+            <h3 class="sw-card-title">System status</h3>
 
             <div class="sw-path-item">
               <span class="sw-path-label">Server Port</span>
@@ -470,6 +404,15 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
               <span class="sw-path-label">Uptime</span>
               <span class="sw-path-value" id="swSysUptime">-</span>
             </div>
+          </div>
+
+          <div class="sw-card" id="swInstancesCard">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+              <h3 class="sw-card-title" style="margin:0;">Installed Supergence instances</h3>
+              <button type="button" class="sw-btn sw-btn-secondary" id="swRefreshInstancesBtn">Refresh</button>
+            </div>
+            <p class="sw-card-desc" style="margin-bottom:10px;">Manage all Supergence installations on this computer, inspect their active localhost ports, rename them, or launch/stop instances.</p>
+            <div id="swInstancesList" style="display:flex; flex-direction:column; gap:8px;"></div>
           </div>
         </section>
       </div>
@@ -496,10 +439,14 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
       'shellAutostartPreference',
     ]) {
       const row = document.getElementById(id)?.closest('label');
-      if (row) general.append(row);
+      if (row) {
+        row.querySelector('input[type="checkbox"]')?.setAttribute('role', 'switch');
+        general.append(row);
+      }
     }
     setupEvents();
     setupUpdateControls();
+    setupInstanceControls();
     return dialog;
   }
 
@@ -544,6 +491,156 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
     if (statusEl) statusEl.textContent = 'Upgrade finished. Refresh the page to load the new version.';
   }
 
+  async function refreshInstalledInstances() {
+    const listEl = dialog?.querySelector('#swInstancesList');
+    if (!listEl) return;
+    let instances = [];
+    let current = null;
+    try {
+      const res = await fetch('/api/instances', { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        instances = Array.isArray(data.instances) ? data.instances : [];
+        current = data.current || null;
+      }
+    } catch (_) {}
+    if (!instances.length && window.electronAPI?.getInstances) {
+      try {
+        const ipcData = await window.electronAPI.getInstances();
+        instances = Array.isArray(ipcData?.instances) ? ipcData.instances : [];
+        current = ipcData?.current || null;
+      } catch (_) {}
+    }
+    const portEl = dialog?.querySelector('#swSysPort');
+    if (portEl && (current?.port || window.location.port)) {
+      portEl.textContent = String(current?.port || window.location.port);
+    }
+
+    listEl.replaceChildren();
+    if (!instances.length) {
+      const empty = document.createElement('p');
+      empty.className = 'sw-card-desc';
+      empty.textContent = 'No registered Supergence installations found yet.';
+      listEl.appendChild(empty);
+      return;
+    }
+
+    for (const inst of instances) {
+      const row = document.createElement('div');
+      row.className = 'sw-path-item';
+      row.style.cssText = 'flex-direction:column; align-items:stretch; gap:6px; padding:10px 12px;';
+
+      const top = document.createElement('div');
+      top.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;';
+
+      const left = document.createElement('div');
+      left.style.cssText = 'display:flex; align-items:center; gap:8px; flex-wrap:wrap;';
+      const title = document.createElement('strong');
+      title.textContent = inst.name || 'Supergence';
+      left.appendChild(title);
+
+      const statusBadge = document.createElement('span');
+      const isRunning = inst.status === 'running';
+      statusBadge.style.cssText = `font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid rgba(255,255,255,0.14); color:${isRunning ? '#a7f3d0' : 'var(--shell-muted)'};`;
+      statusBadge.textContent = isRunning
+        ? `Running · localhost:${inst.port || '-'}`
+        : 'Stopped';
+      left.appendChild(statusBadge);
+
+      if (inst.isCurrent) {
+        const curBadge = document.createElement('span');
+        curBadge.style.cssText = 'font-size:11px; padding:2px 8px; border-radius:999px; background:rgba(255,255,255,0.12);';
+        curBadge.textContent = 'This window';
+        left.appendChild(curBadge);
+      }
+      top.appendChild(left);
+
+      const actions = document.createElement('div');
+      actions.style.cssText = 'display:flex; gap:6px; flex-wrap:wrap;';
+
+      const renameBtn = document.createElement('button');
+      renameBtn.type = 'button';
+      renameBtn.className = 'sw-btn sw-btn-secondary';
+      renameBtn.textContent = 'Rename';
+      renameBtn.addEventListener('click', async () => {
+        const nextName = window.prompt('Enter a new name for this Supergence instance:', inst.name || 'Supergence');
+        if (!nextName || !nextName.trim()) return;
+        try {
+          if (window.electronAPI?.renameInstance) {
+            await window.electronAPI.renameInstance(inst.id, nextName.trim());
+          } else {
+            await fetch(`/api/instances/${encodeURIComponent(inst.id)}/rename`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name: nextName.trim() }),
+            });
+          }
+          await refreshInstalledInstances();
+        } catch (_) {}
+      });
+      actions.appendChild(renameBtn);
+
+      if (isRunning && inst.port) {
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = 'sw-btn sw-btn-secondary';
+        openBtn.textContent = `Open :${inst.port}`;
+        openBtn.addEventListener('click', () => {
+          window.open(`http://127.0.0.1:${inst.port}`, '_blank', 'noopener');
+        });
+        actions.appendChild(openBtn);
+      }
+
+      if (!isRunning) {
+        const launchBtn = document.createElement('button');
+        launchBtn.type = 'button';
+        launchBtn.className = 'sw-btn sw-btn-primary';
+        launchBtn.textContent = 'Launch';
+        launchBtn.addEventListener('click', async () => {
+          launchBtn.disabled = true;
+          try {
+            await fetch(`/api/instances/${encodeURIComponent(inst.id)}/launch`, { method: 'POST' });
+            setTimeout(() => void refreshInstalledInstances(), 1500);
+          } finally {
+            launchBtn.disabled = false;
+          }
+        });
+        actions.appendChild(launchBtn);
+      } else if (!inst.isCurrent) {
+        const stopBtn = document.createElement('button');
+        stopBtn.type = 'button';
+        stopBtn.className = 'sw-btn sw-btn-secondary';
+        stopBtn.textContent = 'Stop';
+        stopBtn.addEventListener('click', async () => {
+          stopBtn.disabled = true;
+          try {
+            await fetch(`/api/instances/${encodeURIComponent(inst.id)}/stop`, { method: 'POST' });
+            setTimeout(() => void refreshInstalledInstances(), 800);
+          } finally {
+            stopBtn.disabled = false;
+          }
+        });
+        actions.appendChild(stopBtn);
+      }
+
+      top.appendChild(actions);
+      row.appendChild(top);
+
+      const pathLine = document.createElement('div');
+      pathLine.className = 'sw-path-value';
+      pathLine.style.fontSize = '11px';
+      pathLine.textContent = `${inst.installDir || '-'} · v${inst.version || '1.0.0'}${inst.beaconActive ? ' · Beacon active' : ''}`;
+      row.appendChild(pathLine);
+
+      listEl.appendChild(row);
+    }
+  }
+
+  function setupInstanceControls() {
+    const refreshBtn = dialog?.querySelector('#swRefreshInstancesBtn');
+    refreshBtn?.addEventListener('click', () => void refreshInstalledInstances());
+  }
+
   function setupUpdateControls() {
     const checkBtn = dialog.querySelector('#swCheckUpdatesBtn');
     const upgradeBtn = dialog.querySelector('#swUpgradeNowBtn');
@@ -579,6 +676,98 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
     });
   }
 
+  function bindSettingsSearch(tabs) {
+    const search = dialog.querySelector('#swSearch');
+    const results = dialog.querySelector('#swSearchResults');
+    const navigation = dialog.querySelector('.sw-navigation');
+    const entries = [
+      ...tabs.map((tab) => [tab.dataset.tab, tab.querySelector('span').textContent, '', null]),
+      ['runtime', 'Agent permissions', 'full access approval tools execution', '#workspaceAccessMode'],
+      ['runtime', 'Project check-ins', 'suggestions schedule URL interval periodic notifications', '#swProactiveEnabled'],
+      ['provider', 'Provider profiles', 'API key model connection inference', '#sisToggleAddDrawer'],
+      ['provider', 'Advanced gateway settings', 'fallback base URL endpoint', '#swGateway summary'],
+      ['paths', 'Local folders', 'workspace directory installation data', '#swPanePaths .sw-path-btn'],
+      ['system', 'Installed Supergence instances', 'multi instance port rename launch stop', '#swInstancesList'],
+      ['styles', 'Wallpaper and theme', 'background colors appearance font typography', '#swBackground'],
+      ['general', 'Workspace preferences', 'sounds motion compact autostart startup', '#shellSoundsPreference'],
+    ];
+    function update() {
+      const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      results.hidden = !words.length;
+      navigation.toggleAttribute('data-searching', Boolean(words.length));
+      results.replaceChildren();
+      if (!words.length) return;
+      for (const [tab, label, keywords, target] of entries) {
+        const text = (label + ' ' + keywords).toLowerCase();
+        if (!words.every((word) => text.includes(word))) continue;
+        const button = document.createElement('button');
+        button.type = 'button';
+        const title = document.createElement('span');
+        title.textContent = label;
+        button.append(title);
+        const categoryName = tabs.find((button) => button.dataset.tab === tab)?.textContent.trim();
+        if (target && categoryName) {
+          const category = document.createElement('small');
+          category.textContent = categoryName;
+          button.append(category);
+        }
+        button.addEventListener('click', () => {
+          search.value = '';
+          update();
+          switchTab(tab);
+          const control = (target && dialog.querySelector(target)) || dialog.querySelector('#swHeading-' + tab);
+          control.focus({ preventScroll: true });
+          control.scrollIntoView({ block: 'nearest' });
+        });
+        results.append(button);
+      }
+      if (!results.childElementCount) {
+        const empty = document.createElement('p');
+        empty.setAttribute('role', 'status');
+        empty.textContent = 'No matching settings.';
+        results.append(empty);
+      }
+    }
+    search.addEventListener('input', update);
+    search.addEventListener('keydown', (event) => {
+      const firstResult = results.querySelector('button');
+      if (event.key === 'ArrowDown' && firstResult) {
+        event.preventDefault();
+        firstResult.focus();
+      } else if (event.key === 'Enter' && firstResult) {
+        event.preventDefault();
+        firstResult.click();
+      }
+    });
+    results.addEventListener('keydown', (event) => {
+      if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+      const buttons = [...results.querySelectorAll('button')];
+      const index = buttons.indexOf(document.activeElement);
+      const next = event.key === 'ArrowUp' ? buttons[index - 1] || search : buttons[index + 1];
+      if (next) {
+        event.preventDefault();
+        next.focus();
+      }
+    });
+    dialog.addEventListener('keydown', (event) => {
+      const inField = event.target.closest('input, textarea, select, [contenteditable="true"]');
+      if (event.key === '/' && !inField && !event.ctrlKey && !event.altKey && !event.metaKey) {
+        event.preventDefault();
+        search.focus();
+      } else if (event.key === 'Escape' && search.value &&
+          (event.target === search || results.contains(event.target))) {
+        event.preventDefault();
+        search.value = '';
+        update();
+        search.focus();
+      }
+    });
+    dialog.addEventListener('close', () => {
+      search.value = '';
+      update();
+    });
+  }
+
   function setupEvents() {
     dialog.querySelector('#swCloseBtn')?.addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => {
@@ -611,6 +800,13 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
     });
 
     const tabs = [...dialog.querySelectorAll('.sw-nav-tab')];
+    bindSettingsSearch(tabs);
+    const category = dialog.querySelector('#swCategory');
+    const gateway = dialog.querySelector('#swGateway');
+    category.addEventListener('change', () => switchTab(category.value));
+    gateway.addEventListener('toggle', () => {
+      if (activeTab === 'provider') updateSettingsSave();
+    });
     const vertical = window.matchMedia('(min-width: 720px)');
     const nav = dialog.querySelector('.sw-nav');
     const setOrientation = () =>
@@ -622,14 +818,22 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
       const panel = dialog.querySelector(`#swPane${tab[0].toUpperCase()}${tab.slice(1)}`);
       tabBtn.id = `swTab-${tab}`;
       tabBtn.setAttribute('aria-controls', panel.id);
-      panel.setAttribute('aria-labelledby', tabBtn.id);
+      const name = tabBtn.querySelector('span').textContent;
+      category.add(new Option(name, tab));
+      const title = document.createElement('h3');
+      title.className = 'sw-section-title';
+      title.id = 'swHeading-' + tab;
+      title.tabIndex = -1;
+      title.textContent = name;
+      panel.prepend(title);
+      panel.setAttribute('aria-labelledby', title.id);
       tabBtn.addEventListener('click', () => switchTab(tabBtn.dataset.tab));
       tabBtn.addEventListener('keydown', (event) => {
         const next = {
-          ArrowLeft: (index + tabs.length - 1) % tabs.length,
-          ArrowRight: (index + 1) % tabs.length,
-          ArrowUp: vertical.matches ? (index + tabs.length - 1) % tabs.length : undefined,
-          ArrowDown: vertical.matches ? (index + 1) % tabs.length : undefined,
+          ArrowLeft: vertical.matches ? undefined : (index + tabs.length - 1) % tabs.length,
+          ArrowRight: vertical.matches ? undefined : (index + 1) % tabs.length,
+          ArrowUp: vertical.matches ? (index + tabs.length - 1) % tabs.length : Math.max(0, index - 2),
+          ArrowDown: vertical.matches ? (index + 1) % tabs.length : Math.min(tabs.length - 1, index + 2),
           Home: 0,
           End: tabs.length - 1,
         }[event.key];
@@ -675,8 +879,8 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
 
     dialog.querySelector('#swOpenSetupWizardBtn')?.addEventListener('click', () => {
       if (window.openSupergenceSetup) {
-        window.openSupergenceSetup();
         dialog.close();
+        window.openSupergenceSetup();
       }
     });
 
@@ -703,18 +907,27 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
     dialog.querySelectorAll('.sw-path-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const target = btn.dataset.folder;
-        const originalText = btn.textContent;
+        const label = btn.querySelector('span') || btn;
+        const originalText = label.textContent;
+        const feedback = dialog.querySelector('#swFeedback');
+        btn.disabled = true;
+        label.textContent = 'Opening…';
         try {
-          btn.textContent = 'Opening...';
-          await fetch('/api/settings/open-folder', {
+          const response = await fetch('/api/settings/open-folder', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ target }),
+            signal: AbortSignal.timeout(10000),
           });
-        } catch (_) {}
-        setTimeout(() => {
-          btn.textContent = originalText;
-        }, 800);
+          const result = await response.json();
+          if (!response.ok || result.success === false) throw new Error(result.error || 'Could not open this folder.');
+          feedback.textContent = 'Sent to the system file manager.';
+        } catch (error) {
+          feedback.textContent = error.message || 'Could not open this folder.';
+        } finally {
+          label.textContent = originalText;
+          btn.disabled = false;
+        }
       });
     });
     window.addEventListener('sis-model-changed', ({ detail }) => {
@@ -813,9 +1026,21 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
     });
   }
 
+  function updateSettingsSave() {
+    const save = dialog.querySelector('#swSaveBtn');
+    const gatewayOpen = activeTab === 'provider' && dialog.querySelector('#swGateway').open;
+    save.hidden = !gatewayOpen && activeTab !== 'runtime';
+    if (!save.hidden) {
+      save.querySelector('span').textContent = gatewayOpen ? 'Save gateway settings' : 'Save check-ins';
+    }
+  }
+
   function switchTab(tabId) {
     if (!dialog.querySelector(`#swTab-${tabId}`)) tabId = 'general';
+    const changed = activeTab !== tabId;
     activeTab = tabId;
+    if (changed) dialog.querySelector('#swFeedback').textContent = '';
+    dialog.querySelector('#swCategory').value = tabId;
     dialog.querySelectorAll('.sw-nav-tab').forEach((btn) => {
       const selected = btn.dataset.tab === tabId;
       btn.setAttribute('aria-selected', String(selected));
@@ -825,7 +1050,8 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
     dialog.querySelectorAll('.sw-pane').forEach((pane) => {
       pane.hidden = pane.id !== `swPane${tabId.charAt(0).toUpperCase() + tabId.slice(1)}`;
     });
-    dialog.querySelector('#swSaveBtn').hidden = !['provider', 'paths', 'runtime'].includes(tabId);
+    if (changed) dialog.querySelector('.sw-body').scrollTop = 0;
+    updateSettingsSave();
     if (tabId === 'provider')
       window.SisModelSwitcher?.mountInSettings(dialog.querySelector('#swModelProfiles'));
     if (tabId === 'runtime')
@@ -929,11 +1155,16 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
     } catch (_) {}
 
     try {
+      await refreshInstalledInstances();
+    } catch (_) {}
+
+    try {
       const resP = await fetch('/api/proactive-suggestions');
       if (resP.ok) {
         const pData = await resP.json();
         if (pData?.settings) {
           savedProactive = pData.settings;
+          dialog.querySelector('#swReviewPage').value = savedProactive.pageUrl || '';
           const enEl = dialog.querySelector('#swProactiveEnabled');
           const intEl = dialog.querySelector('#swProactiveInterval');
           const actEl = dialog.querySelector('#swProactiveActivity');
@@ -1107,10 +1338,10 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
         if (badge) {
           if (connectorStatus?.configured) {
             badge.dataset.status = 'online';
-            badge.textContent = `Active (${connectorStatus.connectedAppsCount} apps connected · ${connectorStatus.totalCatalogCount}+ available)`;
+            badge.textContent = `Ready · ${connectorStatus.totalCatalogCount} apps available`;
           } else {
             badge.dataset.status = 'testing';
-            badge.textContent = 'API key required for live execution';
+            badge.textContent = 'Add a Composio API key before connecting apps';
           }
         }
       }
@@ -1156,7 +1387,7 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
             cCard.innerHTML = `
               <div class="sw-active-app-info">
                 <span class="sw-active-check-circle" style="width:16px; height:16px;">
-                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  ${getSvg('check', 14)}
                 </span>
                 <div>
                   <div class="sw-active-app-name">${cApp.name}</div>
@@ -1176,13 +1407,21 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
               btn.disabled = true;
               btn.textContent = '...';
               try {
-                await fetch('/api/connectors/disconnect-app', {
+                const disconn = await fetch('/api/connectors/disconnect-app', {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({ slug: cApp.slug }),
                 });
+                const disconnData = await disconn.json().catch(() => ({}));
+                if (!disconn.ok || disconnData.success === false) {
+                  throw new Error(disconnData.error || 'Could not disconnect this app.');
+                }
                 await loadConnectors();
-              } catch (_) {}
+              } catch (err) {
+                btn.disabled = false;
+                btn.textContent = 'Disconnect';
+                alert(err.message || 'Could not disconnect this app.');
+              }
             });
             activeCardsGrid.appendChild(cCard);
           });
@@ -1192,7 +1431,7 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
       }
 
       if (!connectorCatalog.length) {
-        grid.innerHTML = `<div style="color:var(--shell-muted); font-size:12px; padding:16px;">${activeConnectorCategory === 'Connected' ? 'No connected apps yet. Click Connect on any app below to link it in 1 click!' : 'No connectors matching your search.'}</div>`;
+        grid.innerHTML = `<div style="color:var(--shell-muted); font-size:12px; padding:16px;">${activeConnectorCategory === 'Connected' ? 'No apps are signed in yet. Add a Composio API key, then choose Connect and finish sign-in.' : 'No connectors matching your search.'}</div>`;
         return;
       }
 
@@ -1207,7 +1446,7 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
             </h4>
             ${
               app.connected
-                ? '<span class="sw-card-connected-tag"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Connected</span>'
+                ? `<span class="sw-card-connected-tag">${getSvg('check', 14)}Connected</span>`
                 : `<span class="sw-connector-card-badge ${app.badge ? 'popular' : ''}">${app.badge || app.category}</span>`
             }
           </div>
@@ -1215,7 +1454,7 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
           <div class="sw-connector-card-footer">
             <span class="sw-connector-card-count">${app.toolCount} tools</span>
             <button type="button" class="sw-connector-btn ${app.connected ? 'connected' : ''}" data-slug="${app.slug}">
-              ${app.connected ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Connected ✓' : 'Connect'}
+              ${app.connected ? `${getSvg('check', 14)}Connected` : app.signInStarted ? 'Finish sign-in' : 'Connect'}
             </button>
           </div>
         `;
@@ -1237,18 +1476,19 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
             const postData = await postRes.json();
             if (postData.success) {
               if (postData.redirectUrl) {
-                window.open(postData.redirectUrl, 'ComposioAuth', 'width=600,height=720');
+                const popup = window.open(postData.redirectUrl, 'ComposioAuth', 'width=600,height=720');
+                if (!popup) alert('Allow pop-ups to finish signing in to this app.');
               }
               await loadConnectors();
             } else {
               alert(postData.error || 'Connection update failed.');
               btn.disabled = false;
-              btn.textContent = isConnected ? 'Connected ✓' : 'Connect';
+              btn.innerHTML = isConnected ? `${getSvg('check', 14)}Connected` : 'Connect';
             }
           } catch (e) {
             alert(e.message || 'Request failed.');
             btn.disabled = false;
-            btn.textContent = isConnected ? 'Connected ✓' : 'Connect';
+            btn.innerHTML = isConnected ? `${getSvg('check', 14)}Connected` : 'Connect';
           }
         });
 
@@ -1265,7 +1505,7 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
     const feedback = dialog.querySelector('#swFeedback');
     if (
       (activeTab === 'provider' && !cachedSettings?.provider) ||
-      (['paths', 'runtime'].includes(activeTab) && !savedProactive)
+      (activeTab === 'runtime' && !savedProactive)
     ) {
       feedback.textContent = 'These settings are unavailable. Reopen Settings to retry.';
       return;
@@ -1291,20 +1531,22 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
     const proactiveActivity = dialog.querySelector('#swProactiveActivity')?.checked ?? true;
     const provider = cachedSettings?.provider;
     const providerChanged =
-      provider &&
+      activeTab === 'provider' && provider &&
       (Boolean(apiKey) ||
         baseUrl !== (provider.baseURL || '') ||
         defaultModel !== (provider.defaultModel || '') ||
         fallbackModel !== (provider.fallbackModel || ''));
     const proactive = {
       enabled: proactiveEnabled,
+      pageUrl: dialog.querySelector('#swReviewPage').value.trim(),
       intervalMinutes: proactiveInterval,
       activity: proactiveActivity,
       folders: selectedFolders,
     };
     const proactiveChanged =
-      savedProactive &&
+      activeTab === 'runtime' && savedProactive &&
       (proactive.enabled !== Boolean(savedProactive.enabled) ||
+        proactive.pageUrl !== (savedProactive.pageUrl || '') ||
         proactive.activity !== Boolean(savedProactive.activity) ||
         proactive.intervalMinutes !== Number(savedProactive.intervalMinutes) ||
         [...proactive.folders].sort().join(',') !==
@@ -1355,7 +1597,9 @@ import { mountComponentAppearance } from './workspace-component-appearance.js';
     const wasOpen = dialog.open;
     if (!wasOpen) dialog.showModal();
     switchTab(tab);
-    dialog.querySelector(`#swTab-${activeTab}`).focus();
+    const mobile = dialog.querySelector('#swCategory');
+    const target = mobile.getClientRects().length ? mobile : dialog.querySelector(`#swTab-${activeTab}`);
+    (wasOpen ? target : dialog.querySelector(`#swHeading-${activeTab}`)).focus({ preventScroll: true });
     if (!wasOpen && !loading) {
       const save = dialog.querySelector('#swSaveBtn');
       loading = true;

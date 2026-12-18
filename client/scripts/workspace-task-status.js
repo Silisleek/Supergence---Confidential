@@ -23,7 +23,11 @@
     timer.className = 'tasks-running-timer';
     timer.setAttribute('aria-hidden', 'true');
     label.append(dot, text, timer);
+    let orbState = 'working';
+    let orbFrame = 0;
     function show(message, state = '') {
+      orbState = /search|brows|look up/i.test(message) ? 'searching' :
+        /writ.*reply|compos/i.test(message) ? 'composing' : 'working';
       dot.className = ['tasks-running-dot', state].filter(Boolean).join(' ');
       if (text.dataset.message === message) return;
       text.dataset.message = message;
@@ -45,8 +49,8 @@
       }
     }
     const startedAt = Date.now();
-    const formatElapsed = () => `${((Date.now() - startedAt) / 1000).toFixed(1)}s`;
-    timer.textContent = '0.0s';
+    const formatElapsed = () => `${((Date.now() - startedAt) / 1000).toFixed(0)}s`;
+    timer.textContent = '0s';
     const timerHandle = setInterval(() => {
       if (!finished) timer.textContent = formatElapsed();
     }, 200);
@@ -58,14 +62,52 @@
     stop.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>Stop task</span>`;
 
     control.append(label, stop);
-    turn.append(control);
+    const mainChat = Boolean(turn.closest('#sgCardMessages'));
+    const response = turn.querySelector('.response-synthesis-card');
+    if (mainChat && response) response.before(control);
+    else turn.append(control);
     let stopping = false;
     let finished = false;
+    if (mainChat) {
+      void import('/vendor/thinking-orbs/engine.es.js').then(({ MODE_DRAWS, resolvePreset }) => {
+        if (finished || !control.isConnected) return;
+        const canvas = document.createElement('canvas');
+        canvas.className = 'sg-task-orb';
+        canvas.setAttribute('aria-hidden', 'true');
+        const size = 20;
+        const density = window.devicePixelRatio || 1;
+        canvas.width = Math.round(size * density);
+        canvas.height = Math.round(size * density);
+        const context = canvas.getContext('2d');
+        if (!context) return;
+        context.scale(density, density);
+        dot.before(canvas);
+        dot.hidden = true;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+        const presets = Object.fromEntries(['working', 'searching', 'composing'].map(
+          (state) => [state, resolvePreset(state, size)],
+        ));
+        function draw(time) {
+          if (finished || !control.isConnected) return;
+          const { mode, speed, opts } = presets[orbState];
+          if (!document.hidden) {
+            context.clearRect(0, 0, size, size);
+            MODE_DRAWS[mode](context, size, reduce.matches ? 0 : time / 1000 * speed,
+              !document.body.classList.contains('light-mode'), opts);
+          }
+          if (!reduce.matches) orbFrame = requestAnimationFrame(draw);
+        }
+        draw(performance.now());
+      }).catch((error) => console.warn('[Task status] Orb unavailable:', error.message));
+    }
 
     function finish(status = 'completed') {
       if (finished) return;
       finished = true;
       clearInterval(timerHandle);
+      cancelAnimationFrame(orbFrame);
+      label.querySelector('.sg-task-orb')?.remove();
+      dot.hidden = false;
       timer.textContent = formatElapsed();
       try {
         window.dispatchEvent(new CustomEvent('workspace-turn-finish', { detail: { status } }));
@@ -77,6 +119,10 @@
         label.focus();
       }
       stop.remove();
+      if (mainChat && status === 'completed') {
+        if (label === document.activeElement) document.getElementById('sgCardInput')?.focus();
+        control.remove();
+      }
     }
 
     stop.addEventListener('click', async () => {

@@ -42,15 +42,6 @@
 }
 
 #sgBrowserDock > .workspace-browser-panel[data-docked] {
-  --shell-text: #f5ebee;
-  --shell-text-secondary: #ded0dc;
-  --shell-muted: #cdbfce;
-  --shell-subtle: #b9a9bd;
-  --shell-surface: rgba(236, 206, 235, 0.09);
-  --shell-hover: rgba(236, 206, 235, 0.055);
-  --shell-border: rgba(240, 218, 238, 0.13);
-  --shell-accent: #edd2e8;
-  --shell-code: #12101a;
   position: relative !important;
   inset: auto;
   width: 100% !important;
@@ -87,7 +78,7 @@
 }
 
 #sgBrowserDock .wb-stage {
-  min-height: 0;
+  min-height: 160px;
 }
 
 #sgBrowserDock .wb-toolbar button:disabled {

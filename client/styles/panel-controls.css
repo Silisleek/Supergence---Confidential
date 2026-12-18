@@ -1,0 +1,172 @@
+/* Geist button and toggle geometry, adapted to the Supergence panel palette. */
+:is(#supergenceStylesWindow, #sisModelSwitcherModalOverlay, #sgNotifications, .sg-component-appearance, .proactive-dialog, #sisOnboardingModal) {
+  --panel-control-font: var(--sg-settings-font, "Geist Sans", "Instrument Sans", "Segoe UI", sans-serif);
+  --panel-button-fill: var(--sw-field, var(--sg-panel-surface, #151517));
+  --panel-button-hover: var(--sw-field-hover, var(--sg-card-surface, #222225));
+  --panel-button-ink: var(--sg-text, #f4f4f5);
+  --panel-control-focus: var(--sw-muted, var(--sg-text-dim, #94a3b8));
+}
+
+#sisOnboardingModal {
+  --panel-button-fill: var(--sg-setup-soft, #f3f1ef);
+  --panel-button-hover: color-mix(in srgb, var(--panel-button-fill), var(--panel-button-ink) 9%);
+  --panel-button-ink: var(--sg-setup-ink, #1c1612);
+  --panel-control-focus: var(--sg-brown, #5c3a24);
+}
+
+:is(#supergenceStylesWindow, #sisModelSwitcherModalOverlay, #sgNotifications, .sg-component-appearance, .proactive-dialog, #sisOnboardingModal)
+  button:is(
+    .sw-btn, .sw-path-btn, .sw-connector-btn, .sw-close-btn, .access-button,
+    .sis-btn-switch, .sis-btn-ping, .sis-btn-add-model, .sis-btn-del,
+    .sis-btn-secondary, .sis-quick-preset-btn, .sis-btn-primary, .sis-modal-close, .sis-drawer-toggle,
+    .sis-ob-btn, .sg-notification-close, .sg-notification-actions > *,
+    .proactive-actions > *, [data-close], [data-check], .proactive-dialog article *
+  ):not([data-sg-item-finish]) {
+  --panel-button-size: 36px;
+  --panel-button-radius: 9999px;
+  --panel-button-padding: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: auto !important;
+  min-height: var(--panel-button-size) !important;
+  padding: 4px var(--panel-button-padding) !important;
+  border: none !important;
+  border-radius: var(--panel-button-radius) !important;
+  background: var(--button-fill, var(--panel-button-fill)) !important;
+  color: var(--button-ink, var(--panel-button-ink)) !important;
+  box-shadow: none !important;
+  font: 500 14px/1.2 var(--panel-control-font) !important;
+  text-shadow: none;
+  filter: none;
+  scale: none;
+  transform: none;
+  cursor: pointer;
+  transition:
+    background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+
+  &:is(.sis-btn-switch, .sis-btn-add-model, .sis-quick-preset-btn, .sw-connector-btn, .sw-close-btn, .sis-btn-del, .sis-modal-close, .sg-notification-close, #obClose, [data-close]) {
+    --panel-button-size: 32px;
+    --panel-button-padding: 10px;
+  }
+
+  &:is(.sw-close-btn, .sis-btn-del, .sis-modal-close, .sg-notification-close, #obClose, [data-close]) {
+    --button-fill: transparent;
+    --panel-button-padding: 0px;
+    flex: none;
+    width: var(--panel-button-size);
+  }
+
+  &.sis-drawer-toggle {
+    --button-fill: transparent;
+    justify-content: space-between;
+  }
+
+  &:is(.sw-btn-primary, .sis-btn-primary, .sis-ob-btn-primary, .sg-notification-actions > :last-child, .proactive-actions > [type='submit']) {
+    --button-fill: #eff3f4;
+    --button-hover: #d7dbdc;
+    --button-ink: #0f1419;
+  }
+
+  &:is(#swSaveBtn, .sg-component-appearance .sw-btn-primary) {
+    --panel-button-size: 40px;
+    --panel-button-radius: 9999px;
+    --panel-button-padding: 16px;
+  }
+
+  &:is(.sis-quick-preset-btn.is-selected, .sw-connector-btn.connected) {
+    --button-fill: var(--sg-accent, #d97757);
+    --button-hover: var(--sg-accent-hover, #c6613f);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled, [aria-disabled='true']) {
+      background: var(--button-hover, rgba(255, 255, 255, 0.08)) !important;
+    }
+  }
+
+  &:active:not(:disabled, [aria-disabled='true']) {
+    background: color-mix(in srgb, var(--button-hover, var(--panel-button-hover)), var(--panel-button-ink) 9%) !important;
+    transform: scale(0.97) !important;
+  }
+
+  &:is(:disabled, [aria-disabled='true']) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & { transition: none; }
+    &:active:not(:disabled, [aria-disabled='true']) { transform: none !important; }
+  }
+}
+
+:is(#supergenceStylesWindow, #sisModelSwitcherModalOverlay, #sgNotifications, .sg-component-appearance, .proactive-dialog, #sisOnboardingModal)
+  :is(button, input[role='switch']):focus-visible {
+  outline: 2px solid var(--panel-control-focus) !important;
+  outline-offset: 2px !important;
+}
+
+:is(#supergenceStylesWindow, .proactive-dialog) input[type='checkbox'][role='switch']:not([data-sg-item-finish]) {
+  --toggle-travel: 16px;
+  appearance: none;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 36px;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--panel-button-hover);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 2px;
+    inset-inline-start: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--sg-text-dim, #94a3b8);
+    transform: none;
+    transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  &:dir(rtl) { --toggle-travel: -16px; }
+
+  &:checked {
+    background: var(--sg-accent, #d97757);
+  }
+
+  &:checked::before {
+    transform: translateX(var(--toggle-travel));
+    background: var(--sg-text, #f4f4f5);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &, &::before { transition: none; }
+  }
+}
+
+@media (forced-colors: active) {
+  :is(#supergenceStylesWindow, .proactive-dialog) input[type='checkbox'][role='switch']:not([data-sg-item-finish]) {
+    appearance: auto;
+    &::before { display: none; }
+  }
+}

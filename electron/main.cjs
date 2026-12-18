@@ -15,17 +15,35 @@ const fs = require('fs');
 const os = require('os');
 const { pathToFileURL } = require('url');
 const { spawn, fork } = require('child_process');
+const net = require('net');
 const { randomBytes } = require('crypto');
 const { isTrustedApplicationUrl } = require('./navigation-policy.cjs');
-
-// Set Application User Model ID for Windows Taskbar & shell:appsfolder tile registration
-app.name = 'Supergence';
-app.setAppUserModelId('com.supergence.sis');
+const { installCrashHandler } = require('./crash-handler.cjs');
+const {
+  resolveCurrentInstanceIdentity,
+  upsertInstanceRecord,
+  listInstalledInstances,
+  renameInstalledInstance,
+} = require('./instance-registry.cjs');
 
 const appDataRoot = app.getPath('appData');
-const defaultUserDataDir = process.env.SIS_USER_DATA_DIR
+const fallbackUserDataDir = process.env.SIS_USER_DATA_DIR
   ? path.resolve(process.env.SIS_USER_DATA_DIR)
   : path.join(appDataRoot, 'Supergence');
+let currentInstance = resolveCurrentInstanceIdentity({
+  isPackaged: app.isPackaged,
+  execPath: process.execPath,
+  appVersion: app.getVersion(),
+  defaultUserDataDir: fallbackUserDataDir,
+});
+
+// Set Application User Model ID per instance so multiple Supergences stay isolated on Windows Taskbar
+app.name = currentInstance.name || 'Supergence';
+app.setAppUserModelId(
+  app.isPackaged ? `com.supergence.sis.${currentInstance.id}` : 'com.supergence.sis',
+);
+
+const defaultUserDataDir = currentInstance.userDataDir;
 app.setPath('userData', defaultUserDataDir);
 
 // Dynamic user-defined path loader
@@ -53,12 +71,17 @@ function loadStoragePaths() {
     } catch (_) {}
   }
 
-  const defaultData =
-    process.platform === 'win32' ? 'C:\\Supergence\\data' : path.join(defaultUserDataDir, 'data');
-  const defaultWs =
-    process.platform === 'win32'
-      ? 'C:\\Supergence\\workspace'
-      : path.join(defaultUserDataDir, 'workspace');
+  const useDefaultCanonical =
+    process.platform === 'win32' &&
+    (!app.isPackaged ||
+      currentInstance.installDir.toLowerCase().endsWith('\\supergence') ||
+      currentInstance.installDir.toLowerCase().endsWith('\\programs\\supergence'));
+  const defaultData = useDefaultCanonical
+    ? 'C:\\Supergence\\data'
+    : path.join(defaultUserDataDir, 'data');
+  const defaultWs = useDefaultCanonical
+    ? 'C:\\Supergence\\workspace'
+    : path.join(defaultUserDataDir, 'workspace');
 
   const dataDir = process.env.SIS_DATA_DIR || loadedConfig.dataPath || defaultData;
   const workspaceDir = process.env.SIS_WORKSPACE_DIR || loadedConfig.workspacePath || defaultWs;
@@ -101,6 +124,14 @@ let backendRestartCount = 0;
 let backendRestartTimer = null;
 const MAX_BACKEND_RESTARTS = 5;
 const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
+const isolatedTest = !app.isPackaged && process.env.SIS_ISOLATED_DESKTOP_TEST === '1';
+
+installCrashHandler({
+  userDataDir,
+  writeDesktopLog,
+  getMainWindow: () => mainWindow,
+  getContext: () => ({ lastBackendExit, lastBackendError }),
+});
 
 // Disallow remote debugging ports or inspector flags in production
 if (!isDev) {
@@ -124,8 +155,71 @@ const desktopAutostartExecutable =
     ? process.env.PORTABLE_EXECUTABLE_FILE || process.execPath
     : '';
 let desktopAutostartEnabled = false;
-const PORT = 3008;
+let PORT = 3008;
 let activeBackendPort = PORT;
+let beaconProcess = null;
+
+function findFreePort(startPort = 3008) {
+  return new Promise((resolve) => {
+    const tryPort = (port) => {
+      const probe = net.createServer();
+      probe.unref();
+      probe.once('error', () => tryPort(port + 1));
+      probe.listen(port, '127.0.0.1', () => {
+        probe.close(() => resolve(port));
+      });
+    };
+    tryPort(startPort);
+  });
+}
+
+function updateInstanceTitleAndTray() {
+  const portLabel = activeBackendPort ? `localhost:${activeBackendPort}` : 'starting';
+  const titleText = `${currentInstance.name} — ${portLabel} (Beta)`;
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.setTitle(titleText);
+  }
+  if (tray) {
+    tray.setToolTip(`${currentInstance.name} (${portLabel})`);
+  }
+}
+
+function startInstanceBeacon() {
+  if (beaconProcess) return;
+  let beaconScript = path.join(__dirname, 'instance-beacon.cjs');
+  if (app.isPackaged) {
+    const unpackedBeacon = path.join(
+      process.resourcesPath,
+      'app.asar.unpacked',
+      'electron',
+      'instance-beacon.cjs',
+    );
+    if (fs.existsSync(unpackedBeacon)) beaconScript = unpackedBeacon;
+  }
+  if (!fs.existsSync(beaconScript)) return;
+  try {
+    beaconProcess = spawn(process.execPath, [beaconScript], {
+      detached: true,
+      stdio: 'ignore',
+      windowsHide: true,
+      env: {
+        ...process.env,
+        ELECTRON_RUN_AS_NODE: '1',
+        SUPERGENCE_INSTANCE_ID: currentInstance.id,
+        SUPERGENCE_INSTANCE_NAME: currentInstance.name,
+        SUPERGENCE_INSTALL_DIR: currentInstance.installDir,
+        SUPERGENCE_USER_DATA_DIR: userDataDir,
+        SUPERGENCE_EXEC_PATH: currentInstance.executablePath,
+        SUPERGENCE_VERSION: currentInstance.version,
+        SUPERGENCE_APP_PID: String(process.pid),
+        SUPERGENCE_APP_PORT: String(activeBackendPort),
+      },
+    });
+    beaconProcess.unref();
+  } catch (err) {
+    writeDesktopLog('WARN', `[Desktop] Failed to start instance beacon: ${err.message}`);
+  }
+}
 const sessionSecret = randomBytes(32).toString('hex');
 const trustedUrl = (url) =>
   isTrustedApplicationUrl(url, { backendPort: activeBackendPort, development: false });
@@ -261,6 +355,8 @@ async function ensureBackendRunning() {
   }
   console.log('[Desktop] Starting internal SIS Express server...');
   initializeAppDataStorage();
+  PORT = await findFreePort(3008);
+  activeBackendPort = PORT;
   let serverScript = path.join(__dirname, '../server/index.js');
   let loaderScript = path.join(__dirname, '../server/security/loader-hook.js');
   if (app.isPackaged) {
@@ -295,8 +391,13 @@ async function ensureBackendRunning() {
     SIS_DATA_DIR: appDataDataDir,
     SIS_WORKSPACE_DIR: appDataWorkspaceDir,
     SUPERGENCE_APPDATA: userDataDir,
+    SUPERGENCE_INSTANCE_ID: currentInstance.id,
+    SUPERGENCE_INSTANCE_NAME: currentInstance.name,
+    SUPERGENCE_INSTALL_DIR: currentInstance.installDir,
     SIS_SESSION_SECRET: sessionSecret,
     SIS_DESKTOP_SESSION: '1',
+    SIS_LIVE_CONTROL: process.platform === 'win32' && process.env.SIS_LIVE_CONTROL !== '0'
+      ? '1' : process.env.SIS_LIVE_CONTROL,
     SIS_AUTOSTART_EXECUTABLE: desktopAutostartExecutable,
     ELECTRON_RUN_AS_NODE: '1',
   };
@@ -363,6 +464,20 @@ async function ensureBackendRunning() {
       attemptReady = true;
       backendEverReady = true;
       backendRestartCount = 0;
+      if (!isolatedTest) upsertInstanceRecord({
+        id: currentInstance.id,
+        name: currentInstance.name,
+        installDir: currentInstance.installDir,
+        userDataDir,
+        dataDir: appDataDataDir,
+        executablePath: currentInstance.executablePath,
+        version: currentInstance.version,
+        port: activeBackendPort,
+        pid: process.pid,
+        status: 'running',
+      });
+      updateInstanceTitleAndTray();
+      if (!isolatedTest) startInstanceBeacon();
       finish(true);
     };
     const onExit = () => finish(false);
@@ -449,11 +564,11 @@ function createMainWindow() {
     minHeight: 560,
     frame: true, // Native Windows frame with caption buttons, snap layouts, and multi-monitor dragging
     autoHideMenuBar: true, // Clean modern appearance without legacy menu bar
-    backgroundColor: '#f0edf8',
+    backgroundColor: '#050608',
     backgroundMaterial: 'mica', // Windows 11 Mica glass effect
     show: false, // Show once ready-to-show
     icon: appIcon,
-    title: 'Supergence // SIS 1.0',
+    title: `${currentInstance.name} (Beta)`,
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
@@ -785,7 +900,7 @@ trustedIpcOn('open-path', (_event, targetPath) => {
   shell.openPath(userDataDir);
 });
 
-// Native notification API keeps titles and filenames out of executable shell code.
+  // Native notification API keeps titles and filenames out of executable shell code.
 trustedIpcHandle('show-notification', async (_event, { title, body, silent } = {}) => {
   try {
     if (!Notification.isSupported())
@@ -903,6 +1018,50 @@ trustedIpcHandle('set-autostart-status', async (_event, enabled) => {
   }
 });
 
+function watchLivePatchManifest() {
+  const manifestPath = path.join(userDataDir, 'live-patch', 'manifest.json');
+  let lastSeenTick = null;
+  try {
+    if (fs.existsSync(manifestPath)) {
+      const initial = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      lastSeenTick = initial?.tick ?? null;
+    }
+  } catch {}
+
+  const handleUpdate = () => {
+    try {
+      if (!fs.existsSync(manifestPath)) return;
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      if (!manifest || manifest.tick === lastSeenTick) return;
+      lastSeenTick = manifest.tick;
+      writeDesktopLog('INFO', `[LiveUpdate] Detected live ${manifest.mode || 'update'} to v${manifest.version || ''}`);
+
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.reloadIgnoringCache();
+      }
+
+      if (manifest.requiresRestart && Notification.isSupported()) {
+        const iconPath = path.join(__dirname, '../resources/icon.ico');
+        const pngIconPath = path.join(__dirname, '../resources/icon.png');
+        const note = new Notification({
+          title: 'Supergence Updated',
+          body: `Supergence v${manifest.version || ''} was installed. Click to restart Supergence and apply core updates.`,
+          icon: fs.existsSync(iconPath) ? iconPath : pngIconPath,
+        });
+        note.on('click', () => {
+          app.relaunch();
+          app.exit(0);
+        });
+        note.show();
+      }
+    } catch {}
+  };
+
+  try {
+    fs.watchFile(manifestPath, { interval: 1500 }, handleUpdate);
+  } catch {}
+}
+
 // Single instance lock
 const gotTheLock = app.requestSingleInstanceLock();
 if (!gotTheLock) {
@@ -936,13 +1095,20 @@ if (!gotTheLock) {
     }
     if (app.isQuitting) return;
     createMainWindow();
+    if (process.env.SIS_LIVE_CONTROL === '1' ||
+        (process.platform === 'win32' && process.env.SIS_LIVE_CONTROL !== '0')) {
+      require('./live/window.cjs').installLive({
+        main: () => mainWindow, trusted: trustedSender, port: () => activeBackendPort, secret: sessionSecret,
+      });
+    }
     if (startupWindow && !startupWindow.isDestroyed()) startupWindow.close();
     const autostartManager = await getAutostartManager();
-    if (autostartManager) {
+    if (autostartManager && !isolatedTest) {
       autostartManager.autoEnrollIfEligible();
       desktopAutostartEnabled = autostartManager.getStatus().enabled;
     }
     createTray();
+    watchLivePatchManifest();
 
     app.on('activate', () => {
       if (BrowserWindow.getAllWindows().length === 0) {
@@ -952,11 +1118,41 @@ if (!gotTheLock) {
   });
 }
 
+trustedIpcHandle('get-instances', async () => {
+  return {
+    current: { ...currentInstance, port: activeBackendPort, pid: process.pid, status: 'running' },
+    instances: listInstalledInstances(currentInstance.id),
+  };
+});
+
+trustedIpcHandle('rename-instance', async (_event, { id, name } = {}) => {
+  const updated = renameInstalledInstance(id || currentInstance.id, name);
+  if ((id || currentInstance.id) === currentInstance.id) {
+    currentInstance.name = updated.name;
+    app.name = updated.name;
+    updateInstanceTitleAndTray();
+  }
+  return { success: true, instance: updated };
+});
+
 // Cleanup on exit
 app.on('before-quit', () => {
   app.isQuitting = true;
   clearBackendRestart();
   saveWindowState();
+  try {
+    if (!isolatedTest) upsertInstanceRecord({
+      id: currentInstance.id,
+      name: currentInstance.name,
+      installDir: currentInstance.installDir,
+      userDataDir,
+      executablePath: currentInstance.executablePath,
+      version: currentInstance.version,
+      port: 0,
+      pid: 0,
+      status: 'stopped',
+    });
+  } catch {}
   if (backendProcess) {
     try {
       backendProcess.kill('SIGTERM');

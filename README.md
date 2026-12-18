@@ -154,50 +154,6 @@ Access the private session URL printed by the backend in your browser. All API r
 
 ---
 
-## Environment Configuration
-
-Supergence is configured via the `.env` file located in the root installation directory:
-
-```ini
-# Core LLM Gateway Configuration
-API_KEY=your-provider-api-key
-BASE_URL=https://openrouter.ai/api/v1
-DEFAULT_MODEL=anthropic/claude-3.5-sonnet
-FALLBACK_MODEL=openai/gpt-4o
-
-# Server & Network Ports
-PORT=3001
-
-# AREM Memory Engine Configuration
-ENABLE_AREM_SLEEP=true
-AREM_BASE_URL=http://localhost:20128/v1
-AREM_MODEL=opus-4.6
-AREM_API_KEY=your-arem-key
-
-# Autonomous Life-Support & Background Execution
-# Leave false unless you intend to spend provider credits while the app is idle.
-ENABLE_BACKGROUND_LLM_LOOPS=false
-
-# Optional FigCraft Vector Engine Integration
-SIS_FIGCRAFT_CLI=integrations/figcraft/bin/figcraft-cli.exe
-```
-
-### Configuration Parameters
-
-| Parameter                     | Type    | Default                     | Description                                                                     |
-| :---------------------------- | :------ | :-------------------------- | :------------------------------------------------------------------------------ |
-| `API_KEY`                     | String  | _(Required)_                | Primary API authorization token for model inference.                            |
-| `BASE_URL`                    | URL     | `http://localhost:20128/v1` | OpenAI-compatible completion endpoint.                                          |
-| `DEFAULT_MODEL`               | String  | `opus-4.6`                  | Default model identifier for general reasoning and tool tasks.                  |
-| `FALLBACK_MODEL`              | String  | `""`                        | Secondary failover model in the event of rate limits or service downtime.       |
-| `PORT`                        | Integer | `3001`                      | Core listening port; automatically selects an open ephemeral port if busy.      |
-| `ENABLE_AREM_SLEEP`           | Boolean | `true`                      | Enables automatic offline memory consolidation during cognitive idle phases.    |
-| `AREM_BASE_URL`               | URL     | _(Derived)_                 | Dedicated LLM gateway for background memory distillation.                       |
-| `ENABLE_BACKGROUND_LLM_LOOPS` | Boolean | `false`                     | Allows autonomous default mode network (DMN) reflections during idle intervals. Leave this off unless idle provider spend is intended. |
-| `SIS_FIGCRAFT_CLI`            | Path    | `""`                        | Optional executable path to the FigCraft generative UI engine.                  |
-
----
-
 ## Quality Assurance & Release Gates
 
 Supergence adheres to strict enterprise software engineering standards. Every release candidate must pass all automated quality gates before launch clearance:

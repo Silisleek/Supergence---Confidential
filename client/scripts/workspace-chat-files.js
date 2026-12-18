@@ -78,8 +78,9 @@
       b.setAttribute('aria-pressed', String(b.dataset.tab === name));
     if (name === 'files') requestAnimationFrame(() => editor?.resize());
   }
-  for (const name of ['files', 'terminal', 'activity', 'shared']) {
-    const b = button(name[0].toUpperCase() + name.slice(1), () => tab(name));
+  const labels = { files: 'Explorer', terminal: 'Terminal', activity: 'Changes', shared: 'Shared' };
+  for (const [name, label] of Object.entries(labels)) {
+    const b = button(label, () => tab(name));
     b.dataset.tab = name;
     tabs.append(b);
   }
@@ -120,7 +121,40 @@
   document.addEventListener('fullscreenchange', () => {
     if (selected()) drawEditor();
   });
-  filesView.append(fileViewTabs, stage, explorer);
+  const emptyFolder = make('div', 'cw-editor-empty cw-empty-folder');
+  emptyFolder.append(fileIcon('directory').firstElementChild);
+  emptyFolder.append(
+    make('h3', '', 'No files yet'),
+    make('p', 'cw-note', 'Files created in this conversation will appear here.'),
+    button('Request a file', async () => {
+      if (document.fullscreenElement === document.getElementById('sgSpacePane')) {
+        await document.exitFullscreen();
+      }
+      window.SupergenceLiquidGlass?.switchMode('chat');
+      const input = document.getElementById('sgCardInput');
+      if (!input) return;
+      if (!input.value.trim()) {
+        input.value = 'Create a file that ';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      input.focus({ preventScroll: true });
+      input.scrollIntoView({ block: 'nearest' });
+      input.setSelectionRange(input.value.length, input.value.length);
+    }),
+    button('Refresh files', async (event) => {
+      const control = event.currentTarget;
+      control.disabled = true;
+      control.textContent = 'Refreshing…';
+      try {
+        await refreshFiles();
+      } finally {
+        control.disabled = false;
+        control.textContent = 'Refresh files';
+      }
+    }),
+  );
+  emptyFolder.hidden = true;
+  filesView.append(fileViewTabs, stage, explorer, emptyFolder);
   new ResizeObserver(([entry]) => {
     if (!entry.contentRect.width) return;
     const compact = entry.contentRect.width <= 430;
@@ -367,6 +401,7 @@
     }
 
     const rootFolder = folderAt('');
+    emptyFolder.hidden = rootFolder.state !== 'ready' || rootFolder.entries.length > 0 || documents.size > 0;
     appendFolder('', 0);
     fileList.replaceChildren(rows);
     fileList.setAttribute('aria-busy', String(rootFolder.state === 'loading'));
@@ -629,7 +664,7 @@
     preview.replaceChildren();
     if (!doc) {
       const empty = make('div', 'cw-editor-empty');
-      empty.append(make('p', 'cw-note', 'Select a file to preview it.'));
+      empty.append(make('h3', '', 'No file open'), make('p', 'cw-note', 'Select a file in the explorer to preview it here.'));
       preview.append(empty);
       return;
     }

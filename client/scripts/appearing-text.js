@@ -2,23 +2,10 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const roots = [
     '#sgCardMessages',
-    '#sgSpaceContent',
     '#sgVoiceTranscript',
     '#sgComposerContextStatus',
     '#sgComposerVoiceStatus',
     '#sgSpecialistToast',
-    '#sidebarConvList',
-    '#activeWorkspaceTitleDisplay',
-    '#thread',
-    '#teamLog',
-    '#fileList',
-    '#recent',
-    '#dayStatus',
-    '#browserStatus',
-    '#memCounts',
-    '#memUsage',
-    '#memDetail',
-    '#chatName',
   ];
 
   function wordsIn(root) {
@@ -31,7 +18,7 @@
         if (
           !parent ||
           parent.closest(
-            'pre, code, .sg-word, .katex, svg, script, style, textarea, input, select, .tasks-running-status-wrap, .tasks-running-timer, .sg-bubble-reactions, .sg-bubble-avatar-badge',
+            'pre, code, .sg-word, .katex, svg, script, style, textarea, input, select, .tasks-running-status-wrap, .tasks-running-timer, .sg-bubble-reactions, .sg-bubble-avatar-badge, .sis-turn-error-banner',
           )
         )
           return NodeFilter.FILTER_REJECT;
@@ -51,9 +38,15 @@
       .join(' ')
       .replace(/\s+/g, ' ');
     if (!plain || plain === host.dataset.appearedText) return;
+    const inChat = Boolean(host.closest?.('#sgCardMessages'));
+    const isLiveStream =
+      !inChat ||
+      Boolean(host.closest?.('.is-streaming, .sg-message-arriving')) ||
+      document.body.dataset.agentWorking === 'true';
     const extending = Boolean(host.dataset.appearedText) && plain.startsWith(host.dataset.appearedText);
     const seen = extending ? Number(host.dataset.revealedWords || 0) : 0;
     let index = 0;
+    const newlyCreated = [];
     for (const node of nodes) {
       const fragment = document.createDocumentFragment();
       for (const part of node.textContent.split(/(\s+)/)) {
@@ -65,12 +58,23 @@
         const word = document.createElement('span');
         word.className = 'sg-word';
         word.textContent = part;
-        if (index < seen) word.classList.add('is-in');
-        else word.style.animationDelay = `${Math.min((index - seen) * 0.045, 0.6)}s`;
+        if (!isLiveStream || index < seen) {
+          word.classList.add('is-in');
+        } else {
+          const delay = Math.min((index - seen) * 0.045, 0.6);
+          word.style.animationDelay = `${delay}s`;
+          word.addEventListener('animationend', () => word.classList.add('is-in'), { once: true });
+          newlyCreated.push(word);
+        }
         fragment.append(word);
         index += 1;
       }
       node.parentNode.replaceChild(fragment, node);
+    }
+    if (newlyCreated.length) {
+      setTimeout(() => {
+        for (const word of newlyCreated) word.classList.add('is-in');
+      }, 1150);
     }
     host.dataset.appearedText = plain;
     host.dataset.revealedWords = String(index);

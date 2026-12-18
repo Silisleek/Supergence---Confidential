@@ -148,10 +148,11 @@ class SisFlowCanvas {
         <aside class="sis-flow-rail">
           <div class="sis-flow-rail-top">
             <button type="button" class="sis-flow-logo-btn" title="Supergence Swarm">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-              </svg>
+              <img
+                src="/images/supergence-logo.png"
+                alt="Supergence"
+                style="width: 24px; height: 24px; border-radius: 50%; object-fit: cover; display: block;"
+              />
             </button>
             <div class="sis-flow-nav-group">
               <button type="button" class="sis-flow-rail-btn is-active" title="Canvas Flow">

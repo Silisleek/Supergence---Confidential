@@ -84,8 +84,6 @@ test('pending reviews survive a stopped turn and restart without replaying the a
       access.authorize('unknown_test_action', { privateValue: 'do not persist' }),
     );
     const [{ id }] = access.snapshot().pending;
-    access.update({ mode: 'full-access' });
-    assert.equal(access.snapshot().pending[0].id, id);
     stop.abort(new Error('Stopped'));
     await assert.rejects(waiting, /Stopped/);
     assert.equal(access.snapshot().pending[0].inactive, 'cancelled');
@@ -96,6 +94,24 @@ test('pending reviews survive a stopped turn and restart without replaying the a
     assert.equal(item.args, undefined);
     assert.equal(restarted.resolve(id, true).inactive, true);
     assert.equal(new RuntimeAccess({ directory }).snapshot().pending.length, 0);
+  } finally {
+    await fs.rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('switching to full access resolves pending high-risk actions with enabled capabilities', async () => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'sis-full-access-'));
+  try {
+    const access = new RuntimeAccess({ directory });
+    access.update({ mode: 'ask-before-executing' });
+    const waiting = access.authorize('read_file', { path: '.env' });
+    assert.equal(access.pending.size, 1);
+    access.update({ mode: 'full-access' });
+    await waiting;
+    await access.authorize('read_file', { path: '.env' });
+    assert.equal(access.pending.size, 0);
+    access.update({ files: false });
+    await assert.rejects(access.authorize('read_file', { path: '.env' }), /disabled/);
   } finally {
     await fs.rm(directory, { recursive: true, force: true });
   }

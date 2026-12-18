@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUPERGENCE — Autonomous Engineering Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'Instrument Sans';
+      src: url('../fonts/instrument-sans-latin-400-normal.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Instrument Sans';
+      src: url('../fonts/instrument-sans-latin-600-normal.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Instrument Serif';
+      src: url('../fonts/InstrumentSerif-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --sg-void: #050608;
+      --sg-material-pane: #07080b;
+      --sg-surface-2: #0c0e12;
+      --sg-surface-3: #12151a;
+      --sg-brown: #5c3a24;
+      --sg-brown-pill: #6a4b3c;
+      --sg-text: #f4f4f5;
+      --sg-text-dim: #a1a9b8;
+      --sg-text-muted: #8b939e;
+      --sg-line: rgba(255, 255, 255, 0.08);
+      --sg-line-strong: rgba(255, 255, 255, 0.14);
+      --sg-spring-control: 400ms linear(0, 0.2531, 0.5773, 0.7868, 0.8991, 0.9541, 0.9797, 0.9912, 0.9963, 0.9984, 0.9993, 1, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--sg-void);
+      color: var(--sg-text);
+      font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--sg-void);
+      overflow-x: hidden;
+    }
+
+    :is(button, a[href], [role='tab']) {
+      cursor: pointer;
+    }
+
+    :is(button, a[href], [role='tab'], input):focus-visible {
+      outline: 2px solid var(--sg-brown-pill);
+      outline-offset: 2px;
+    }
+
+    /* Page Top Bar */
+    .sg-site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+      background: var(--sg-void);
+      border-bottom: 1px solid var(--sg-line);
+    }
+
+    .sg-brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .sg-wordmark {
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--sg-text);
+      text-transform: uppercase;
+    }
+
+    .sg-site-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .sg-nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--sg-text-dim);
+      text-decoration: none;
+    }
+
+    .sg-nav-link:hover { color: var(--sg-text); }
+
+    .sg-rich-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 0 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f7f4f1;
+      text-decoration: none;
+      background: linear-gradient(to top, #5c3a24, rgba(139, 90, 58, 0.85));
+      border: 1px solid rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      text-shadow: 0 1px 0 #3a2416;
+    }
+
+    .sg-rich-btn:hover { filter: brightness(1.1); }
+    .sg-rich-btn--lg { height: 38px; padding: 0 20px; font-size: 14px; }
+
+    .sg-scroll-rail {
+      position: fixed;
+      top: 52px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      z-index: 41;
+      pointer-events: none;
+    }
+
+    .sg-scroll-rail-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: var(--sg-brown-pill);
+    }
+
+    /* ============================================================
+       SCROLL STORYTELLING HERO
+       ============================================================ */
+    .sg-scroll-hero {
+      position: relative;
+      height: 400vh;
+      background: var(--sg-void);
+    }
+
+    .sg-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 24px 20px;
+      background: var(--sg-void);
+    }
+
+    .sg-hero-copy {
+      width: min(1160px, 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 18px;
+      will-change: transform;
+    }
+
+    .sg-hero-copy-left { max-width: 660px; }
+
+    .sg-eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sg-text-dim);
+      margin-bottom: 8px;
+    }
+
+    .sg-hero-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(32px, 4.1vw, 52px);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--sg-text);
+    }
+
+    .sg-hero-title em {
+      font-style: italic;
+      color: #d6c5b8;
+    }
+
+    .sg-hero-copy-right {
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sg-hero-sub {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--sg-text-dim);
+    }
+
+    .sg-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sg-ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--sg-text);
+      text-decoration: none;
+      background: var(--sg-surface-2);
+      border: 1px solid var(--sg-line-strong);
+    }
+
+    .sg-ghost-btn:hover { background: var(--sg-surface-3); }
+
+    /* ============================================================
+       REAL INTERACTIVE SUPERGENCE WORKBENCH STAGE
+       ============================================================ */
+    .sg-perspective-wrap {
+      width: min(1160px, 100%);
+      perspective: 1600px;
+    }
+
+    .sg-app-frame {
+      background: var(--sg-void);
+      border: 1px solid var(--sg-line-strong);
+      border-radius: 14px;
+      padding: 0 10px 10px;
+      transform-origin: center top;
+      will-change: transform;
+    }
+
+    .sg-app-topbar {
+      height: 46px;
+      padding: 0 8px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+
+    .sg-app-top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--sg-text-dim);
+    }
+
+    .sg-app-top-left svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--sg-text-dim);
+      fill: none;
+      stroke-width: 1.6;
+    }
+
+    .sg-app-wordmark {
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--sg-text);
+    }
+
+    .sg-mode-well {
+      height: 30px;
+      padding: 3px;
+      background: var(--sg-surface-2);
+      border: 1px solid var(--sg-line);
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .sg-mode-pill {
+      height: 22px;
+      padding: 0 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--sg-text-muted);
+      background: transparent;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background var(--sg-spring-control), color var(--sg-spring-control);
+    }
+
+    .sg-mode-pill svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+    }
+
+    .sg-mode-pill.is-active {
+      background: var(--sg-brown-pill);
+      color: #f7f4f1;
+    }
+
+    .sg-app-top-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      color: var(--sg-text-dim);
+      font-size: 12px;
+    }
+
+    .sg-ws-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 4px 3px 10px;
+      border-radius: 999px;
+      background: var(--sg-surface-2);
+      border: 1px solid var(--sg-line);
+      color: var(--sg-text);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .sg-ws-switch {
+      width: 26px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--sg-brown-pill);
+      position: relative;
+    }
+
+    .sg-ws-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #f4f4f5;
+    }
+
+    .sg-top-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sg-top-icons svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--sg-text-dim);
+      fill: none;
+      stroke-width: 1.6;
+    }
+
+    .sg-two-panes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      height: 460px;
+    }
+
+    .sg-pane {
+      background: var(--sg-material-pane);
+      border: 1px solid var(--sg-line);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Interactive Dock Strip */
+    .sg-dock-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .sg-dock-agent {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      padding: 2px;
+      border-radius: 6px;
+    }
+
+    .sg-dock-orb {
+      width: 28px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sg-dock-orb svg {
+      width: 28px;
+      height: 18px;
+      overflow: visible;
+    }
+
+    .sg-dock-badge {
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      line-height: 1.2;
+    }
+
+    .sg-dock-badge.is-auto {
+      background: #6a4b3c;
+      color: #f7f4f1;
+    }
+
+    .sg-dock-badge.is-ready {
+      background: rgba(45, 78, 59, 0.72);
+      color: #b4dfc4;
+    }
+
+    .sg-manage-pins {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--sg-text-dim);
+      margin-left: 4px;
+    }
+
+    /* Chat Area + Interactive Prompt Chips */
+    .sg-chat-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sg-app-frame[data-mode="voice"] .sg-chat-area-content,
+    .sg-app-frame[data-mode="voice"] .sg-composer-wrap {
+      display: none;
+    }
+
+    .sg-voice-area-content {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      flex: 1;
+      position: relative;
+      width: 100%;
+    }
+
+    .sg-app-frame[data-mode="voice"] .sg-voice-area-content {
+      display: flex;
+    }
+
+    .sg-chat-area-content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .sg-agent-bubble {
+      position: relative;
+      background: #1b1d22;
+      border: 1px solid var(--sg-line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--sg-text);
+    }
+
+    .sg-purple-eyes-badge {
+      position: absolute;
+      top: -10px;
+      left: 14px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #121318;
+      border: 1px solid var(--sg-line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sg-inline-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(92, 58, 36, 0.35);
+      color: #e7cbb8;
+      border: 1px solid rgba(106, 75, 60, 0.45);
+    }
+
+    .sg-user-pill {
+      align-self: flex-end;
+      background: #e2e2e5;
+      color: #18181b;
+      padding: 9px 14px;
+      border-radius: 16px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      max-width: 85%;
+      font-weight: 500;
+    }
+
+    /* Clickable Capability Prompt Chips */
+    .sg-prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sg-prompt-chip {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sg-surface-2);
+      border: 1px solid var(--sg-line-strong);
+      color: var(--sg-text-dim);
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .sg-prompt-chip:hover {
+      background: var(--sg-surface-3);
+      color: var(--sg-text);
+      border-color: var(--sg-brown-pill);
+    }
+
+    /* Live Interactive Composer */
+    .sg-composer-pill {
+      height: 46px;
+      padding: 5px 7px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(46, 44, 43, 0.9), rgba(24, 23, 22, 0.96));
+      border: 1px solid var(--sg-line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sg-composer-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 4px;
+      flex: 1;
+    }
+
+    .sg-composer-plus {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--sg-surface-2);
+      border: 1px solid var(--sg-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sg-text-dim);
+      flex-shrink: 0;
+    }
+
+    .sg-composer-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--sg-text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .sg-composer-input::placeholder {
+      color: #9a928c;
+    }
+
+    .sg-composer-send {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      background:
+        radial-gradient(circle at 35% 20%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 38%),
+        linear-gradient(135deg, #b126ff 0%, #d91bbf 30%, #ff177c 65%, #35d3ff 100%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .sg-composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 6px 0;
+      font-size: 11px;
+      color: var(--sg-text-muted);
+    }
+
+    /* Voice Mode Elements */
+    .sg-fluid-mascot {
+      width: 118px;
+      height: 118px;
+      overflow: visible;
+    }
+    .sg-fluid-arm { transform-origin: 250px 250px; animation: sgArm1 9s linear infinite; }
+    .sg-fluid-arm2 { transform-origin: 350px 250px; animation: sgArm2 7s linear infinite; }
+    .sg-fluid-arm3 { transform-origin: 400px 250px; animation: sgArm3 5s linear infinite; }
+    .sg-fluid-arm circle { fill: var(--fluid-color, #9bb0c4); }
+    @keyframes sgArm1 { to { transform: rotate(360deg); } }
+    @keyframes sgArm2 { to { transform: rotate(-360deg); } }
+    @keyframes sgArm3 { to { transform: rotate(360deg); } }
+
+    .sg-voice-btn-row { display: flex; align-items: center; gap: 10px; }
+
+    .sg-voice-sq-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #16181d;
+      border: 1px solid var(--sg-line-strong);
+      color: var(--sg-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sg-voice-sq-btn.is-active {
+      background: var(--sg-brown-pill);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .sg-orb-showcase-card {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: #0c0e12;
+      border: 1px solid var(--sg-line-strong);
+      border-radius: 14px;
+    }
+
+    .sg-orb-showcase-mount {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sg-orb-showcase-meta { display: flex; flex-direction: column; gap: 5px; text-align: left; }
+    .sg-orb-showcase-top { display: flex; align-items: center; gap: 6px; }
+    .sg-orb-showcase-title { font-size: 11.5px; font-weight: 600; color: var(--sg-text); }
+
+    .sg-orb-showcase-chip {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: var(--sg-surface-3);
+      border: 1px solid var(--sg-line);
+      color: var(--sg-text-dim);
+    }
+
+    .sg-orb-showcase-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #60a5fa;
+    }
+
+    .sg-orb-showcase-status::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+
+    .sg-orb-palettes { display: flex; align-items: center; gap: 6px; }
+    .sg-palette-dot { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid transparent; padding: 0; }
+    .sg-palette-dot.is-active { border-color: #ffffff; transform: scale(1.15); }
+
+    /* RIGHT PANE: Interactive Capability Labs */
+    .sg-ws-tabs-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .sg-ws-tabs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+
+    .sg-ws-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--sg-text-muted);
+      background: transparent;
+      border: none;
+    }
+
+    .sg-ws-tab svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+    .sg-ws-tab.is-active { background: var(--sg-brown-pill); color: #f7f4f1; }
+
+    .sg-ws-panel {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 10px;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .sg-ws-panel.is-active { display: flex; }
+
+    .sg-lab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sg-lab-title { font-size: 13.5px; font-weight: 600; color: var(--sg-text); }
+    .sg-lab-sub { font-size: 11px; color: var(--sg-text-muted); margin-top: 2px; }
+
+    .sg-lab-action {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: var(--sg-brown);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f7f4f1;
+    }
+
+    .sg-lab-action:hover { filter: brightness(1.12); }
+
+    /* Interactive Verification Tiers */
+    .sg-tier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sg-tier-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: var(--sg-surface-2);
+      border: 1px solid var(--sg-line);
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .sg-tier-name { font-weight: 500; color: var(--sg-text); }
+    .sg-tier-cmd { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--sg-text-muted); }
+
+    .sg-tier-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(45, 78, 59, 0.55);
+      color: #b4dfc4;
+    }
+
+    .sg-tier-status.is-blocked {
+      background: rgba(127, 29, 29, 0.65);
+      color: #fecaca;
+    }
+
+    .sg-tier-status.is-running {
+      background: rgba(106, 75, 60, 0.65);
+      color: #f7f4f1;
+    }
+
+    /* Interactive Hypothesis Branch Selector */
+    .sg-branch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .sg-branch-btn {
+      text-align: left;
+      padding: 10px;
+      border-radius: 9px;
+      background: var(--sg-surface-2);
+      border: 1px solid var(--sg-line);
+      color: var(--sg-text-dim);
+      font-size: 11.5px;
+    }
+
+    .sg-branch-btn.is-active {
+      background: var(--sg-surface-3);
+      border-color: var(--sg-brown-pill);
+      color: var(--sg-text);
+    }
+
+    .sg-branch-btn strong { display: block; font-size: 12px; color: var(--sg-text); margin-bottom: 3px; }
+
+    .sg-lab-detail {
+      padding: 12px 14px;
+      background: #14161b;
+      border: 1px solid var(--sg-line);
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--sg-text-dim);
+      flex: 1;
+    }
+
+    .sg-lab-detail code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #e7cbb8;
+    }
+
+    /* Chapter Selector Bar */
+    .sg-beat-rail {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sg-beat-step {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--sg-text-muted);
+      background: var(--sg-material-pane);
+      border: 1px solid var(--sg-line);
+    }
+
+    .sg-beat-step.is-active {
+      background: var(--sg-surface-3);
+      color: var(--sg-text);
+      border-color: var(--sg-brown-pill);
+    }
+
+    /* Below-the-fold Interactive Capabilities Grid */
+    .sg-below-fold {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 88px 24px 120px;
+      border-top: 1px solid var(--sg-line);
+    }
+
+    .sg-below-fold h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 38px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .sg-below-intro {
+      color: var(--sg-text-dim);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 620px;
+      margin-bottom: 36px;
+    }
+
+    .sg-cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .sg-cap-tile {
+      padding: 20px;
+      background: var(--sg-material-pane);
+      border: 1px solid var(--sg-line);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sg-cap-tile-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #d6c5b8;
+    }
+
+    .sg-cap-tile h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--sg-text);
+    }
+
+    .sg-cap-tile p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--sg-text-dim);
+    }
+
+    @media (max-width: 900px) {
+      .sg-hero-copy { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .sg-two-panes { grid-template-columns: 1fr; height: auto; }
+      .sg-app-topbar { grid-template-columns: 1fr auto; }
+      .sg-app-top-right { display: none; }
+      .sg-cap-grid { grid-template-columns: 1fr; }
+      .sg-beat-rail { flex-wrap: wrap; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sg-scroll-hero { height: auto; }
+      .sg-stage { position: relative; height: auto; padding: 88px 24px 56px; }
+      .sg-app-frame { transform: none !important; }
+      .sg-fluid-arm, .sg-fluid-arm2, .sg-fluid-arm3 { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sg-site-nav">
+    <a href="#sgScrollHero" class="sg-brand-lockup">
+      <span class="sg-wordmark">SUPERGENCE</span>
+    </a>
+    <nav class="sg-site-nav-right" aria-label="Primary">
+      <a href="#capabilities" class="sg-nav-link">Capabilities</a>
+      <a href="#sgAppFrame" class="sg-rich-btn">Try Interactive Workbench</a>
+    </nav>
+  </header>
+  <div class="sg-scroll-rail" aria-hidden="true">
+    <div class="sg-scroll-rail-fill" id="sgRailFill"></div>
+  </div>
+
+  <main>
+    <section class="sg-scroll-hero" id="sgScrollHero" aria-label="Supergence capabilities">
+      <div class="sg-stage">
+        <div class="sg-hero-copy" id="sgHeroCopy">
+          <div class="sg-hero-copy-left">
+            <div class="sg-eyebrow">Closed-Loop Autonomous Engineering</div>
+            <h1 class="sg-hero-title">
+              An AI workbench that <em>proves</em> every line it writes.
+            </h1>
+          </div>
+          <div class="sg-hero-copy-right">
+            <p class="sg-hero-sub">
+              Scroll to step through the live pipeline—or click any tab, hypothesis branch, verification gate, or prompt below to test Supergence directly.
+            </p>
+            <div class="sg-hero-actions">
+              <a href="#capabilities" class="sg-rich-btn sg-rich-btn--lg">Explore Capabilities</a>
+              <a href="#sgAppFrame" class="sg-ghost-btn">Interactive Stage</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Perspective Stage holding the REAL Interactive Supergence Workbench -->
+        <div class="sg-perspective-wrap">
+          <div class="sg-app-frame" id="sgAppFrame" data-mode="chat">
+            <div class="sg-app-topbar">
+              <div class="sg-app-top-left">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" /></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+                <span class="sg-app-wordmark">SUPERGENCE</span>
+                <span id="sgSessionTitle">closed-loop-verify</span>
+              </div>
+
+              <div class="sg-mode-well" role="tablist" aria-label="Interaction mode">
+                <button type="button" role="tab" aria-selected="true" class="sg-mode-pill is-active" data-mode-btn="chat">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+                  <span>Chat</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="sg-mode-pill" data-mode-btn="voice">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7v10M4 10v4M16 7v10M20 10v4" /></svg>
+                  <span>Voice</span>
+                </button>
+              </div>
+
+              <div class="sg-app-top-right">
+                <div class="sg-ws-toggle">
+                  <span>Workspace</span>
+                  <span class="sg-ws-switch" aria-hidden="true"></span>
+                </div>
+                <div class="sg-top-icons" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" /></svg>
+                  <svg viewBox="0 0 24 24"><path d="m12 3 7 3v5c0 4.5-2.8 7.6-7 10-4.2-2.4-7-5.5-7-10V6z" /></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16M7 7l10 10M17 7 7 17" /></svg>
+                  <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16M8 4v6m8-1v6" /></svg>
+                  <svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="2.5" stroke-linecap="round" /></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="sg-two-panes">
+              <!-- LEFT PANE: Interactive Agent Dock + Live Chat / Voice -->
+              <div class="sg-pane">
+                <div class="sg-dock-strip">
+                  <button type="button" class="sg-dock-agent" data-beat="0" aria-label="Select Automatic orchestrator">
+                    <div class="sg-dock-orb" aria-hidden="true">
+                      <svg viewBox="0 0 40 20"><circle cx="20" cy="10" r="3.2" fill="#9bb0c4"/><circle cx="13" cy="10" r="1.4" fill="#9bb0c4"/><circle cx="27" cy="10" r="1.4" fill="#9bb0c4"/><circle cx="9" cy="11" r="1" fill="#9bb0c4"/><circle cx="31" cy="9" r="1" fill="#9bb0c4"/></svg>
+                    </div>
+                    <span class="sg-dock-badge is-auto">Automatic</span>
+                  </button>
+                  <button type="button" class="sg-dock-agent" data-beat="1" aria-label="Inspect AST and Verification agent">
+                    <div class="sg-dock-orb" aria-hidden="true">
+                      <svg viewBox="0 0 40 20"><circle cx="20" cy="10" r="3.2" fill="#a5bfa0"/><circle cx="13" cy="10" r="1.4" fill="#a5bfa0"/><circle cx="27" cy="10" r="1.4" fill="#a5bfa0"/><circle cx="9" cy="11" r="1" fill="#a5bfa0"/><circle cx="31" cy="9" r="1" fill="#a5bfa0"/></svg>
+                    </div>
+                    <span class="sg-dock-badge is-ready">Ready</span>
+                  </button>
+                  <button type="button" class="sg-dock-agent" data-beat="2" aria-label="Inspect Hypothesis Tree Search agent">
+                    <div class="sg-dock-orb" aria-hidden="true">
+                      <svg viewBox="0 0 40 20"><circle cx="20" cy="10" r="3.2" fill="#8fb2c9"/><circle cx="13" cy="10" r="1.4" fill="#8fb2c9"/><circle cx="27" cy="10" r="1.4" fill="#8fb2c9"/><circle cx="9" cy="11" r="1" fill="#8fb2c9"/><circle cx="31" cy="9" r="1" fill="#8fb2c9"/></svg>
+                    </div>
+                    <span class="sg-dock-badge is-ready">Ready</span>
+                  </button>
+                  <button type="button" class="sg-dock-agent" data-beat="3" aria-label="Inspect Voice and Chrome E2E agent">
+                    <div class="sg-dock-orb" aria-hidden="true">
+                      <svg viewBox="0 0 40 20"><circle cx="20" cy="10" r="3.2" fill="#8ec2b0"/><circle cx="13" cy="10" r="1.4" fill="#8ec2b0"/><circle cx="27" cy="10" r="1.4" fill="#8ec2b0"/><circle cx="9" cy="11" r="1" fill="#8ec2b0"/><circle cx="31" cy="9" r="1" fill="#8ec2b0"/></svg>
+                    </div>
+                    <span class="sg-dock-badge is-ready">Ready</span>
+                  </button>
+                  <span class="sg-manage-pins">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+                    </svg>
+                    <span>Manage pins</span>
+                  </span>
+                </div>
+
+                <div class="sg-chat-area">
+                  <div class="sg-chat-area-content">
+                    <div class="sg-user-pill" id="sgLiveUserMsg">
+                      Isolate the worker-pool race condition, test competing fixes, and verify in real Chrome.
+                    </div>
+
+                    <div class="sg-agent-bubble" id="sgLiveAgentMsg">
+                      <div class="sg-purple-eyes-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#c084fc" stroke-width="2">
+                          <path d="M8.5 14a3.5 3.5 0 1 1 3.5-3.5A3.5 3.5 0 0 1 8.5 14Zm7 0a3.5 3.5 0 1 1 3.5-3.5 3.5 3.5 0 0 1-3.5 3.5Z" />
+                        </svg>
+                      </div>
+                      Mapped call-graph via <span class="sg-inline-code">repo-map-generator.js</span>, explored 3 branches with <span class="sg-inline-code">UCB1 MCTS</span>, and passed all 5 verification gates including real Chrome DOM &amp; <span class="sg-inline-code">node:test</span>.
+                    </div>
+
+                    <!-- Interactive Quick Capability Prompts -->
+                    <div class="sg-prompt-chips" role="group" aria-label="Try capability prompts">
+                      <button type="button" class="sg-prompt-chip" data-preset="Verify 5-tier pipeline">Run 5-tier check</button>
+                      <button type="button" class="sg-prompt-chip" data-preset="Compare Hypothesis Tree branches">Explore MCTS branches</button>
+                      <button type="button" class="sg-prompt-chip" data-preset="Dispatch Architect + QA swarm">Dispatch Swarm</button>
+                    </div>
+                  </div>
+
+                  <!-- Real Voice Mode -->
+                  <div class="sg-voice-area-content">
+                    <svg class="sg-fluid-mascot" viewBox="0 0 500 500" aria-hidden="true" style="--fluid-color:#9bb0c4;">
+                      <defs>
+                        <filter id="sgHeroFluid" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+                          <feGaussianBlur in="SourceGraphic" stdDeviation="17" result="blur" />
+                          <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 100 -7" result="fluid" />
+                          <feComposite in="SourceGraphic" in2="fluid" operator="atop" />
+                        </filter>
+                      </defs>
+                      <g transform="translate(250 250) scale(.58) translate(-250 -250)">
+                        <g filter="url(#sgHeroFluid)">
+                          <g class="sg-fluid-arm">
+                            <circle cx="250" cy="250" r="14" />
+                            <circle cx="350" cy="250" r="12" />
+                            <g class="sg-fluid-arm2">
+                              <circle cx="400" cy="250" r="8" />
+                              <g class="sg-fluid-arm3"><circle cx="490" cy="250" r="8" /></g>
+                            </g>
+                          </g>
+                        </g>
+                        <g transform="translate(500 500) scale(-1 -1)">
+                          <g filter="url(#sgHeroFluid)">
+                            <g class="sg-fluid-arm">
+                              <circle cx="250" cy="250" r="14" />
+                              <circle cx="350" cy="250" r="12" />
+                              <g class="sg-fluid-arm2">
+                                <circle cx="400" cy="250" r="8" />
+                                <g class="sg-fluid-arm3"><circle cx="490" cy="250" r="8" /></g>
+                              </g>
+                            </g>
+                          </g>
+                        </g>
+                      </g>
+                    </svg>
+
+                    <div class="sg-voice-btn-row">
+                      <button type="button" class="sg-voice-sq-btn is-active" id="sgVoiceCycleBtn" aria-label="Cycle Voice State">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-4 0h8"/>
+                        </svg>
+                      </button>
+                      <button type="button" class="sg-voice-sq-btn" data-mode-btn="chat" aria-label="Return to chat">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div class="sg-orb-showcase-card" aria-label="Liquid Glass Orb Showcase">
+                      <div class="sg-orb-showcase-mount" id="sgVoiceShowcaseOrb"></div>
+                      <div class="sg-orb-showcase-meta">
+                        <div class="sg-orb-showcase-top">
+                          <span class="sg-orb-showcase-title">Liquid Glass Orb</span>
+                          <span class="sg-orb-showcase-chip">SHOWCASE</span>
+                        </div>
+                        <div class="sg-orb-showcase-status" id="sgOrbStateLabel">Listening</div>
+                        <div class="sg-orb-palettes" role="radiogroup" aria-label="Orb palette">
+                          <button type="button" class="sg-palette-dot is-active" data-palette="azure" style="background:#3898ff;" aria-label="Azure"></button>
+                          <button type="button" class="sg-palette-dot" data-palette="mint" style="background:#38ffbd;" aria-label="Mint"></button>
+                          <button type="button" class="sg-palette-dot" data-palette="fuchsia" style="background:#ff38ee;" aria-label="Fuchsia"></button>
+                          <button type="button" class="sg-palette-dot" data-palette="coral" style="background:#ff6038;" aria-label="Coral"></button>
+                          <button type="button" class="sg-palette-dot" data-palette="honey" style="background:#ffd13b;" aria-label="Honey"></button>
+                          <button type="button" class="sg-palette-dot" data-palette="indigo" style="background:#69027e;" aria-label="Indigo"></button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sg-composer-wrap">
+                  <form class="sg-composer-pill" id="sgLiveComposerForm">
+                    <div class="sg-composer-left">
+                      <span class="sg-composer-plus" aria-hidden="true">+</span>
+                      <input type="text" class="sg-composer-input" id="sgLiveInput" placeholder="Message Supergence or try a prompt above…" aria-label="Message Supergence" />
+                    </div>
+                    <button type="submit" class="sg-composer-send" aria-label="Send message">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 10 4 15 9 20"></polyline>
+                        <path d="M20 4v7a4 4 0 0 1-4 4H4"></path>
+                      </svg>
+                    </button>
+                  </form>
+                  <div class="sg-composer-footer">
+                    <span>Closed-Loop Engine</span>
+                    <span>k2-horizon:3.7b &#9662;</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT PANE: Interactive Capability Labs -->
+              <div class="sg-pane">
+                <div class="sg-ws-tabs-row">
+                  <div class="sg-ws-tabs" role="tablist" aria-label="Capability labs">
+                    <button type="button" role="tab" aria-selected="true" class="sg-ws-tab is-active" data-beat="0"><span>Team &amp; Swarm</span></button>
+                    <button type="button" role="tab" aria-selected="false" class="sg-ws-tab" data-beat="1"><span>5-Tier Gate</span></button>
+                    <button type="button" role="tab" aria-selected="false" class="sg-ws-tab" data-beat="2"><span>MCTS Branches</span></button>
+                    <button type="button" role="tab" aria-selected="false" class="sg-ws-tab" data-beat="3"><span>Chrome &amp; AREM</span></button>
+                  </div>
+                </div>
+
+                <!-- Lab 0: Multi-Agent Swarm & Teamboard -->
+                <div class="sg-ws-panel is-active" data-panel="0">
+                  <div class="sg-lab-header">
+                    <div>
+                      <div class="sg-lab-title">Multi-Agent Code Synthesis</div>
+                      <div class="sg-lab-sub">Click a specialist to inspect its isolated workspace role</div>
+                    </div>
+                    <button type="button" class="sg-lab-action" data-mode-btn="voice">Test Voice</button>
+                  </div>
+                  <div class="sg-branch-grid" role="group" aria-label="Swarm agents">
+                    <button type="button" class="sg-branch-btn is-active" data-agent-info="architect"><strong>Architect</strong>AST blast radius</button>
+                    <button type="button" class="sg-branch-btn" data-agent-info="dev"><strong>Dev</strong>40-line diff budget</button>
+                    <button type="button" class="sg-branch-btn" data-agent-info="qa"><strong>QA + Chrome</strong>Real DOM &amp; mutation</button>
+                  </div>
+                  <div class="sg-lab-detail" id="sgAgentDetail">
+                    <strong>Architect (<code>impact-analyzer.js</code>):</strong> Computes PageRank centrality over AST imports/exports and locks the minimal blast radius before any file is edited.
+                  </div>
+                </div>
+
+                <!-- Lab 1: Interactive 5-Tier Verification + Anti-Slop Gate -->
+                <div class="sg-ws-panel" data-panel="1">
+                  <div class="sg-lab-header">
+                    <div>
+                      <div class="sg-lab-title">5-Tier Diagnostic &amp; Anti-Slop Gate</div>
+                      <div class="sg-lab-sub">Test how Supergence blocks unsafe patches automatically</div>
+                    </div>
+                    <button type="button" class="sg-lab-action" id="sgToggleSlopBtn">Simulate Slop Patch</button>
+                  </div>
+                  <div class="sg-tier-list" id="sgTierList">
+                    <div class="sg-tier-row"><span class="sg-tier-name">Tier 1 &middot; Syntax</span><span class="sg-tier-cmd">node --check</span><span class="sg-tier-status">PASS</span></div>
+                    <div class="sg-tier-row"><span class="sg-tier-name">Tier 2 &middot; Semantic</span><span class="sg-tier-cmd">AST scope</span><span class="sg-tier-status">PASS</span></div>
+                    <div class="sg-tier-row"><span class="sg-tier-name">Tier 3 &middot; Smoke Import</span><span class="sg-tier-cmd">dynamic import()</span><span class="sg-tier-status">PASS</span></div>
+                    <div class="sg-tier-row"><span class="sg-tier-name">Tier 4 &middot; Unit &amp; Mutation</span><span class="sg-tier-cmd">node:test</span><span class="sg-tier-status">PASS</span></div>
+                    <div class="sg-tier-row"><span class="sg-tier-name">Tier 5 &middot; Anti-Slop Gate</span><span class="sg-tier-cmd">anti-slop.js</span><span class="sg-tier-status" id="sgAntiSlopStatus">PASS</span></div>
+                  </div>
+                </div>
+
+                <!-- Lab 2: Interactive Hypothesis Tree Search (MCTS) -->
+                <div class="sg-ws-panel" data-panel="2">
+                  <div class="sg-lab-header">
+                    <div>
+                      <div class="sg-lab-title">UCB1 Hypothesis Tree &amp; Best-of-N</div>
+                      <div class="sg-lab-sub">Explores competing patches and promotes only verified winners</div>
+                    </div>
+                  </div>
+                  <div class="sg-branch-grid" role="group" aria-label="Hypothesis branches">
+                    <button type="button" class="sg-branch-btn is-active" data-branch="a"><strong>Branch A</strong>Guard lock release</button>
+                    <button type="button" class="sg-branch-btn" data-branch="b"><strong>Branch B</strong>Retry queue</button>
+                    <button type="button" class="sg-branch-btn" data-branch="c"><strong>Branch C</strong>Timeout wrapper</button>
+                  </div>
+                  <div class="sg-lab-detail" id="sgBranchDetail">
+                    <strong>Winner Promoted (<code>best-of-n-reranker.js</code>):</strong> 14-line surgical diff in <code>worker-pool.js</code>. Zero race conditions under concurrent stress, all mutants killed, atomic Git checkpoint saved.
+                  </div>
+                </div>
+
+                <!-- Lab 3: Real Chrome Verification & AREM Memory -->
+                <div class="sg-ws-panel" data-panel="3">
+                  <div class="sg-lab-header">
+                    <div>
+                      <div class="sg-lab-title">Real Chrome E2E &amp; Episodic Memory</div>
+                      <div class="sg-lab-sub">No mocked telemetry—verifies real browser state &amp; recalls lessons</div>
+                    </div>
+                    <button type="button" class="sg-lab-action" data-mode-btn="voice">Open Voice</button>
+                  </div>
+                  <div class="sg-lab-detail">
+                    <strong>Real Browser Verification:</strong> Polls live <code>AudioContext</code>, WebSocket frames, and DOM state in real Chrome instead of arbitrary sleeps.<br /><br />
+                    <strong>AREM (<code>episodic-coding-memory.js</code>):</strong> CoALA Read-Before-Reason recalls prior bug patterns; Write-After-Act persists verified fixes across sessions.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sg-beat-rail" aria-label="Scroll story chapters">
+          <button type="button" class="sg-beat-step is-active" data-beat="0">01 &middot; Swarm</button>
+          <button type="button" class="sg-beat-step" data-beat="1">02 &middot; 5-Tier Gate</button>
+          <button type="button" class="sg-beat-step" data-beat="2">03 &middot; MCTS Search</button>
+          <button type="button" class="sg-beat-step" data-beat="3">04 &middot; Chrome &amp; Voice</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sg-below-fold" id="capabilities">
+      <h2>Engineered for real production repositories.</h2>
+      <p class="sg-below-intro">
+        Every subsystem in Supergence exists to replace AI guesswork with deterministic engineering proof.
+      </p>
+      <div class="sg-cap-grid">
+        <article class="sg-cap-tile">
+          <span class="sg-cap-tile-tag">repo-map-generator.js</span>
+          <h3>PageRank AST Repo Map</h3>
+          <p>Builds an AST dependency graph and ranks high-centrality modules so the model grounds every edit in your real architecture.</p>
+        </article>
+        <article class="sg-cap-tile">
+          <span class="sg-cap-tile-tag">self-correction-loop.js</span>
+          <h3>Closed-Loop Self-Correction</h3>
+          <p>Iterates Plan &rarr; Code &rarr; Verify &rarr; Fix with automatic model escalation and atomic Git checkpoints for instant rollback.</p>
+        </article>
+        <article class="sg-cap-tile">
+          <span class="sg-cap-tile-tag">hypothesis-tree-search.js</span>
+          <h3>UCB1 Hypothesis Tree Search</h3>
+          <p>Explores multiple repair strategies in parallel and uses Best-of-N execution reranking to promote only verified diffs.</p>
+        </article>
+        <article class="sg-cap-tile">
+          <span class="sg-cap-tile-tag">diagnostic-verifier.js</span>
+          <h3>5-Tier Verification Cascade</h3>
+          <p>Enforces Syntax, Semantic AST scope, Smoke import(), node:test, and Anti-Slop hard gates before any change is accepted.</p>
+        </article>
+        <article class="sg-cap-tile">
+          <span class="sg-cap-tile-tag">mutation-tester.js</span>
+          <h3>Deterministic Mutation Testing</h3>
+          <p>Injects controlled code mutants inside isolated containers to prove your test suite actually catches regressions.</p>
+        </article>
+        <article class="sg-cap-tile">
+          <span class="sg-cap-tile-tag">episodic-coding-memory.js</span>
+          <h3>Episodic Coding Memory (AREM)</h3>
+          <p>CoALA Read-Before-Reason and Write-After-Act memory recalls past fixes and repository-specific invariants across sessions.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="../client/scripts/liquid-glass-orb.js"></script>
+  <script>
+    (() => {
+      const hero = document.getElementById('sgScrollHero');
+      const railFill = document.getElementById('sgRailFill');
+      const appFrame = document.getElementById('sgAppFrame');
+      const heroCopy = document.getElementById('sgHeroCopy');
+      const sessionTitle = document.getElementById('sgSessionTitle');
+      const beatButtons = document.querySelectorAll('[data-beat]');
+      const panels = document.querySelectorAll('[data-panel]');
+      const modeBtns = document.querySelectorAll('[data-mode-btn]');
+
+      // Live Voice Liquid Glass Orb
+      const orbMount = document.getElementById('sgVoiceShowcaseOrb');
+      const orbStateLabel = document.getElementById('sgOrbStateLabel');
+      const voiceCycleBtn = document.getElementById('sgVoiceCycleBtn');
+      const paletteDots = document.querySelectorAll('.sg-palette-dot');
+      let showcaseOrb = null;
+
+      if (orbMount && window.LiquidGlassOrb?.mount) {
+        showcaseOrb = window.LiquidGlassOrb.mount(orbMount, {
+          preset: 'azure',
+          state: 'listening',
+          size: 52,
+          shape: 'circle',
+          intensity: 1.15,
+        });
+      }
+
+      paletteDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          paletteDots.forEach((d) => d.classList.toggle('is-active', d === dot));
+          showcaseOrb?.setPreset(dot.dataset.palette);
+        });
+      });
+
+      const voiceStates = ['listening', 'thinking', 'searching', 'speaking', 'idle'];
+      let voiceIdx = 0;
+      voiceCycleBtn?.addEventListener('click', () => {
+        voiceIdx = (voiceIdx + 1) % voiceStates.length;
+        const next = voiceStates[voiceIdx];
+        showcaseOrb?.setState(next);
+        if (orbStateLabel) orbStateLabel.textContent = next.charAt(0).toUpperCase() + next.slice(1);
+      });
+
+      // Interactive Beat / Tab Switching
+      const titles = ['multi-agent-swarm', '5-tier-verification', 'mcts-hypothesis-tree', 'chrome-e2e-and-voice'];
+      let activeBeat = 0;
+      let manualModeOverride = false;
+
+      const setMode = (mode, isManual = true) => {
+        if (isManual) manualModeOverride = true;
+        appFrame.dataset.mode = mode;
+        modeBtns.forEach((btn) => {
+          const match = btn.dataset.modeBtn === mode;
+          btn.classList.toggle('is-active', match);
+          if (btn.getAttribute('role') === 'tab') btn.setAttribute('aria-selected', String(match));
+        });
+      };
+
+      const setBeat = (idx, fromUser = false) => {
+        if (idx === activeBeat && !fromUser) return;
+        activeBeat = idx;
+        sessionTitle.textContent = titles[idx] || titles[0];
+
+        beatButtons.forEach((el) => {
+          const match = Number(el.dataset.beat) === idx;
+          el.classList.toggle('is-active', match);
+          if (el.getAttribute('role') === 'tab') el.setAttribute('aria-selected', String(match));
+        });
+
+        panels.forEach((p) => p.classList.toggle('is-active', Number(p.dataset.panel) === idx));
+
+        if (!manualModeOverride) setMode(idx === 3 ? 'voice' : 'chat', false);
+      };
+
+      beatButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          manualModeOverride = false;
+          setBeat(Number(btn.dataset.beat), true);
+        });
+      });
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setMode(btn.dataset.modeBtn, true));
+      });
+
+      // Interactive Swarm Agent Inspector
+      const agentDetails = {
+        architect: '<strong>Architect (<code>impact-analyzer.js</code>):</strong> Computes PageRank centrality over AST imports/exports and locks the minimal blast radius before any file is edited.',
+        dev: '<strong>Dev (<code>diff-patcher.js</code>):</strong> Applies surgical exact-match patches within a 40-line diff budget and records atomic Git checkpoints.',
+        qa: '<strong>QA + Chrome (<code>mutation-tester.js</code>):</strong> Runs real headless Chrome E2E checks and injects deterministic mutants to verify test suite strength.',
+      };
+      const agentDetailEl = document.getElementById('sgAgentDetail');
+      document.querySelectorAll('[data-agent-info]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-agent-info]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          agentDetailEl.innerHTML = agentDetails[btn.dataset.agentInfo];
+        });
+      });
+
+      // Interactive Anti-Slop Simulator
+      const slopBtn = document.getElementById('sgToggleSlopBtn');
+      const antiSlopStatus = document.getElementById('sgAntiSlopStatus');
+      let slopSimulated = false;
+      slopBtn?.addEventListener('click', () => {
+        slopSimulated = !slopSimulated;
+        antiSlopStatus.textContent = slopSimulated ? 'BLOCKED (eslint-disable)' : 'PASS';
+        antiSlopStatus.classList.toggle('is-blocked', slopSimulated);
+        slopBtn.textContent = slopSimulated ? 'Reset Clean Diff' : 'Simulate Slop Patch';
+      });
+
+      // Interactive MCTS Branch Inspector
+      const branchDetails = {
+        a: '<strong>Winner Promoted (<code>best-of-n-reranker.js</code>):</strong> 14-line surgical diff in <code>worker-pool.js</code>. Zero race conditions under concurrent stress, all mutants killed, atomic Git checkpoint saved.',
+        b: '<strong>Pruned (<code>hypothesis-tree-search.js</code>):</strong> Retry queue masked the lock contention and increased tail latency during concurrent burst tests.',
+        c: '<strong>Pruned (<code>contract-enforcer.js</code>):</strong> Timeout wrapper altered exported Promise rejection semantics and failed contract compatibility.',
+      };
+      const branchDetailEl = document.getElementById('sgBranchDetail');
+      document.querySelectorAll('[data-branch]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-branch]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          branchDetailEl.innerHTML = branchDetails[btn.dataset.branch];
+        });
+      });
+
+      // Interactive Live Composer & Prompt Chips
+      const liveForm = document.getElementById('sgLiveComposerForm');
+      const liveInput = document.getElementById('sgLiveInput');
+      const liveUserMsg = document.getElementById('sgLiveUserMsg');
+      const liveAgentMsg = document.getElementById('sgLiveAgentMsg');
+
+      const runPrompt = (text) => {
+        const clean = text.trim();
+        if (!clean) return;
+        liveUserMsg.textContent = clean;
+        const lower = clean.toLowerCase();
+        if (lower.includes('5-tier') || lower.includes('verify') || lower.includes('slop')) {
+          setBeat(1, true);
+          liveAgentMsg.innerHTML = 'Executed <span class="sg-inline-code">diagnostic-verifier.js</span> across all 5 tiers. Syntax, AST scope, dynamic import(), <span class="sg-inline-code">node:test</span>, and Anti-Slop gates are green.';
+        } else if (lower.includes('mcts') || lower.includes('branch') || lower.includes('hypothesis')) {
+          setBeat(2, true);
+          liveAgentMsg.innerHTML = 'Evaluated 3 competing patches via <span class="sg-inline-code">UCB1 MCTS</span>. Promoted Branch A and pruned 2 failing candidates.';
+        } else if (lower.includes('voice') || lower.includes('chrome')) {
+          setBeat(3, true);
+        } else {
+          setBeat(0, true);
+          liveAgentMsg.innerHTML = 'Dispatched <span class="sg-inline-code">Architect</span>, <span class="sg-inline-code">Dev</span>, and <span class="sg-inline-code">QA</span> in isolated workspaces. Atomic Git checkpoint ready.';
+        }
+      };
+
+      liveForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        runPrompt(liveInput.value);
+        liveInput.value = '';
+      });
+
+      document.querySelectorAll('[data-preset]').forEach((chip) => {
+        chip.addEventListener('click', () => runPrompt(chip.dataset.preset));
+      });
+
+      // Scroll Choreography
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) return;
+
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const smoothstep = (e0, e1, x) => {
+        const t = clamp01((x - e0) / (e1 - e0));
+        return t * t * (3 - 2 * t);
+      };
+
+      let targetProgress = 0;
+      let currentProgress = 0;
+
+      const updateTarget = () => {
+        const rect = hero.getBoundingClientRect();
+        const scrollable = Math.max(1, hero.offsetHeight - window.innerHeight);
+        targetProgress = clamp01(-rect.top / scrollable);
+      };
+
+      window.addEventListener('scroll', updateTarget, { passive: true });
+      updateTarget();
+
+      const tick = () => {
+        currentProgress = lerp(currentProgress, targetProgress, 0.1);
+        const p = currentProgress;
+
+        railFill.style.transform = `scaleX(${p.toFixed(4)})`;
+
+        const settle = smoothstep(0.0, 0.24, p);
+        appFrame.style.transform = `rotateX(${lerp(10, 0, settle).toFixed(2)}deg) scale(${lerp(0.95, 1.0, settle).toFixed(4)})`;
+        heroCopy.style.transform = `translateY(${lerp(0, -6, settle).toFixed(1)}px)`;
+
+        if (p < 0.28) setBeat(0);
+        else if (p < 0.54) setBeat(1);
+        else if (p < 0.78) setBeat(2);
+        else setBeat(3);
+
+        requestAnimationFrame(tick);
+      };
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

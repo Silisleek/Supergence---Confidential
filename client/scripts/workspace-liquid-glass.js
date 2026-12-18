@@ -253,7 +253,7 @@
         button.type = 'button';
         button.className = 'sg-mascot-pill-item';
         button.dataset.agent = agent.id;
-        button.setAttribute('aria-label', agent.name);
+        button.setAttribute('aria-label', agent.serverId ? agent.name : 'Automatic · Supergence');
         button.setAttribute('aria-pressed', String(selectedAgentId === agent.id));
         button.insertAdjacentHTML('beforeend', fluidMascot(agent, 'sg-mascot-header-avatar'));
         const name = document.createElement('span');
@@ -420,8 +420,25 @@
   }
 
   function speakReply(text, id, rate = 1.04, onFinish) {
+    if (voiceSession) {
+      let finished = false;
+      const done = (err) => {
+        if (finished) return;
+        finished = true;
+        speaking = null;
+        syncAgentPresence();
+        onFinish?.(err);
+      };
+      speaking = { id, utterance: { id } };
+      syncAgentPresence();
+      const gen = voiceSession.speak(text, {
+        onDone: () => done(null),
+        onError: (err) => done(err),
+      });
+      return gen ? { id, gen } : null;
+    }
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-    const utterance = new SpeechSynthesisUtterance(text.replace(/[*#_`]/g, ''));
+    const utterance = new SpeechSynthesisUtterance(String(text || '').replace(/[*#_`]/g, ''));
     utterance.rate = rate;
     utterance.onstart = () => {
       speaking = { id, utterance };
@@ -445,6 +462,8 @@
   }
 
   let currentMode = 'chat'; // 'chat' | 'voice'
+  const liveEnabled = window === window.top && ['localhost','127.0.0.1'].includes(location.hostname) &&
+    (window.electronAPI?.liveControlEnabled || localStorage.getItem('sg_live_control') === '1');
   const inspectorDefault = matchMedia('(min-width: 1280px)');
   const savedInspector = localStorage.getItem('sg_workspace_pane_open');
   let workspacePaneOpen = savedInspector === null ? inspectorDefault.matches : savedInspector === 'true';
@@ -582,6 +601,30 @@
     `;
 
     const title = document.getElementById('activeWorkspaceTitleDisplay');
+    if (liveEnabled) {
+      document.body.classList.add('sg-live-enabled');
+      const trigger = document.createElement('button');
+      trigger.id = 'sgLiveButton';
+      trigger.type = 'button';
+      trigger.title = 'Open Supergence Live';
+      trigger.setAttribute('aria-label', trigger.title);
+      trigger.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l3-9 5 18 3-9h4"/></svg><span>Live</span>';
+      island.querySelector('#sgWorkspacePaneToggle').closest('label').before(trigger);
+      const desktop = window.electronAPI?.liveControlEnabled;
+      if (desktop) {
+        window.electronAPI.onLiveWorkspace(async action => {
+          const {liveWorkspaceAction} = await import('./live-actions.js');
+          return liveWorkspaceAction(action);
+        });
+        window.electronAPI.onLiveUnavailable(() => {trigger.title = 'Live unavailable. Rebuild Supergence.';});
+      }
+      trigger.addEventListener('click', async event => {
+        if (!event.isTrusted) return;
+        if (desktop) return window.electronAPI.openLive();
+        const {openWebLive} = await import('./live-bar.js');
+        openWebLive(trigger);
+      });
+    }
     if (title) island.querySelector('.sg-session-title-slot').replaceWith(title);
     island.querySelector('#sgWorkspacePaneToggle').addEventListener('change', (event) => {
       setWorkspacePane(event.currentTarget.checked, { bringIntoView: true, remember: true });
@@ -615,7 +658,7 @@
       } else if (
         document.getElementById('workspaceConversationsSidebar')?.classList.contains('drawer-open')
       ) {
-        toggleConversationsDrawer(false, { focus: true });
+        toggleConversationsDrawer(false, { focus: true, onlyOverlay: true });
       }
     });
     island
@@ -721,16 +764,23 @@
     if (mode === 'voice') {
       composerVoice?.stop();
       voiceEnabled = true;
-      if (voiceRequest) {
-        setVoiceState('thinking', 'Thinking');
-        showVoiceStatus('Your voice request is still in progress.');
-      } else {
-        startVoiceEngine();
-      }
+      void ensureVoiceSession().then((vs) => {
+        vs?.startSession();
+        void refreshVoiceTasks();
+        startVoiceTaskPolling();
+        if (voiceRequest) {
+          setVoiceState('thinking', 'Thinking');
+          showVoiceStatus('Your voice request is still in progress.');
+        } else {
+          startVoiceEngine();
+        }
+      });
       document.getElementById('sgVoiceMicBtn')?.focus();
     } else {
       voiceEnabled = false;
+      stopVoiceTaskPolling();
       stopVoiceEngine();
+      voiceSession?.endSession();
       setVoiceMascotAction('idle');
       if (voiceReply) {
         voiceReply = null;
@@ -1116,7 +1166,7 @@
 
   function updateModelLabel(button, model) {
     const displayName = formatModelDisplayName(model);
-    const label = displayName || 'Select model';
+    const label = /^auto$/i.test(displayName) ? 'Auto model' : displayName || 'Select model';
     const name = button.querySelector('.sg-model-name, .sg-model-name-text');
     if (name) name.textContent = label;
     button.title = displayName ? `Switch model (active: ${displayName})` : label;
@@ -1343,89 +1393,30 @@
             </span>
           </div>
 
-          <!-- Inspirational New-Chat Ambient Layer -->
-          <div class="sg-newchat-ambient" aria-hidden="true">
-            <div class="sg-newchat-ambient-orb sg-newchat-ambient-orb--a"></div>
-            <div class="sg-newchat-ambient-orb sg-newchat-ambient-orb--b"></div>
-            <div class="sg-newchat-ambient-grid"></div>
-          </div>
-
           <!-- Messages Area -->
           <div class="sg-card-messages" id="sgCardMessages">
             <section class="sg-empty-welcome" id="sgEmptyWelcome" aria-labelledby="sgEmptyTitle">
               <img class="sg-welcome-mark" src="/images/supergence-logo.png" alt="" width="56" height="56">
               <h1 class="sg-empty-title" id="sgEmptyTitle">What are we working on?</h1>
-              <p>Ask a question, plan a project, or pick up where you left off.</p>
               <div class="sg-draft-starters" role="group" aria-label="Start a draft" aria-describedby="sgDraftStarterHint">
                 <span id="sgDraftStarterHint" class="shell-sr-only">These shortcuts fill an empty message and keep any text you have already entered.</span>
                 <button type="button" data-draft-starter="Help me plan ">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 2 2 4-4m2 3h9M3 14l2 2 4-4m2 3h9"/></svg>
-                  Draft a plan
+                  Plan a project
                 </button>
                 <button type="button" data-draft-starter="Research this question and cite the sources: ">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>
-                  Research a question
+                  Research
                 </button>
               </div>
             </section>
           </div>
 
-          <!-- Docked Bottom Sleek Capsule Composer -->
-          <div class="sg-card-composer-wrap">
-            <div class="sg-composer-lens-wash" aria-hidden="true"></div>
-            <div class="sg-card-composer-capsule">
-              <label class="shell-sr-only" for="sgCardInput">Message Supergence</label>
-              <textarea rows="1" class="sg-capsule-input" id="sgCardInput" name="message" autocomplete="off" placeholder="Message Supergence…"></textarea>
-              <button type="button" class="sg-composer-context-button" id="sgComposerContextButton" aria-controls="sgComposerAddActions" aria-expanded="false" aria-label="Add files and context" title="Add files and context">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-              </button>
-            <div class="sg-composer-add-actions" id="sgComposerAddActions" inert role="group" aria-label="Composer actions">
-              <div class="sg-composer-add-actions-inner">
-              <button type="button" id="sgComposerAttachFiles"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 11-8 8a5 5 0 0 1-7-7l9-9a3 3 0 0 1 4 4l-9 9a1 1 0 0 1-2-2l8-8"/></svg>Attach files</button>
-              <button type="button" id="sgComposerAddNotes"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6m-6 4h6"/></svg>Add notes</button>
-              <button type="button" id="sgComposerMemory" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4m0 0-7 4m7-4 7 4"/></svg>Conversation memory</button>
-              <button type="button" id="sgComposerWorkspaceFiles"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>Open workspace files</button>
-              <button type="button" id="sgComposerAddSpecialist"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m3-12v6m-3-3h6"/></svg>Add a specialist</button>
-              </div>
+          ${window.renderWorkspaceComposer()}
+          <div class="sg-newchat-ambient" aria-hidden="true" data-glass-skip>
+            <div class="sg-welcome-rails">
+              <span></span><span></span><span></span>
             </div>
-            <div class="sg-composer-tools">
-              <button type="button" class="sg-composer-dictate" id="sgComposerDictate" aria-label="Dictate" aria-pressed="false" title="Dictate" disabled>
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-              </button>
-              <span class="sg-composer-context-status" id="sgComposerContextStatus" role="status"></span>
-              <span class="sg-composer-voice-status" id="sgComposerVoiceStatus" role="status"></span>
-              <button type="button" class="sg-composer-model-pill" id="sgComposerModelPill" popovertarget="sgQuickModelPicker" aria-controls="sgQuickModelPicker" aria-expanded="false">
-                <span class="sg-model-name-text">Select model</span>
-                <svg class="sg-composer-model-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg>
-              </button>
-              <div id="sgQuickModelPicker" class="sg-glass-popover" popover aria-labelledby="sgQuickModelTitle" role="group">
-                <h2 id="sgQuickModelTitle" tabindex="-1">Choose a model</h2>
-                <label class="shell-sr-only" for="sgQuickModelSearch">Find a model or provider</label>
-                <input type="search" id="sgQuickModelSearch" name="model-search" placeholder="Find a model or provider…" autocomplete="off" spellcheck="false">
-                <div class="sg-quick-model-list"></div>
-                <p class="sg-quick-model-empty" role="status" hidden>No matching models.</p>
-                <p class="sg-quick-model-status" role="status"></p>
-                <button type="button" class="sg-quick-model-manage">Manage models and providers</button>
-              </div>
-            </div>
-            <button type="button" class="sg-composer-circle-send" id="sgCardSubmitBtn" aria-label="Send message" title="Send message">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 19V5m-6 6 6-6 6 6"></path>
-              </svg>
-            </button>
-            </div>
-            <input type="file" id="sgComposerFileInput" multiple hidden>
-            <ul class="sg-composer-attachments" id="sgComposerAttachments" aria-label="Files to attach" hidden></ul>
-            <dialog class="shell-dialog sg-composer-context-dialog" id="sgComposerContextDialog" aria-labelledby="sgComposerContextTitle">
-              <form method="dialog">
-                <label id="sgComposerContextTitle" for="sgComposerContextText">Context for your next message</label>
-                <textarea id="sgComposerContextText" rows="6" maxlength="12000" placeholder="Paste notes, an excerpt, or background information" autofocus></textarea>
-                <div class="sg-composer-context-actions">
-                  <button type="submit" value="cancel">Cancel</button>
-                  <button type="submit" value="save">Save context</button>
-                </div>
-              </form>
-            </dialog>
           </div>
         </div>
 
@@ -1494,6 +1485,7 @@
                   </div>
                 </div>
                 <p class="sg-activity-day-status" role="status"></p>
+                <button class="sg-activity-retry" id="sgCalendarRetry" type="button" hidden>Retry calendar</button>
               </section>
               <section class="sg-activity-timeline-card" aria-labelledby="sgRecentChatsTitle">
                 <h2 class="sg-timeline-title" id="sgRecentChatsTitle">Recent conversations</h2>
@@ -1541,7 +1533,9 @@
     const input = container.querySelector('#sgCardInput');
     const visibleSubmit = container.querySelector('#sgCardSubmitBtn');
     bindComposerInput(input, visibleSubmit);
+    window.bindComposerCurrent(input);
     bindComposerAddActions(container, input, visibleSubmit);
+    window.bindEffortDial(container);
     const mic = container.querySelector('#sgComposerDictate');
     const voiceStatus = container.querySelector('#sgComposerVoiceStatus');
     void import('./voice-input.js')
@@ -1809,6 +1803,25 @@
         );
     });
 
+    if (liveEnabled && localStorage.getItem('sg_live_fixtures') === '1') {
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = 'sg-space-nav-tab';
+      tab.dataset.tab = 'live';
+      tab.setAttribute('role', 'tab');
+      tab.innerHTML = '<span>Live</span>';
+      spacePane.querySelector('[data-tab="activity"]').after(tab);
+      const panel = document.createElement('div');
+      panel.id = 'sgPanelLive';
+      panel.className = 'sg-space-panel';
+      panel.setAttribute('role', 'tabpanel');
+      panel.hidden = true;
+      spacePane.querySelector('#sgSpaceContent').append(panel);
+      void import('./workspace-live-control.js')
+        .then(({ mountLiveControl }) => mountLiveControl(panel, tab))
+        .catch(() => { panel.textContent = 'Live Control unavailable. Reload to retry.'; });
+    }
+
     const tabs = Array.from(spacePane.querySelectorAll('.sg-space-nav-tab'));
     const panels = spacePane.querySelectorAll('.sg-space-panel');
     let activityRequest;
@@ -1830,11 +1843,11 @@
         thumb.setAttribute('aria-hidden', 'true');
         bar.prepend(thumb);
       }
-      const barBox = bar.getBoundingClientRect();
-      const tabBox = active.getBoundingClientRect();
-      if (immediate) thumb.style.transition = 'none';
-      thumb.style.width = `${tabBox.width}px`;
-      thumb.style.transform = `translateX(${tabBox.left - barBox.left + bar.scrollLeft}px)`;
+      const left = active.offsetLeft;
+      const width = active.offsetWidth;
+      if (immediate) thumb.style.setProperty('transition', 'none', 'important');
+      thumb.style.width = `${width}px`;
+      thumb.style.transform = `translateX(${left}px)`;
       if (immediate)
         requestAnimationFrame(() => {
           thumb.style.transition = '';
@@ -1948,6 +1961,16 @@
     const calendarGrid = calendar.querySelector('.sg-activity-calendar-grid');
     const calendarScroll = calendar.querySelector('.sg-activity-calendar-scroll');
     const dayStatus = spacePane.querySelector('.sg-activity-day-status');
+    const calendarRetry = spacePane.querySelector('#sgCalendarRetry');
+    calendarRetry.addEventListener('click', () => {
+      spacePane.querySelector('#sgSpaceTab-activity')?.focus();
+      void loadMessageActivity();
+    });
+    const monthVisibility = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        entry.target.style.visibility = entry.intersectionRatio >= 0.99 ? 'visible' : 'hidden';
+      }
+    }, { root: calendarScroll, threshold: 0.99 });
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const calendarDay = new Intl.DateTimeFormat(undefined, { dateStyle: 'full', timeZone: 'UTC' });
     const calendarMonth = new Intl.DateTimeFormat(undefined, { month: 'short', timeZone: 'UTC' });
@@ -1979,6 +2002,7 @@
 
     async function loadMessageActivity() {
       if (calendarRequest) return;
+      calendarRetry.hidden = true;
       if (calendar.hidden) dayStatus.textContent = 'Loading message activity…';
       try {
         const query = new URLSearchParams({ timeZone: zone || 'UTC' });
@@ -1992,6 +2016,7 @@
       } catch {
         calendar.hidden = true;
         dayStatus.textContent = 'Message activity is unavailable.';
+        calendarRetry.hidden = false;
       } finally {
         calendarRequest = null;
       }
@@ -2026,6 +2051,7 @@
             count >= 25 ? 4 : count >= 10 ? 3 : count >= 4 ? 2 : count ? 1 : 0,
           );
           button.title = `${calendarDay.format(date)} · ${count.toLocaleString()} ${count === 1 ? 'message' : 'messages'}`;
+          button.setAttribute('aria-label', button.title);
           button.setAttribute('aria-pressed', 'false');
           button.tabIndex = -1;
           button.addEventListener('click', () => selectDay(button));
@@ -2036,7 +2062,11 @@
       }
 
       const scrollLeft = calendar.hidden ? null : calendarScroll.scrollLeft;
+      monthVisibility.disconnect();
       calendarGrid.replaceChildren(weeks);
+      for (const label of calendarGrid.querySelectorAll('.sg-activity-month:not(:empty)')) {
+        monthVisibility.observe(label);
+      }
       calendar.hidden = false;
       const selection =
         dayButtons.find((button) => button.dataset.date === selectedDay) || dayButtons.at(-1);
@@ -2153,11 +2183,19 @@
     try {
       savedTab = localStorage.getItem(spaceTabKey);
     } catch {
-      // Fall back to the Files tab.
+      // Default to activity when no tab preference is available.
     }
-    switchSpaceTab(savedTabs.includes(savedTab) ? savedTab : 'files');
+    switchSpaceTab(savedTabs.includes(savedTab) ? savedTab : 'activity');
     placeSpaceThumb(true);
-    window.addEventListener('resize', () => placeSpaceThumb(true));
+    const tabLayout = new ResizeObserver(() => {
+      if (!spacePane.isConnected) {
+        monthVisibility.disconnect();
+        return tabLayout.disconnect();
+      }
+      placeSpaceThumb(true);
+    });
+    tabLayout.observe(spacePane.querySelector('.sg-space-nav-bar'));
+    for (const tab of tabs) tabLayout.observe(tab);
   }
 
   function updateActiveSpeakerUI() {
@@ -2236,7 +2274,12 @@
         </button>
       </div>
       <div class="sg-voice-heading" id="sgVoiceHeading">Talk with ${escapeHtml(agent.name)}</div>
-      <div class="sg-voice-state" id="sgVoiceState">Ready to listen</div>
+      <div class="sg-voice-indicators" id="sgVoiceIndicators" aria-label="Voice activity indicators">
+        <span class="sg-voice-ind-pill" id="sgVoiceIndListening" data-active="false">Listening</span>
+        <span class="sg-voice-ind-pill" id="sgVoiceIndSpeaking" data-active="false">Speaking</span>
+        <span class="sg-voice-ind-pill" id="sgVoiceIndWorking" data-active="false">Working</span>
+      </div>
+      <div class="sg-voice-state" id="sgVoiceState" role="status">Ready to listen</div>
       <div class="sg-voice-transcription-pill" id="sgVoiceTranscript" role="status">Select the microphone to speak.</div>
       <div class="sg-voice-controls-toolbar">
         <button type="button" class="sg-voice-circle-btn" id="sgVoiceMicBtn" aria-pressed="false" aria-label="Start microphone" title="Start microphone">
@@ -2244,13 +2287,26 @@
             <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-4 0h8"/>
           </svg>
         </button>
+        <button type="button" class="sg-voice-pill-btn" id="sgVoiceInterruptBtn" aria-label="Interrupt playback" title="Stop speaking now (Space)" hidden>
+          Interrupt
+        </button>
+        <button type="button" class="sg-voice-pill-btn" id="sgVoiceMuteTtsBtn" aria-pressed="false" aria-label="Mute spoken replies" title="Mute spoken replies">
+          Audio On
+        </button>
+        <button type="button" class="sg-voice-pill-btn" id="sgVoicePresetBtn" aria-pressed="false" aria-label="Voice preset: Default" title="Switch between Default and Natural voice">
+          Voice: Default
+        </button>
+        <button type="button" class="sg-voice-pill-btn sg-voice-stop-all-btn" id="sgVoiceStopAllBtn" aria-label="Stop all active tasks" title="Stop all active tasks" hidden>
+          Stop all
+        </button>
         <button type="button" class="sg-voice-circle-btn" id="sgVoiceSwitchChatBtn" aria-label="Return to chat" title="Return to chat">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z"/>
           </svg>
         </button>
       </div>
-      <div class="sg-voice-control-hint">Microphone <span aria-hidden="true">·</span> Return to chat</div>
+      <div class="sg-voice-control-hint">Microphone <span aria-hidden="true">·</span> Speak anytime to interrupt <span aria-hidden="true">·</span> Return to chat</div>
+      <div class="sg-voice-task-tray" id="sgVoiceTaskTray" aria-label="Active background tasks" hidden></div>
 
       <!-- Liquid Glass Orb Showcase (Bottom-Right) -->
       <aside class="sg-voice-orb-showcase" id="sgVoiceOrbShowcase" aria-label="Liquid Glass Orb Showcase">
@@ -2258,7 +2314,6 @@
         <div class="sg-showcase-meta">
           <div class="sg-showcase-badge-row">
             <span class="sg-showcase-title">Liquid Glass Orb</span>
-            <span class="sg-showcase-chip">SHOWCASE</span>
           </div>
           <div class="sg-showcase-state-row">
             <span class="sg-showcase-pulse-dot" id="sgShowcasePulseDot"></span>
@@ -2285,6 +2340,41 @@
     // Event listeners
     voiceStage.querySelector('#sgVoiceMicBtn')?.addEventListener('click', toggleVoiceMic);
     voiceStage
+      .querySelector('#sgVoiceInterruptBtn')
+      ?.addEventListener('click', () => {
+        voiceSession?.interruptPlayback('push-to-interrupt');
+        voiceReply = null;
+        if (voiceEnabled && currentMode === 'voice') setVoiceState('listening', 'Listening');
+      });
+    voiceStage
+      .querySelector('#sgVoiceMuteTtsBtn')
+      ?.addEventListener('click', () => {
+        void ensureVoiceSession().then((vs) => {
+          vs.setMutedTts(!vs.mutedTts);
+        });
+      });
+    voiceStage
+      .querySelector('#sgVoicePresetBtn')
+      ?.addEventListener('click', () => {
+        void ensureVoiceSession().then((vs) => {
+          const next = vs.voicePreset === 'natural' ? 'default' : 'natural';
+          vs.setPreset(next);
+          if (typeof window.speechSynthesis?.getVoices === 'function') {
+            import('./voice-session.js').then(({ selectSpeechVoice }) => {
+              const info = selectSpeechVoice(window.speechSynthesis.getVoices(), next, {
+                allowNetworked: vs.allowNetworkedVoice,
+              });
+              if (info.disclosure) showVoiceStatus(info.disclosure, true);
+            });
+          }
+        });
+      });
+    voiceStage
+      .querySelector('#sgVoiceStopAllBtn')
+      ?.addEventListener('click', () => {
+        void stopAllVoiceTasks();
+      });
+    voiceStage
       .querySelector('#sgVoiceSwitchChatBtn')
       ?.addEventListener('click', () => switchMode('chat'));
     voiceStage.querySelector('#sgVoiceMascotFigure')?.addEventListener('click', cycleVoiceMascot);
@@ -2303,9 +2393,173 @@
     document.getElementById('sgVoiceMascotFigure')?.setAttribute('data-mascot-state', action);
   }
 
-  // ── 8. Voice Recognition ──
+  // ── 8. Voice Recognition & Interruptible Session ──
   let voiceReply = null;
   let voiceRequest = null;
+  let voiceSession = null;
+  let voiceSessionPromise = null;
+  let voiceTaskPollTimer = null;
+  let clarifyStopTaskIds = new Set();
+
+  function renderVoiceIndicators(state) {
+    const indListening = document.getElementById('sgVoiceIndListening');
+    const indSpeaking = document.getElementById('sgVoiceIndSpeaking');
+    const indWorking = document.getElementById('sgVoiceIndWorking');
+    if (indListening) indListening.dataset.active = String(Boolean(state.listening || isListening));
+    if (indSpeaking) indSpeaking.dataset.active = String(Boolean(state.speaking));
+    if (indWorking) indWorking.dataset.active = String(Boolean(state.working));
+
+    const interruptBtn = document.getElementById('sgVoiceInterruptBtn');
+    if (interruptBtn) interruptBtn.hidden = !state.speaking;
+
+    const muteBtn = document.getElementById('sgVoiceMuteTtsBtn');
+    if (muteBtn) {
+      muteBtn.setAttribute('aria-pressed', String(Boolean(state.mutedTts)));
+      muteBtn.textContent = state.mutedTts ? 'Audio Muted' : 'Audio On';
+    }
+
+    const presetBtn = document.getElementById('sgVoicePresetBtn');
+    if (presetBtn) {
+      const isNatural = state.voicePreset === 'natural';
+      presetBtn.setAttribute('aria-pressed', String(isNatural));
+      presetBtn.textContent = isNatural ? 'Voice: Natural' : 'Voice: Default';
+    }
+  }
+
+  function renderVoiceTaskTray(tasks = []) {
+    const tray = document.getElementById('sgVoiceTaskTray');
+    const stopAllBtn = document.getElementById('sgVoiceStopAllBtn');
+    const active = tasks.filter((t) =>
+      ['queued', 'awaiting_approval', 'running', 'verifying'].includes(t.status),
+    );
+    if (stopAllBtn) stopAllBtn.hidden = active.length === 0;
+    if (!tray) return;
+
+    if (tasks.length === 0) {
+      tray.hidden = true;
+      tray.replaceChildren();
+      return;
+    }
+
+    tray.hidden = false;
+    tray.replaceChildren(
+      ...tasks.slice(-6).map((task) => {
+        const row = document.createElement('div');
+        row.className = 'sg-voice-task-row';
+        row.dataset.taskId = task.taskId;
+        row.dataset.status = task.status;
+        if (clarifyStopTaskIds.has(task.taskId)) {
+          row.classList.add('is-clarify-target');
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'sg-voice-task-meta';
+        const title = document.createElement('span');
+        title.className = 'sg-voice-task-title';
+        title.textContent = `${task.label}: ${task.title}`;
+        const status = document.createElement('span');
+        status.className = 'sg-voice-task-status';
+        status.textContent =
+          task.status === 'running'
+            ? `Running · ${task.progress}%`
+            : task.status === 'queued'
+              ? `Queued${task.resourceKey ? ` (${task.resourceKey})` : ''}`
+              : `${task.status}${task.effectSummary ? ` · ${task.effectSummary}` : ''}`;
+        meta.append(title, status);
+        row.append(meta);
+
+        if (['queued', 'awaiting_approval', 'running', 'verifying'].includes(task.status)) {
+          const stopBtn = document.createElement('button');
+          stopBtn.type = 'button';
+          stopBtn.className = 'sg-voice-pill-btn sg-voice-task-stop-btn';
+          stopBtn.textContent = clarifyStopTaskIds.has(task.taskId) ? `Stop ${task.label}` : 'Stop';
+          stopBtn.setAttribute('aria-label', `Stop ${task.label}`);
+          stopBtn.addEventListener('click', () => {
+            void stopSingleVoiceTask(task.taskId);
+          });
+          row.append(stopBtn);
+        }
+        return row;
+      }),
+    );
+  }
+
+  async function ensureVoiceSession() {
+    if (voiceSession) return voiceSession;
+    if (!voiceSessionPromise) {
+      voiceSessionPromise = import('./voice-session.js').then(({ VoiceSessionController }) => {
+        voiceSession = new VoiceSessionController({
+          onStateChange: (state) => {
+            renderVoiceIndicators(state);
+          },
+        });
+        return voiceSession;
+      });
+    }
+    return voiceSessionPromise;
+  }
+
+  async function refreshVoiceTasks() {
+    const activeConvId = window.__activeWorkspaceConvId || null;
+    try {
+      const qs = activeConvId ? `?conversationId=${encodeURIComponent(activeConvId)}` : '';
+      const res = await fetch(`/api/sis/tasks${qs}`);
+      if (!res.ok) return [];
+      const data = await res.json();
+      const tasks = Array.isArray(data.tasks) ? data.tasks : [];
+      const vs = await ensureVoiceSession();
+      vs.setTasks(tasks);
+      renderVoiceTaskTray(tasks);
+      return tasks;
+    } catch {
+      return [];
+    }
+  }
+
+  function startVoiceTaskPolling() {
+    stopVoiceTaskPolling();
+    voiceTaskPollTimer = setInterval(() => {
+      if (currentMode === 'voice') {
+        void refreshVoiceTasks();
+      }
+    }, 600);
+  }
+
+  function stopVoiceTaskPolling() {
+    if (voiceTaskPollTimer) {
+      clearInterval(voiceTaskPollTimer);
+      voiceTaskPollTimer = null;
+    }
+  }
+
+  async function stopSingleVoiceTask(taskId) {
+    clarifyStopTaskIds.clear();
+    try {
+      await fetch(`/api/sis/tasks/${encodeURIComponent(taskId)}/stop`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reason: 'Stopped from voice tray' }),
+      });
+    } catch {
+      /* handled on refresh */
+    }
+    await refreshVoiceTasks();
+  }
+
+  async function stopAllVoiceTasks() {
+    clarifyStopTaskIds.clear();
+    const activeConvId = window.__activeWorkspaceConvId || null;
+    try {
+      await fetch('/api/sis/tasks/stop-all', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ conversationId: activeConvId }),
+      });
+    } catch {
+      /* handled on refresh */
+    }
+    await refreshVoiceTasks();
+  }
 
   function updateVoiceMic() {
     const mic = document.getElementById('sgVoiceMicBtn');
@@ -2463,21 +2717,20 @@
       recognition.continuous = true;
       recognition.interimResults = true;
       recognition.lang = navigator.language || 'en-US';
+      const sessionId = voiceSession?.voiceSessionId || voiceSession?.startSession();
+      const recGen = voiceSession ? voiceSession.recognitionGeneration : 0;
       recognition.onstart = () => {
         if (voiceRecognition !== recognition) return;
         isListening = true;
+        voiceSession?.setListening(true);
         updateVoiceMic();
-        setVoiceState('listening', 'Listening');
-        showVoiceStatus('Speak naturally.');
+        if (!voiceSession?.speaking) {
+          setVoiceState('listening', 'Listening');
+          showVoiceStatus('Speak naturally.');
+        }
       };
       recognition.onresult = (event) => {
-        if (
-          voiceRecognition !== recognition ||
-          currentMode !== 'voice' ||
-          voiceRequest ||
-          voiceReply
-        )
-          return;
+        if (voiceRecognition !== recognition || currentMode !== 'voice') return;
         let interim = '';
         const final = [];
         for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -2485,14 +2738,45 @@
           if (result.isFinal) final.push(result[0].transcript.trim());
           else interim += result[0].transcript;
         }
-        const text = final.filter(Boolean).join(' ');
-        if (text) void handleVoiceSubmission(text);
+        const finalText = final.filter(Boolean).join(' ');
+        if (voiceSession) {
+          if (finalText) {
+            const verdict = voiceSession.handleRecognitionEvent({
+              text: finalText,
+              isFinal: true,
+              sessionId,
+              recGen,
+            });
+            if (!verdict.dropped && verdict.text) {
+              if (verdict.interrupted) {
+                voiceReply = null;
+              }
+              void handleVoiceSubmission(verdict.text, verdict.turnId);
+            }
+          } else if (interim) {
+            const verdict = voiceSession.handleRecognitionEvent({
+              text: interim,
+              isFinal: false,
+              sessionId,
+              recGen,
+            });
+            if (!verdict.dropped) {
+              if (verdict.interrupted) {
+                voiceReply = null;
+                setVoiceState('listening', 'Listening');
+              }
+              showVoiceStatus(verdict.partialText, true);
+            }
+          }
+          return;
+        }
+        if (voiceRequest || voiceReply) return;
+        if (finalText) void handleVoiceSubmission(finalText);
         else if (interim) showVoiceStatus(interim, true);
       };
       recognition.onerror = (event) => {
         if (voiceRecognition !== recognition) return;
-        if (event.error === 'no-speech') {
-          showVoiceStatus('No speech detected. Listening again…');
+        if (event.error === 'no-speech' || event.error === 'aborted') {
           return;
         }
         // Seamless fallback to sovereign native voice recording
@@ -2508,8 +2792,9 @@
         if (voiceRecognition !== recognition) return;
         voiceRecognition = null;
         isListening = false;
+        voiceSession?.setListening(false);
         updateVoiceMic();
-        if (voiceEnabled && currentMode === 'voice' && !voiceRequest && !voiceReply)
+        if (voiceEnabled && currentMode === 'voice')
           startVoiceEngine();
       };
       setVoiceState('starting', 'Connecting microphone');
@@ -2529,6 +2814,7 @@
     const recognition = voiceRecognition;
     voiceRecognition = null;
     isListening = false;
+    voiceSession?.setListening(false);
     try {
       recognition?.abort();
     } catch {
@@ -2541,20 +2827,76 @@
     voiceEnabled = !voiceEnabled;
     if (!voiceEnabled) {
       stopVoiceEngine();
-      if (!voiceRequest && !voiceReply) {
+      if (!voiceRequest && !voiceSession?.speaking) {
         setVoiceState('paused', 'Microphone paused');
         showVoiceStatus('Select the microphone when you are ready.');
       }
-    } else if (!voiceRequest && !voiceReply) startVoiceEngine();
+    } else {
+      startVoiceEngine();
+    }
     updateVoiceMic();
   }
 
-  async function handleVoiceSubmission(text) {
-    const request = { controller: new AbortController() };
+  async function handleVoiceSubmission(text, turnId = null) {
     const activeConvId = window.__activeWorkspaceConvId || `conv-voice-${Date.now()}`;
     window.__activeWorkspaceConvId = activeConvId;
+    const vs = await ensureVoiceSession();
+    if (!vs.voiceSessionId) vs.startSession();
+
+    const speakTurnReply = (replyText, agentId) => {
+      if (currentMode !== 'voice') return;
+      showVoiceStatus(replyText, true);
+      setVoiceState('speaking', 'Speaking');
+      const handle = speakReply(replyText, agentId, vs.rate, (error) => {
+        if (voiceReply !== handle) return;
+        voiceReply = null;
+        if (error) {
+          setVoiceState('error', 'Spoken audio unavailable');
+        } else if (voiceEnabled && currentMode === 'voice') {
+          setVoiceState('listening', 'Listening');
+        } else {
+          setVoiceState('paused', 'Microphone paused');
+        }
+      });
+      voiceReply = handle || null;
+      if (!handle && !vs.mutedTts) {
+        setVoiceState('error', 'Spoken audio unavailable');
+      }
+    };
+
+    // 1. Deterministic local task command path (status / stop / stop-all / clarify-stop)
+    // Runs directly from actual task state without waiting for any running job or LLM.
+    try {
+      const cmdRes = await fetch('/api/sis/tasks/command', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, conversationId: activeConvId, turnId }),
+      });
+      if (cmdRes.ok) {
+        const cmdData = await cmdRes.json();
+        if (cmdData.matched) {
+          clarifyStopTaskIds = new Set(
+            cmdData.action === 'clarify_stop'
+              ? (cmdData.candidates || []).map((c) => c.taskId)
+              : [],
+          );
+          if (Array.isArray(cmdData.tasks)) {
+            vs.setTasks(cmdData.tasks);
+            renderVoiceTaskTray(cmdData.tasks);
+          } else {
+            void refreshVoiceTasks();
+          }
+          speakTurnReply(cmdData.spoken || 'Done.', 'agent-supergence');
+          return;
+        }
+      }
+    } catch {
+      /* Fall through to unified turn if command endpoint is unavailable */
+    }
+
+    // 2. General conversation turn (mic remains interruptible; active tasks continue)
+    const request = { controller: new AbortController(), turnId };
     voiceRequest = request;
-    stopVoiceEngine();
     setVoiceState('thinking', 'Thinking');
     showVoiceStatus(text, true);
     const requestedAgentId = AGENTS.find((agent) => agent.id === selectedAgentId)?.serverId;
@@ -2568,6 +2910,9 @@
           query: text,
           agentId: requestedAgentId || undefined,
           conversationId: activeConvId,
+          ...(Number.isInteger(window.SupergenceEffort?.level?.())
+            ? { effort: window.SupergenceEffort.level() }
+            : {}),
         }),
       });
       const data = await res.json();
@@ -2581,31 +2926,8 @@
         await window.loadWorkspaceConversation?.(activeConvId);
         return;
       }
-      showVoiceStatus('');
-      setVoiceState('speaking', 'Speaking');
-      const utterance = speakReply(
-        reply,
-        data.primaryAgent?.id || requestedAgentId || 'agent-supergence',
-        1.05,
-        (error) => {
-          if (voiceReply !== utterance) return;
-          voiceReply = null;
-          if (error) {
-            voiceEnabled = false;
-            updateVoiceMic();
-            setVoiceState('error', 'Spoken audio unavailable');
-            showVoiceStatus('');
-          } else if (voiceEnabled && currentMode === 'voice') startVoiceEngine();
-          else setVoiceState('paused', 'Microphone paused');
-        },
-      );
       voiceRequest = null;
-      voiceReply = utterance || null;
-      if (!utterance) {
-        voiceEnabled = false;
-        updateVoiceMic();
-        setVoiceState('error', 'Spoken audio unavailable');
-      }
+      speakTurnReply(reply, data.primaryAgent?.id || requestedAgentId || 'agent-supergence');
     } catch (err) {
       if (voiceRequest !== request || window.__activeWorkspaceConvId !== activeConvId) return;
       if (currentMode !== 'voice') {
@@ -2613,8 +2935,6 @@
         await window.loadWorkspaceConversation?.(activeConvId);
         return;
       }
-      voiceEnabled = false;
-      updateVoiceMic();
       setVoiceState('error', 'Could not respond');
       showVoiceStatus(`${err.message} Select the microphone to try again.`);
     } finally {
@@ -2816,6 +3136,22 @@
     toggleDrawer: toggleConversationsDrawer,
     executeTurn: executeLiquidGlassTurn,
     speakReply,
+    handleVoiceSubmission,
+    refreshVoiceTasks,
+    interruptPlayback: (reason) => voiceSession?.interruptPlayback(reason),
+    getVoiceSessionState: () =>
+      voiceSession
+        ? {
+            voiceSessionId: voiceSession.voiceSessionId,
+            listening: voiceSession.listening,
+            speaking: voiceSession.speaking,
+            working: voiceSession.working,
+            mutedTts: voiceSession.mutedTts,
+            voicePreset: voiceSession.voicePreset,
+            playbackGeneration: voiceSession.playbackGeneration,
+            activeTasks: voiceSession.activeTasks,
+          }
+        : null,
     selectSpecialistAgent,
     refreshAgentPins() {
       renderChatAgentPicker();

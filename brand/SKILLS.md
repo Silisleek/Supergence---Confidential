@@ -36,7 +36,22 @@ Mode chosen for this product: during the work, not only at the end. No canned me
 
 ## Impeccable
 
-Craft checks live in the Impeccable skill. `DESIGN.md` exists. For UI taste, the brand folder is the contract. Do not block a scoped UI fix on a missing PRODUCT.md.
+Use `shape` before implementation and `critique` and `audit` on the rendered result. Supergence provides product context in root `PRODUCT.md` and a visual overview in root `DESIGN.md`.
+
+## Design and motion skills
+
+| Work | Skills to use |
+| --- | --- |
+| Establish hierarchy and layout | Anthropic `frontend-design`, Impeccable `shape` and `design-taste-frontend` |
+| Buttons, gestures and transitions | Emil Kowalski’s `emil-design-eng`, `animate`, `gestures` and `review-animations` |
+| Hero reveals and scroll-linked sequences | GreenSock’s `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger` and `gsap-performance` |
+| Final interaction and accessibility review | Impeccable `critique` and `audit`, plus Vercel’s `web-design-guidelines` |
+
+## Editorial references
+
+- **Anthropic.** Use the shift between serif display and sans utility to distinguish a welcome from a working state. Keep warm paper details on light surfaces within the existing palette. [Anthropic reference](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/anthropic/DESIGN.md)
+- **Claude.** Let the greeting carry warmth and keep the controls compact. In Supergence, the established brown identifies the action that advances the conversation. [Claude reference](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/claude/DESIGN.md)
+- **OpenAI.** Use a common reading edge, generous space around the main subject and restrained monochrome surroundings. In a working chat, the subject is the reply or artifact. [OpenAI reference](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/openai/DESIGN.md)
 
 ## App agreements
 

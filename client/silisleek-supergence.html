@@ -10,7 +10,7 @@
     <title>Supergence on Silisleek — Intelligence in motion</title>
     <link rel="icon" href="/images/silisleek/supergence-official.png" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#050608" />
+    <meta name="theme-color" content="#000000" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Supergence" />
@@ -25,6 +25,132 @@
     <link rel="stylesheet" href="/styles/workspace-polish.css" />
     <link rel="stylesheet" href="/styles/supergence-motion.css" />
     <link rel="stylesheet" href="/styles/silisleek-supergence.css" />
+    <style>
+      :root {
+        --sg-void: #000000;
+        --sg-surface-1: #07080b;
+        --sg-surface-2: #0c0e12;
+        --sg-surface-3: #14161b;
+        --sg-glass: rgba(22, 22, 24, 0.82);
+        --sg-line: transparent;
+        --sg-line-strong: transparent;
+        --sg-cta-bg: #eff3f4;
+        --sg-cta-ink: #0f1419;
+        --shell-accent: #d97757;
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      body.sis-workspace-ui {
+        background: #000000 !important;
+        color: #f4f4f5;
+      }
+      .portal-header {
+        background: rgba(12, 14, 18, 0.72) !important;
+        backdrop-filter: blur(24px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+        border-bottom: none !important;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55) !important;
+      }
+      .portal-auth-card,
+      .feature-panel,
+      .portal-installer-banner {
+        background: rgba(22, 22, 24, 0.82) !important;
+        backdrop-filter: blur(24px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+        border: none !important;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72) !important;
+      }
+      .role-card,
+      .form-input,
+      .portal-status-pill {
+        background: #0c0e12 !important;
+        border: none !important;
+        transition: transform 160ms var(--ease-out), background-color 180ms var(--ease-out) !important;
+      }
+      .role-card[aria-pressed='true'] {
+        background: rgba(255, 255, 255, 0.1) !important;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+      }
+      .role-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .btn-primary,
+      .btn-secondary,
+      .btn-pill,
+      .role-card {
+        border-radius: 9999px;
+      }
+      .role-card {
+        border-radius: 14px;
+      }
+      .btn-primary {
+        background: #eff3f4 !important;
+        color: #0f1419 !important;
+        border: 1px solid transparent !important;
+        box-shadow: none !important;
+      }
+      .btn-secondary,
+      .btn-pill {
+        background: #0c0e12 !important;
+        color: #f4f4f5 !important;
+        border: none !important;
+      }
+      .btn-primary:active,
+      .btn-secondary:active,
+      .btn-pill:active,
+      .role-card:active {
+        transform: scale(0.97) !important;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .btn-primary:hover { background: #ffffff !important; }
+        .btn-secondary:hover,
+        .btn-pill:hover,
+        .role-card:hover {
+          background: rgba(255, 255, 255, 0.08) !important;
+        }
+      }
+      .sg-floating-dock {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 70;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px;
+        border-radius: 9999px;
+        background: rgba(22, 22, 24, 0.82);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: none;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+      }
+      .sg-floating-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 36px;
+        padding: 0 14px;
+        border-radius: 9999px;
+        color: #f4f4f5;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 150ms var(--ease-out), transform 120ms var(--ease-out);
+      }
+      .sg-floating-pill--primary {
+        background: #eff3f4;
+        color: #0f1419;
+      }
+      .sg-floating-pill:active { transform: scale(0.97); }
+      @media (prefers-reduced-motion: reduce) {
+        .btn-primary, .btn-secondary, .btn-pill, .role-card, .sg-floating-pill {
+          transition: none !important;
+        }
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
     <script src="/scripts/anti-inspect.js"></script>
     <script type="module" src="/scripts/silisleek-supergence.js"></script>
   </head>
@@ -251,8 +377,13 @@
                 aria-checked="true"
               >
                 <div class="role-header">
-                  <span class="role-badge">🎨 Sleek Creator</span>
-                  <span class="role-check">✓</span>
+                  <span class="role-badge">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+                    <span>Sleek Creator</span>
+                  </span>
+                  <span class="role-check">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
                 </div>
                 <p class="role-desc">Pair programming, UI creation & creative code generation.</p>
               </button>
@@ -266,8 +397,13 @@
                 aria-checked="false"
               >
                 <div class="role-header">
-                  <span class="role-badge">⚡ Sleek Operator</span>
-                  <span class="role-check">✓</span>
+                  <span class="role-badge">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    <span>Sleek Operator</span>
+                  </span>
+                  <span class="role-check">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
                 </div>
                 <p class="role-desc">
                   Autonomous task execution, terminal actions & bounded system controls.
@@ -283,8 +419,13 @@
                 aria-checked="false"
               >
                 <div class="role-header">
-                  <span class="role-badge">🏛️ Sleek Architect</span>
-                  <span class="role-check">✓</span>
+                  <span class="role-badge">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+                    <span>Sleek Architect</span>
+                  </span>
+                  <span class="role-check">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
                 </div>
                 <p class="role-desc">
                   Full superintelligence, multi-agent swarms & enterprise security policies.
@@ -300,8 +441,13 @@
                 aria-checked="false"
               >
                 <div class="role-header">
-                  <span class="role-badge">🔍 Sleek Observer</span>
-                  <span class="role-check">✓</span>
+                  <span class="role-badge">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <span>Sleek Observer</span>
+                  </span>
+                  <span class="role-check">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
                 </div>
                 <p class="role-desc">Auditing, deep research & read-only telemetry analysis.</p>
               </button>
@@ -358,7 +504,9 @@
         id="signed-in-card"
         aria-labelledby="signed-in-title"
       >
-        <div class="signed-in-avatar">🛡️</div>
+        <div class="signed-in-avatar" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
         <h2 class="signed-in-name" id="signed-in-user-name">Sleek User</h2>
         <div class="signed-in-role" id="signed-in-user-role">Sleek Creator</div>
         <div class="signed-in-permissions" id="signed-in-user-perms"></div>
@@ -485,5 +633,30 @@
         </div>
       </div>
     </footer>
+
+    <div class="sg-floating-dock" aria-label="Quick actions">
+      <a href="/installer.html" class="sg-floating-pill sg-floating-pill--primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Install</span>
+      </a>
+      <a href="#main-content" class="sg-floating-pill" aria-label="Back to top">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+      </a>
+    </div>
+
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (typeof gsap === 'undefined') return;
+        gsap.from('.portal-hero > *, .portal-installer-banner, .portal-auth-card', {
+          y: 16,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.06,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+      });
+    </script>
   </body>
 </html>

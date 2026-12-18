@@ -13,6 +13,7 @@ import { domainSystemTools } from './domain-system-tools.js';
 import { roboticsTools } from './robotics-tools.js';
 import { chipDesignTools } from './chip-design-tools.js';
 import { systemPrimitivesTools } from './system-primitives-tools.js';
+import { screenTools } from './screen-tools.js';
 import { swarmOrchestrator } from '../teams/swarm-orchestrator.js';
 // SIS 1.0 — Tool Registry
 // Manages all tools available to AI parts
@@ -28,7 +29,7 @@ import { randomUUID } from 'node:crypto';
 import { resolveWithinRoot } from '../utils/path-confinement.js';
 import { childEnvironment } from '../security/child-environment.js';
 import { safeEvaluateMath } from '../utils/safe-math.js';
-import { assertSafeExternalUrl } from '../security/ssrf-guard.js';
+import { assertSafeExternalUrl, assertSafeExternalUrlResolved } from '../security/ssrf-guard.js';
 import { fetchPublicSource } from '../services/publicSource.js';
 import shortTermMemory from '../memory/short-term.js';
 import { aremAgentMemory } from '../arem/arem-agent-memory.js';
@@ -117,13 +118,9 @@ function resolveWorkspaceHtmlFile(filepath) {
   return null;
 }
 
-// ─── Robust Cheerio Loader (ESM / CJS named export compatibility) ───
+// ─── Robust HTML/XML Query Loader ───
 async function loadCheerio(html) {
-  const cheerioModule = await import('cheerio');
-  const load = cheerioModule.load || cheerioModule.default?.load || cheerioModule.default;
-  if (typeof load !== 'function') {
-    throw new Error('Cheerio load method unavailable in runtime');
-  }
+  const { load } = await import('../utils/htmlQuery.js');
   return load(html);
 }
 
@@ -191,6 +188,7 @@ const TOOLS = {
   ...roboticsTools,
   ...chipDesignTools,
   ...systemPrimitivesTools,
+  ...screenTools,
   create_tool: {
     name: 'create_tool',
     description:
@@ -1666,6 +1664,98 @@ function playProceduralSound(ctx) {
     },
   },
 
+  get_repo_map: {
+    name: 'get_repo_map',
+    description:
+      'Generate a PageRank-ranked AST repository map of the workspace (or a subfolder) showing the most central files, classes, functions, and exports.',
+    parameters: {
+      dirpath: 'string',
+      max_tokens: 'number',
+    },
+    execute: async (args = {}) => {
+      try {
+        const { RepoMapGenerator } = await import('../coder/repo-map-generator.js');
+        const targetDir = args.dirpath ? workspace._resolve(args.dirpath) : workspace.root;
+        const mapText = new RepoMapGenerator(targetDir).generate({
+          maxTokens: Number(args.max_tokens) || 1500,
+        });
+        return { success: true, repoMap: mapText || '(empty repository)' };
+      } catch (err) {
+        return { error: `get_repo_map failed: ${err.message}` };
+      }
+    },
+  },
+
+  verify_code: {
+    name: 'verify_code',
+    description:
+      'Run 3-tier diagnostic verification (Syntax, AST Semantic/Hazards, Smoke Import) and anti-slop scan on a workspace file.',
+    parameters: {
+      filepath: 'string',
+      skip_smoke_import: 'boolean',
+    },
+    required: ['filepath'],
+    execute: async (args = {}) => {
+      const fp = args.filepath || args.path || args.file;
+      if (!fp) return { error: 'No filepath specified for verify_code' };
+      try {
+        const { DiagnosticVerifier } = await import('../coder/diagnostic-verifier.js');
+        const { scanCodeForSlop } = await import('../improvement/anti-slop.js');
+        const fullPath = workspace._resolve(fp);
+        const fsMod = await import('node:fs');
+        if (!fsMod.existsSync(fullPath)) return { error: `File not found: "${fp}"` };
+        const code = fsMod.readFileSync(fullPath, 'utf8');
+        const ext = (await import('node:path')).extname(fullPath).toLowerCase();
+        const langMap = {
+          '.js': 'javascript',
+          '.mjs': 'javascript',
+          '.cjs': 'javascript',
+          '.jsx': 'javascript',
+          '.ts': 'typescript',
+          '.mts': 'typescript',
+          '.cts': 'typescript',
+          '.tsx': 'typescript',
+          '.py': 'python',
+          '.json': 'json',
+        };
+        const language = langMap[ext] || 'javascript';
+        const hasRel = /(?:from|import)\s+['"]\.\.?\//.test(code);
+        const verifier = new DiagnosticVerifier();
+        const verifyRes = await verifier.verify(code, language, fp, {
+          skipSmokeImport: args.skip_smoke_import === true || hasRel,
+        });
+        const slopRes = scanCodeForSlop(code);
+        return {
+          ...verifyRes,
+          antiSlopClean: slopRes.clean,
+          slopViolations: slopRes.unjustified || [],
+        };
+      } catch (err) {
+        return { error: `verify_code failed: ${err.message}` };
+      }
+    },
+  },
+
+  analyze_impact: {
+    name: 'analyze_impact',
+    description:
+      'Analyze AST import/export blast radius for a workspace file: direct dependents, transitive dependents, and affected tests.',
+    parameters: {
+      filepath: 'string',
+    },
+    required: ['filepath'],
+    execute: async (args = {}) => {
+      const fp = args.filepath || args.path || args.file;
+      if (!fp) return { error: 'No filepath specified for analyze_impact' };
+      try {
+        const { ImpactAnalyzer } = await import('../coder/impact-analyzer.js');
+        return new ImpactAnalyzer(workspace.root).analyzeFile(fp);
+      } catch (err) {
+        return { error: `analyze_impact failed: ${err.message}` };
+      }
+    },
+  },
+
   file_stat: {
     name: 'file_stat',
     description:
@@ -2899,8 +2989,14 @@ function playProceduralSound(ctx) {
         const outPath = resolveWithinRoot(outDir, safeName);
 
         let targetUrl = url;
-        if (targetUrl && !['http:', 'https:'].includes(new URL(targetUrl).protocol))
-          throw new Error('Screenshot URLs must use HTTP or HTTPS.');
+        if (targetUrl) {
+          const parsed = new URL(targetUrl);
+          if (!['http:', 'https:'].includes(parsed.protocol))
+            throw new Error('Screenshot URLs must use HTTP or HTTPS.');
+          const host = parsed.hostname.replace(/^\[|\]$/g, '').toLowerCase();
+          const loopback = host === 'localhost' || host === '127.0.0.1' || host === '::1';
+          if (!loopback) await assertSafeExternalUrlResolved(targetUrl);
+        }
         if (!targetUrl) {
           const resolvedFile = resolveWorkspaceHtmlFile(filepath);
           if (resolvedFile) {

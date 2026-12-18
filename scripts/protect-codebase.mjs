@@ -118,9 +118,9 @@ function getStatus() {
   return { total: files.length, encrypted, plaintext, bootstrap, hasBackup: fs.existsSync(BACKUP_DIR) };
 }
 
-function minifyFileInPlace(filePath) {
+async function minifyFileInPlace(filePath) {
   const raw = fs.readFileSync(filePath, 'utf8');
-  const transformed = esbuild.transformSync(raw, {
+  const transformed = await esbuild.transform(raw, {
     loader: 'js',
     minify: true,
     legalComments: 'none',
@@ -130,7 +130,7 @@ function minifyFileInPlace(filePath) {
   writeFileSyncWithRetry(filePath, transformed.code, 'utf8');
 }
 
-function encryptCodebase() {
+async function encryptCodebase() {
   console.log('\n🔒 Supergence Sovereign Code Vault — Encrypting Server Modules & Prompts\n');
 
   // 1. Ensure backup of clean sources (server + electron)
@@ -186,7 +186,7 @@ function encryptCodebase() {
       if (targetFile.toLowerCase() !== indexPath.toLowerCase() && fs.existsSync(srcFile)) {
         fs.mkdirSync(path.dirname(targetFile), { recursive: true });
         fs.copyFileSync(srcFile, targetFile);
-        minifyFileInPlace(targetFile);
+        await minifyFileInPlace(targetFile);
         minifiedBootstrapCount++;
       }
       continue;
@@ -218,7 +218,7 @@ function encryptCodebase() {
       const src = path.join(ELECTRON_BACKUP_DIR, file);
       const dest = path.join(ELECTRON_DIR, file);
       fs.copyFileSync(src, dest);
-      minifyFileInPlace(dest);
+      await minifyFileInPlace(dest);
       minifiedBootstrapCount++;
     }
   }
@@ -361,7 +361,7 @@ switch (arg) {
   case '--encrypt':
   case '-e':
   case 'encrypt':
-    encryptCodebase();
+    await encryptCodebase();
     break;
 
   case '--restore':

@@ -7,7 +7,7 @@
     <title>Supergence — Intelligence in motion</title>
     <link rel="icon" href="/images/silisleek/supergence-official.png" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#050608" />
+    <meta name="theme-color" content="#000000" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Supergence" />
@@ -28,6 +28,83 @@
     <link rel="stylesheet" href="/styles/silisleek-closing.css" />
     <link rel="stylesheet" href="/styles/silisleek-motion.css" />
     <link rel="stylesheet" href="/styles/silisleek-hero.css" />
+    <style>
+      :root {
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      body {
+        background: #000000 !important;
+        color: #f4f4f5 !important;
+      }
+      .reference-header {
+        background: rgba(12, 14, 18, 0.72) !important;
+        backdrop-filter: blur(24px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+        border-bottom: none !important;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55) !important;
+      }
+      .reference-download,
+      .button.button-dark,
+      .footer-cta {
+        border-radius: 9999px !important;
+        background: #eff3f4 !important;
+        color: #0f1419 !important;
+        border: none !important;
+        transition: background-color 160ms var(--ease-out), transform 140ms var(--ease-out) !important;
+      }
+      .reference-download:active,
+      .button.button-dark:active,
+      .footer-cta:active {
+        transform: scale(0.97) !important;
+      }
+      .feature,
+      .how-item,
+      .motion-story {
+        background: #0c0e12 !important;
+        border: none !important;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6) !important;
+      }
+      .sg-floating-dock {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 70;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px;
+        border-radius: 9999px;
+        background: rgba(22, 22, 24, 0.82);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: none;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+      }
+      .sg-floating-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 36px;
+        padding: 0 14px;
+        border-radius: 9999px;
+        color: #f4f4f5;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 150ms var(--ease-out), transform 120ms var(--ease-out);
+      }
+      .sg-floating-pill--primary {
+        background: #eff3f4;
+        color: #0f1419;
+      }
+      .sg-floating-pill:active { transform: scale(0.97); }
+      @media (prefers-reduced-motion: reduce) {
+        .reference-download, .button.button-dark, .footer-cta, .sg-floating-pill {
+          transition: none !important;
+        }
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
     <script src="/scripts/anti-inspect.js"></script>
     <script type="module" src="/scripts/silisleek-launch.js"></script>
   </head>
@@ -334,7 +411,10 @@
             <img src="/images/silisleek/supergence-official.png" alt="Supergence logo" />
           </div>
           <div class="sl-finale-bottom">
-            <span>IMAGINATION / INTELLIGENCE / POSSIBILITY</span><span>✳</span>
+            <span>IMAGINATION / INTELLIGENCE / POSSIBILITY</span>
+            <span aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m5.6 5.6 12.8 12.8"/><path d="M3 12h18"/><path d="m18.4 5.6-12.8 12.8"/></svg>
+            </span>
           </div>
         </div>
       </section>
@@ -410,5 +490,30 @@
         </div>
       </div>
     </footer>
+
+    <div class="sg-floating-dock" aria-label="Quick actions">
+      <a href="/installer.html" class="sg-floating-pill sg-floating-pill--primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Download</span>
+      </a>
+      <a href="#imagination" class="sg-floating-pill" aria-label="Back to top">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+      </a>
+    </div>
+
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (typeof gsap === 'undefined') return;
+        gsap.from('.reference-hero-inner > *', {
+          y: 16,
+          opacity: 0,
+          duration: 0.52,
+          stagger: 0.06,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+      });
+    </script>
   </body>
 </html>

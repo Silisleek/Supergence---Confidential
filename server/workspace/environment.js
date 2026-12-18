@@ -15,7 +15,7 @@ export function workspaceEnvironment(workspaceRoot) {
         const manifest = path.join(directory, 'package.json');
         if (fs.existsSync(manifest)) {
           const info = JSON.parse(fs.readFileSync(manifest, 'utf8'));
-          if (info.name === name) {
+          if (info.name === name || (name === 'esbuild' && info.name === 'esbuild-wasm')) {
             packages[name] = { version: info.version, directory };
             break;
           }

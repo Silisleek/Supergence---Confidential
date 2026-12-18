@@ -1,5 +1,5 @@
 import { quickAI } from '../api/openrouter.js';
-import { load } from 'cheerio';
+import { load } from '../utils/htmlQuery.js';
 
 async function registryTool(name, args) {
   const { default: registry } = await import('../tools/registry.js');

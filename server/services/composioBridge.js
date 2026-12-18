@@ -58,9 +58,10 @@ export class ComposioBridge {
       userId: c.userId || '',
       sessionId: c.sessionId || '',
       toolkits,
-      connectedAppsCount: toolkits.length,
+      connectedAppsCount: 0,
+      selectedAppsCount: toolkits.length,
       pendingCount,
-      totalCatalogCount: 1540,
+      totalCatalogCount: PREBUILT_CONNECTORS.length,
     };
   }
   getCatalog({ category = 'All', search = '' } = {}) {
@@ -85,12 +86,13 @@ export class ComposioBridge {
       return true;
     }).map((app) => ({
       ...app,
-      connected: activeToolkits.has(app.slug),
+      connected: false,
+      signInStarted: activeToolkits.has(app.slug),
     }));
 
     return {
       categories: CONNECTOR_CATEGORIES,
-      totalCount: 1540,
+      totalCount: PREBUILT_CONNECTORS.length,
       apps: filtered,
       activeToolkits: status.toolkits,
       configured: status.configured,
@@ -100,34 +102,59 @@ export class ComposioBridge {
     if (typeof slug !== 'string' || !/^[a-z0-9_]+$/.test(slug)) {
       throw new Error('Invalid app slug.');
     }
-    const current = this.settings.value.composio?.toolkits || [];
-    if (!current.includes(slug)) {
-      const updated = [...current, slug];
-      this.settings.update({ composio: { toolkits: updated } });
+    const c = this.settings.value.composio || {};
+    if (!this.settings.composioKey()) {
+      return {
+        success: false,
+        app: slug,
+        connected: false,
+        error: 'Add a Composio API key in Settings before connecting an app.',
+      };
     }
-    // If key and user are present, refresh session and initiate connection link
-    const c = this.settings.value.composio;
-    let redirectUrl = null;
-    if (this.settings.composioKey() && c.userId) {
-      try {
-        await this.connect();
-        const sessionId = this.settings.value.composio.sessionId;
-        if (sessionId) {
-          const authRes = await this.api(
-            `/tool_router/session/${encodeURIComponent(sessionId)}/execute`,
-            {
-              tool_slug: 'COMPOSIO_MANAGE_CONNECTIONS',
-              arguments: { toolkits: [slug] },
-            },
-          );
-          redirectUrl = authRes?.data?.results?.[slug]?.redirect_url || null;
-        }
-      } catch (err) {
-        // Stored preference is saved even if session refresh is deferred
-        return { success: true, app: slug, connected: true, sessionError: err.message };
+    if (!c.userId) {
+      return {
+        success: false,
+        app: slug,
+        connected: false,
+        error: 'Enter a Composio user ID in Settings before connecting an app.',
+      };
+    }
+    const current = c.toolkits || [];
+    const already = current.includes(slug);
+    if (!already) {
+      this.settings.update({ composio: { toolkits: [...current, slug] } });
+    }
+    const rollback = () => {
+      if (!already) this.settings.update({ composio: { toolkits: current } });
+    };
+    try {
+      await this.connect();
+      const sessionId = this.settings.value.composio.sessionId;
+      let redirectUrl = null;
+      if (sessionId) {
+        const authRes = await this.api(
+          `/tool_router/session/${encodeURIComponent(sessionId)}/execute`,
+          {
+            tool_slug: 'COMPOSIO_MANAGE_CONNECTIONS',
+            arguments: { toolkits: [slug] },
+          },
+        );
+        redirectUrl = authRes?.data?.results?.[slug]?.redirect_url || null;
       }
+      if (!redirectUrl) {
+        rollback();
+        return {
+          success: false,
+          app: slug,
+          connected: false,
+          error: 'Composio did not return a connection link.',
+        };
+      }
+      return { success: true, app: slug, connected: false, pending: true, redirectUrl };
+    } catch (err) {
+      rollback();
+      return { success: false, app: slug, connected: false, error: err.message };
     }
-    return { success: true, app: slug, connected: true, redirectUrl };
   }
   async disconnectApp(slug) {
     if (typeof slug !== 'string') throw new Error('Invalid app slug.');

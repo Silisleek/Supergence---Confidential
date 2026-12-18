@@ -82,7 +82,7 @@ function getStableSessionSecret() {
     }
     const fresh = randomBytes(32).toString('hex');
     fs.mkdirSync(keyDir, { recursive: true });
-    fs.writeFileSync(keyFile, fresh, 'utf8');
+    fs.writeFileSync(keyFile, fresh, { encoding: 'utf8', mode: 0o600 });
     process.env.SIS_SESSION_SECRET = fresh;
     return fresh;
   } catch (_) {
@@ -109,13 +109,6 @@ export function createSessionAuth(
     const cookie = cookies.map((item) => item.trim()).find((item) => item.startsWith(`${name}=`));
     const tokenVal = cookie?.slice(name.length + 1);
     if (matches(tokenVal)) return true;
-    for (const item of cookies) {
-      const trimmed = item.trim();
-      if (trimmed.startsWith('sis_session') && trimmed.includes('=')) {
-        const val = trimmed.slice(trimmed.indexOf('=') + 1);
-        if (matches(val)) return true;
-      }
-    }
     return matches(bearer);
   }
   function middleware(req, res, next) {
@@ -136,7 +129,8 @@ export function createSessionAuth(
           : '/';
       return res.redirect(303, target);
     }
-    if (isPublicRoute(req)) return next();
+    const setup = ['/sleek-login', '/setup', '/onboarding'].includes(req.path);
+    if (isPublicRoute(req) && !(autoPairLocal && setup && isLocalRequest(req))) return next();
     if (authorized(req)) return next();
     if (
       autoPairLocal &&
@@ -149,7 +143,7 @@ export function createSessionAuth(
         req.path === '/classic.html' ||
         req.path === '/classic-ui' ||
         req.path === '/liquid-glass' ||
-        req.path === '/sleek-login')
+        setup)
     ) {
       res.setHeader('Cache-Control', 'no-store');
       res.setHeader('Referrer-Policy', 'no-referrer');
@@ -160,7 +154,7 @@ export function createSessionAuth(
     }
     return res
       .status(401)
-      .json({ error: 'Open the session link printed by Supergence to connect.' });
+      .json({ error: 'Open Supergence on this computer and sign in again.' });
   }
   return { secret, authorized, middleware };
 }

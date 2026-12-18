@@ -14,7 +14,7 @@ import { localAccessTools } from '../../server/tools/local-access-tools.js';
 
 test('sleek-auth: prevents role escalation on login and auto-provisioning', async () => {
   const manager = new SleekAuthManager();
-  const uniqueId = `test-user-${Date.now()}`;
+  const uniqueId = `slk-test-user-${Date.now()}`;
   const provisioned = await manager.authenticate(uniqueId, 'strong-pass-123', 'architect');
   assert.equal(provisioned.role, 'creator');
 

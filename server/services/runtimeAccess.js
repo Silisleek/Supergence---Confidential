@@ -8,10 +8,6 @@ import { actionMonitor, assessAction } from '../security/action-monitor.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const defaults = { mode: 'approve-for-me', browser: true, terminal: true, files: true };
-const sourceReviewFindings = new Set([
-  'Live application source modification requires review',
-  'Shell command may modify live application source',
-]);
 export const accessModes = ['full-access', 'approve-for-me', 'ask-before-executing'];
 
 export function operationPolicy(name, args = {}) {
@@ -71,15 +67,11 @@ export function operationPolicy(name, args = {}) {
     (/workspace/.test(tool) && !/browser/.test(tool))
   )
     capabilities.add('files');
-  if (
-    /exec|shell|terminal|command|sandbox|verify.*code|verify_evolution|run_|openclaw|forge|synthesiz|generate_|build_|start_|launch_application|kill_process/.test(
-      tool,
-    )
-  )
+  if (/exec|shell|terminal|command|sandbox|verify.*code|verify_evolution|run_|openclaw|forge|synthesiz|generate_|build_|start_|launch_application|kill_process|screen_act/.test(tool))
     capabilities.add('terminal');
   // Unknown and synthesized operations require approval in either restricted mode.
   const readOnly =
-    /^(read_|get_|list_|search_|grep_|file_stat|workspace_git_inspect|recall_|inspect_|reverse_engineer|reverse_engineering_status|tool_cognition_query)/.test(
+    /^(read_|get_|list_|search_|grep_|file_stat|workspace_git_inspect|recall_|inspect_|reverse_engineer|reverse_engineering_status|tool_cognition_query|screen_see|screen_inspect_region|screen_write)/.test(
       tool,
     ) ||
     /^(evaluate_knowledge|web_search|web_fetch|system_telemetry|telemetry|hardware_audit)$/.test(
@@ -160,15 +152,11 @@ export class RuntimeAccess {
     this.settings = next;
     for (const listener of this.listeners) listener(next, previous);
     // A capability revoked while an action awaits approval cancels that action.
-    // Switching to full-access resolves waiting source-only reviews.
+    // Switching to full access resolves waiting actions with enabled capabilities.
     for (const [id, entry] of this.pending) {
       if (entry.capabilities.some((cap) => next[cap] === false)) {
         this.resolve(id, false, 'disabled');
-      } else if (
-        next.mode === 'full-access' &&
-        entry.findings.length > 0 &&
-        entry.findings.every((finding) => sourceReviewFindings.has(finding))
-      ) {
+      } else if (next.mode === 'full-access' && !/^browser_(?:save|load)_cookies$/.test(entry.tool)) {
         this.resolve(id, true, 'allowed');
       }
     }
@@ -230,12 +218,10 @@ export class RuntimeAccess {
     const context = this.currentContext();
     context.signal?.throwIfAborted();
     if (context.grants?.has(key)) return;
+    if (this.settings.mode === 'full-access' && !/^browser_(?:save|load)_cookies$/.test(tool)) return;
     if (
-      (assessment.risk !== 'high' ||
-        (this.settings.mode === 'full-access' &&
-          assessment.findings.every((finding) => sourceReviewFindings.has(finding)))) &&
-      (this.settings.mode === 'full-access' ||
-        policy.readOnly ||
+      assessment.risk !== 'high' &&
+      (policy.readOnly ||
         (this.settings.mode === 'approve-for-me' && policy.routine))
     )
       return;

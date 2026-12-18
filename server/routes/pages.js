@@ -5,6 +5,14 @@ import { fileURLToPath } from 'node:url';
 
 const projectRoot = fileURLToPath(new URL('../../', import.meta.url));
 
+function resolvePageFile(relPath) {
+  const fromRoot = path.join(projectRoot, relPath);
+  if (fs.existsSync(fromRoot)) return fromRoot;
+  const fromCwd = path.join(process.cwd(), relPath);
+  if (fs.existsSync(fromCwd)) return fromCwd;
+  return null;
+}
+
 /** Register page aliases in one place, keeping existing bookmarks working. */
 export function registerPageRoutes(app) {
   // Handle silisleek.com host routing and virtual host redirects
@@ -34,32 +42,31 @@ export function registerPageRoutes(app) {
   });
 
   // Direct 1-line CLI download routes
-  app.get(
-    ['/install.ps1', '/download/install.ps1', '/supergence/install.ps1'],
-    (_req, res) => {
-      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-      const filePath = path.join(projectRoot, 'downloader/install.ps1');
-      let content = fs.readFileSync(filePath);
-      if (content[0] === 0xef && content[1] === 0xbb && content[2] === 0xbf) {
-        content = content.subarray(3);
-      }
-      res.send(content);
-    },
-  );
-  app.get(
-    ['/install.sh', '/download/install.sh', '/supergence/install.sh'],
-    (_req, res) => {
-      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-      res.sendFile(path.join(projectRoot, 'downloader/install.sh'));
-    },
-  );
-  app.get(
-    ['/install.bat', '/download/install.bat', '/supergence/install.bat'],
-    (_req, res) => {
-      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-      res.sendFile(path.join(projectRoot, 'downloader/install.bat'));
-    },
-  );
+  app.get(['/install.ps1', '/download/install.ps1', '/supergence/install.ps1'], (_req, res) => {
+    const filePath =
+      resolvePageFile('downloader/install.ps1') || resolvePageFile('scripts/install.ps1');
+    if (!filePath) return res.status(404).type('text/plain').send('Installer not found.');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    let content = fs.readFileSync(filePath);
+    if (content[0] === 0xef && content[1] === 0xbb && content[2] === 0xbf) {
+      content = content.subarray(3);
+    }
+    res.send(content);
+  });
+  app.get(['/install.sh', '/download/install.sh', '/supergence/install.sh'], (_req, res) => {
+    const filePath =
+      resolvePageFile('downloader/install.sh') || resolvePageFile('scripts/install.sh');
+    if (!filePath) return res.status(404).type('text/plain').send('Installer not found.');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.sendFile(filePath);
+  });
+  app.get(['/install.bat', '/download/install.bat', '/supergence/install.bat'], (_req, res) => {
+    const filePath =
+      resolvePageFile('downloader/install.bat') || resolvePageFile('scripts/install.bat');
+    if (!filePath) return res.status(404).type('text/plain').send('Installer not found.');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.sendFile(filePath);
+  });
 
   const pages = [
     [['/', '/classic', '/classic.html', '/classic-ui', '/liquid-glass'], 'client/index.html'],
@@ -100,10 +107,7 @@ export function registerPageRoutes(app) {
     ],
     [['/newfrontend.html'], 'demos/legacy/newfrontend.html'],
     [['/systemfaces.html'], 'demos/legacy/systemfaces.html'],
-    [
-      ['/SupergenceUI.html', '/supergenceui'],
-      'demos/supergence-ui/SupergenceUI.html',
-    ],
+    [['/SupergenceUI.html', '/supergenceui'], 'demos/supergence-ui/SupergenceUI.html'],
     [['/SupergenceUI.css'], 'demos/supergence-ui/SupergenceUI.css'],
     [['/SupergenceUI.js'], 'demos/supergence-ui/SupergenceUI.js'],
   ];
@@ -117,7 +121,9 @@ export function registerPageRoutes(app) {
       if (isProd && fs.existsSync(distCandidate)) {
         return response.sendFile(distCandidate);
       }
-      return response.sendFile(path.join(projectRoot, file));
+      const resolved = resolvePageFile(file);
+      if (!resolved) return response.status(404).send('Not found');
+      return response.sendFile(resolved);
     });
   }
 

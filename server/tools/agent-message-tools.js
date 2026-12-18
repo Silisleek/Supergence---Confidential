@@ -64,6 +64,27 @@ export const agentMessageTools = {
       };
     },
   },
+  update_team_message: {
+    name: 'update_team_message',
+    description: 'Reply to or react to a Team message in the current project, or edit your own Team message. Use its message ID from the team board. A posted reply is linked to the original message.',
+    parameters: {
+      type: 'object',
+      properties: {
+        messageId: { type: 'string' },
+        operation: { type: 'string', enum: ['reply', 'react', 'edit'] },
+        content: { type: 'string' },
+        emoji: { type: 'string' },
+      },
+      required: ['messageId', 'operation'],
+    },
+    execute: ({ messageId, operation, content, emoji }) => {
+      const context = runtimeAccess.currentContext();
+      const projectId = context?.teamProjectId || context?.conversationId;
+      if (!projectId || !context?.agentId) throw new Error('This action requires an active project agent.');
+      const actorId = context.agentId === 'agent-supergence' ? 'supergence' : context.agentId;
+      return conversations.updateTeamMessage({ messageId, operation, content, emoji, actorId, projectId });
+    },
+  },
   read_agent_conversation: {
     name: 'read_agent_conversation',
     description:
@@ -131,6 +152,7 @@ export const agentMessageTools = {
                 targetAgentIds: [item.targetAgentId],
                 senderAgentId,
                 provenance: 'agent-tool',
+                workspaceProjectId: projectId,
               }),
           );
         }),
@@ -139,12 +161,14 @@ export const agentMessageTools = {
       const results = settled.map((res, idx) => {
         const targetAgentId = batch[idx].targetAgentId;
         if (res.status === 'fulfilled') {
-          const reply = res.value?.thread?.messages?.at(-1);
+          const reply = res.value?.thread?.messages?.findLast(
+            (message) => message.senderId === targetAgentId && message.provenance === 'model-reply',
+          );
           return {
             targetAgentId,
             success: res.value?.thread?.status !== 'error',
             threadId: res.value?.thread?.id,
-            reply: reply?.content || '',
+            reply: res.value?.thread?.status === 'error' ? '' : reply?.content || '',
             error: res.value?.thread?.error || null,
           };
         }

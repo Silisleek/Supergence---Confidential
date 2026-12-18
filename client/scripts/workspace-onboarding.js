@@ -1,4 +1,5 @@
 (() => {
+  const { markup: icon } = window.SupergencePanelIcons;
   let overlay = null;
   let currentStep = 1;
   let pollTimer = null;
@@ -16,13 +17,13 @@
     overlay.setAttribute('aria-labelledby', 'sisOnboardingTitle');
 
     const activeTheme = localStorage.getItem('sis-ui-theme') || 'warm';
-    const activeFont = localStorage.getItem('sis-ui-font') || 'editorial';
+
 
     overlay.innerHTML = `
       <div class="sis-onboarding-card">
         <header class="sis-ob-header">
-          <h2 class="sis-ob-title" id="sisOnboardingTitle">Make Supergence <em>yours</em></h2>
-          <button type="button" class="sis-ob-btn sis-ob-btn-secondary" id="obClose">Close</button>
+          <h2 class="sis-ob-title" id="sisOnboardingTitle">Set up Supergence</h2>
+          <button type="button" class="sis-ob-btn sis-ob-btn-secondary" id="obClose" aria-label="Close setup">${icon('close')}</button>
         </header>
 
         <nav class="sis-ob-stepper" aria-label="Setup steps">
@@ -32,11 +33,11 @@
           </button>
           <button type="button" class="sis-ob-step" data-ob-step="2" id="obStep2">
             <span class="sis-ob-num">2</span>
-            <span>Typography</span>
+            <span>Type</span>
           </button>
           <button type="button" class="sis-ob-step" data-ob-step="3" id="obStep3">
             <span class="sis-ob-num">3</span>
-            <span>AI Model</span>
+            <span>Model</span>
           </button>
           <button type="button" class="sis-ob-step" data-ob-step="4" id="obStep4">
             <span class="sis-ob-num">4</span><span>Tour</span>
@@ -44,7 +45,8 @@
         </nav>
 
         <!-- Panel 1: Theme -->
-        <section class="sis-ob-panel is-active" id="obPanel1">
+        <section class="sis-ob-panel is-active" id="obPanel1" aria-labelledby="obThemeTitle">
+          <h3 class="sis-ob-section-title" id="obThemeTitle" tabindex="-1">Choose a theme</h3>
           <div class="sis-ob-grid" role="radiogroup" aria-label="Choose theme">
             <button type="button" class="sis-ob-card ${activeTheme === 'obsidian' || activeTheme === 'neutral' ? 'is-selected' : ''}" data-theme-choice="obsidian">
               <div class="sis-ob-card-top">
@@ -102,111 +104,66 @@
           <div class="sis-ob-actions">
             <div></div>
             <button type="button" class="sis-ob-btn sis-ob-btn-primary" id="obNext1">
-              <span>Next: Typography</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <span>Continue</span>
+              ${icon('arrow')}
             </button>
           </div>
         </section>
 
         <!-- Panel 2: Font -->
-        <section class="sis-ob-panel" id="obPanel2">
+        <section class="sis-ob-panel" id="obPanel2" aria-labelledby="obTypeTitle">
+          <h3 class="sis-ob-section-title" id="obTypeTitle" tabindex="-1">Choose your typeface</h3>
           <div class="sis-ob-grid" role="radiogroup" aria-label="Choose font">
-            <!-- Editorial -->
-            <button type="button" class="sis-ob-card ${activeFont === 'editorial' ? 'is-selected' : ''}" data-font-choice="editorial">
-              <div class="sis-ob-card-top">
-                <span class="sis-ob-card-name" style="font-family:'Instrument Serif', serif; font-size:16px;">Editorial Luxury</span>
-                <span class="sis-ob-card-tag">Default</span>
-              </div>
-              <div class="sis-ob-font-sample" style="font-family:'Instrument Serif', serif; font-size:15px;">
-                "Beyond Ordinary Minds."
-              </div>
-              <p class="sis-ob-card-desc">Instrument Serif display titles with DM Sans interface typography.</p>
-            </button>
-
-            <!-- Sans -->
-            <button type="button" class="sis-ob-card ${activeFont === 'sans' ? 'is-selected' : ''}" data-font-choice="sans">
-              <div class="sis-ob-card-top">
-                <span class="sis-ob-card-name" style="font-family:'Manrope', sans-serif;">Modern Geometric</span>
-                <span class="sis-ob-card-tag">Clean</span>
-              </div>
-              <div class="sis-ob-font-sample" style="font-family:'Manrope', sans-serif;">
-                Engineered for absolute technical clarity & precision.
-              </div>
-              <p class="sis-ob-card-desc">Variable Manrope sans with crisp geometric balance.</p>
-            </button>
-
-            <!-- Mono -->
-            <button type="button" class="sis-ob-card ${activeFont === 'mono' ? 'is-selected' : ''}" data-font-choice="mono">
-              <div class="sis-ob-card-top">
-                <span class="sis-ob-card-name" style="font-family:'JetBrains Mono', monospace;">Hacker Mono</span>
-                <span class="sis-ob-card-tag">Developer</span>
-              </div>
-              <div class="sis-ob-font-sample" style="font-family:'JetBrains Mono', monospace; font-size:11px;">
-                const sis = new Superintelligence();
-              </div>
-              <p class="sis-ob-card-desc">JetBrains Mono high-legibility monospace across all code.</p>
-            </button>
-
-            <!-- Grotesk -->
-            <button type="button" class="sis-ob-card ${activeFont === 'grotesk' ? 'is-selected' : ''}" data-font-choice="grotesk">
-              <div class="sis-ob-card-top">
-                <span class="sis-ob-card-name" style="font-family:'Space Grotesk', sans-serif;">Space Grotesk</span>
-                <span class="sis-ob-card-tag">Futuristic</span>
-              </div>
-              <div class="sis-ob-font-sample" style="font-family:'Space Grotesk', sans-serif;">
-                Avant-garde typography with bold architectural rhythm.
-              </div>
-              <p class="sis-ob-card-desc">Space Grotesk display for a daring futuristic feel.</p>
-            </button>
+            ${['editorial','sans','mono','grotesk','inter'].map(value => `
+              <button type="button" class="sis-ob-card" data-font-choice="${value}" data-font="${value}">
+                <span class="sis-ob-card-name">${value[0].toUpperCase()+value.slice(1)}</span>
+                <span class="type-preview">What shall we work on?</span>
+              </button>`).join('')}
           </div>
 
           <div class="sis-ob-actions">
             <button type="button" class="sis-ob-btn sis-ob-btn-secondary" id="obBack2">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              ${icon('back')}
               <span>Back</span>
             </button>
             <button type="button" class="sis-ob-btn sis-ob-btn-primary" id="obNext2">
-              <span>Next: AI Model</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <span>Continue</span>
+              ${icon('arrow')}
             </button>
           </div>
         </section>
 
         <!-- Panel 3: AI Model & Gateway -->
-        <section class="sis-ob-panel" id="obPanel3">
-          <h3>Connect a model</h3>
-          <p class="sis-ob-sleek-desc">Configure your AI model endpoint (Ollama local, OpenRouter, OpenAI, or custom). Requests execute directly on your chosen provider.</p>
+        <section class="sis-ob-panel" id="obPanel3" aria-labelledby="obModelTitle">
+          <h3 class="sis-ob-section-title" id="obModelTitle" tabindex="-1">Connect a model</h3>
+          <p class="sis-ob-sleek-desc">Use a local model or enter the endpoint and model ID from your provider.</p>
           <form id="obProviderForm" class="sis-ob-provider">
             <label>API endpoint<input id="obProviderURL" type="url" required placeholder="https://openrouter.ai/api/v1" autocomplete="off"></label>
             <label>Model ID<input id="obProviderModel" required placeholder="openai/gpt-4o-mini" autocomplete="off"></label>
-            <label>API key<input id="obProviderKey" type="password" placeholder="Leave blank to keep saved key or for local Ollama" autocomplete="new-password"></label>
+            <label>API key<input id="obProviderKey" type="password" placeholder="Optional for local models Ollama" autocomplete="new-password"></label>
             <p>Keys are encrypted on this computer. Local endpoints (Ollama) require no key.</p>
             <button class="sis-ob-btn sis-ob-btn-primary" id="obProviderTest" type="submit">Save &amp; Test Connection</button>
           </form>
           <p id="obProviderStatus" role="status" aria-live="polite">Checking active model status…</p>
           <div class="sis-ob-actions">
             <button type="button" class="sis-ob-btn sis-ob-btn-secondary" id="obBack3">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              ${icon('back')}
               <span>Back</span>
             </button>
             <button type="button" class="sis-ob-btn sis-ob-btn-primary" id="obNext3">
-              <span>Next: Tour</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <span>Continue</span>
+              ${icon('arrow')}
             </button>
           </div>
         </section>
 
         <!-- Panel 4: System Ready -->
-        <section class="sis-ob-panel" id="obPanel4">
+        <section class="sis-ob-panel" id="obPanel4" aria-labelledby="obTourTitle">
           <div class="sis-ob-sleek-box">
             <div class="sis-ob-sleek-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-                <polyline points="2 17 12 22 22 17"/>
-                <polyline points="2 12 12 17 22 12"/>
-              </svg>
+              ${icon('layers', 24)}
             </div>
-            <h3 class="sis-ob-sleek-title" id="obTourTitle">Start a conversation</h3>
+            <h3 class="sis-ob-sleek-title sis-ob-section-title" id="obTourTitle" tabindex="-1">Start a conversation</h3>
             <p class="sis-ob-sleek-desc" id="obTourDescription">Write a request in the message box. Use New in the sidebar to start a separate conversation.</p>
             <p id="obTourProgress" aria-live="polite">Tour 1 of 4</p>
             <div class="sis-ob-actions">
@@ -240,6 +197,7 @@
         p.classList.toggle('is-active', idx + 1 === s);
       });
       overlay.querySelector('.sis-onboarding-card').scrollTop = 0;
+      if (!overlay.hidden) panels[s - 1].querySelector('h3')?.focus({ preventScroll: true });
     }
 
     steps.forEach((btn, idx) => btn.addEventListener('click', () => setStep(idx + 1)));
@@ -255,16 +213,17 @@
     const providerModel = document.getElementById('obProviderModel');
     const providerKey = document.getElementById('obProviderKey');
     const providerTest = document.getElementById('obProviderTest');
+    providerURL.addEventListener('input', () => { providerKey.value = ''; });
     let providerConfig = null;
     function showProvider(data) {
       providerConfig = data;
-      if (data.configured) {
+      if (data.configured && !providerKey.value && !providerURL.value && !providerModel.value) {
         providerURL.value = data.baseURL || '';
         providerModel.value = data.model || '';
       }
-      providerStatus.textContent = (data.ready || data.configured)
+      providerStatus.textContent = data.ready
         ? `Ready: ${data.model} connected and operational.`
-        : 'No AI provider configured yet. Enter an endpoint, model ID, and API key above.';
+        : 'Enter your model details or continue and set them up later.';
     }
     fetch('/api/provider/status')
       .then(async (r) => {
@@ -315,31 +274,42 @@
       }
     });
 
-    // Theme selector
-    overlay.querySelectorAll('[data-theme-choice]').forEach((card) => {
-      card.addEventListener('click', () => {
-        const theme = card.dataset.themeChoice;
-        document.body.dataset.theme = theme;
-        localStorage.setItem('sis-ui-theme', theme);
-        const preference = document.getElementById('shellThemePreference');
-        if (preference) preference.value = theme;
-        overlay.querySelectorAll('[data-theme-choice]').forEach((c) => {
-          c.classList.toggle('is-selected', c.dataset.themeChoice === theme);
+    function syncChoices() {
+      for (const key of ['theme', 'font']) {
+        const allowed = key === 'theme' ? ['warm','obsidian','midnight','cyber'] : ['editorial','sans','mono','grotesk','inter'];
+        const selected = [document.body.dataset[key], localStorage.getItem('sis-ui-' + key)].find(v=>allowed.includes(v)) || allowed[0];
+        const cards = overlay.querySelectorAll('[data-' + key + '-choice]');
+        cards.forEach(card => {
+          const checked = card.dataset[key+'Choice'] === selected;
+          card.classList.toggle('is-selected', checked);
+          card.setAttribute('role','radio');
+          card.setAttribute('aria-checked', String(checked));
+          card.tabIndex = checked ? 0 : -1;
+        });
+      }
+    }
+    overlay.syncChoices = syncChoices;
+    for (const key of ['theme','font']) {
+      const cards = [...overlay.querySelectorAll('[data-' + key + '-choice]')];
+      cards.forEach((card,index) => {
+        card.addEventListener('click', () => {
+          const value = card.dataset[key+'Choice'];
+          document.body.dataset[key] = value;
+          localStorage.setItem('sis-ui-' + key, value);
+          const preference = document.getElementById('shellThemePreference');
+          if (key === 'theme' && preference) preference.value = value;
+          syncChoices();
+        });
+        card.addEventListener('keydown', event => {
+          const delta = {ArrowUp:-1, ArrowLeft:-1, ArrowDown:1, ArrowRight:1}[event.key];
+          if (!delta) return;
+          event.preventDefault();
+          const next = cards[(index + delta + cards.length) % cards.length];
+          next.click();
+          next.focus();
         });
       });
-    });
-
-    // Font selector
-    overlay.querySelectorAll('[data-font-choice]').forEach((card) => {
-      card.addEventListener('click', () => {
-        const font = card.dataset.fontChoice;
-        document.body.dataset.font = font;
-        localStorage.setItem('sis-ui-font', font);
-        overlay.querySelectorAll('[data-font-choice]').forEach((c) => {
-          c.classList.toggle('is-selected', c.dataset.fontChoice === font);
-        });
-      });
-    });
+    }
 
     // Connect Sleek in Browser (Optional)
     const btnConnect = document.getElementById('obBtnConnectBrowser');
@@ -401,7 +371,7 @@
                   statusText.textContent = pollData.user.freePeriod
                     ? `Connected as ${pollData.user.sleekId}. Free through 29 December 2026.`
                     : `Connected as ${pollData.user.sleekId}.`;
-                if (connectText) connectText.textContent = '✓ Sleek Account Connected';
+                if (connectText) connectText.textContent = 'Sleek account connected';
                 btnConnect.disabled = true;
               } else if (!pollRes.ok || ['failed', 'expired'].includes(pollData.status)) {
                 throw new Error(pollData.message || 'Sign-in expired. Start again.');
@@ -479,18 +449,31 @@
     function closeSetup() {
       localStorage.setItem('sis_setup_completed', 'true');
       localStorage.setItem('sis_model_setup_seen', 'true');
+      providerKey.value = '';
       overlay.classList.remove('is-open');
       overlay.hidden = true;
       if (setupOpener?.isConnected) setupOpener.focus();
     }
     document.getElementById('obClose').addEventListener('click', closeSetup);
     overlay.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeSetup();
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeSetup();
+      } else if (event.key === 'Tab') {
+        const controls = [...overlay.querySelectorAll('button:not(:disabled), input:not(:disabled)')]
+          .filter((control) => control.getClientRects().length);
+        const edge = event.shiftKey ? controls[0] : controls.at(-1);
+        if (document.activeElement === edge) {
+          event.preventDefault();
+          (event.shiftKey ? controls.at(-1) : controls[0])?.focus();
+        }
+      }
     });
 
     // Finish
     document.getElementById('obBtnFinish').addEventListener('click', () => {
       closeSetup();
+      window.dispatchEvent(new Event('sis-setup-finished'));
     });
 
     return overlay;
@@ -499,10 +482,11 @@
   window.openSupergenceSetup = (step) => {
     const m = createModal();
     setupOpener = document.activeElement;
+    m.syncChoices();
     m.hidden = false;
     m.classList.add('is-open');
     if (step) m.querySelector(`#obStep${step}`)?.click();
-    m.querySelector('#obClose').focus();
+    else m.querySelector('.sis-ob-panel.is-active h3')?.focus({ preventScroll: true });
   };
 
   // Setup tour is available on-demand via the sidebar or settings, never force-blocking on startup

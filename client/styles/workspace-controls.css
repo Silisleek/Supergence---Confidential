@@ -2085,7 +2085,15 @@ body.sis-workspace-ui #sgTeamChat .response-synthesis-card.sg-team-bubble:hover,
   justify-content: space-between !important;
   gap: 8px !important;
   margin-bottom: 6px !important;
+  padding-top: 4px !important;
   font-size: 11.5px !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+#sgTeamChat .sg-team-messages {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
 }
 
 #sgTeamChat .sg-bubble-sender-meta {
@@ -2363,6 +2371,10 @@ body.sis-workspace-ui #sgTeamChat .workspace-composer-wrap {
   background: rgba(255, 255, 255, 0.1) !important;
 }
 
+#sgTeamChat .sg-composer-lens-wash {
+  display: none !important;
+}
+
 /* The Liquid Glass Capsule matching Chat Window (.sg-card-composer-capsule) */
 #sgTeamChat .sg-card-composer-capsule.workspace-composer-inner.sg-team-composer-inner {
   position: relative !important;
@@ -2370,22 +2382,18 @@ body.sis-workspace-ui #sgTeamChat .workspace-composer-wrap {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
-  min-height: 54px !important;
+  min-height: 52px !important;
   box-sizing: border-box !important;
-  border-radius: 28px !important;
-  padding: 6px 8px 6px 14px !important;
+  border-radius: 22px !important;
+  padding: 6px 8px 6px 12px !important;
   gap: 10px !important;
-  background:
-    linear-gradient(150deg, rgba(255, 242, 232, 0.13), rgba(255, 239, 225, 0.07)),
-    rgba(24, 22, 22, 0.68) !important;
-  border: 1px solid rgba(255, 247, 240, 0.23) !important;
-  border-top-color: rgba(255, 247, 240, 0.42) !important;
+  background: linear-gradient(160deg, rgb(65 65 68 / 58%), rgb(28 28 32 / 86%)) !important;
+  border: 1px solid var(--sg-line-strong, rgba(255, 255, 255, 0.14)) !important;
   backdrop-filter: blur(18px) saturate(130%) !important;
   -webkit-backdrop-filter: blur(18px) saturate(130%) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 247, 240, 0.12),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
-    0 10px 28px rgba(0, 0, 0, 0.32) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 24px rgba(0, 0, 0, 0.32) !important;
   transition:
     background 180ms ease,
     border-color 180ms ease,
@@ -2395,25 +2403,23 @@ body.sis-workspace-ui #sgTeamChat .workspace-composer-wrap {
 #sgTeamChat .sg-card-composer-capsule::before {
   position: absolute !important;
   z-index: -1 !important;
-  inset: 5px !important;
-  border-radius: 23px !important;
-  background: linear-gradient(160deg, rgb(65 65 68 / 35%), rgb(42 42 45 / 55%)) !important;
+  inset: 4px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(160deg, rgb(42 42 46 / 65%), rgb(24 24 28 / 82%)) !important;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 16%),
-    inset 0 0 0 1px rgb(255 255 255 / 8%) !important;
+    inset 0 1px 0 rgb(255 255 255 / 10%),
+    inset 0 0 0 1px rgb(255 255 255 / 6%) !important;
   content: '' !important;
   pointer-events: none !important;
 }
 
 #sgTeamChat .sg-card-composer-capsule.workspace-composer-inner.sg-team-composer-inner:focus-within {
-  background:
-    linear-gradient(145deg, rgba(255, 242, 232, 0.18), rgba(255, 239, 225, 0.1)),
-    rgba(28, 25, 25, 0.76) !important;
-  border-color: rgba(255, 247, 240, 0.55) !important;
+  background: linear-gradient(145deg, rgb(74 74 78 / 65%), rgb(32 32 36 / 90%)) !important;
+  border-color: var(--sg-brown-pill, #6a4b3c) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 247, 240, 0.18),
-    0 0 0 1px rgba(221, 184, 146, 0.28),
-    0 12px 34px rgba(0, 0, 0, 0.4) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(106, 75, 60, 0.45),
+    0 10px 28px rgba(0, 0, 0, 0.4) !important;
 }
 
 /* Context / Plus button inside capsule */
@@ -4166,7 +4172,7 @@ body.sis-workspace-ui .response-synthesis-card:has(.response-body-markdown:empty
   line-height: 1.48 !important;
 }
 
-#sgCardMessages .chat-turn-item .response-synthesis-card {
+#sgCardMessages .chat-turn-item .response-synthesis-card:not([hidden]) {
   width: fit-content !important;
   max-width: min(86%, 62ch) !important;
   min-width: 64px !important;
@@ -4176,14 +4182,94 @@ body.sis-workspace-ui .response-synthesis-card:has(.response-body-markdown:empty
   font-size: 14.5px !important;
 }
 
-#sgCardMessages .response-agent-header,
-#sgCardMessages .sg-bubble-avatar-badge {
-  display: none !important;
+#sgCardMessages .chat-turn-item .user-query-pill {
+  border-radius: 20px !important;
+  padding: 10px 16px !important;
+  margin-bottom: 8px !important;
 }
 
-#sgCardMessages .resp-agent-indicator {
-  display: none;
+#sgCardMessages .user-query-content pre { background: var(--sg-surface-3) !important; }
+#sgCardMessages .user-query-content pre :is(code, span) { color: var(--sg-text) !important; }
+
+#sgCardMessages .response-agent-header {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
 }
+
+#sgCardMessages .response-agent-header :is(.sg-mascot, .resp-agent-indicator) { display: none !important; }
+
+#sgCardMessages .resp-agent-name {
+  color: var(--sg-text) !important;
+  font: 600 14px/1.4 var(--sg-font-ui) !important;
+  overflow-wrap: anywhere;
+}
+
+#sgCardMessages .sg-bubble-avatar-badge {
+  position: static !important;
+  flex: none;
+  width: 28px !important;
+  height: 28px !important;
+  border: 1px solid var(--sg-line) !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+#sgCardMessages .sg-bubble-avatar-badge svg { width: 24px; height: 24px; }
+#sgCardMessages .sg-eye-iris { fill: var(--sg-brown-pill); }
+#sgCardMessages .sg-eye-pupil { fill: var(--sg-void); }
+#sgCardMessages .sg-turn-actions-bar { margin: 0 !important; }
+
+#sgCardMessages .sis-turn-error-banner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--sg-surface-2);
+  border: 1px solid var(--sg-line);
+  text-align: start;
+}
+
+.sis-turn-error-icon { color: var(--sg-workbench-indicator); }
+.sis-turn-error-title { font: 600 15px/1.4 var(--sg-font-ui); }
+.sis-turn-error-desc {
+  margin-top: 4px;
+  color: var(--sg-text-dim);
+  font: 400 14px/1.5 var(--sg-font-ui);
+  overflow-wrap: anywhere;
+}
+
+.sis-turn-error-actions {
+  grid-column: 2;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sis-turn-error-actions:empty { display: none; }
+
+.sis-turn-error-actions :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 0;
+  min-height: 32px;
+  font: 600 13px var(--sg-font-ui);
+  background: var(--sg-surface-3);
+  color: var(--sg-text);
+  text-decoration: none;
+}
+
+.sis-turn-error-actions > :first-child {
+  background: linear-gradient(to top, var(--sg-brown), rgb(139 90 58 / 85%));
+  box-shadow: inset 0 1px rgb(255 255 255 / 25%);
+}
+
+.sis-turn-error-actions :is(button, a):hover { filter: brightness(1.1); }
+.sis-turn-error-actions :is(button, a):active { filter: brightness(.95); }
 
 #sgCardMessages .response-body-markdown > :first-child {
   margin-block-start: 0 !important;
@@ -4464,89 +4550,88 @@ body.sis-workspace-ui .response-synthesis-card:has(.response-body-markdown:empty
   animation: sg-char-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Inspirational ambient background animation on empty new-chat window */
+/* Welcome light rails */
 #sgActiveConversationCard {
   position: relative;
 }
 
+.sg-welcome-mark {
+  anchor-name: --sg-welcome-mark;
+}
+
 .sg-newchat-ambient {
+  display: none;
   position: absolute;
-  inset: 0;
+  inset: 74px 0 calc(50% + 100px) 8%;
+  position-anchor: --sg-welcome-mark;
+  bottom: anchor(center, calc(50% + 100px));
+  left: anchor(center, 8%);
+  max-height: 390px;
+  margin-top: auto;
+  /* The fan starts at y=274 in its 300-unit viewBox. */
+  transform: translateY(8.667%);
+  overflow: hidden;
   pointer-events: none;
   z-index: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity 420ms ease;
+  mask-image: linear-gradient(transparent, black 24%), linear-gradient(to left, transparent, black 24%);
+  mask-composite: intersect;
 }
 
-#sgActiveConversationCard:has(#sgEmptyWelcome):not(:has(.chat-turn-item)) .sg-newchat-ambient {
-  opacity: 1;
+@media (min-height: 640px) {
+  #sgActiveConversationCard:has(#sgEmptyWelcome:only-child):not(:has(.chat-turn-item)) .sg-newchat-ambient {
+    display: block;
+  }
 }
 
-.sg-newchat-ambient-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(68px);
-  will-change: transform, opacity;
-}
-
-.sg-newchat-ambient-orb--a {
-  width: 420px;
-  height: 320px;
-  top: 12%;
-  left: -6%;
-  background: radial-gradient(circle, rgba(92, 58, 36, 0.24) 0%, rgba(74, 46, 28, 0.08) 55%, transparent 75%);
-  animation: sg-ambient-drift-a 14s ease-in-out infinite alternate;
-}
-
-.sg-newchat-ambient-orb--b {
-  width: 380px;
-  height: 300px;
-  bottom: 14%;
-  right: -4%;
-  background: radial-gradient(circle, rgba(106, 75, 60, 0.18) 0%, rgba(92, 58, 36, 0.06) 55%, transparent 75%);
-  animation: sg-ambient-drift-b 18s ease-in-out infinite alternate;
-}
-
-.sg-newchat-ambient-grid {
+.sg-welcome-rails {
+  --rail-warm: color-mix(in oklab, var(--sg-brown) 72%, var(--sg-text));
+  --rail-light: color-mix(in oklab, var(--sg-brown-pill) 38%, var(--sg-text));
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 26px 26px;
-  mask-image: radial-gradient(ellipse 68% 58% at 38% 46%, rgba(0, 0, 0, 0.75) 0%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 68% 58% at 38% 46%, rgba(0, 0, 0, 0.75) 0%, transparent 100%);
-  animation: sg-ambient-pulse 10s ease-in-out infinite alternate;
+  overflow: hidden;
+  background: linear-gradient(115deg, var(--rail-light), var(--rail-warm) 35%, var(--sg-brown) 72%, var(--rail-warm));
+  mask: url('/images/welcome-rails.svg') center / 100% 100% no-repeat;
 }
 
-@keyframes sg-ambient-drift-a {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.75;
+.sg-welcome-rails span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 19%, var(--rail-warm) 35%, var(--sg-text) 40%, var(--rail-light) 42%, transparent 71%);
+  transform: translateX(100%);
+}
+
+.sg-welcome-rails span:nth-child(2) {
+  background: linear-gradient(130deg, transparent 38%, var(--rail-light) 50%, transparent 56%);
+  mask-image: linear-gradient(black 50%, transparent 80%);
+}
+
+.sg-welcome-rails span:nth-child(3) {
+  background: linear-gradient(76deg, transparent 21%, var(--sg-text) 28%, transparent 54%);
+  mask-image: linear-gradient(transparent 60%, black 90%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-sg-motion='on'] .sg-welcome-rails span {
+    animation: sg-rail-sweep 7s linear -3s infinite;
   }
-  100% {
-    transform: translate3d(48px, 28px, 0) scale(1.12);
-    opacity: 1;
+
+  body[data-sg-motion='on'] .sg-welcome-rails span:nth-child(2) {
+    animation-duration: 9s;
+    animation-delay: -2s;
+  }
+
+  body[data-sg-motion='on'] .sg-welcome-rails span:nth-child(3) {
+    animation-duration: 12s;
+    animation-delay: -7s;
+  }
+
+  body[data-sg-page-hidden='true'] .sg-welcome-rails span {
+    animation-play-state: paused;
   }
 }
 
-@keyframes sg-ambient-drift-b {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.65;
-  }
-  100% {
-    transform: translate3d(-44px, -24px, 0) scale(1.14);
-    opacity: 0.95;
-  }
-}
-
-@keyframes sg-ambient-pulse {
-  0% {
-    opacity: 0.35;
-  }
-  100% {
-    opacity: 0.65;
-  }
+@keyframes sg-rail-sweep {
+  to { transform: translateX(-100%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4554,10 +4639,6 @@ body.sis-workspace-ui .response-synthesis-card:has(.response-body-markdown:empty
     animation: none !important;
   }
   .sg-typed-char {
-    animation: none !important;
-  }
-  .sg-newchat-ambient-orb,
-  .sg-newchat-ambient-grid {
     animation: none !important;
   }
 }

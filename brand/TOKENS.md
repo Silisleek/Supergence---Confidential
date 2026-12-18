@@ -7,6 +7,7 @@ Live values are in `tokens.css`. The app currently sets the same values on `body
 | Token | Value | Use |
 | --- | --- | --- |
 | `--sg-void` | `#050608` | Page, chat well, toolbar |
+| `--sg-settings-base` | `#000000` | Settings background |
 | `--sg-material-pane` | `#07080b` | Panels, side browser, right tools |
 | `--sg-surface-2` | `#0c0e12` | Controls, fields, mode well |
 | `--sg-surface-3` | `#12151a` | Hover, picked day, raised row |
@@ -30,8 +31,10 @@ Do not use `#8B5E3C` or `#D4A86A`. Do not bring back `#06b6d4` as the main accen
 | Role | Family | Size |
 | --- | --- | --- |
 | UI | Instrument Sans, then DM Sans, Segoe UI | 13–16px |
+| Settings | Vercel Geist Sans | 13–15px controls, 26px section titles |
+| Settings model IDs and endpoints | Vercel Geist Mono | 12px |
 | Wordmark | Instrument Sans 600, tracking `0.12em` | 13px |
-| Display / greeting | Instrument Serif 400 | 40px, 32px under 860px |
+| Display / greeting | Instrument Serif 400 | 40px standard, 60px in empty chat, 40px on phones |
 | Status | Instrument Sans 500 | 12–13px |
 | Mono | JetBrains Mono | code only |
 
@@ -53,6 +56,9 @@ Files live in `client/fonts/`.
 | Panel padding | 16px |
 | Stack gap | 16px |
 | Hairline | 0.5px or 1px, never a heavy border |
+| Chat reading column | 760px maximum, 24px desktop gutter, 16px phone gutter |
+| Workbench | 56px toolbar, 240px desktop conversation rail, 44px mobile targets |
+| Split control | 4px resting track, 7px engaged track, 14px thumb. Mix the selected brown with 45% foreground for the track and tab indicator. |
 
 ## Composer
 
@@ -68,7 +74,7 @@ Keep the existing pill. Do not redesign it.
 
 ## Setup sheet
 
-White card. Title 15px, not a huge serif. Steps are a vertical rail: 22px circles, 1px connector, done state is a check, current circle is `#5c3a24`. No brown bar behind the row. Choices are rows, not a card grid. Under 680px the rail is horizontal.
+White card. The 15px dialog title sits above the current step’s 40px Instrument Serif heading (32px on phones). Steps are a vertical rail: 22px circles, 1px connector, done state is a check, current circle is `#5c3a24`. Choices are rows with a warm off-white selection. Under 680px the rail is horizontal.
 
 ## Claude preview only
 

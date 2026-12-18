@@ -73,7 +73,15 @@ async function wallpaperFile(file) {
 
 export function mountWorkspaceAppearance(root) {
   root.innerHTML = `
-    <h3 class="sw-card-title">Background and panels</h3>
+    <h4 class="sw-card-title">Background and panels</h4>
+    <figure class="sw-workspace-preview">
+      <div class="sw-surface-preview" aria-hidden="true">
+        <span class="sw-surface-preview-navigation"></span>
+        <span class="sw-surface-preview-conversation"></span>
+        <span class="sw-surface-preview-tools"></span>
+      </div>
+      <figcaption>Workspace preview</figcaption>
+    </figure>
     <div class="sw-appearance-grid">
       <div class="sw-field-group">
         <label class="sw-field-label" for="swBackground">Workspace background</label>
@@ -82,7 +90,7 @@ export function mountWorkspaceAppearance(root) {
             .map(([key, { label }]) => `<option value="${key}">${label}</option>`)
             .join('')}
           <option value="custom">Custom wallpaper</option>
-          <option value="solid">Solid color</option>
+          <option value="solid">Solid background</option>
         </select>
         <div id="swBackgroundColorField" class="sw-field-group" hidden>
           <label class="sw-field-label" for="swBackgroundColor">Background color</label>
@@ -99,7 +107,7 @@ export function mountWorkspaceAppearance(root) {
         <label class="sw-field-label" for="swPanelFinish">Panel finish</label>
         <select id="swPanelFinish" class="sw-select">
           <option value="glass">Liquid glass</option>
-          <option value="solid">Solid color</option>
+          <option value="solid">Solid panel</option>
         </select>
         <label class="sw-field-label" for="swPanelColor">Panel color</label>
         <div class="sw-input-row">
@@ -110,7 +118,7 @@ export function mountWorkspaceAppearance(root) {
           <label class="sw-field-label" for="swPanelOpacity">
             Glass opacity <output for="swPanelOpacity" id="swPanelOpacityValue"></output>
           </label>
-          <input id="swPanelOpacity" type="range" min="25" max="95">
+          <input id="swPanelOpacity" class="sg-workbench-range" name="panel-opacity" type="range" min="25" max="95">
         </div>
       </div>
     </div>
@@ -129,6 +137,7 @@ export function mountWorkspaceAppearance(root) {
   const panelOpacity = get('PanelOpacity');
   const reset = get('ResetAppearance');
   const status = get('AppearanceStatus');
+  const preview = root.querySelector('.sw-surface-preview');
   let preferences = loadPreferences();
   let customUrl;
   let customName;
@@ -149,6 +158,10 @@ export function mountWorkspaceAppearance(root) {
     const pageColor = palette.getPropertyValue('--sg-material-page').trim();
     const backdrop = preferences.backgroundColor || (isColor(pageColor) ? pageColor : '#101012');
     const fill = tint || (isColor(paletteColor) ? paletteColor : '#151517');
+    preview.style.setProperty('--sw-preview-backdrop', backdrop);
+    preview.style.setProperty('--sw-preview-wallpaper', image ? `url("${image}")` : 'none');
+    preview.style.setProperty('--sw-preview-panel', fill);
+    preview.style.setProperty('--sw-preview-opacity', finish === 'glass' ? `${opacity}%` : '100%');
 
     body.style.setProperty(
       '--sg-workspace-wallpaper',
@@ -173,6 +186,7 @@ export function mountWorkspaceAppearance(root) {
     get('PalettePanelColor').hidden = !tint;
     get('PanelOpacityField').hidden = finish !== 'glass';
     panelOpacity.value = opacity;
+    panelOpacity.style.setProperty('--sg-range-fill', `${100 * (opacity - 25) / 70}%`);
     get('PanelOpacityValue').value = `${opacity}%`;
   }
 

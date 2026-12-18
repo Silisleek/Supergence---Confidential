@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { parse } from 'acorn';
-import { load } from 'cheerio';
+import { load } from '../utils/htmlQuery.js';
 import { sourceInterface } from './sourceInterface.js';
 
 // Observe saved interfaces without executing user code or generating a project.

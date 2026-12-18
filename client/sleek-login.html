@@ -3,1845 +3,789 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Supergence · Intelligence Setup & Cockpit Onboarding</title>
-    <link rel="icon" type="image/png" href="/images/supergence-logo.png" />
+    <title>Set up Supergence</title>
+    <link rel="icon" href="/images/supergence-logo.png" />
     <link rel="stylesheet" href="/styles/sleek-fonts.css" />
     <link rel="stylesheet" href="/styles/supergence-tokens.css" />
-    <link rel="stylesheet" href="/styles/supergence-motion.css" />
     <style>
-      /* ==========================================================================
-         SUPERGENCE SETUP — Modern High-End Monochromatic Design Engineering
-         Linear & Raycast Inspired: OLED voids, 1px precision strokes, tactile
-         depth, pastel grayscale hierarchy, keyboard-first navigation & sleek icons.
-         ========================================================================== */
-      :root {
-        --sg-font-ui: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        --sg-font-display: 'Instrument Serif', Georgia, serif;
-        --sg-font-mono: 'JetBrains Mono', Consolas, monospace;
-
-        /* Modern OLED Canvas & Multi-Tone Glass */
-        --bg-void: #030406;
-        --bg-canvas: #07080b;
-        --bg-surface: rgba(13, 15, 20, 0.85);
-        --bg-card: rgba(18, 20, 26, 0.65);
-        --bg-card-hover: rgba(26, 29, 38, 0.85);
-        --bg-card-selected: rgba(255, 255, 255, 0.07);
-
-        /* 1px Precision Strokes & Inner Highlights */
-        --border-glass: rgba(255, 255, 255, 0.08);
-        --border-glass-strong: rgba(255, 255, 255, 0.18);
-        --border-selected: #ffffff;
-        --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-
-        /* Monochrome Accents */
-        --accent: #ffffff;
-        --accent-glow: rgba(255, 255, 255, 0.12);
-        --accent-soft: rgba(255, 255, 255, 0.06);
-        --accent-ink: #000000;
-
-        /* Typography Hierarchy (Pastel Chalk & Silver) */
-        --text-primary: #ffffff;
-        --text-secondary: #94a3b8; /* Soft Pastel Silver */
-        --text-muted: #64748b; /* Muted Slate */
-        --text-faint: #334155;
-
-        /* Shell Tokens */
-        --shell-page: var(--bg-void);
-        --shell-surface: var(--bg-surface);
-        --shell-raised: var(--bg-card);
-        --shell-border: var(--border-glass);
-        --shell-accent: var(--accent);
-        --shell-text: var(--text-primary);
-        --shell-text-secondary: var(--text-secondary);
-        --shell-muted: var(--text-muted);
-
-        /* Spring & Motion Timing */
-        --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-        --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
-      }
-
-      /* Pastel Monochrome Themes (Preserving data-theme-val IDs) */
-      body[data-theme='obsidian'] {
-        --bg-void: #030406;
-        --bg-surface: rgba(13, 14, 18, 0.88);
-        --bg-card: rgba(18, 19, 24, 0.7);
-        --border-selected: #ffffff;
-        --accent: #ffffff;
-      }
-
-      body[data-theme='warm'] {
-        --bg-void: #070708;
-        --bg-surface: rgba(16, 16, 18, 0.88);
-        --bg-card: rgba(22, 22, 26, 0.7);
-        --border-selected: #f8fafc;
-        --accent: #f8fafc;
-      }
-
-      body[data-theme='midnight'] {
-        --bg-void: #050609;
-        --bg-surface: rgba(14, 16, 22, 0.88);
-        --bg-card: rgba(20, 22, 28, 0.7);
-        --border-selected: #e2e8f0;
-        --accent: #e2e8f0;
-      }
-
-      body[data-theme='cyber'] {
-        --bg-void: #040507;
-        --bg-surface: rgba(15, 17, 20, 0.88);
-        --bg-card: rgba(21, 23, 27, 0.7);
-        --border-selected: #f1f5f9;
-        --accent: #f1f5f9;
-      }
-
-      /* Dynamic Typography Bindings */
-      body[data-font='editorial'] {
-        --font-body: var(--sg-font-ui);
-        --font-head: var(--sg-font-display);
-      }
-      body[data-font='sans'] {
-        --font-body: var(--sg-font-ui);
-        --font-head: var(--sg-font-ui);
-      }
-      body[data-font='mono'] {
-        --font-body: var(--sg-font-mono);
-        --font-head: var(--sg-font-mono);
-      }
-      body[data-font='grotesk'] {
-        --font-body: 'Space Grotesk', var(--sg-font-ui);
-        --font-head: 'Space Grotesk', var(--sg-font-display);
-      }
-
       * {
         box-sizing: border-box;
-        margin: 0;
-        padding: 0;
       }
-
       body {
-        min-height: 100vh;
-        background-color: var(--bg-void);
-        color: var(--text-primary);
-        font-family: var(--font-body, var(--sg-font-ui));
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 24px 16px;
-        position: relative;
-        overflow-x: hidden;
-        -webkit-font-smoothing: antialiased;
-        transition: background-color 300ms var(--ease-spring);
-      }
-
-      /* Ambient Atmospheric Layer — Subtle Radial Horizon & Micro-Grid */
-      .ambient-glow {
-        position: fixed;
-        top: 20%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 860px;
-        height: 480px;
-        background: radial-gradient(
-          circle at center,
-          rgba(255, 255, 255, 0.05) 0%,
-          rgba(255, 255, 255, 0.015) 35%,
-          transparent 70%
-        );
-        pointer-events: none;
-        z-index: 0;
-        filter: blur(100px);
-        opacity: 0.85;
-      }
-
-      .ambient-grid {
-        position: fixed;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-        background-size: 36px 36px;
-        background-position: center center;
-        pointer-events: none;
-        z-index: 0;
-        opacity: 0.45;
-        mask-image: radial-gradient(ellipse at 50% 35%, black 40%, transparent 80%);
-        -webkit-mask-image: radial-gradient(ellipse at 50% 35%, black 40%, transparent 80%);
-      }
-
-      /* Master Setup Cockpit Container */
-      .onboarding-container {
-        position: relative;
-        z-index: 1;
-        width: 100%;
-        max-width: 740px;
-        background: var(--bg-surface);
-        backdrop-filter: blur(48px) saturate(180%);
-        -webkit-backdrop-filter: blur(48px) saturate(180%);
-        border: 1px solid var(--border-glass);
-        border-radius: 24px;
-        padding: 32px 38px;
-        box-shadow:
-          0 36px 90px -24px rgba(0, 0, 0, 0.95),
-          var(--inner-highlight),
-          0 0 36px var(--accent-glow);
-        transition:
-          border-color 240ms ease,
-          box-shadow 300ms ease;
-      }
-
-      @media (max-width: 640px) {
-        .onboarding-container {
-          padding: 24px 18px;
-          border-radius: 20px;
-        }
-      }
-
-      /* Header & Eyebrow Badge */
-      .header-meta {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 16px;
-      }
-
-      .brand-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 5px 12px;
-        border-radius: 9999px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid var(--border-glass);
-        font-family: var(--sg-font-mono);
-        font-size: 11px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        color: var(--text-secondary);
-      }
-
-      .brand-icon {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        color: #ffffff;
-      }
-
-      .kbd-shortcuts-hint {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 11px;
-        color: var(--text-muted);
-        font-family: var(--sg-font-mono);
-      }
-
-      kbd {
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid var(--border-glass);
-        padding: 2px 6px;
-        border-radius: 5px;
-        font-size: 10px;
-        color: var(--text-secondary);
-        font-family: inherit;
-        box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.4);
-      }
-
-      .hero-title {
-        font-family: var(--font-head, var(--sg-font-display));
-        font-size: clamp(28px, 4vw, 38px);
-        font-weight: 400;
-        line-height: 1.15;
-        letter-spacing: -0.03em;
-        color: #ffffff;
-        margin-bottom: 8px;
-      }
-
-      .hero-title em {
-        font-style: italic;
-        background: linear-gradient(135deg, #ffffff 40%, #94a3b8 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-
-      .hero-desc {
-        font-size: 14px;
-        line-height: 1.55;
-        color: var(--text-secondary);
-        max-width: 580px;
-        margin-bottom: 22px;
-      }
-
-      /* Segmented Stepper Navigation */
-      .stepper {
-        display: flex;
-        gap: 6px;
-        background: rgba(0, 0, 0, 0.6);
-        padding: 4px;
-        border-radius: 14px;
-        border: 1px solid var(--border-glass);
-        margin-bottom: 24px;
-      }
-
-      .step-pill {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 7px;
-        padding: 9px 12px;
-        border-radius: 10px;
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--text-muted);
-        background: transparent;
-        border: none;
-        cursor: pointer;
-        position: relative;
-        transition: all 180ms var(--ease-spring);
-      }
-
-      .step-pill:hover:not(.is-active) {
-        color: var(--text-secondary);
-        background: rgba(255, 255, 255, 0.04);
-      }
-
-      .step-pill.is-active {
-        background: #ffffff;
-        color: #000000;
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
-      }
-
-      .step-pill.is-completed:not(.is-active) {
-        color: var(--text-secondary);
-      }
-
-      .step-num {
-        width: 19px;
-        height: 19px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 10.5px;
-        font-weight: 700;
-        background: rgba(255, 255, 255, 0.08);
-        color: var(--text-muted);
-        transition: all 180ms ease;
-      }
-
-      .step-pill.is-active .step-num {
-        background: #000000;
-        color: #ffffff;
-      }
-
-      .step-pill.is-completed:not(.is-active) .step-num {
-        background: rgba(255, 255, 255, 0.14);
-        color: #ffffff;
-      }
-
-      .step-icon-svg {
-        width: 13px;
-        height: 13px;
-        flex-shrink: 0;
-      }
-
-      /* Step Panels */
-      .step-panel {
-        display: none;
-        animation: panelFadeIn 180ms var(--ease-spring) forwards;
-      }
-
-      .step-panel.is-active {
-        display: block;
-      }
-
-      @keyframes panelFadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(6px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .panel-section-title {
-        font-size: 11.5px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        color: var(--text-muted);
-        margin-bottom: 14px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      /* Option Cards Grid (Themes & Typography) */
-      .grid-options {
+        margin: 0;
+        background: #edeae5;
+        color: #231c17;
+        font:
+          14px/1.5 'Instrument Sans',
+          Arial,
+          sans-serif;
+        min-height: 100svh;
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-        margin-bottom: 22px;
+        place-items: center;
+        padding: 4vw;
+        color-scheme: light;
       }
-
-      @media (max-width: 560px) {
-        .grid-options {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .option-card {
-        background: var(--bg-card);
-        border: 1px solid var(--border-glass);
-        border-radius: 16px;
-        padding: 16px 18px;
-        cursor: pointer;
-        text-align: left;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        transition:
-          border-color 180ms var(--ease-spring),
-          background-color 180ms var(--ease-spring),
-          transform 180ms var(--ease-spring),
-          box-shadow 180ms var(--ease-spring);
-        color: inherit;
-        position: relative;
-        outline: none;
-      }
-
-      .option-card:hover {
-        background: var(--bg-card-hover);
-        border-color: var(--border-glass-strong);
-        transform: translateY(-2px);
-      }
-
-      .option-card:active {
-        transform: scale(0.985);
-      }
-
-      .option-card:focus-visible {
-        border-color: #ffffff;
-        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
-      }
-
-      .option-card.is-selected {
-        border-color: var(--border-selected);
-        background: var(--bg-card-selected);
-        box-shadow:
-          0 0 28px rgba(255, 255, 255, 0.1),
-          inset 0 0 0 1px #ffffff;
-      }
-
-      .card-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .card-title-group {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .card-title {
-        font-size: 15px;
-        font-weight: 700;
-        color: #ffffff;
-      }
-
-      .card-tag {
-        font-size: 10px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        padding: 3px 8px;
-        border-radius: 9999px;
-        background: rgba(255, 255, 255, 0.06);
-        color: var(--text-secondary);
-        border: 1px solid var(--border-glass);
-      }
-
-      /* Precision Sleek Radio Indicator */
-      .sleek-radio-circle {
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        border: 1.5px solid rgba(255, 255, 255, 0.3);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: all 180ms ease;
-      }
-
-      .option-card.is-selected .sleek-radio-circle {
-        border-color: #ffffff;
-        background: #ffffff;
-      }
-
-      .sleek-radio-inner {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #000000;
-        opacity: 0;
-        transform: scale(0.4);
-        transition: all 180ms ease;
-      }
-
-      .option-card.is-selected .sleek-radio-inner {
-        opacity: 1;
-        transform: scale(1);
-      }
-
-      /* Swatches */
-      .swatches-row {
-        display: flex;
-        gap: 8px;
-      }
-
-      .swatch {
-        width: 22px;
-        height: 22px;
-        border-radius: 6px;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-      }
-
-      [data-palette-preview='obsidian'] .swatch:nth-child(1) {
-        background: #030406;
-      }
-      [data-palette-preview='obsidian'] .swatch:nth-child(2) {
-        background: #14151b;
-      }
-      [data-palette-preview='obsidian'] .swatch:nth-child(3) {
-        background: #262833;
-      }
-      [data-palette-preview='obsidian'] .swatch:nth-child(4) {
-        background: #ffffff;
-      }
-
-      [data-palette-preview='warm'] .swatch:nth-child(1) {
-        background: #080809;
-      }
-      [data-palette-preview='warm'] .swatch:nth-child(2) {
-        background: #1a1a1f;
-      }
-      [data-palette-preview='warm'] .swatch:nth-child(3) {
-        background: #2e2f38;
-      }
-      [data-palette-preview='warm'] .swatch:nth-child(4) {
-        background: #f8fafc;
-      }
-
-      [data-palette-preview='midnight'] .swatch:nth-child(1) {
-        background: #050609;
-      }
-      [data-palette-preview='midnight'] .swatch:nth-child(2) {
-        background: #13151f;
-      }
-      [data-palette-preview='midnight'] .swatch:nth-child(3) {
-        background: #232738;
-      }
-      [data-palette-preview='midnight'] .swatch:nth-child(4) {
-        background: #e2e8f0;
-      }
-
-      [data-palette-preview='cyber'] .swatch:nth-child(1) {
-        background: #040507;
-      }
-      [data-palette-preview='cyber'] .swatch:nth-child(2) {
-        background: #15171d;
-      }
-      [data-palette-preview='cyber'] .swatch:nth-child(3) {
-        background: #262a34;
-      }
-      [data-palette-preview='cyber'] .swatch:nth-child(4) {
-        background: #f1f5f9;
-      }
-
-      .card-desc {
-        font-size: 13px;
-        line-height: 1.5;
-        color: var(--text-secondary);
-      }
-
-      .font-specimen {
-        padding: 12px 14px;
-        background: rgba(0, 0, 0, 0.45);
-        border: 1px solid var(--border-glass);
-        border-radius: 10px;
-        font-size: 13.5px;
-        color: #ffffff;
-      }
-
-      /* Step 3: Model Setup Card */
-      .sis-model-setup-card {
-        background: var(--bg-card);
-        border: 1px solid var(--border-glass);
-        border-radius: 20px;
-        padding: 24px;
-        margin-bottom: 26px;
-      }
-
-      .sis-provider-presets {
+      main {
+        width: min(1190px, 100%);
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 48% 52%;
+        background: white;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow:
+          0 22px 60px #38221612,
+          0 2px 5px #3822160d;
+      }
+      article {
+        padding: 42px clamp(28px, 4vw, 60px);
+        min-width: 0;
+      }
+      header {
+        display: flex;
+        align-items: center;
         gap: 10px;
-        margin-bottom: 20px;
-      }
-
-      @media (max-width: 560px) {
-        .sis-provider-presets {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .sis-preset-btn {
-        background: rgba(0, 0, 0, 0.45);
-        border: 1px solid var(--border-glass);
-        border-radius: 14px;
-        padding: 14px;
-        cursor: pointer;
-        text-align: left;
-        color: inherit;
-        transition: all 180ms var(--ease-spring);
-        outline: none;
-      }
-
-      .sis-preset-btn:hover {
-        background: rgba(255, 255, 255, 0.05);
-        border-color: var(--border-glass-strong);
-      }
-
-      .sis-preset-btn:active {
-        transform: scale(0.985);
-      }
-
-      .sis-preset-btn:focus-visible {
-        border-color: #ffffff;
-        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
-      }
-
-      .sis-preset-btn.is-active {
-        border-color: #ffffff;
-        background: rgba(255, 255, 255, 0.08);
-        box-shadow: 0 0 18px rgba(255, 255, 255, 0.08);
-      }
-
-      .sis-preset-name {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 13.5px;
-        font-weight: 700;
-        color: #ffffff;
-        margin-bottom: 4px;
-      }
-
-      .sis-preset-sub {
-        font-size: 11.5px;
-        color: var(--text-muted);
-        line-height: 1.4;
-      }
-
-      .sis-form-group {
-        margin-bottom: 16px;
-      }
-
-      .sis-label {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-size: 11.5px;
-        font-weight: 600;
-        color: var(--text-secondary);
-        margin-bottom: 6px;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-      }
-
-      .sis-input-wrapper {
-        position: relative;
-        display: flex;
-        align-items: center;
-      }
-
-      .sis-input {
-        width: 100%;
-        background: rgba(0, 0, 0, 0.6);
-        border: 1px solid var(--border-glass);
-        border-radius: 12px;
-        padding: 12px 14px;
-        font-family: var(--sg-font-mono);
         font-size: 13px;
-        color: #ffffff;
-        outline: none;
-        transition: all 180ms ease;
-      }
-
-      .sis-input:focus {
-        border-color: #ffffff;
-        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.16);
-      }
-
-      .sis-input-helper {
-        display: block;
-        font-size: 11.5px;
-        color: var(--text-muted);
-        margin-top: 5px;
-      }
-
-      /* Test Badge */
-      .sis-test-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 5px 12px;
-        border-radius: 9999px;
-        font-size: 12px;
         font-weight: 600;
+        letter-spacing: 0.12em;
       }
-
-      .sis-test-badge.is-online {
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        color: #ffffff;
+      header img {
+        border-radius: 7px;
       }
-
-      .sis-test-badge.is-testing {
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid var(--border-glass);
-        color: var(--text-secondary);
-      }
-
-      .sis-test-badge.is-error {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        color: #cbd5e1;
-      }
-
-      /* Step 4: Sleek Connect Box */
-      .sleek-connect-box {
-        background: var(--bg-card);
-        border: 1px solid var(--border-glass);
-        border-radius: 20px;
-        padding: 34px 28px;
-        text-align: center;
-        margin-bottom: 26px;
-      }
-
-      .sleek-network-logo {
-        width: 56px;
-        height: 56px;
-        border-radius: 16px;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid var(--border-glass-strong);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        color: #ffffff;
-        margin-bottom: 18px;
-        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
-      }
-
-      .sleek-connect-title {
-        font-size: 21px;
-        font-weight: 700;
-        color: #ffffff;
-        margin-bottom: 8px;
-      }
-
-      .sleek-connect-desc {
-        font-size: 14px;
-        color: var(--text-secondary);
-        max-width: 480px;
-        margin: 0 auto 24px;
-        line-height: 1.5;
-      }
-
-      /* Tactile Buttons */
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+      nav,
+      footer,
+      .presets,
+      .row {
+        display: flex;
         gap: 8px;
-        font-family: var(--font-body, var(--sg-font-ui));
-        font-size: 13.5px;
-        font-weight: 600;
-        padding: 12px 20px;
-        border-radius: 12px;
+      }
+      nav {
+        margin: 34px 0;
+      }
+      button,
+      a,
+      input,
+      summary {
+        font: inherit;
+        color: inherit;
+        min-width: 0;
+      }
+      button,
+      a,
+      summary {
         cursor: pointer;
-        transition:
-          background-color 160ms var(--ease-spring),
-          transform 160ms var(--ease-spring),
-          box-shadow 160ms var(--ease-spring);
+        font-weight: 600;
+      }
+      button,
+      a {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        border: 0;
+        padding: 0 18px;
+        background: #f3f1ef;
+        border-radius: 8px;
         text-decoration: none;
-        border: none;
-        outline: none;
+        transition:
+          background-color 0.16s ease-out,
+          scale 0.12s ease-out;
       }
-
-      .btn:active {
-        transform: scale(0.975);
+      button:hover,
+      summary:hover {
+        background: #eeeae5;
       }
-
-      .btn:focus-visible {
-        box-shadow: 0 0 0 2px #ffffff;
+      button:active,
+      a:active {
+        scale: 0.985;
       }
-
-      .btn-primary {
-        background: #ffffff;
-        color: #000000;
-        font-weight: 700;
-        box-shadow: 0 4px 18px rgba(255, 255, 255, 0.15);
+      :focus-visible {
+        outline: 3px solid #a26941;
+        outline-offset: 3px;
       }
-
-      .btn-primary:hover {
-        background: #f1f5f9;
-        transform: translateY(-1px);
-        box-shadow: 0 6px 24px rgba(255, 255, 255, 0.25);
+      button:disabled {
+        opacity: 0.55;
+        cursor: wait;
       }
-
-      .btn-secondary {
-        background: rgba(255, 255, 255, 0.05);
-        color: #ffffff;
-        border: 1px solid var(--border-glass);
-      }
-
-      .btn-secondary:hover {
-        background: rgba(255, 255, 255, 0.09);
-        border-color: var(--border-glass-strong);
-        transform: translateY(-1px);
-      }
-
-      .btn-lg {
-        padding: 14px 24px;
-        font-size: 14.5px;
-        border-radius: 14px;
-      }
-
-      .btn-shortcut-badge {
-        font-family: var(--sg-font-mono);
-        font-size: 10px;
-        font-weight: 700;
-        opacity: 0.65;
-        padding: 1px 5px;
-        border-radius: 4px;
-        background: rgba(0, 0, 0, 0.12);
-        margin-left: 2px;
-      }
-
-      .btn-secondary .btn-shortcut-badge {
-        background: rgba(255, 255, 255, 0.1);
-        color: #ffffff;
-      }
-
-      .actions-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-
-      .actions-hints {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 11px;
-        color: var(--text-muted);
-        font-family: var(--sg-font-mono);
-      }
-
-      /* Returning Notice */
-      .returning-notice {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid var(--border-glass);
-        border-radius: 14px;
-        padding: 12px 18px;
-        font-size: 13px;
-        color: var(--text-secondary);
-        margin-bottom: 20px;
-      }
-
-      .returning-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-weight: 700;
-        color: #ffffff;
-      }
-
-      .btn-reconfigure {
+      nav button {
         background: none;
-        border: none;
-        color: #ffffff;
-        font-size: 12px;
-        font-weight: 700;
-        text-decoration: underline;
-        cursor: pointer;
-      }
-
-      /* Status Banner */
-      .status-banner {
-        display: none;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        padding: 12px 16px;
-        border-radius: 12px;
+        min-height: 38px;
+        padding: 0;
+        border-radius: 0;
+        border-top: 3px solid #edeae6;
+        justify-content: flex-start;
+        color: #706963;
+        flex: 1;
         font-size: 13px;
-        margin-top: 16px;
       }
-
-      .status-banner.is-loading {
-        display: flex;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid var(--border-glass);
-        color: #ffffff;
+      nav .is-active {
+        border-color: #533a2b;
+        color: #291c12;
       }
-
-      .status-banner.is-success {
-        display: flex;
-        background: rgba(255, 255, 255, 0.09);
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        color: #ffffff;
+      nav .is-completed {
+        border-color: #b9a18e;
       }
-
-      .status-banner.is-error {
-        display: flex;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        color: #cbd5e1;
+      section {
+        display: none;
       }
-
-      .spinner {
+      section.is-active {
+        display: block;
+        animation: appear 0.2s ease-out;
+      }
+      @keyframes appear {
+        from {
+          opacity: 0.3;
+        }
+      }
+      h1 {
+        font:
+          400 clamp(36px, 3.5vw, 46px)/1.08 'Instrument Serif',
+          Georgia,
+          serif;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+      h1:focus {
+        outline: 0;
+      }
+      p {
+        margin: 10px 0 24px;
+        color: #68615b;
+        text-wrap: pretty;
+      }
+      .choices,
+      #stepPanel4 .stack {
+        display: grid;
+        gap: 9px;
+      }
+      .choices button {
+        background: white;
+        border: 1px solid #e4dfda;
+        justify-content: flex-start;
+        padding: 10px 16px;
+        gap: 18px;
+        min-height: 54px;
+      }
+      .choices button:hover {
+        border-color: #b5a699;
+      }
+      .choices .is-selected,
+      .presets .is-active {
+        border-color: #74553d;
+        background: #faf6f1;
+      }
+      .choices button:after {
+        content: '';
+        margin-left: auto;
         width: 16px;
         height: 16px;
-        border: 2px solid currentColor;
-        border-right-color: transparent;
+        border: 1px solid #d5d0ca;
         border-radius: 50%;
-        animation: spinAnim 700ms linear infinite;
-        flex-shrink: 0;
       }
-
-      @keyframes spinAnim {
-        to {
-          transform: rotate(360deg);
+      .choices .is-selected:after {
+        background: #563c2b
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 10 3 3 7-7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E");
+        border-color: #563c2b;
+      }
+      [data-theme='obsidian'] {
+        --sg-void: #000;
+        --sg-surface-1: #0c0e12;
+        --sg-surface-3: #12151a;
+      }
+      [data-theme='warm'] {
+        --sg-void: #101012;
+        --sg-surface-1: #151517;
+        --sg-surface-3: #202023;
+      }
+      [data-theme='midnight'] {
+        --sg-void: #0e0f13;
+        --sg-surface-1: #15161c;
+        --sg-surface-3: #1d1e26;
+      }
+      [data-theme='cyber'] {
+        --sg-void: #111414;
+        --sg-surface-1: #171b1b;
+        --sg-surface-3: #202525;
+      }
+      [data-theme] {
+        --sg-accent: #de7654;
+        --sg-border: #ffffff24;
+      }
+      .swatch {
+        height: 24px;
+        width: 48px;
+        border-radius: 5px;
+        background: linear-gradient(
+          105deg,
+          var(--sg-void) 34%,
+          var(--sg-surface-3) 35% 66%,
+          var(--sg-accent) 67%
+        );
+      }
+      .sample {
+        width: 48px;
+        font: 24px/1 var(--sg-font-display);
+      }
+      footer {
+        margin-top: 28px;
+        justify-content: space-between;
+      }
+      .primary {
+        background: linear-gradient(#634733, #442c1e);
+        color: white;
+        box-shadow:
+          inset 0 1px #ffffff32,
+          0 2px 4px #38221620;
+      }
+      .primary:hover {
+        background: #3f2a1d;
+      }
+      footer .primary {
+        margin-left: auto;
+        min-width: 132px;
+      }
+      svg {
+        width: 17px;
+        height: 17px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.7;
+      }
+      .presets button {
+        flex: auto;
+        background: white;
+        border: 1px solid #ded9d5;
+        padding: 0 5px;
+        font-size: 13px;
+      }
+      label {
+        font-weight: 600;
+        display: block;
+        margin: 12px 0 5px;
+        font-size: 13px;
+      }
+      input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #d8d2cc;
+        border-radius: 7px;
+        background: white;
+      }
+      details {
+        margin-top: 12px;
+      }
+      summary {
+        padding: 12px 0;
+      }
+      details button,
+      #btnTestSetupModel {
+        margin-top: 12px;
+        width: 100%;
+      }
+      [role='status'] {
+        overflow-wrap: anywhere;
+        color: #5c4739;
+        margin-top: 10px;
+      }
+      .is-error,
+      #directAuthStatus {
+        color: #953e24;
+      }
+      aside {
+        background: var(--sg-void);
+        color: var(--sg-text);
+        display: grid;
+        align-content: center;
+        position: relative;
+        isolation: isolate;
+        padding: 42px 32px;
+        min-height: 660px;
+        font-family: var(--sg-font-ui);
+        overflow: hidden;
+      }
+      aside:before,
+      aside:after {
+        content: '';
+        position: absolute;
+        inset: 0 0 68%;
+        background: var(--sg-accent);
+        mask: url('/images/welcome-rails.svg') center / 100% 100% no-repeat;
+        z-index: -1;
+        opacity: 0.68;
+      }
+      aside:after {
+        inset: 68% 0 0;
+        rotate: 180deg;
+      }
+      aside strong {
+        display: block;
+        text-align: center;
+        font: 400 38px/1.15 var(--sg-font-display);
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+      .composer-preview {
+        position: relative;
+        width: 100%;
+        max-width: 547px;
+        clip-path: inset(-3px round 25px);
+        margin: 22px auto 0;
+        height: 96px;
+      }
+      .composer-preview iframe {
+        position: absolute;
+        border: 0;
+        width: min(100vw, 1100px);
+        height: 200px;
+        top: -52px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      small {
+        position: absolute;
+        bottom: 26px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        color: var(--sg-text-dim);
+        font-size: 12px;
+      }
+      @media (max-width: 900px) {
+        body {
+          display: block;
+          padding: 0;
+          background: white;
+        }
+        main {
+          display: flex;
+          flex-direction: column;
+          max-width: 560px;
+          margin: auto;
+          border-radius: 0;
+          box-shadow: none;
+        }
+        article {
+          display: contents;
+        }
+        header,
+        nav,
+        section {
+          margin: 0 22px;
+        }
+        header {
+          padding-top: 22px;
+        }
+        nav {
+          margin-block: 20px 14px;
+        }
+        aside {
+          order: 1;
+          min-height: 0;
+          margin: 0 0 18px;
+          padding: 26px 16px;
+          border-radius: 13px;
+        }
+        section {
+          order: 2;
+          padding-bottom: 28px;
+        }
+        small {
+          display: none;
+        }
+        aside:before {
+          inset: -18% 0 86%;
+        }
+        aside strong {
+          font-size: 24px;
+        }
+        .composer-preview {
+          margin-top: 14px;
+          height: 104px;
+        }
+        .choices button {
+          min-height: 48px;
+          padding: 8px 14px;
+        }
+        p {
+          margin: 7px 0 18px;
+        }
+        footer {
+          margin-top: 20px;
+        }
+        footer .primary {
+          flex: 1;
+        }
+        .presets {
+          gap: 4px;
+          flex-wrap: wrap;
+        }
+        .presets button {
+          font-size: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        section.is-active {
+          animation: none;
+          transition: none;
+        }
+      }
+      .composer-preview {
+        isolation: isolate;
+      }
+      @property --rail-position {
+        syntax: '<percentage>';
+        initial-value: -40%;
+        inherits: true;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        aside:before,
+        aside:after {
+          background: linear-gradient(
+            112deg,
+            var(--sg-accent) calc(var(--rail-position) - 28%),
+            #ffb685 calc(var(--rail-position) - 10%),
+            #fff7d9 var(--rail-position),
+            #ffaf72 calc(var(--rail-position) + 6%),
+            var(--sg-accent) calc(var(--rail-position) + 22%)
+          );
+        }
+        aside strong {
+          animation: resolve-type 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .composer-preview {
+          animation: resolve-composer 0.58s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes resolve-type {
+          from {
+            opacity: 0;
+            filter: blur(9px);
+            letter-spacing: 0.035em;
+          }
+        }
+        @keyframes resolve-composer {
+          from {
+            opacity: 0;
+            scale: 0.97;
+            filter: blur(6px);
+          }
+        }
+        #draftModels[open] button {
+          animation: resolve-model 0.27s ease-out backwards;
+        }
+        #draftModels[open] button:nth-of-type(2) {
+          animation-delay: 32ms;
+        }
+        #draftModels[open] button:nth-of-type(3) {
+          animation-delay: 64ms;
+        }
+        #draftModels[open] button:nth-of-type(4) {
+          animation-delay: 96ms;
+        }
+        @keyframes resolve-model {
+          from {
+            opacity: 0;
+            filter: blur(3px);
+            transform: translateX(-6px);
+          }
         }
       }
 
+      #draftLight {
+        position: absolute;
+        inset: -2px;
+        border-radius: 24px;
+        padding: 2px;
+        pointer-events: none;
+        opacity: 0;
+        background: linear-gradient(
+            105deg,
+            transparent 25%,
+            #df875a 43%,
+            #fff7de 50%,
+            #efae7e 57%,
+            transparent 75%
+          )
+          130% 50% / 280% 100%;
+        mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        mask-composite: exclude;
+      }
+      aside:before,
+      aside:after {
+        transition:
+          opacity 0.4s ease-out,
+          scale 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      aside:has(.is-writing):before,
+      aside:has(.is-writing):after {
+        scale: 1.12;
+        opacity: 0.94;
+      }
+      #draftHint {
+        padding-inline: 12px;
+        color: #ddd2ca;
+      }
+      #draftModels {
+        position: fixed;
+        margin: 0;
+        width: min(322px, calc(100vw - 24px));
+        max-height: calc(100dvh - 24px);
+        background: #181615f7;
+        color: #f8eee6;
+        border: 1px solid #ffffff25;
+        border-radius: 18px;
+        padding: 10px;
+        box-shadow: 0 18px 64px #0008;
+        backdrop-filter: blur(24px);
+        transform-origin: 80% 90%;
+        font:
+          14px 'Instrument Sans',
+          sans-serif;
+      }
+      #draftModels::backdrop {
+        background: #0f0b0838;
+      }
+      #draftModels h2 {
+        font:
+          26px 'Instrument Serif',
+          serif;
+        margin: 6px 10px 10px;
+      }
+      #draftModels button {
+        display: flex;
+        align-items: start;
+        flex-direction: column;
+        gap: 3px;
+        border: 0;
+        width: 100%;
+        padding: 10px 12px;
+        color: inherit;
+        background: transparent;
+        text-align: left;
+      }
+      #draftModels button span:last-child {
+        font-size: 12px;
+        font-weight: 400;
+        color: #c4b9b0;
+      }
+      #draftModels button:is(:hover, :focus-visible) {
+        background: #ffffff10;
+      }
+      #draftModels button[aria-pressed='true'] {
+        background: #523728;
+        color: #ffdfc7;
+      }
+      #draftModels button:focus-visible {
+        outline-color: #ffcea5;
+        outline-offset: -2px;
+      }
+      #draftModels [aria-pressed='true']:after {
+        content: 'Selected';
+        position: absolute;
+        right: 24px;
+        font-size: 11px;
+      }
+      @media (max-width: 900px) {
+        body:is([data-step='3'], [data-step='4']) aside {
+          display: grid;
+          padding-top: 15px;
+        }
+        body:is([data-step='3'], [data-step='4']) aside strong {
+          display: none;
+        }
+        body:is([data-step='3'], [data-step='4']) .composer-preview {
+          margin-top: 0;
+        }
+        aside:after {
+          inset: 87% 0 -18%;
+          opacity: 0.28;
+        }
+        #draftHint {
+          position: static;
+          display: block;
+          margin: 12px 0 0;
+          padding: 0;
+          font-size: 12px;
+        }
+        aside {
+          padding-bottom: 16px;
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
-        *,
-        .step-panel,
-        .ambient-glow {
-          animation: none !important;
+        aside:before,
+        aside:after {
           transition: none !important;
+          scale: 1 !important;
         }
       }
     </style>
   </head>
-  <body class="sg-setup-page" data-theme="obsidian" data-font="editorial">
-    <div class="ambient-glow" id="ambientGlow"></div>
-    <div class="ambient-grid" aria-hidden="true"></div>
-
-    <main class="onboarding-container">
-      <header class="header-meta">
-        <div class="brand-badge">
-          <span class="brand-icon">
-            <!-- Sleek Minimal Geometric Diamond Icon -->
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-            >
-              <polygon points="12 2 22 12 12 22 2 12" />
-            </svg>
-          </span>
-          <span>Supergence · SIS 1.0</span>
-        </div>
-        <div
-          class="kbd-shortcuts-hint"
-          title="Use 1-4 to switch steps, Enter to advance, Esc to go back"
-        >
-          <span>Navigate with</span>
-          <kbd>1</kbd>-<kbd>4</kbd>
-          <kbd>↵</kbd>
-        </div>
-      </header>
-
-      <h1 class="hero-title" id="pageTitle">Connect your Sleek account</h1>
-      <p class="hero-desc" id="pageDesc">
-        Personalize your workspace atmosphere, select your intelligence substrate, and enter your
-        operating environment.
-      </p>
-
-      <!-- Stepper Navigation -->
-      <nav class="stepper" aria-label="Onboarding Steps">
-        <button type="button" class="step-pill is-active" data-step="1" id="stepPill1">
-          <span class="step-num">1</span>
-          <!-- Sleek Contrast Circle Icon -->
-          <svg
-            class="step-icon-svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
-          </svg>
-          <span>Theme</span>
-        </button>
-        <button type="button" class="step-pill" data-step="2" id="stepPill2">
-          <span class="step-num">2</span>
-          <!-- Sleek Typography Aa Icon -->
-          <svg
-            class="step-icon-svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <polyline points="4 7 4 4 20 4 20 7" />
-            <line x1="9" y1="20" x2="15" y2="20" />
-            <line x1="12" y1="4" x2="12" y2="20" />
-          </svg>
-          <span>Typography</span>
-        </button>
-        <button type="button" class="step-pill" data-step="3" id="stepPill3">
-          <span class="step-num">3</span>
-          <!-- Sleek Microchip / AI Icon -->
-          <svg
-            class="step-icon-svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <rect x="4" y="4" width="16" height="16" rx="2" />
-            <rect x="9" y="9" width="6" height="6" />
-            <line x1="9" y1="1" x2="9" y2="4" />
-            <line x1="15" y1="1" x2="15" y2="4" />
-            <line x1="9" y1="20" x2="9" y2="23" />
-            <line x1="15" y1="20" x2="15" y2="23" />
-            <line x1="20" y1="9" x2="23" y2="9" />
-            <line x1="20" y1="15" x2="23" y2="15" />
-            <line x1="1" y1="9" x2="4" y2="9" />
-            <line x1="1" y1="15" x2="4" y2="15" />
-          </svg>
-          <span>AI Model</span>
-        </button>
-        <button type="button" class="step-pill" data-step="4" id="stepPill4">
-          <span class="step-num">4</span>
-          <!-- Sleek Rocket / Launch Icon -->
-          <svg
-            class="step-icon-svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path
-              d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"
-            />
-            <path
-              d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"
-            />
-            <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
-            <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
-          </svg>
-          <span>Launch</span>
-        </button>
-      </nav>
-
-      <!-- Step 1: Theme -->
-      <section class="step-panel is-active" id="stepPanel1">
-        <h2 class="panel-section-title">
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <circle cx="12" cy="12" r="10" />
-            <path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor" />
-          </svg>
-          <span>Select Color Theme</span>
-        </h2>
-        <div class="grid-options" role="radiogroup" aria-label="Theme selection">
-          <button
-            type="button"
-            class="option-card is-selected"
-            data-theme-val="obsidian"
-            role="radio"
-            aria-checked="true"
-            aria-label="Obsidian Void theme"
-            tabindex="0"
-          >
-            <div class="card-header">
-              <div class="card-title-group">
-                <div class="sleek-radio-circle"><div class="sleek-radio-inner"></div></div>
-                <span class="card-title">Obsidian Void</span>
-              </div>
-              <span class="card-tag">Default</span>
-            </div>
-            <div class="swatches-row" data-palette-preview="obsidian" aria-hidden="true">
-              <span class="swatch"></span>
-              <span class="swatch"></span>
-              <span class="swatch"></span>
-              <span class="swatch"></span>
-            </div>
-            <p class="card-desc">
-              Near-black obsidian surfaces with pure alabaster white accents. Uncompromised night
-              focus.
-            </p>
-          </button>
-
-          <button
-            type="button"
-            class="option-card"
-            data-theme-val="warm"
-            role="radio"
-            aria-checked="false"
-            aria-label="Warm Charcoal theme"
-            tabindex="0"
-          >
-            <div class="card-header">
-              <div class="card-title-group">
-                <div class="sleek-radio-circle"><div class="sleek-radio-inner"></div></div>
-                <span class="card-title">Warm Charcoal</span>
-              </div>
-              <span class="card-tag">Warm</span>
-            </div>
-            <div class="swatches-row" data-palette-preview="warm" aria-hidden="true">
-              <span class="swatch"></span>
-              <span class="swatch"></span>
-              <span class="swatch"></span>
-              <span class="swatch"></span>
-            </div>
-            <p class="card-desc">
-              Neutral charcoal surfaces with soft pastel ivory highlights. Tactile &amp; organic.
-            </p>
-          </button>
-
-          <button
-            type="button"
-            class="option-card"
-            data-theme-val="midnight"
-            role="radio"
-            aria-checked="false"
-            aria-label="Midnight Slate theme"
-            tabindex="0"
-          >
-            <div class="card-header">
-              <div class="card-title-group">
-                <div class="sleek-radio-circle"><div class="sleek-radio-inner"></div></div>
-                <span class="card-title">Midnight Slate</span>
-              </div>
-              <span class="card-tag">Slate</span>
-            </div>
-            <div class="swatches-row" data-palette-preview="midnight" aria-hidden="true">
-              <span class="swatch"></span>
-              <span class="swatch"></span>
-              <span class="swatch"></span>
-              <span class="swatch"></span>
-            </div>
-            <p class="card-desc">
-              Deep slate surfaces with cool silver mist illumination. Refined architectural clarity.
-            </p>
-          </button>
-
-          <button
-            type="button"
-            class="option-card"
-            data-theme-val="cyber"
-            role="radio"
-            aria-checked="false"
-            aria-label="Graphite Emerald theme"
-            tabindex="0"
-          >
-            <div class="card-header">
-              <div class="card-title-group">
-                <div class="sleek-radio-circle"><div class="sleek-radio-inner"></div></div>
-                <span class="card-title">Graphite Emerald</span>
-              </div>
-              <span class="card-tag">Chalk</span>
-            </div>
-            <div class="swatches-row" data-palette-preview="cyber" aria-hidden="true">
-              <span class="swatch"></span>
-              <span class="swatch"></span>
-              <span class="swatch"></span>
-              <span class="swatch"></span>
-            </div>
-            <p class="card-desc">
-              Cool technical carbon surfaces with crisp frosted chalk boundaries. High-speed
-              precision.
-            </p>
-          </button>
-        </div>
-
-        <div class="actions-row">
-          <div class="actions-hints"><span>Press</span> <kbd>↵</kbd> <span>to continue</span></div>
-          <button type="button" class="btn btn-primary" id="btnNext1">
-            <span>Continue to Typography</span>
-            <span class="btn-shortcut-badge">↵</span>
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </button>
-        </div>
-      </section>
-
-      <!-- Step 2: Font -->
-      <section class="step-panel" id="stepPanel2">
-        <h2 class="panel-section-title">
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <polyline points="4 7 4 4 20 4 20 7" />
-            <line x1="9" y1="20" x2="15" y2="20" />
-            <line x1="12" y1="4" x2="12" y2="20" />
-          </svg>
-          <span>Select Typography Pairing</span>
-        </h2>
-        <div class="grid-options" role="radiogroup" aria-label="Font selection">
-          <!-- Editorial Luxury -->
-          <button
-            type="button"
-            class="option-card is-selected"
-            data-font-val="editorial"
-            role="radio"
-            aria-checked="true"
-            aria-label="Editorial Luxury font pairing"
-            tabindex="0"
-          >
-            <div class="card-header">
-              <div class="card-title-group">
-                <div class="sleek-radio-circle"><div class="sleek-radio-inner"></div></div>
-                <span class="card-title">Editorial Luxury</span>
-              </div>
-              <span class="card-tag">Default</span>
-            </div>
-            <div class="font-specimen" style="font-family: 'Instrument Serif', Georgia, serif">
-              Cognitive synthesis <em>in motion</em>.
-            </div>
-            <p class="card-desc">
-              Instrument Serif headlines paired with Manrope UI. Literary elegance meets
-              contemporary interface design.
-            </p>
-          </button>
-
-          <!-- Technical Sans -->
-          <button
-            type="button"
-            class="option-card"
-            data-font-val="sans"
-            role="radio"
-            aria-checked="false"
-            aria-label="Technical Sans font pairing"
-            tabindex="0"
-          >
-            <div class="card-header">
-              <div class="card-title-group">
-                <div class="sleek-radio-circle"><div class="sleek-radio-inner"></div></div>
-                <span class="card-title">Technical Sans</span>
-              </div>
-              <span class="card-tag">Clean</span>
-            </div>
-            <div class="font-specimen" style="font-family: 'Manrope', sans-serif">
-              Autonomous cognitive agents.
-            </div>
-            <p class="card-desc">
-              Pure geometric Manrope across all surfaces. High legibility, neutral precision, and
-              modern Scandinavian utility.
-            </p>
-          </button>
-
-          <!-- Hacker Mono -->
-          <button
-            type="button"
-            class="option-card"
-            data-font-val="mono"
-            role="radio"
-            aria-checked="false"
-            aria-label="Hacker Mono font pairing"
-            tabindex="0"
-          >
-            <div class="card-header">
-              <div class="card-title-group">
-                <div class="sleek-radio-circle"><div class="sleek-radio-inner"></div></div>
-                <span class="card-title">Hacker Mono</span>
-              </div>
-              <span class="card-tag">Code</span>
-            </div>
-            <div class="font-specimen" style="font-family: 'JetBrains Mono', monospace">
-              fn synthesize_intent() -&gt; Result&lt;()&gt;
-            </div>
-            <p class="card-desc">
-              JetBrains Mono everywhere. Developer-native character rhythm for terminal purists and
-              system architects.
-            </p>
-          </button>
-
-          <!-- Modern Grotesk -->
-          <button
-            type="button"
-            class="option-card"
-            data-font-val="grotesk"
-            role="radio"
-            aria-checked="false"
-            aria-label="Modern Grotesk font pairing"
-            tabindex="0"
-          >
-            <div class="card-header">
-              <div class="card-title-group">
-                <div class="sleek-radio-circle"><div class="sleek-radio-inner"></div></div>
-                <span class="card-title">Modern Grotesk</span>
-              </div>
-              <span class="card-tag">Studio</span>
-            </div>
-            <div class="font-specimen" style="font-family: 'Space Grotesk', sans-serif">
-              Creative laboratory 01
-            </div>
-            <p class="card-desc">
-              Space Grotesk headlines. Distinctive, brutalist, and engineered for high-density
-              spatial exploration.
-            </p>
-          </button>
-        </div>
-
-        <div class="actions-row">
-          <button type="button" class="btn btn-secondary" id="btnBack2">
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-            >
-              <path d="M19 12H5M12 19l-7-7 7-7" />
-            </svg>
-            <span>Back</span>
-            <span class="btn-shortcut-badge">Esc</span>
-          </button>
-          <button type="button" class="btn btn-primary" id="btnNext2">
-            <span>Continue to AI Model</span>
-            <span class="btn-shortcut-badge">↵</span>
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </button>
-        </div>
-      </section>
-
-      <!-- Step 3: AI Model & Provider -->
-      <section class="step-panel" id="stepPanel3">
-        <h2 class="panel-section-title">
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <rect x="4" y="4" width="16" height="16" rx="2" />
-            <circle cx="9" cy="9" r="1" />
-            <circle cx="15" cy="15" r="1" />
-            <path d="M9 15l6-6" />
-          </svg>
-          <span>Choose a model provider</span>
-        </h2>
-
-        <div class="sis-model-setup-card">
-          <!-- Presets -->
-          <div class="sis-provider-presets">
-            <button type="button" class="sis-preset-btn is-active" data-setup-preset="openrouter">
-              <div class="sis-preset-name">
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <polygon points="12 2 2 22 22 22" />
-                </svg>
-                <span>OpenRouter Primary</span>
-              </div>
-              <div class="sis-preset-sub">anthropic/claude-3.5-sonnet · Multi-cloud router</div>
-            </button>
-
-            <button type="button" class="sis-preset-btn" data-setup-preset="openai">
-              <div class="sis-preset-name">
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <circle cx="12" cy="12" r="9" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-                <span>OpenAI Direct</span>
-              </div>
-              <div class="sis-preset-sub">gpt-4o · Frontier OpenAI endpoint</div>
-            </button>
-
-            <button type="button" class="sis-preset-btn" data-setup-preset="ollama">
-              <div class="sis-preset-name">
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <rect x="3" y="4" width="18" height="16" rx="2" />
-                  <path d="M7 8h10M7 12h6" />
-                </svg>
-                <span>Ollama Local</span>
-              </div>
-              <div class="sis-preset-sub">llama3.2 · 100% private local offline</div>
-            </button>
-
-            <button type="button" class="sis-preset-btn" data-setup-preset="custom">
-              <div class="sis-preset-name">
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <line x1="4" y1="21" x2="4" y2="14" />
-                  <line x1="4" y1="10" x2="4" y2="3" />
-                  <line x1="12" y1="21" x2="12" y2="12" />
-                  <line x1="12" y1="8" x2="12" y2="3" />
-                  <line x1="20" y1="21" x2="20" y2="16" />
-                  <line x1="20" y1="12" x2="20" y2="3" />
-                </svg>
-                <span>Custom Gateway</span>
-              </div>
-              <div class="sis-preset-sub">Any OpenAI-compatible base URL</div>
+  <body data-step="1">
+    <main>
+      <article>
+        <header>
+          <img width="30" height="30" src="/images/supergence-logo.png" alt="" />SUPERGENCE
+        </header>
+        <nav aria-label="Setup steps">
+          <button id="stepPill1" class="is-active" aria-current="step">Theme</button
+          ><button id="stepPill2">Type</button><button id="stepPill3">Model</button
+          ><button id="stepPill4">Account</button>
+        </nav>
+        <section id="stepPanel1" class="is-active">
+          <h1 tabindex="-1">Choose your theme</h1>
+          <p>See how each palette looks in your workspace.</p>
+          <div class="choices" role="radiogroup" aria-label="Choose your theme">
+            <button role="radio" data-theme-val="obsidian">
+              <span aria-hidden="true" class="swatch" data-theme="obsidian"></span>Obsidian</button
+            ><button role="radio" data-theme-val="warm">
+              <span aria-hidden="true" class="swatch" data-theme="warm"></span>Charcoal</button
+            ><button role="radio" data-theme-val="midnight">
+              <span aria-hidden="true" class="swatch" data-theme="midnight"></span>Midnight</button
+            ><button role="radio" data-theme-val="cyber">
+              <span aria-hidden="true" class="swatch" data-theme="cyber"></span>Graphite
             </button>
           </div>
-
-          <!-- Configuration Inputs -->
-          <div class="sis-form-group">
-            <label class="sis-label" for="setupBaseUrl">Endpoint Base URL</label>
-            <input
-              type="url"
-              id="setupBaseUrl"
-              class="sis-input"
-              placeholder="https://openrouter.ai/api/v1"
-              value="https://openrouter.ai/api/v1"
-              required
-            />
-            <span class="sis-input-helper">OpenAI-compatible /v1 endpoint</span>
+          <footer>
+            <button class="primary" id="btnNext1">
+              <span>Continue</span
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+            </button>
+          </footer>
+        </section>
+        <section id="stepPanel2">
+          <h1 tabindex="-1">Choose your typeface</h1>
+          <p>Pick the style you find easiest to read.</p>
+          <div class="choices" role="radiogroup" aria-label="Choose your typeface">
+            <button role="radio" data-font-val="editorial">
+              <span aria-hidden="true" class="sample" data-font="editorial">Aa</span
+              >Editorial</button
+            ><button role="radio" data-font-val="sans">
+              <span aria-hidden="true" class="sample" data-font="sans">Aa</span>Sans</button
+            ><button role="radio" data-font-val="mono">
+              <span aria-hidden="true" class="sample" data-font="mono">Aa</span>Mono</button
+            ><button role="radio" data-font-val="grotesk">
+              <span aria-hidden="true" class="sample" data-font="grotesk">Aa</span>Grotesk</button
+            ><button role="radio" data-font-val="inter">
+              <span aria-hidden="true" class="sample" data-font="inter">Aa</span>Inter
+            </button>
           </div>
-
-          <div class="sis-form-group">
-            <label class="sis-label" for="setupModel">Model ID</label>
-            <input
-              type="text"
-              id="setupModel"
-              class="sis-input"
-              placeholder="anthropic/claude-3.5-sonnet"
-              value="anthropic/claude-3.5-sonnet"
-              required
-            />
-            <span class="sis-input-helper">The model name/ID passed in chat completions</span>
+          <footer>
+            <button id="btnBack2">Back</button
+            ><button class="primary" id="btnNext2">
+              <span>Continue</span
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+            </button>
+          </footer>
+        </section>
+        <section id="stepPanel3">
+          <h1 tabindex="-1">Choose a model</h1>
+          <p>Use your own provider or set this up later in Settings.</p>
+          <div class="presets">
+            <button data-setup-preset="openrouter">OpenRouter</button
+            ><button data-setup-preset="openai">OpenAI</button
+            ><button data-setup-preset="ollama">Ollama</button
+            ><button data-setup-preset="custom">Custom</button>
           </div>
-
-          <div class="sis-form-group">
-            <label class="sis-label" for="setupApiKey">
-              <span>API Key</span>
-              <button
-                type="button"
-                id="btnToggleSetupKey"
-                style="
-                  background: none;
-                  border: none;
-                  color: #ffffff;
-                  font-size: 11px;
-                  cursor: pointer;
-                  font-weight: 700;
-                  text-decoration: underline;
-                "
-              >
-                Show
-              </button>
-            </label>
+          <label for="setupBaseUrl">Provider URL</label
+          ><input
+            type="url"
+            id="setupBaseUrl"
+            placeholder="https://example.com/v1"
+            spellcheck="false"
+          />
+          <label for="setupModel">Model ID</label
+          ><input id="setupModel" placeholder="Enter a model name" spellcheck="false" />
+          <label for="setupApiKey">API key</label>
+          <div class="row">
             <input
               type="password"
+              autocomplete="off"
               id="setupApiKey"
-              class="sis-input"
-              placeholder="Leave blank if using local Ollama or keeping existing key"
-              autocomplete="new-password"
-            />
-            <span class="sis-input-helper"
-              >Saved encrypted on this computer. Ollama/local hosts do not require a key.</span
-            >
+              placeholder="Optional for local models"
+            /><button id="btnToggleSetupKey">Show</button>
           </div>
-
-          <div
-            style="
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
-              margin-top: 16px;
-              gap: 12px;
-              flex-wrap: wrap;
-            "
-          >
-            <button type="button" class="btn btn-secondary" id="btnTestSetupModel">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-              >
-                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-              </svg>
-              <span>Test Connection</span>
+          <button id="btnTestSetupModel" style="display: none">Test connection</button>
+          <div id="setupModelStatusBadge" role="status" style="display: none"></div>
+          <footer>
+            <button id="btnBack3">Back</button
+            ><button id="clearModel" style="display: none">Clear</button
+            ><button class="primary" id="btnNext3">
+              <span>Set up later</span
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
             </button>
-            <div id="setupModelStatusBadge" class="sis-test-badge" style="display: none"></div>
-          </div>
-        </div>
-
-        <div class="actions-row">
-          <button type="button" class="btn btn-secondary" id="btnBack3">
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-            >
-              <path d="M19 12H5M12 19l-7-7 7-7" />
-            </svg>
-            <span>Back</span>
-            <span class="btn-shortcut-badge">Esc</span>
-          </button>
-          <button type="button" class="btn btn-primary" id="btnNext3">
-            <span>Continue to sign-in</span>
-            <span class="btn-shortcut-badge">↵</span>
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </button>
-        </div>
-      </section>
-
-      <!-- Step 4: System Ready & Launch -->
-      <section class="step-panel" id="stepPanel4">
-        <h2 class="panel-section-title">
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-            <polyline points="22 4 12 14.01 9 11.01" />
-          </svg>
-          <span>Ready to Launch</span>
-        </h2>
-
-        <div id="returningNotice" class="returning-notice" style="display: none">
-          <div class="returning-badge">
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-            >
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-            <span>Setup Saved</span>
-          </div>
-          <span style="flex: 1">Theme and typography preferences preserved.</span>
-          <button type="button" class="btn-reconfigure" id="btnReconfigureSetup">Change</button>
-        </div>
-
-        <div class="sleek-connect-box">
-          <div class="sleek-network-logo">
-            <!-- Sleek Minimal Geometric Prism Vector -->
-            <svg
-              width="26"
-              height="26"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <polygon points="12 2 2 7 12 12 22 7 12 2" />
-              <polyline points="2 17 12 22 22 17" />
-              <polyline points="2 12 12 17 22 12" />
-            </svg>
-          </div>
-
-          <h3 class="sleek-connect-title">Connect your Sleek account</h3>
-          <p class="sleek-connect-desc">
-            Sign in with an activated Sleek account to open Supergence, or launch immediately in
-            local mode.
+          </footer>
+        </section>
+        <section id="stepPanel4">
+          <h1 tabindex="-1">Open your workspace</h1>
+          <p>
+            Signing in links this workspace and its existing chats to one Sleek account. Local mode
+            is available until you link an account.
           </p>
-
-          <!-- Sleek Single Sign-On Primary Link (with silisleek PKCE href) -->
-          <div
-            style="
-              display: flex;
-              flex-direction: column;
-              gap: 12px;
-              max-width: 460px;
-              margin: 0 auto 16px;
-            "
-          >
+          <div class="stack">
             <a
+              class="primary"
               id="btnContinueSleek"
-              role="link"
-              class="btn btn-primary btn-lg"
-              href="https://silisleek.com/supergence/authorize"
+              style="display: none"
               target="_blank"
               rel="noopener noreferrer"
-              style="display: inline-flex"
-            >
-              <span>Continue with Sleek</span>
-              <span class="btn-shortcut-badge">↵</span>
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-              >
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </a>
-
-            <button type="button" class="btn btn-primary btn-lg" id="btnConnectBrowser">
-              <span id="btnConnectText">Connect with Sleek</span>
+              >Continue with Sleek
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg
+            ></a>
+            <button class="primary" id="btnConnectBrowser">
+              <span id="btnConnectText">Continue with Sleek</span
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
             </button>
-
-            <button type="button" class="btn btn-secondary btn-lg" id="btnLocalMode">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-              >
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-              <span>Continue in Local Offline Mode</span>
+            <button id="btnLocalMode">Use local mode</button>
+            <button class="primary" id="btnEnterWorkspace" style="display: none">
+              Open workspace
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+            </button>
+            <button class="primary" id="btnEnterWorkspaceDirect" style="display: none">
+              Open workspace
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
             </button>
           </div>
-
-          <!-- Direct Sleek ID Inputs Toggle -->
-          <details
-            id="directAuthDetails"
-            style="
-              text-align: left;
-              font-size: 12px;
-              margin-top: 16px;
-              border-top: 1px solid var(--border-glass);
-              padding-top: 14px;
-            "
-          >
-            <summary style="cursor: pointer; font-weight: 600; color: #ffffff; user-select: none">
-              Sign in directly with Sleek ID credentials / Local accounts
-            </summary>
-            <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px">
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
-                <input
-                  type="text"
-                  id="directSleekId"
-                  class="sis-input"
-                  placeholder="Sleek ID"
-                  style="font-size: 12px; padding: 9px 12px"
-                />
-                <input
-                  type="password"
-                  id="directPasscode"
-                  class="sis-input"
-                  placeholder="Passcode (min 6 chars)"
-                  style="font-size: 12px; padding: 9px 12px"
-                />
-              </div>
-              <div
-                style="
-                  display: flex;
-                  align-items: center;
-                  justify-content: space-between;
-                  gap: 10px;
-                "
-              >
-                <select
-                  id="directRoleSelect"
-                  class="sis-input"
-                  style="width: auto; font-size: 12px; padding: 7px 12px"
-                >
-                  <option value="creator">Creator Role (Coding &amp; UI)</option>
-                  <option value="operator">Operator Role (Autonomous Execution)</option>
-                  <option value="architect">Architect Role (Full Admin &amp; Swarms)</option>
-                  <option value="observer">Observer Role (Read-Only)</option>
-                </select>
-                <button
-                  type="button"
-                  class="btn btn-primary"
-                  id="btnAuthenticateDirect"
-                  style="padding: 9px 18px; font-size: 12px"
-                >
-                  Sign In Directly
-                </button>
-              </div>
-              <div
-                id="directAuthStatus"
-                style="display: none; font-size: 11.5px; padding: 7px 12px; border-radius: 8px"
-              ></div>
-            </div>
+          <div id="statusBanner" role="status" style="display: none">
+            <span id="statusSpinner"></span><span id="statusText"></span>
+          </div>
+          <div id="authExternalLinkWrapper" style="display: none">
+            <a id="authExternalLink" target="_blank" rel="noopener noreferrer">Open sign-in page</a>
+          </div>
+          <details id="directAuthDetails">
+            <summary>Sign in with a password</summary>
+            <label for="directSleekId">Sleek ID or email</label
+            ><input
+              id="directSleekId"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+            />
+            <label for="directPasscode">Password</label
+            ><input id="directPasscode" type="password" autocomplete="current-password" />
+            <button id="btnAuthenticateDirect">Sign in</button>
+            <div id="directAuthStatus" role="status" style="display: none"></div>
           </details>
-
-          <!-- External manual link fallback -->
-          <div id="authExternalLinkWrapper" style="display: none; margin-top: 14px">
-            <a
-              id="authExternalLink"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              style="color: #ffffff; font-size: 12px; text-decoration: underline"
-            >
-              Browser tab didn't open? Click here to authorize manually
-            </a>
-          </div>
-
-          <!-- Status Banner -->
-          <div class="status-banner" id="statusBanner">
-            <div class="spinner" id="statusSpinner"></div>
-            <span id="statusText">Opening browser authentication...</span>
-          </div>
-
-          <!-- Direct Workspace Enter Button -->
-          <button
-            type="button"
-            class="btn btn-primary btn-lg"
-            id="btnEnterWorkspaceDirect"
-            style="
-              display: none;
-              width: 100%;
-              margin-top: 16px;
-              background: #ffffff;
-              color: #000000;
-              box-shadow: 0 4px 20px rgba(255, 255, 255, 0.25);
-            "
-          >
-            <span>Launch Supergence Workspace</span>
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </button>
+          <footer><button id="btnBack4">Back</button></footer>
+        </section>
+      </article>
+      <aside aria-label="Workspace preview">
+        <strong>What are we working on?</strong>
+        <div class="composer-preview">
+          <iframe title="Write your first message"></iframe>
+          <div id="draftLight" aria-hidden="true"></div>
         </div>
-
-        <div class="actions-row">
-          <button type="button" class="btn btn-secondary" id="btnBack4">
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-            >
-              <path d="M19 12H5M12 19l-7-7 7-7" />
-            </svg>
-            <span>Back</span>
-            <span class="btn-shortcut-badge">Esc</span>
-          </button>
-
-          <button
-            type="button"
-            class="btn btn-primary"
-            id="btnEnterWorkspace"
-            style="display: none; background: #ffffff; color: #000000"
-          >
-            <span>Launch Supergence</span>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </button>
-        </div>
-      </section>
+        <small id="draftHint" role="status"
+          >Your draft opens in the workspace, ready to send.</small
+        >
+      </aside>
     </main>
-
-    <script src="/scripts/modern-loader.js"></script>
+    <dialog id="draftModels" aria-labelledby="draftModelHeading">
+      <h2 id="draftModelHeading">Choose a model</h2>
+    </dialog>
+    <script src="/scripts/workspace-composer.js"></script>
+    <script src="/scripts/setup-composer-preview.js"></script>
     <script>
       (() => {
         let currentStep = 1;
@@ -1856,17 +800,13 @@
 
         let selectedTheme = localStorage.getItem('sis-ui-theme');
         if (!['obsidian', 'warm', 'midnight', 'cyber'].includes(selectedTheme))
-          selectedTheme = 'obsidian';
+          selectedTheme = 'warm';
         let selectedFont = localStorage.getItem('sis-ui-font') || 'editorial';
         let pollTimer = null;
         let authState = null;
 
         // Elements
         const body = document.body;
-        const pageTitle = document.getElementById('pageTitle');
-        const pageDesc = document.getElementById('pageDesc');
-        const returningNotice = document.getElementById('returningNotice');
-        const btnReconfigureSetup = document.getElementById('btnReconfigureSetup');
         const pills = [1, 2, 3, 4].map((i) => document.getElementById(`stepPill${i}`));
         const panels = [1, 2, 3, 4].map((i) => document.getElementById(`stepPanel${i}`));
         const btnNext1 = document.getElementById('btnNext1');
@@ -1899,7 +839,7 @@
           openrouter: {
             name: 'OpenRouter Primary',
             baseURL: 'https://openrouter.ai/api/v1',
-            model: 'anthropic/claude-3.5-sonnet',
+            model: 'openai/gpt-4o-mini',
           },
           openai: {
             name: 'OpenAI Direct',
@@ -1918,6 +858,7 @@
           },
         };
 
+        window.configureDraftModels(SETUP_PRESETS, goToStep);
         // Presets handler
         document.querySelectorAll('[data-setup-preset]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -1928,8 +869,9 @@
             const pKey = btn.dataset.setupPreset;
             const p = SETUP_PRESETS[pKey];
             if (p) {
-              if (p.baseURL) setupBaseUrl.value = p.baseURL;
-              if (p.model) setupModel.value = p.model;
+              if (setupBaseUrl.value !== p.baseURL) setupApiKey.value = '';
+              setupBaseUrl.value = p.baseURL;
+              setupModel.value = p.model;
             }
           });
         });
@@ -1994,8 +936,48 @@
           }
         });
 
+        // Never overwrite a returning user's provider with untouched setup defaults.
+        let modelEdited = false;
+        const clearModel = document.getElementById('clearModel');
+        clearModel.addEventListener('click', () => {
+          setupApiKey.value = setupBaseUrl.value = setupModel.value = '';
+          document
+            .querySelectorAll('[data-setup-preset]')
+            .forEach((b) => b.classList.remove('is-active'));
+          refreshModel();
+          btnNext3.focus();
+        });
+        function refreshModel() {
+          modelEdited = !!(
+            setupModel.value.trim() ||
+            setupBaseUrl.value.trim() ||
+            setupApiKey.value
+          );
+          clearModel.style.display = modelEdited ? 'inline-flex' : 'none';
+          btnNext3.querySelector('span').textContent = modelEdited ? 'Continue' : 'Set up later';
+          window.updateComposerPreview(setupModel.value.trim());
+          setupModelStatusBadge.style.display = 'none';
+          document
+            .querySelectorAll('[data-setup-preset]')
+            .forEach((b) =>
+              b.setAttribute('aria-pressed', String(b.classList.contains('is-active'))),
+            );
+        }
+        setupBaseUrl.addEventListener('input', () => {
+          setupApiKey.value = '';
+          document
+            .querySelectorAll('[data-setup-preset]')
+            .forEach((b) => b.classList.toggle('is-active', b.dataset.setupPreset === 'custom'));
+        });
+        for (const field of [setupBaseUrl, setupModel, setupApiKey])
+          field.addEventListener('input', refreshModel);
+        document
+          .querySelectorAll('[data-setup-preset]')
+          .forEach((b) => b.addEventListener('click', refreshModel));
+        refreshModel();
         // Save selected provider profile
         async function saveSetupModel() {
+          if (!modelEdited) return true;
           const baseURL = setupBaseUrl.value.trim();
           const model = setupModel.value.trim();
           const apiKey = setupApiKey.value.trim();
@@ -2021,6 +1003,8 @@
                 }),
               });
               if (!response.ok) throw new Error('Could not save model settings.');
+              setupApiKey.value = '';
+              modelEdited = false;
               localStorage.setItem('sis_default_model', model);
               localStorage.setItem('sis_default_base_url', baseURL);
             } catch (err) {
@@ -2040,6 +1024,7 @@
             const isMatch = card.dataset.themeVal === theme;
             card.classList.toggle('is-selected', isMatch);
             card.setAttribute('aria-checked', String(isMatch));
+            card.tabIndex = isMatch ? 0 : -1;
           });
         }
 
@@ -2051,6 +1036,7 @@
             const isMatch = card.dataset.fontVal === font;
             card.classList.toggle('is-selected', isMatch);
             card.setAttribute('aria-checked', String(isMatch));
+            card.tabIndex = isMatch ? 0 : -1;
           });
         }
 
@@ -2067,6 +1053,22 @@
 
         // Stepper Navigation
         function goToStep(step) {
+          if (
+            step === 4 &&
+            modelEdited &&
+            (!setupModel.value.trim() ||
+              !/^https?:\/\//i.test(setupBaseUrl.value.trim()) ||
+              !setupBaseUrl.validity.valid)
+          ) {
+            goToStep(3);
+            setupModelStatusBadge.className = 'is-error';
+            setupModelStatusBadge.textContent =
+              'Enter a valid provider URL and model ID or clear the fields to set up later.';
+            setupModelStatusBadge.style.display = 'block';
+            return;
+          }
+          body.dataset.step = step;
+          window.scrollTo(0, 0);
           currentStep = step;
           pills.forEach((p, idx) => {
             const stepNum = idx + 1;
@@ -2076,6 +1078,7 @@
           });
           panels.forEach((panel, idx) => {
             panel.classList.toggle('is-active', idx + 1 === step);
+            if (idx + 1 === step) panel.querySelector('h1').focus({ preventScroll: true });
           });
         }
 
@@ -2090,19 +1093,34 @@
         btnNext3.addEventListener('click', () => goToStep(4));
         btnBack4.addEventListener('click', () => goToStep(3));
 
-        btnEnterWorkspaceDirect?.addEventListener('click', () => window.location.replace('/'));
-
-        if (btnReconfigureSetup) {
-          btnReconfigureSetup.addEventListener('click', () => {
-            goToStep(1);
-            if (pageTitle) pageTitle.textContent = 'Connect your Sleek account';
-            if (pageDesc)
-              pageDesc.textContent =
-                'Choose a palette, font, and default AI model to personalize your workspace.';
-            if (returningNotice) returningNotice.style.display = 'none';
-          });
+        async function finishSetup() {
+          if (body.hasAttribute('aria-busy')) return;
+          body.setAttribute('aria-busy', 'true');
+          document.querySelector('main').inert = true;
+          statusBanner.style.display = 'flex';
+          statusBanner.textContent = 'Opening your workspace…';
+          try {
+            if (!(await saveSetupModel())) {
+              goToStep(3);
+              setupModelStatusBadge.className = 'is-error';
+              setupModelStatusBadge.style.display = 'block';
+              setupModelStatusBadge.textContent =
+                'Could not activate this model. Check the endpoint and API key, or choose Clear to keep the current settings.';
+              statusBanner.textContent = 'Connected. Your draft is ready.';
+              return;
+            }
+            localStorage.setItem('sis_setup_completed', 'true');
+            window.enterDraftWorkspace();
+          } catch {
+            statusBanner.textContent =
+              'Allow tab storage or copy and clear your draft before continuing.';
+          } finally {
+            document.querySelector('main').inert = false;
+            body.removeAttribute('aria-busy');
+          }
         }
-
+        btnEnterWorkspace.addEventListener('click', finishSetup);
+        btnEnterWorkspaceDirect.addEventListener('click', finishSetup);
         function showReturningMode() {
           goToStep(4);
         }
@@ -2121,6 +1139,12 @@
 
           // Enter key advances
           if (e.key === 'Enter') {
+            if (e.isComposing || e.repeat || e.target.closest?.('button, a, summary')) return;
+            if (['directSleekId', 'directPasscode'].includes(document.activeElement?.id)) {
+              e.preventDefault();
+              btnAuthenticateDirect.click();
+              return;
+            }
             if (isInputActive) {
               if (document.activeElement?.id === 'btnAuthenticateDirect') return;
               // If in inputs in step 3, Enter can advance
@@ -2170,27 +1194,20 @@
                 curIdx = (curIdx + 1) % themes.length;
               else curIdx = (curIdx - 1 + themes.length) % themes.length;
               applyTheme(themes[curIdx]);
+              e.preventDefault();
+              document.querySelector('#stepPanel' + currentStep + ' .is-selected').focus();
             } else if (currentStep === 2) {
-              const fonts = ['editorial', 'sans', 'mono', 'grotesk'];
+              const fonts = ['editorial', 'sans', 'mono', 'grotesk', 'inter'];
               let curIdx = fonts.indexOf(selectedFont);
               if (e.key === 'ArrowRight' || e.key === 'ArrowDown')
                 curIdx = (curIdx + 1) % fonts.length;
               else curIdx = (curIdx - 1 + fonts.length) % fonts.length;
               applyFont(fonts[curIdx]);
+              e.preventDefault();
+              document.querySelector('#stepPanel' + currentStep + ' .is-selected').focus();
             }
           }
         });
-
-        fetch('/api/provider/profiles')
-          .then((r) => r.json())
-          .then((data) => {
-            if (data?.active && data.active.baseURL && data.active.model) {
-              if (setupBaseUrl) setupBaseUrl.value = data.active.baseURL;
-              if (setupModel) setupModel.value = data.active.model;
-              localStorage.setItem('sis_default_model', data.active.model);
-            }
-          })
-          .catch(() => {});
 
         // Sleek Account Connect via Browser
         async function initiateSleekAuth() {
@@ -2263,22 +1280,26 @@
 
         function startPolling(state) {
           if (pollTimer) clearInterval(pollTimer);
+          let pending = false;
           pollTimer = setInterval(async () => {
+            if (pending || authState !== state) return;
+            pending = true;
             try {
               const res = await fetch('/api/silisleek/auth', {
                 method: 'POST',
                 credentials: 'include',
                 headers: { 'Content-Type': 'application/json' },
+                signal: AbortSignal.timeout(12000),
                 body: JSON.stringify({ state }),
               });
               const reply = await res.json();
 
+              if (state !== authState) return;
+              if (!res.ok) throw new Error(reply.message || reply.error || 'Reconnect with Sleek.');
               if (reply.status === 'complete') {
                 clearInterval(pollTimer);
                 if (!reply.user?.sleekId)
-                  throw new Error(
-                    'Identity was not confirmed. Reconnect with Sleek.',
-                  );
+                  throw new Error('Identity was not confirmed. Reconnect with Sleek.');
                 onAuthSuccess(reply.user, reply);
               } else if (['failed', 'expired'].includes(reply.status)) {
                 clearInterval(pollTimer);
@@ -2293,12 +1314,20 @@
                 err.message || 'Authorization failed. Try connecting again.';
               btnConnectBrowser.disabled = false;
               btnConnectText.textContent = 'Reconnect with Sleek';
+              btnConnectBrowser.style.display = 'inline-flex';
+              if (btnContinueSleek) btnContinueSleek.style.display = 'none';
+            } finally {
+              pending = false;
             }
           }, 1500);
         }
 
         async function onAuthSuccess(user, reply = null) {
-          localStorage.setItem('sis_setup_completed', 'true');
+          clearInterval(pollTimer);
+          authState = null;
+          document.getElementById('directPasscode').value = '';
+          document.getElementById('directAuthDetails').hidden = true;
+
           try {
             localStorage.removeItem('sis_session_token');
             localStorage.removeItem('sleek_token');
@@ -2306,25 +1335,12 @@
           if (user?.sleekId) {
             localStorage.setItem('sis_sleek_id', user.sleekId);
           }
-          const modelSaved = await saveSetupModel();
-          statusBanner.className = modelSaved
-            ? 'status-banner is-success'
-            : 'status-banner is-error';
-          statusBanner.textContent = modelSaved
-            ? `Connected as ${user.sleekId}. You can open Supergence.`
-            : `Connected as ${user.sleekId}. Model settings could not be saved; configure them in the workspace.`;
           btnConnectBrowser.style.display = 'none';
-          if (btnContinueSleek) btnContinueSleek.style.display = 'none';
-          if (btnLocalMode) btnLocalMode.style.display = 'none';
+          btnContinueSleek.style.display = 'none';
+          btnLocalMode.style.display = 'none';
           authExternalLinkWrapper.style.display = 'none';
           btnEnterWorkspace.style.display = 'inline-flex';
-          btnEnterWorkspace.focus();
-          btnEnterWorkspace.addEventListener('click', () => {
-            window.location.replace('/');
-          });
-          setTimeout(() => {
-            window.location.replace('/');
-          }, 1000);
+          await finishSetup();
         }
 
         async function prepareSleekAuthLink() {
@@ -2340,6 +1356,7 @@
             const data = await res.json();
             if (data.url) {
               if (link) {
+                btnConnectBrowser.style.display = 'none';
                 link.href = data.url;
                 link.style.display = 'inline-flex';
               }
@@ -2353,6 +1370,9 @@
 
         btnContinueSleek?.addEventListener('click', () => {
           if (authState) {
+            statusBanner.style.display = 'flex';
+            statusBanner.className = 'status-banner is-loading';
+            statusBanner.textContent = 'Finish signing in in your browser.';
             startPolling(authState);
           }
         });
@@ -2363,14 +1383,11 @@
           btnAuthenticateDirect.addEventListener('click', async () => {
             const sleekId = document.getElementById('directSleekId')?.value.trim();
             const passcode = document.getElementById('directPasscode')?.value;
-            const role = document.getElementById('directRoleSelect')?.value || 'creator';
 
-            if (!sleekId) {
+            if (!sleekId || !passcode?.trim()) {
               if (directAuthStatus) {
                 directAuthStatus.style.display = 'block';
-                directAuthStatus.style.background = 'rgba(255, 255, 255, 0.08)';
-                directAuthStatus.style.color = '#ffffff';
-                directAuthStatus.textContent = 'Enter a valid Sleek ID.';
+                directAuthStatus.textContent = 'Enter your Sleek ID and password.';
               }
               return;
             }
@@ -2378,9 +1395,7 @@
             btnAuthenticateDirect.disabled = true;
             if (directAuthStatus) {
               directAuthStatus.style.display = 'block';
-              directAuthStatus.style.background = 'rgba(255, 255, 255, 0.06)';
-              directAuthStatus.style.color = '#ffffff';
-              directAuthStatus.textContent = 'Authenticating with server-side gateway...';
+              directAuthStatus.textContent = 'Signing in…';
             }
 
             try {
@@ -2388,13 +1403,12 @@
                 method: 'POST',
                 credentials: 'include',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ sleekId, passcode, role }),
+                signal: AbortSignal.timeout(12000),
+                body: JSON.stringify({ sleekId, passcode }),
               });
               const reply = await res.json();
               if (res.ok && reply.status === 'complete' && reply.user) {
                 if (directAuthStatus) {
-                  directAuthStatus.style.background = 'rgba(255, 255, 255, 0.12)';
-                  directAuthStatus.style.color = '#ffffff';
                   directAuthStatus.textContent = `✓ Authenticated as ${reply.user.sleekId}! Launching Supergence...`;
                 }
                 await onAuthSuccess(reply.user, reply);
@@ -2404,9 +1418,7 @@
             } catch (err) {
               if (directAuthStatus) {
                 directAuthStatus.style.display = 'block';
-                directAuthStatus.style.background = 'rgba(255, 255, 255, 0.08)';
-                directAuthStatus.style.color = '#cbd5e1';
-                directAuthStatus.textContent = `✗ ${err.message}`;
+                directAuthStatus.textContent = `${err.message}`;
               }
             } finally {
               btnAuthenticateDirect.disabled = false;
@@ -2421,6 +1433,7 @@
               method: 'POST',
               credentials: 'include',
               headers: { 'Content-Type': 'application/json' },
+              signal: AbortSignal.timeout(12000),
               body: JSON.stringify({ localOffline: true }),
             });
             const reply = await res.json().catch(() => ({}));
@@ -2439,18 +1452,30 @@
           }
         });
 
-        prepareSleekAuthLink();
         btnConnectBrowser.addEventListener('click', initiateSleekAuth);
 
         // Pre-check if already signed in (server-side session is the only source of truth)
         fetch('/api/silisleek/session', { credentials: 'include' })
           .then((r) => r.json())
           .then((data) => {
+            if (!data.authenticated) {
+              if (isSetupCompleted && !modelEdited) showReturningMode();
+              prepareSleekAuthLink();
+            }
             if (data.authenticated && data.user?.sleekId) {
               if (isSetupCompleted) {
                 window.location.replace('/');
                 return;
               }
+              fetch('/api/provider/status')
+                .then((r) => r.json())
+                .then((data) => {
+                  if (!modelEdited && data.configured) window.updateComposerPreview(data.model);
+                })
+                .catch(() => {});
+              btnTestSetupModel.style.display = 'flex';
+              btnLocalMode.style.display = 'none';
+              document.getElementById('directAuthDetails').hidden = true;
               btnConnectText.textContent = `Connected as ${data.user.sleekId}`;
               statusBanner.className = 'status-banner is-success';
               statusBanner.style.display = 'flex';

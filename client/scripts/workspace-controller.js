@@ -621,6 +621,26 @@ function renderDockReactions(dock, key) {
   });
 
   dock.appendChild(trigger);
+
+  const reply = document.createElement('button');
+  reply.type = 'button';
+  reply.className = 'sg-reaction-trigger sg-message-reply';
+  reply.title = 'Reply to this message';
+  reply.setAttribute('aria-label', 'Reply to this message');
+  reply.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 10-4 4 4 4"/><path d="M5 14h10a4 4 0 0 0 4-4V7"/></svg>';
+  reply.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const bubble = dock.closest('.user-query-pill, .response-synthesis-card, .sg-agent-progress-message');
+    const content = bubble?.querySelector('.user-query-content, .response-body-markdown, .sg-agent-progress-content')?.innerText.trim();
+    const composer = document.getElementById('sgCardInput') || document.getElementById('workspaceInp');
+    if (!content || !composer) return;
+    const quote = content.split('\n').map((line) => `> ${line}`).join('\n');
+    composer.value = `${quote}\n\n${composer.value}`;
+    composer.dispatchEvent(new Event('input', { bubbles: true }));
+    composer.focus();
+    composer.setSelectionRange(composer.value.length, composer.value.length);
+  });
+  dock.appendChild(reply);
 }
 
 window.setTurnReaction = function(turnId, role, emoji, count = 1, userReacted = false) {
@@ -658,7 +678,8 @@ function createTurnElement(q, turnId) {
           <div class="work-tree-body"></div>
         </div>
         <div class="response-synthesis-card">
-          <div class="sg-bubble-avatar-badge" aria-label="Supergence Avatar" title="Supergence Assistant">
+          <div class="response-agent-header">
+            <div class="sg-bubble-avatar-badge" aria-hidden="true">
             <svg class="sg-avatar-eyes-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <ellipse class="sg-eye-sclera" cx="8" cy="12" rx="3.6" ry="4.6" fill="#f4f4f5"/>
               <ellipse class="sg-eye-iris sg-eye-left" cx="8.3" cy="12" rx="2.2" ry="3.2" fill="#8b5cf6"/>
@@ -669,8 +690,7 @@ function createTurnElement(q, turnId) {
               <circle class="sg-eye-pupil" cx="16.5" cy="12" r="1.3" fill="#2e1065"/>
               <circle class="sg-eye-glint" cx="15.5" cy="10.8" r="0.75" fill="#ffffff"/>
             </svg>
-          </div>
-          <div class="response-agent-header">
+            </div>
             <span class="resp-agent-indicator"></span>
             <span class="resp-agent-name">Supergence</span>
           </div>
@@ -764,8 +784,26 @@ function removeLegacyToolProgress(text, calls = []) {
     .trim();
 }
 
-function renderWorkCommentary(turn, text) {
+function renderWorkCommentary(turn, text, { asMessage = false, animate = false } = {}) {
   if (typeof text !== 'string' || !text.trim()) return;
+  if (asMessage) {
+    const reply = turn.querySelector('.response-synthesis-card');
+    const message = document.createElement('article');
+    message.className = 'sg-agent-progress-message';
+    if (animate) message.classList.add('sg-message-arriving');
+    const content = document.createElement('div');
+    content.className = 'sg-agent-progress-content';
+    content.innerHTML = formatMarkdown(text);
+    message.append(content);
+    const dock = document.createElement('div');
+    dock.className = 'sg-bubble-reactions';
+    dock.dataset.turnRole = 'progress';
+    dock.dataset.turnId = `${turn.id}-progress-${turn.querySelectorAll('.sg-agent-progress-message').length}`;
+    message.append(dock);
+    initBubbleReactions(message);
+    reply.before(message);
+    return;
+  }
   const body = turn.querySelector('.work-tree-body');
   if (!body) return;
   const item = document.createElement('div');
@@ -871,7 +909,7 @@ function restoreWorkSteps(turn, steps, calls) {
   const byId = new Map((calls || []).map((call) => [String(call.id), call]));
   const rendered = new Set();
   for (const step of steps || []) {
-    if (step.kind === 'commentary') renderWorkCommentary(turn, step.text);
+    if (step.kind === 'commentary') renderWorkCommentary(turn, step.text, { asMessage: true });
     else if (step.kind === 'tool' && byId.has(String(step.id))) {
       renderWorkTool(turn, byId.get(String(step.id)));
       rendered.add(String(step.id));
@@ -884,44 +922,31 @@ function legacyTurnError(text) {
   return /^Previous attempt did not finish:\s*(\S[^\r\n]*)$/i.exec(String(text || '').trim())?.[1];
 }
 
-async function ensureSleekSession(force = false) {
-  try {
-    if (!force) {
-      const checkRes = await fetch('/api/silisleek/session', { credentials: 'include' });
-      if (checkRes.ok) {
-        const sessionData = await checkRes.json();
-        if (sessionData.authenticated && sessionData.user?.sleekId) {
-          return true;
-        }
-      }
-    }
-    const authRes = await fetch('/api/silisleek/auth', {
-      method: 'POST',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ localOffline: true }),
-    });
-    if (authRes.ok) {
-      const reply = await authRes.json();
-      if (reply.status === 'complete' && reply.user) {
-        try {
-          localStorage.removeItem('sis_session_token');
-          localStorage.removeItem('sleek_token');
-        } catch (_) {}
-        if (reply.user?.sleekId) {
-          localStorage.setItem('sis_sleek_id', reply.user.sleekId);
-        }
-        return true;
-      }
-    }
-  } catch (err) {
-    console.warn('[ensureSleekSession] Notice:', err.message);
+function readableRequestError(status, body, statusText) {
+  let message = String(body || '').trim();
+  if (message.startsWith('{') || message.startsWith('[')) {
+    try {
+      const parsed = JSON.parse(message);
+      message = String(parsed?.error || parsed?.message || '').trim();
+    } catch (_) {}
   }
-  return false;
+  if (message.length > 280) message = `${message.slice(0, 277)}…`;
+  return message || statusText || `Request failed (${status})`;
+}
+
+async function ensureSleekSession() {
+  try {
+    const response = await fetch('/api/silisleek/session', { credentials: 'include', cache: 'no-store' });
+    if (!response.ok) return false;
+    const session = await response.json();
+    return Boolean(session.authenticated && session.user?.sleekId);
+  } catch {
+    return false;
+  }
 }
 window.ensureSleekSession = ensureSleekSession;
 
-function renderTurnError(activeTurnEl, activeResponseBody, errMessage, onRetry) {
+function renderTurnError(activeTurnEl, activeResponseBody, errMessage, onRetry, partialText = '') {
   if (!activeResponseBody) return;
   activeResponseBody.classList.remove('is-streaming');
   if (activeTurnEl) activeTurnEl.dataset.agentState = 'idle';
@@ -932,8 +957,7 @@ function renderTurnError(activeTurnEl, activeResponseBody, errMessage, onRetry) 
       : errMessage?.message || 'The unified system encountered an unexpected error.';
 
   if (cleanMsg === 'Failed to fetch' || cleanMsg.includes('ERR_CONNECTION_REFUSED')) {
-    cleanMsg =
-      'Supergence local engine is reconnecting. Ensure the server is active on port 3009 and click Retry Turn.';
+    cleanMsg = 'Supergence stopped responding. Start it again, then retry this message.';
   } else if (
     cleanMsg.toLowerCase().includes('connection error') ||
     cleanMsg.toLowerCase().includes('all configured ai gateways') ||
@@ -941,7 +965,7 @@ function renderTurnError(activeTurnEl, activeResponseBody, errMessage, onRetry) 
     cleanMsg.toLowerCase().includes('upstream request failed')
   ) {
     cleanMsg =
-      'Could not connect to the AI model provider. Check that your local model service or API endpoint is active, or configure a provider in Settings.';
+      'Check that your model service is running or choose another model provider in Settings.';
   }
 
   const isAuthError =
@@ -954,12 +978,12 @@ function renderTurnError(activeTurnEl, activeResponseBody, errMessage, onRetry) 
     cleanMsg.toLowerCase().includes('model is unavailable') ||
     cleanMsg.toLowerCase().includes('upstream request failed');
 
-  const banner = document.createElement('div');
+  const banner = document.createElement('article');
   banner.className = 'sis-turn-error-banner';
   banner.setAttribute('role', 'alert');
   banner.innerHTML = `
     <div class="sis-turn-error-icon">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${isAuthError ? '#38bdf8' : isProviderError ? '#f59e0b' : '#f87171'}" stroke-width="2">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
         ${isAuthError
           ? '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
           : '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'
@@ -967,14 +991,14 @@ function renderTurnError(activeTurnEl, activeResponseBody, errMessage, onRetry) 
       </svg>
     </div>
     <div class="sis-turn-error-content">
-      <div class="sis-turn-error-title">${isAuthError ? 'Sleek ID Sign-In Required' : isProviderError ? 'AI Provider Connection Needed' : 'Turn Interrupted'}</div>
+      <div class="sis-turn-error-title">${isAuthError ? 'Sign in with Sleek ID' : isProviderError ? 'Can’t reach the model provider' : 'Reply interrupted'}</div>
       <div class="sis-turn-error-desc">${isAuthError ? 'Sign in with your Sleek ID to use Supergence and execute tasks.' : escapeHtml(cleanMsg)}</div>
     </div>
-    <div class="sis-turn-error-actions" style="display:inline-flex; gap:8px; align-items:center;">
-      ${isAuthError ? '<button type="button" class="sis-btn-error-signin" style="background:#38bdf8; color:#020617; font-weight:600; padding:6px 12px; border-radius:6px; border:none; cursor:pointer; font-size:12px;">1-Click Connect</button>' : ''}
-      ${isAuthError ? '<a href="/sleek-login" class="sis-btn-error-login" style="background:rgba(255,255,255,0.08); color:#f8fafc; padding:6px 12px; border-radius:6px; text-decoration:none; font-size:12px; display:inline-flex; align-items:center;">Sleek Login</a>' : ''}
-      ${isProviderError ? '<button type="button" class="sis-btn-error-settings" style="background:rgba(255,255,255,0.08); color:#f8fafc; padding:6px 12px; border-radius:6px; border:1px solid rgba(255,255,255,0.15); cursor:pointer; font-size:12px;">Open Settings</button>' : ''}
-      ${onRetry ? '<button type="button" class="sis-btn-error-retry">Retry Turn</button>' : ''}
+    <div class="sis-turn-error-actions">
+      ${isAuthError ? '<button type="button" class="sis-btn-error-signin">Connect</button>' : ''}
+      ${isAuthError ? '<a href="/sleek-login" class="sis-btn-error-login">Sign in</a>' : ''}
+      ${isProviderError ? '<button type="button" class="sis-btn-error-settings">Open Settings</button>' : ''}
+      ${onRetry ? '<button type="button" class="sis-btn-error-retry">Retry</button>' : ''}
     </div>
   `;
 
@@ -985,7 +1009,7 @@ function renderTurnError(activeTurnEl, activeResponseBody, errMessage, onRetry) 
         btn.disabled = true;
         btn.textContent = 'Connecting...';
       }
-      const ok = await ensureSleekSession(true);
+      const ok = await ensureSleekSession();
       if (ok) {
         if (btn) btn.textContent = 'Connected!';
         banner.remove();
@@ -1001,25 +1025,31 @@ function renderTurnError(activeTurnEl, activeResponseBody, errMessage, onRetry) 
   }
 
   banner.querySelector('.sis-btn-error-settings')?.addEventListener('click', () => {
-    if (typeof window.openWorkspaceStylesWindow === 'function') {
-      window.openWorkspaceStylesWindow('provider');
+    if (typeof window.openStylesWindow === 'function') {
+      window.openStylesWindow('provider');
     } else {
       const drawer = document.getElementById('sisSettingsDrawer');
       if (drawer) drawer.classList.add('is-open');
     }
   });
 
-  if (activeTurnEl?.closest('#sgCardMessages')) {
-    activeTurnEl.dataset.responseError = 'true';
-    activeResponseBody.textContent = isAuthError ? 'Authentication Required' : 'Error occurred';
-    activeTurnEl.querySelector('.sis-turn-error-banner')?.remove();
-    activeResponseBody.closest('.response-synthesis-card').after(banner);
-  } else {
-    activeResponseBody.replaceChildren(banner);
-  }
+  const hasReply = Boolean(partialText.trim());
+  const reply = activeResponseBody.closest('.response-synthesis-card');
+  activeTurnEl.dataset.responseError = hasReply ? 'partial' : 'empty';
+  activeResponseBody.innerHTML = hasReply ? formatMarkdown(partialText) : '';
+  reply.hidden = !hasReply;
+  activeTurnEl.querySelector('.sis-turn-error-banner')?.remove();
+  reply.after(banner);
 }
 
 // ── Execute Turn in Workspace & Stream Work Tree Steps (Accumulating Multi-Turn) ──
+function selectedEffort(queuedContext) {
+  const stored = queuedContext?.effort;
+  if (Number.isInteger(stored) && stored >= 1 && stored <= 5) return stored;
+  const live = window.SupergenceEffort?.level?.();
+  return Number.isInteger(live) && live >= 1 && live <= 5 ? live : undefined;
+}
+
 async function executeTurnInWorkspace(
   q,
   queuedTurn = null,
@@ -1034,8 +1064,10 @@ async function executeTurnInWorkspace(
     'conv-ws-' + Date.now();
   if (!queuedContext) window.__activeWorkspaceConvId = activeWorkspaceConvId;
   const turnHistory = queuedContext?.history || (window.__workspaceChatHistory ||= []);
+  const effortLevel = selectedEffort(queuedContext);
   if (taskRunning) {
     const turn = createTurnElement(q, 'turn-queued-' + crypto.randomUUID());
+    turn.querySelector('.user-query-pill')?.classList.add('sg-message-arriving');
     turn.querySelector('.response-synthesis-card').hidden = true;
     turn.dataset.queued = 'true';
     getWorkspaceTurnContainer()?.append(turn);
@@ -1043,7 +1075,11 @@ async function executeTurnInWorkspace(
       query: q,
       turn,
       agentId: selectedAgentId,
-      context: { conversationId: activeWorkspaceConvId, history: turnHistory },
+      context: {
+        conversationId: activeWorkspaceConvId,
+        history: turnHistory,
+        effort: selectedEffort(),
+      },
     });
     window.dispatchEvent(
       new CustomEvent('workspace-message-queued', {
@@ -1053,6 +1089,7 @@ async function executeTurnInWorkspace(
     return;
   }
   taskRunning = true;
+  try {
   const requestedAgentId = selectedAgentId || 'agent-supergence';
   let agentTurnOutcome = 'error';
   document.body.dataset.agentWorking = 'true';
@@ -1080,41 +1117,17 @@ async function executeTurnInWorkspace(
     currentTitle.textContent = q;
     currentTitle.title = q;
   }
-  const firstTurn = stream ? stream.querySelector('.chat-turn-item') : null;
   let activeTurnEl;
-
-  // Check if first turn is still in the pristine untouched state
-  const isInitialPristine =
-    firstTurn &&
-    firstTurn.querySelector('.response-body-markdown') &&
-    (firstTurn
-      .querySelector('.response-body-markdown')
-      .textContent.includes('Connecting to unified intelligence...') ||
-      firstTurn
-        .querySelector('.response-body-markdown')
-        .textContent.includes('Ready for mission instructions') ||
-      firstTurn
-        .querySelector('.response-body-markdown')
-        .textContent.includes('Welcome to Supergence'));
 
   if (queuedTurn) {
     activeTurnEl = queuedTurn;
     if (stream && !activeTurnEl.isConnected) stream.append(activeTurnEl);
     activeTurnEl.querySelector('.response-synthesis-card').hidden = false;
     delete activeTurnEl.dataset.queued;
-  } else if (isInitialPristine) {
-    activeTurnEl = firstTurn;
-    const qPillWrap = activeTurnEl.querySelector('.user-query-pill-wrap');
-    if (qPillWrap) qPillWrap.style.display = 'flex';
-    const qContent = activeTurnEl.querySelector('.user-query-content');
-    if (qContent) qContent.innerHTML = formatMarkdown(q);
-    else {
-      const qPill = activeTurnEl.querySelector('.user-query-pill');
-      if (qPill) qPill.innerHTML = formatMarkdown(q);
-    }
   } else {
     const turnId = 'turn-' + crypto.randomUUID();
     activeTurnEl = createTurnElement(q, turnId);
+    activeTurnEl.querySelector('.user-query-pill')?.classList.add('sg-message-arriving');
     if (stream) stream.appendChild(activeTurnEl);
   }
 
@@ -1138,10 +1151,15 @@ async function executeTurnInWorkspace(
   }
   if (activeResponseBody) {
     activeResponseBody.dataset.revealedWords = '0';
-    activeResponseBody.innerHTML =
-      typeof window.renderModernLoader === 'function'
-        ? window.renderModernLoader('Thinking...')
-        : '<div class="sg-agent-thinking-pill"><span class="sg-agent-thinking-dots"><span class="sg-agent-dot sg-dot-1"></span><span class="sg-agent-dot sg-dot-2"></span><span class="sg-agent-dot sg-dot-3"></span></span><span class="sg-agent-thinking-label">Thinking…</span></div>';
+    if (activeTurnEl.closest('#sgCardMessages') && window.SupergenceTasks) {
+      activeResponseBody.closest('.response-synthesis-card').hidden = true;
+      activeResponseBody.replaceChildren();
+    } else {
+      activeResponseBody.innerHTML =
+        typeof window.renderModernLoader === 'function'
+          ? window.renderModernLoader('Thinking...')
+          : '<div class="sg-agent-thinking-pill"><span class="sg-agent-thinking-dots"><span class="sg-agent-dot sg-dot-1"></span><span class="sg-agent-dot sg-dot-2"></span><span class="sg-agent-dot sg-dot-3"></span></span><span class="sg-agent-thinking-label">Thinking…</span></div>';
+    }
   }
   if (activeWorkTreeBody) activeWorkTreeBody.innerHTML = '';
 
@@ -1152,7 +1170,6 @@ async function executeTurnInWorkspace(
     conversationId: activeWorkspaceConvId,
     requestId,
   });
-  // Preserve thinking animation in activeResponseBody until streaming tokens arrive
   if (isVisibleConversation)
     void window.SupergenceChatWorkspace?.start({
       conversationId: activeWorkspaceConvId,
@@ -1289,6 +1306,7 @@ async function executeTurnInWorkspace(
         requestId,
       );
     }
+    activeResponseBody?.closest('.response-synthesis-card')?.removeAttribute('hidden');
     activeResponseBody?.classList.remove('is-streaming');
     activeTurnEl.dataset.agentState = 'idle';
     if (data.primaryAgent?.id) activeTurnEl.dataset.agentId = data.primaryAgent.id;
@@ -1325,11 +1343,17 @@ async function executeTurnInWorkspace(
           formatMarkdown(cleanResp || 'No response text was returned.'),
         );
     } else activeResponseBody?.replaceChildren();
+    if (activeResponseBody && data.saved === false) {
+      const unsaved = document.createElement('p');
+      unsaved.className = 'chat-stream-notice';
+      unsaved.setAttribute('role', 'status');
+      unsaved.textContent = data.saveError || 'This reply was not saved. Copy it before you leave this chat.';
+      activeResponseBody.append(unsaved);
+    }
     for (const call of data.toolCalls || []) renderWorkTool(activeTurnEl, call);
 
     if (
       activeResponseBody &&
-      activeTurnEl.closest('#sgCardMessages') &&
       data.taskStatus !== 'cancelled' &&
       (data.taskStatus === 'error' ||
         data.error ||
@@ -1339,6 +1363,8 @@ async function executeTurnInWorkspace(
         activeTurnEl,
         activeResponseBody,
         data.error || 'This attempt did not finish. Your request remains saved.',
+        undefined,
+        sanitizeTurnResponse(removeLegacyToolProgress(data.response, data.toolCalls)),
       );
     } else if (
       activeResponseBody &&
@@ -1450,12 +1476,13 @@ async function executeTurnInWorkspace(
           requestId,
           agentId: selectedAgentId || undefined,
           history: historyForRequest,
+          ...(Number.isInteger(effortLevel) ? { effort: effortLevel } : {}),
         }),
       });
 
       if (streamRes.status === 401) {
         console.warn('[Workspace] Stream received 401. Re-authenticating Sleek session...');
-        const reauthed = await ensureSleekSession(true);
+        const reauthed = await ensureSleekSession();
         if (reauthed) {
           streamRes = await fetch('/api/sis/unified-turn-stream', {
             method: 'POST',
@@ -1468,6 +1495,7 @@ async function executeTurnInWorkspace(
               requestId,
               agentId: selectedAgentId || undefined,
               history: historyForRequest,
+              ...(Number.isInteger(effortLevel) ? { effort: effortLevel } : {}),
             }),
           });
         }
@@ -1505,7 +1533,7 @@ async function executeTurnInWorkspace(
 
             if (eventType === 'work-step') {
               if (parsedData?.kind === 'commentary') {
-                renderWorkCommentary(activeTurnEl, parsedData.text);
+                renderWorkCommentary(activeTurnEl, parsedData.text, { asMessage: true, animate: true });
                 streamedTokens = '';
                 streamer.reset();
               }
@@ -1515,6 +1543,7 @@ async function executeTurnInWorkspace(
               if (activeTurnEl.dataset.agentState !== 'replying') {
                 taskControl?.update({ message: 'Writing a reply…' });
               }
+              activeResponseBody?.closest('.response-synthesis-card')?.removeAttribute('hidden');
               activeTurnEl.dataset.agentState = 'replying';
               streamSucceeded = true;
               const fullText =
@@ -1537,7 +1566,7 @@ async function executeTurnInWorkspace(
               );
               if (streamedTokens) {
                 if (!isLegacyToolProgress(streamedTokens, parsedData?.tool))
-                  renderWorkCommentary(activeTurnEl, streamedTokens);
+                  renderWorkCommentary(activeTurnEl, streamedTokens, { asMessage: true, animate: true });
                 streamedTokens = '';
                 streamer.reset();
               }
@@ -1591,17 +1620,21 @@ async function executeTurnInWorkspace(
           requestId,
           agentId: selectedAgentId || undefined,
           history: historyForRequest,
+          ...(Number.isInteger(effortLevel) ? { effort: effortLevel } : {}),
         },
         (state) => taskControl?.update(state),
       );
       if (
         recovered &&
-        (recovered.response || ['completed', 'blocked', 'cancelled'].includes(recovered.taskStatus))
+        ['completed', 'blocked', 'cancelled'].includes(recovered.taskStatus)
       ) {
         streamedFinalData = recovered;
         streamer.finish(recovered.response);
         renderCompletedTurn(recovered);
-      } else streamFailure = new Error(recovered?.error || 'Saved task progress is unavailable.');
+      } else {
+        streamedTokens = recovered?.response || streamedTokens;
+        streamFailure = new Error(recovered?.error || streamFailure?.message || 'Saved task progress is unavailable.');
+      }
     }
     if (streamOpened && !streamedFinalData) {
       streamer.stop();
@@ -1615,7 +1648,7 @@ async function executeTurnInWorkspace(
       });
       renderTurnError(activeTurnEl, activeResponseBody, errMsg, () => {
         void executeTurnInWorkspace(q, null, selectedAgentId);
-      });
+      }, sanitizeTurnResponse(streamedTokens));
     }
 
     // Use the non-streaming route only when a stream could not be opened.
@@ -1636,19 +1669,21 @@ async function executeTurnInWorkspace(
               requestId,
               agentId: selectedAgentId || undefined,
               history: historyForRequest,
+              ...(Number.isInteger(effortLevel) ? { effort: effortLevel } : {}),
             }),
           });
 
           if (!res.ok) {
             const errTxt = await res.text();
+            const errMsg = readableRequestError(res.status, errTxt, res.statusText);
             if (res.status === 401 && attempt === 1) {
               console.warn('[Workspace] 401 received. Re-authenticating Sleek session...');
-              const reauthed = await ensureSleekSession(true);
+              const reauthed = await ensureSleekSession();
               if (reauthed) {
                 continue;
               }
             }
-            throw new Error(`HTTP ${res.status}: ${errTxt || res.statusText}`);
+            throw new Error(errMsg);
           }
 
           const data = await res.json();
@@ -1672,7 +1707,7 @@ async function executeTurnInWorkspace(
         console.error('[Workspace Turn Final Error]:', lastError);
         renderTurnError(activeTurnEl, activeResponseBody, lastError.message, () => {
           void executeTurnInWorkspace(q, null, selectedAgentId);
-        });
+        }, sanitizeTurnResponse(streamedTokens));
         if (activeWorkTreeBody) {
           activeWorkTreeBody.innerHTML = `
                 <div class="work-tree-node">
@@ -1694,9 +1729,10 @@ async function executeTurnInWorkspace(
   } catch (turnErr) {
     streamer.stop();
     console.error('[Workspace Turn Unhandled Error]:', turnErr);
+    rememberAssistant(streamedTokens, { status: 'error', error: turnErr.message });
     renderTurnError(activeTurnEl, activeResponseBody, turnErr.message, () => {
       void executeTurnInWorkspace(q, null, selectedAgentId);
-    });
+    }, sanitizeTurnResponse(streamedTokens));
   } finally {
     taskRunning = false;
     if (activeTurnEl) activeTurnEl.dataset.agentState = 'idle';
@@ -1727,6 +1763,32 @@ async function executeTurnInWorkspace(
         nextMessage.agentId,
         nextMessage.context,
       );
+  }
+  } catch (setupErr) {
+    taskRunning = false;
+    document.body.dataset.agentWorking = 'false';
+    window.dispatchEvent(
+      new CustomEvent('workspace-turn-state', {
+        detail: { working: false, agentId: selectedAgentId || 'agent-supergence', outcome: 'error' },
+      }),
+    );
+    if (workspaceSendBtn) {
+      workspaceSendBtn.disabled = false;
+      workspaceSendBtn.style.opacity = '1';
+    }
+    if (sendBtn) {
+      sendBtn.disabled = false;
+      sendBtn.style.opacity = '1';
+    }
+    const cardSubmit = document.getElementById('sgCardSubmitBtn');
+    if (cardSubmit) {
+      cardSubmit.disabled = false;
+      cardSubmit.style.opacity = '1';
+    }
+    const composer =
+      document.getElementById('sgCardInput') || document.getElementById('sgLandingInput');
+    if (composer && !String(composer.value || '').trim()) composer.value = q;
+    console.error('[Workspace] Could not start this message:', setupErr);
   }
 }
 window.executeTurnInWorkspace = executeTurnInWorkspace;
@@ -1960,8 +2022,9 @@ window.loadWorkspaceConversation = async function (convId) {
           curTurnEl.querySelector('.response-body-markdown').innerHTML = '';
           stream.appendChild(curTurnEl);
         } else if (msg.role === 'assistant') {
-          if (!curTurnEl) {
-            curTurnEl = createTurnElement('Autonomous System Trace', 'turn-' + idx);
+          if (!curTurnEl || messages[idx - 1]?.role === 'assistant') {
+            curTurnEl = createTurnElement('', 'turn-' + idx);
+            curTurnEl.querySelector('.user-query-pill-wrap')?.remove();
             stream.appendChild(curTurnEl);
           }
           if (msg.agent?.name)
@@ -1991,16 +2054,15 @@ window.loadWorkspaceConversation = async function (convId) {
             renderAremActivity(curTurnEl, msg.arem);
             restoreWorkSteps(curTurnEl, msg.workSteps, msg.toolCalls);
             respBody.innerHTML = formatMarkdown(cleanResp);
-            if (
-              (msg.status === 'error' || msg.error || legacyError) &&
-              curTurnEl.closest('#sgCardMessages')
-            ) {
+            if (msg.status === 'error' || (msg.error && msg.status !== 'cancelled') || legacyError) {
               renderTurnError(
                 curTurnEl,
                 respBody,
                 msg.error ||
                   legacyError ||
                   'This attempt did not finish. Your request remains saved.',
+                undefined,
+                legacyError ? '' : cleanResp,
               );
             } else if (msg.status === 'error' || msg.error) {
               const notice = document.createElement('p');
@@ -3617,6 +3679,10 @@ function initAgentBrowserWebSocketIndex() {
     agentBrowserWs.onmessage = (event) => {
       try {
         const data = JSON.parse(event.data);
+        if (data.type === 'proactive-suggestion') {
+          window.dispatchEvent(new CustomEvent('sis-proactive-suggestion', { detail: data }));
+          return;
+        }
         if (data.type === 'agent-browser-roster' && Array.isArray(data.roster)) {
           agentBrowserRoster = data.roster;
           renderAgentBrowserRibbonIndex(agentBrowserRoster);
@@ -3898,6 +3964,23 @@ try {
   }
 } catch (_) {}
 
+function sanitizeAgentWidgetHtml(html) {
+  const source = String(html || '');
+  if (window.DOMPurify?.sanitize) {
+    return window.DOMPurify.sanitize(source, {
+      FORBID_TAGS: ['script', 'iframe', 'object', 'embed', 'form'],
+    });
+  }
+  const doc = new DOMParser().parseFromString(source, 'text/html');
+  doc.querySelectorAll('script, iframe, object, embed, form').forEach((node) => node.remove());
+  doc.body.querySelectorAll('*').forEach((node) => {
+    for (const attr of [...node.attributes]) {
+      if (/^on/i.test(attr.name) || attr.name === 'srcdoc') node.removeAttribute(attr.name);
+    }
+  });
+  return doc.body.innerHTML;
+}
+
 function ensureFloatingLayer() {
   let layer = document.getElementById('sisFloatingLayer');
   if (!layer) {
@@ -3984,7 +4067,7 @@ window.mountAgentUIWidget = function (widget) {
     el.innerHTML = window.TaskPulse.templateHtml;
     window.TaskPulse.mount(el.querySelector('#task-pulse') || el);
   } else if (widget.html) {
-    el.innerHTML = widget.html;
+    el.innerHTML = sanitizeAgentWidgetHtml(widget.html);
     if (id === 'task_pulse' && window.TaskPulse) {
       const tpEl = el.querySelector('#task-pulse') || document.getElementById('task-pulse');
       if (tpEl) window.TaskPulse.mount(tpEl);
@@ -4049,7 +4132,12 @@ window.initAgentUIState = async function () {
     const state = await res.json();
     if (state.success) {
       if (state.theme || state.customCssVars || state.customCss) {
-        window.applyAgentUITheme(state);
+        // Keep first-run choices when the engine restores its default UI.
+        const chosen = localStorage.getItem('sis-ui-theme');
+        window.applyAgentUITheme({
+          ...state,
+          theme: ['warm', 'midnight', 'obsidian', 'cyber'].includes(chosen) ? chosen : state.theme,
+        });
       }
       if (Array.isArray(state.widgets)) {
         state.widgets.forEach((w) => {
@@ -6332,7 +6420,13 @@ async function bootEnterpriseWorkspace() {
   }
 
   const activeConv = localStorage.getItem('sis_workspace_conv');
-  if (!activeConv || !(await loadWorkspaceConversation(activeConv))) startNewWorkspaceThread();
+  // Hydrate after the final mount. A setup draft belongs in a new thread.
+  if (location.hash.startsWith('#draft-') && window.restoreSetupDraft) {
+    startNewWorkspaceThread();
+    window.restoreSetupDraft(document.getElementById('sgCardInput'));
+  } else if (!activeConv || !(await loadWorkspaceConversation(activeConv))) {
+    startNewWorkspaceThread();
+  }
   window.__sisWorkspaceReady = true;
   void ensureSleekSession();
 }

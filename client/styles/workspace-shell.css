@@ -2108,7 +2108,7 @@ body.sis-workspace-ui {
 
 .sis-workspace-ui .workspace-main-column {
   flex: 1 1 auto !important;
-  min-width: 440px !important;
+  min-width: min(440px, 100%) !important;
   max-width: none !important;
   display: flex !important;
   flex-direction: column !important;
@@ -2824,7 +2824,7 @@ body.sis-workspace-ui {
 
 .sis-workspace-ui .workspace-main-column {
   flex: 1 1 50% !important;
-  min-width: 440px !important;
+  min-width: min(440px, 100%) !important;
   height: 100% !important;
   background: #12131a !important;
   position: relative !important;

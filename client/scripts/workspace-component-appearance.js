@@ -158,7 +158,7 @@ export function mountComponentAppearance(openBackgroundSettings) {
       </div>
       <label class="sw-field-group" id="sgComponentOpacity">
         <span class="sw-field-label">Glass opacity <output></output></span>
-        <input name="opacity" type="range" min="25" max="95">
+        <input class="sg-workbench-range" name="opacity" type="range" min="25" max="95">
       </label>
       <p class="sw-card-desc" role="status" hidden></p>
       <footer class="sw-appearance-actions">
@@ -245,6 +245,10 @@ export function mountComponentAppearance(openBackgroundSettings) {
   function showOpacity() {
     form.querySelector('#sgComponentOpacity').hidden = finish.value !== 'glass';
     form.querySelector('output').value = `${opacity.value}%`;
+    opacity.style.setProperty(
+      '--sg-range-fill',
+      `${100 * (opacity.valueAsNumber - Number(opacity.min)) / (Number(opacity.max) - Number(opacity.min))}%`,
+    );
   }
 
   function showMenu(event) {

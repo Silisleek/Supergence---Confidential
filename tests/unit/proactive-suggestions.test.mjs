@@ -81,16 +81,15 @@ test('90-minute scheduling uses actual evidence, prevents overlap, deduplicates 
   const service = await new ProactiveSuggestions(dependencies).init({ schedule: false });
   assert.equal(service.snapshot().settings.enabled, false);
   await service.update({ enabled: true, desktopNotifications: true });
-  assert.equal(service.snapshot().nextCheckAt, now + 90 * 60000);
-  await service.tick();
-  assert.equal(scans, 0);
-  now += 90 * 60000;
+  assert.equal(service.snapshot().nextCheckAt, now);
   await Promise.all([service.tick(), service.tick()]);
   assert.equal(scans, 1);
   assert.equal(completions, 1);
   assert.equal(deliveries, 1);
   assert.equal(service.snapshot().inbox.length, 1);
-  await service.check();
+  assert.equal(service.snapshot().nextCheckAt, now + 90 * 60000);
+  now += 90 * 60000;
+  await service.tick();
   assert.equal(deliveries, 1);
   assert.equal(service.snapshot().inbox.length, 1);
   const restarted = await new ProactiveSuggestions(dependencies).init({ schedule: false });
@@ -154,4 +153,25 @@ test('provider failure creates no invented suggestion or notification', async (t
   assert.equal(deliveries, 0);
   assert.equal(service.snapshot().inbox.length, 0);
   assert.match(service.snapshot().lastError, /Provider unavailable/);
+});
+
+test('a project finding reaches chat once even while the suggestion provider is offline', async (t) => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'sg-project-check-'));
+  t.after(() => fs.rm(directory, { recursive: true, force: true }));
+  const chats = [], reviews = [];
+  const service = await new ProactiveSuggestions({
+    directory, workspace: directory, folders: async () => ({}),
+    scan: async () => ({ scope: [], records: [] }),
+    inspectPage: async (url) => ({ url, status: 404, finding: 'The project page returned HTTP 404.' }),
+    complete: async () => { throw new Error('Provider offline'); },
+    publish: (item) => chats.push(item),
+    reviewFinding: (item) => reviews.push(item.id),
+  }).init({ schedule: false });
+  await service.update({ enabled: true, pageUrl: 'https://example.org' });
+  await service.tick();
+  await service.check();
+  assert.equal(chats.length, 1);
+  assert.deepEqual(reviews, [chats[0].id]);
+  assert.equal(service.snapshot().inbox[0].evidence[0].status, 404);
+  assert.match(service.snapshot().lastError, /offline/);
 });

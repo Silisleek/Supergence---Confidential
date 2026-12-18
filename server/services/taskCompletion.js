@@ -18,6 +18,7 @@ export function toolFailed(call) {
 }
 export function resumableTaskError(error) {
   if (['TASK_CANCELLED', 'TASK_RECOVERY_LIMIT'].includes(error?.code)) return false;
+  if ((error?.status || error?.statusCode) === 422) return false;
   if (error?.name === 'AbortError' || error?.name === 'APIUserAbortError') return true;
   const text = String(error?.message || error);
   if (

@@ -3,7 +3,7 @@ import { evolutionSettings } from '../services/evolutionSettings.js';
 import { actionMonitor } from '../security/action-monitor.js';
 
 export function registerConnectorsRoutes(app) {
-  // Status of Composio and 1,500+ connectors
+  // Status of Composio and the shipped connector catalog
   app.get('/api/connectors/status', (req, res) => {
     try {
       res.json({

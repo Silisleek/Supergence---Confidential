@@ -23,6 +23,7 @@ import {
   isLegacyFailureReply,
 } from './conversationContext.js';
 import { evolutionSettings } from './evolutionSettings.js';
+import { effortInstruction, resolveEffort } from './effort.js';
 import agentTeamManager from './agentTeam.js';
 import { runtimeAccess, operationPolicy } from './runtimeAccess.js';
 import { randomUUID } from 'node:crypto';
@@ -447,7 +448,10 @@ export class SisUnifiedSystem {
         ? null
         : learningLibrary.rememberUserMessage(trimmed, conversationId);
       const activeRules = aremWorkingMemory.rules(conversationId, memoryTurn);
-      const { maxToolSteps, maxOutputTokens } = evolutionSettings.value;
+      const effort = resolveEffort(params.effort, evolutionSettings.value);
+      const { maxToolSteps, maxOutputTokens } = effort;
+      const outputTokenBudget = (forProject) =>
+        !effort.explicit && forProject ? Math.min(maxOutputTokens, 8192) : maxOutputTokens;
       evolutionEngine.observe(trimmed);
       const startTime = Date.now();
       const executedSteps = [];
@@ -479,7 +483,7 @@ export class SisUnifiedSystem {
 
       let pastChatMatches = [];
       let pastChatsContextStr = '';
-      if (params.includeArchiveSearch !== false) {
+      if (params.includeArchiveSearch !== false && effort.includeArchive) {
         try {
           const searchQuery = effectiveQuery || trimmed;
           pastChatMatches = conversations.search(searchQuery, { limit: 5 });
@@ -1016,6 +1020,8 @@ export class SisUnifiedSystem {
       const unifiedUserMemory = memorySections.join('\n\n');
       let chatSummary = null;
       const llmMessages = conversationMessages(currentHistory, trimmed, {
+        budget: effort.contextBudget,
+        messageLimit: effort.messageLimit,
         projectExecution: isProjectBuild(effectiveQuery),
         onOverflow: (summary) => {
           chatSummary = summary;
@@ -1125,15 +1131,24 @@ export class SisUnifiedSystem {
             toolRegistry.isToolExposableToModel(tool),
         )
         .map((tool) => tool.name);
-      const nativeTools = selectWorkspaceTools(
+      let nativeTools = selectWorkspaceTools(
         toolRegistry.getToolDefinitions(),
         effectiveQuery,
         reusableTools,
       ).filter(
         (tool) =>
           !runtimeAccess.currentContext().teamWorker ||
-          !['send_agent_message', 'delegate_team_tasks'].includes(tool.function.name),
+          (!['send_agent_message', 'delegate_team_tasks'].includes(tool.function.name) &&
+            (!['read_team_board', 'list_team_agents', 'read_agent_conversation'].includes(tool.function.name) ||
+              /\b(?:team board|team roster|list (?:the )?(?:agents|teammates)|other (?:chats|conversations))\b/i.test(trimmed))),
       );
+      if (effort.toolMode === 'none') nativeTools = [];
+      else if (effort.toolMode === 'read') {
+        nativeTools = nativeTools.filter((tool) => operationPolicy(tool.function.name).readOnly);
+      }
+      if (context.channel === 'side-chat') {
+        systemPrompt += '\n<team_chat>Respond to the latest message directly using the conversation already provided. Coordinate with the teammate whose message you are answering. Only use a tool when it advances the requested work; the conversation is already available and does not need to be fetched. Do not repeat an earlier progress update as your answer.</team_chat>';
+      }
       nativeToolNames.clear();
       nativeTools.forEach((definition) => nativeToolNames.add(definition.function.name));
       if (nativeToolNames.has('open_workspace_browser')) {
@@ -1149,22 +1164,26 @@ export class SisUnifiedSystem {
       const initialProgress = projectProgress(effectiveQuery, savedToolCalls, nativeToolNames);
       const requestedChoice = nativeToolChoice(trimmed, nativeToolNames);
       const explicitChoice = typeof requestedChoice === 'object' ? requestedChoice : null;
+      const conversationalChoice = context.channel === 'side-chat'
+        ? 'auto'
+        : nativeToolChoice(conversationIntent.continuation ? effectiveQuery : trimmed, nativeToolNames);
       const savedProject = isProjectBuild(effectiveQuery)
         ? projectCheckpoint(savedToolCalls, currentWorkspace()?.root || workspace.root)
         : '';
+      const effortLine = effortInstruction(effort);
+      if (effortLine) systemPrompt += `\n${effortLine}\n`;
       const initialExecutionPrompt = initialProgress.instruction
         ? `${systemPrompt}\n<project_execution>${explicitChoice ? 'Perform the explicitly requested native tool action first; it takes precedence over heuristic progress guidance.' : initialProgress.instruction}\n${savedProject}</project_execution>`
         : systemPrompt;
       const initialToolChoice =
-        explicitChoice ||
-        (initialProgress.toolChoice !== 'auto'
-          ? initialProgress.toolChoice
-          : params.recoveryAttempt
-            ? 'auto'
-            : nativeToolChoice(
-                conversationIntent.continuation ? effectiveQuery : trimmed,
-                nativeToolNames,
-              ));
+        effort.toolMode === 'none'
+          ? 'none'
+          : explicitChoice ||
+            (initialProgress.toolChoice !== 'auto'
+              ? initialProgress.toolChoice
+              : params.recoveryAttempt
+                ? 'auto'
+                : conversationalChoice);
       let splitGeneratedGameMeta = null;
       let openclawTelemetryMeta = null;
       let complexityPaperMeta = null;
@@ -1190,9 +1209,7 @@ export class SisUnifiedSystem {
           toolChoice: params.requireReconciliation ? 'required' : initialToolChoice,
           parallelToolCalls: (params.requireReconciliation ? 'required' : initialToolChoice) === 'auto',
           temperature: 0.3,
-          maxTokens: isProjectBuild(effectiveQuery)
-            ? Math.min(maxOutputTokens, 8192)
-            : maxOutputTokens,
+          maxTokens: outputTokenBudget(isProjectBuild(effectiveQuery)),
           deferActionText: isProjectBuild(effectiveQuery),
         },
         { stream: streamAI, complete: callAI },
@@ -1214,7 +1231,11 @@ export class SisUnifiedSystem {
       const extractBalancedJson = extractToolCall;
 
       // Autonomous Multi-Turn Agent Tool Calling Loop (ONLY the AI Agent decides when to invoke tools)
-      if (initialToolChoice !== 'auto' && !extractBalancedJson(response)) {
+      if (
+        initialToolChoice !== 'auto' &&
+        initialToolChoice !== 'none' &&
+        !extractBalancedJson(response)
+      ) {
         throw new Error(
           'The model returned text without the requested tool action. No tool action was executed.',
         );
@@ -1228,6 +1249,7 @@ export class SisUnifiedSystem {
         const candidateCalls = extractToolCalls(currentTrimmed);
 
         if (!candidateCalls.length) {
+          if (!effort.review || effort.toolMode === 'none') break;
           if (
             initialToolChoice === 'auto' &&
             !isProjectBuild(effectiveQuery) &&
@@ -1271,7 +1293,7 @@ export class SisUnifiedSystem {
                 tools: nativeTools,
                 toolChoice: 'auto',
                 parallelToolCalls: true,
-                maxTokens: Math.min(maxOutputTokens, 8192),
+                maxTokens: outputTokenBudget(true),
                 temperature: 0.2,
                 signal: params.signal,
                 deferActionText: true,
@@ -2756,9 +2778,7 @@ ${isProjectBuild(effectiveQuery) ? projectCheckpoint([...savedToolCalls, ...tool
                 toolChoice: nextProgress.toolChoice,
                 parallelToolCalls: nextProgress.toolChoice === 'auto',
                 temperature: 0.3,
-                maxTokens: isProjectBuild(effectiveQuery)
-                  ? Math.min(maxOutputTokens, 8192)
-                  : maxOutputTokens,
+                maxTokens: outputTokenBudget(isProjectBuild(effectiveQuery)),
                 deferActionText: isProjectBuild(effectiveQuery),
               },
               { stream: streamAI, complete: callAI },
@@ -2775,6 +2795,7 @@ ${isProjectBuild(effectiveQuery) ? projectCheckpoint([...savedToolCalls, ...tool
         }
       }
       if (
+        effort.review &&
         !completionAudit &&
         (initialToolChoice !== 'auto' ||
           isProjectBuild(effectiveQuery) ||
@@ -2818,7 +2839,7 @@ ${isProjectBuild(effectiveQuery) ? projectCheckpoint([...savedToolCalls, ...tool
       }
 
       // GUARANTEED NON-EMPTY SYNTHESIS: Fallback only if model output is completely blank
-      if (!response || !response.trim() || response.length < 5) {
+      if (!visibleReply(response).trim()) {
         try {
           const toolContext =
             toolCalls.length > 0
@@ -2831,14 +2852,12 @@ ${isProjectBuild(effectiveQuery) ? projectCheckpoint([...savedToolCalls, ...tool
             4096,
             0.7,
           );
-          if (dynSynth && typeof dynSynth === 'string' && dynSynth.trim().length > 5) {
-            response = dynSynth.trim();
+          if (typeof dynSynth === 'string') {
+            response = visibleReply(dynSynth).trim();
           }
         } catch (_) {}
-        if (!response || !response.trim()) {
-          const activeUrl =
-            process.env.BASE_URL || process.env.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1';
-          response = `Neural inference at ${activeUrl} did not return tokens. Please check that the model provider is active and running.`;
+        if (!visibleReply(response).trim()) {
+          throw new Error('The AI model provider returned an empty reply.');
         }
         if (emitter?.onStreamToken) emitter.onStreamToken(response, response);
       }
@@ -3261,6 +3280,8 @@ ${isProjectBuild(effectiveQuery) ? projectCheckpoint([...savedToolCalls, ...tool
               );
 
       // Persist conversation turn to durable conversation store
+      let saved = params.persistConversation === false;
+      let saveError = '';
       try {
         if (params.persistConversation !== false) {
           conversations.append(conversationId, {
@@ -3277,8 +3298,11 @@ ${isProjectBuild(effectiveQuery) ? projectCheckpoint([...savedToolCalls, ...tool
               : null,
             timestamp: Date.now(),
           });
+          saved = true;
         }
       } catch (saveErr) {
+        saved = false;
+        saveError = 'This reply was not saved. Copy it before you leave this chat.';
         console.warn('[Supergence] Conversation append notice:', saveErr.message);
       }
 
@@ -3289,6 +3313,16 @@ ${isProjectBuild(effectiveQuery) ? projectCheckpoint([...savedToolCalls, ...tool
       }
       const finalResult = workspace.qualifyUrls({
         success: true,
+        saved,
+        saveError,
+        effort: effort.explicit
+          ? {
+              level: effort.level,
+              name: effort.name,
+              maxOutputTokens: effort.maxOutputTokens,
+              maxToolSteps: effort.maxToolSteps,
+            }
+          : null,
         workspace: conversationWorkspaces.snapshot(
           currentWorkspace()?.record ||
             conversationWorkspaces.ensure(workspace.baseRoot, conversationId),

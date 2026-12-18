@@ -4,6 +4,13 @@ UI and taste have one source: `brand/`. Read `brand/README.md` before any visual
 
 This document outlines the core principles and engineering practices for anyone working on Supergence.
 
+## UI workflow for every interface change
+
+1. **Plan before coding.** Read `PRODUCT.md`, `DESIGN.md` and the relevant brand guide. Use `frontend-design` and Impeccable’s `shape` workflow to state the user’s task, primary action, visual hierarchy, type roles, palette tokens and spacing rhythm before writing components. For a small edit, a few lines covering the affected control suffice.
+2. **Remove generic patterns.** Never use glowing purple or indigo corner blobs, generic three-card grids, raw emoji icons, invented vanity statistics or single-word gradient headlines. Reuse the existing icon set. Choose a consistent Lucide or Phosphor SVG when adding an icon and give icon-only controls an accessible name.
+3. **Choose motion by interaction.** Use Emil Kowalski’s skills for micro-interactions, gestures, springs and easing. Use the brand’s ease-out or spring curves and tactile `:active` feedback. High-frequency actions such as typing and keyboard repeats get 0ms. Honor `prefers-reduced-motion`. Use the GSAP skills for hero reveals, ScrollTrigger storytelling and complex timelines where those features belong.
+4. **Verify the rendered app.** Before finishing any UI change, run Impeccable’s critique and audit and the `web-design-guidelines` check. Open the changed flow in real Chrome in the main app at **1440px** and **390px** viewport widths. Exercise its states, keyboard navigation and reduced motion. Fix spacing, contrast, overflow and janky transitions, then recheck and report any verification limits.
+
 ---
 
 ## 1. The App Is What Matters Most

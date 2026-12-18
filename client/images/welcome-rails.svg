@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" preserveAspectRatio="none">
+  <defs>
+    <path id="outer" d="M0 0 C230 0 265 -30 397 -170 S549 -310 660 -336" vector-effect="non-scaling-stroke"/>
+    <path id="inner" d="M0 0 C150 0 205 -86 339 -113 S538 -105 660 -201" vector-effect="non-scaling-stroke"/>
+    <path id="crest" d="M0 0 C210 0 279 34 420 -48 S559 -145 656 -140" vector-effect="non-scaling-stroke"/>
+    <filter id="bloom" x="-15%" y="-35%" width="130%" height="170%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <g id="fan" transform="translate(0 274)" fill="none" stroke="white" stroke-width="1">
+    <use href="#outer" transform="scale(1 1.2)" opacity="0.65"/>
+    <use href="#outer" transform="scale(1 1.12)" opacity="0.85"/>
+    <use href="#outer" transform="scale(1 1.042)" opacity="0.52"/>
+    <use href="#outer" transform="scale(1 0.974)" opacity="1"/>
+    <use href="#outer" transform="scale(1 0.915)" opacity="0.75"/>
+    <use href="#outer" transform="scale(1 0.865)" opacity="0.65"/>
+    <use href="#outer" transform="scale(1 0.82)" opacity="0.85"/>
+    <use href="#outer" transform="scale(1 0.78)" opacity="0.52"/>
+    <use href="#outer" transform="scale(1 0.745)" opacity="1"/>
+    <use href="#outer" transform="scale(1 0.714)" opacity="0.75"/>
+    <use href="#outer" transform="scale(1 0.688)" opacity="0.65"/>
+    <use href="#outer" transform="scale(1 0.667)" opacity="0.85"/>
+    <use href="#outer" transform="scale(1 0.65)" opacity="0.52"/>
+    <use href="#outer" transform="scale(1 0.636)" opacity="1"/>
+    <use href="#outer" transform="scale(1 0.626)" opacity="0.75"/>
+    <use href="#outer" transform="scale(1 0.62)" opacity="0.65"/>
+    <use href="#outer" transform="scale(1 0.615)" opacity="0.85"/>
+    <use href="#outer" transform="scale(1 0.611)" opacity="0.52"/>
+    <use href="#inner" transform="scale(1 1.36)" opacity="0.65"/>
+    <use href="#inner" transform="scale(1 1.28)" opacity="0.85"/>
+    <use href="#inner" transform="scale(1 1.2)" opacity="0.52"/>
+    <use href="#inner" transform="scale(1 1.125)" opacity="1"/>
+    <use href="#inner" transform="scale(1 1.056)" opacity="0.75"/>
+    <use href="#inner" transform="scale(1 0.995)" opacity="0.65"/>
+    <use href="#inner" transform="scale(1 0.941)" opacity="0.85"/>
+    <use href="#inner" transform="scale(1 0.895)" opacity="0.52"/>
+    <use href="#inner" transform="scale(1 0.857)" opacity="1"/>
+    <use href="#inner" transform="scale(1 0.826)" opacity="0.75"/>
+    <use href="#inner" transform="scale(1 0.802)" opacity="0.65"/>
+    <use href="#inner" transform="scale(1 0.784)" opacity="0.85"/>
+    <use href="#inner" transform="scale(1 0.771)" opacity="0.52"/>
+    <use href="#inner" transform="scale(1 0.762)" opacity="1"/>
+    <use href="#inner" transform="scale(1 0.756)" opacity="0.75"/>
+    <use href="#crest" transform="scale(1 1.04)" opacity="0.65"/>
+    <use href="#crest" transform="scale(1 0.922)" opacity="0.85"/>
+    <use href="#crest" transform="scale(1 0.812)" opacity="0.52"/>
+    <use href="#crest" transform="scale(1 0.712)" opacity="1"/>
+    <use href="#crest" transform="scale(1 0.622)" opacity="0.75"/>
+    <use href="#crest" transform="scale(1 0.542)" opacity="0.65"/>
+    <use href="#crest" transform="scale(1 0.472)" opacity="0.85"/>
+    <use href="#crest" transform="scale(1 0.41)" opacity="0.52"/>
+    <use href="#crest" transform="scale(1 0.356)" opacity="1"/>
+    <use href="#crest" transform="scale(1 0.31)" opacity="0.75"/>
+    <use href="#crest" transform="scale(1 0.273)" opacity="0.65"/>
+    <use href="#crest" transform="scale(1 0.244)" opacity="0.85"/>
+    <use href="#crest" transform="scale(1 0.222)" opacity="0.52"/>
+    <use href="#crest" transform="scale(1 0.206)" opacity="1"/>
+    <use href="#crest" transform="scale(1 0.195)" opacity="0.75"/>
+    <use href="#crest" transform="scale(1 0.188)" opacity="0.65"/>
+  </g>
+  <use href="#fan" filter="url(#bloom)" opacity=".8"/>
+</svg>

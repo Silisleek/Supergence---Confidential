@@ -27,7 +27,11 @@ export function registerVoiceTranscribeRoutes(app) {
         audioBuffer = req.body;
       } else if (req.body && typeof req.body.audioBase64 === 'string') {
         const cleanBase64 = req.body.audioBase64.replace(/^data:audio\/\w+;base64,/, '');
+        if (cleanBase64.length > Math.ceil(25 * 1024 * 1024 / 3) * 4)
+          return res.status(413).json({ error: 'Audio must be 25 MB or smaller.' });
         audioBuffer = Buffer.from(cleanBase64, 'base64');
+        if (audioBuffer.toString('base64') !== cleanBase64)
+          return res.status(400).json({ error: 'Invalid audio encoding. Record again.' });
       }
 
       if (!audioBuffer || audioBuffer.length === 0) {

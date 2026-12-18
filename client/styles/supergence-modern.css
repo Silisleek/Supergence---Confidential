@@ -1,5 +1,5 @@
 /* SUPERGENCE workspace chrome.
-   Direction: DESIGN.md (obsidian, one cyan accent, hairlines, no glass on chrome).
+   Palette and surface steps mirror brand/tokens.css.
    Reference: Linear's March 2026 refresh. Chrome recedes, content stays primary,
    structure comes from surface steps and hairlines.
    Springs from Motion 12 spring(visualDuration, bounce), bounce 0 because this is a workbench:
@@ -10,31 +10,42 @@
 html:has(body.sis-workspace-ui.hud-liquid-glass-pure),
 body.sis-workspace-ui.hud-liquid-glass-pure {
   --sg-void: #050608;
-  --sg-page: #050608;
-  --sg-workspace-fill: #050608;
-  --sg-material-page: #050608;
+  --sg-page: var(--sg-void);
+  --sg-workspace-fill: var(--sg-void);
+  --sg-material-page: var(--sg-void);
   --sg-material-pane: #07080b;
   --sg-surface-1: #07080b;
   --sg-surface-2: #0c0e12;
   --sg-surface-3: #12151a;
+  --sg-line: rgb(255 255 255 / 8%);
+  --sg-line-strong: rgb(255 255 255 / 14%);
+  --sg-glass-edge: var(--sg-line);
+  --sg-brown-pill: #6a4b3c;
+  --sg-text: #f4f4f5;
+  --sg-text-muted: #8b939e;
+  --sg-text-dim: #94a3b8;
+  --sg-font-ui: 'Instrument Sans', 'DM Sans', 'Segoe UI', sans-serif;
+  --sg-font-display: 'Instrument Serif', Georgia, serif;
+  --sg-settings-base: #000000;
+  --sg-glass-popover: rgba(22, 22, 24, 0.82);
   --sg-brown: #5c3a24;
   --sg-brown-hover: #4a2e1c;
+  --sg-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --sg-spring-control: 400ms linear(0, 0.2531, 0.5773, 0.7868, 0.8991, 0.9541, 0.9797, 0.9912, 0.9963, 0.9984, 0.9993, 1, 1);
   --sg-spring-panel: 450ms linear(0, 0.1787, 0.4522, 0.668, 0.8096, 0.8947, 0.9432, 0.97, 0.9843, 0.9919, 0.9959, 0.9979, 0.999, 0.9995, 1);
-  background: #050608 !important;
+  background: var(--sg-void) !important;
   color: #f4f4f5 !important;
   font-family: 'Instrument Sans', 'DM Sans', 'Segoe UI', sans-serif !important;
-  caret-color: #5c3a24;
+  caret-color: var(--sg-text);
 }
 
-body.sis-workspace-ui.hud-liquid-glass-pure .supergence-workspace,
 body.sis-workspace-ui.hud-liquid-glass-pure .workspace-columns-viewport,
 body.sis-workspace-ui.hud-liquid-glass-pure .workspace-main-column,
 body.sis-workspace-ui.hud-liquid-glass-pure .chat-scroll-container,
 body.sis-workspace-ui.hud-liquid-glass-pure .chat-turns-stream,
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-card-messages,
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-voice-stage {
-  background: #050608 !important;
+  background: transparent !important;
 }
 
 body.sis-workspace-ui.hud-liquid-glass-pure ::selection {
@@ -51,13 +62,15 @@ body.sis-workspace-ui.hud-liquid-glass-pure :is(button, a, summary):focus-visibl
   outline-offset: 2px !important;
 }
 
-/* Toolbar. Solid, short, no island glow. */
+/* Toolbar. Borderless frosted obsidian glass. */
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-top-dynamic-island {
-  height: 48px;
-  padding: 0 12px;
-  background: #050608;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: none;
+  height: 52px;
+  padding: 0 14px;
+  background: rgba(12, 14, 18, 0.72);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
 
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-wordmark {
@@ -65,7 +78,7 @@ body.sis-workspace-ui.hud-liquid-glass-pure .sg-wordmark {
   color: #f4f4f5;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   line-height: 1;
 }
 
@@ -84,7 +97,7 @@ body.sis-workspace-ui.hud-liquid-glass-pure #sgTopDynamicIsland :is(.sg-island-b
 body.sis-workspace-ui.hud-liquid-glass-pure
   #sgTopDynamicIsland
   :is(.sg-island-btn:hover, .sg-workspace-menu:is([open], :hover) summary) {
-  background: #12151a !important;
+  background: rgba(255, 255, 255, 0.08) !important;
 }
 
 body.sis-workspace-ui.hud-liquid-glass-pure #sgTopDynamicIsland :is(.sg-island-btn:active) {
@@ -92,14 +105,15 @@ body.sis-workspace-ui.hud-liquid-glass-pure #sgTopDynamicIsland :is(.sg-island-b
 }
 
 body.sis-workspace-ui.hud-liquid-glass-pure #sgTopDynamicIsland .sg-island-mode-switch {
-  background: #0c0e12 !important;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: none !important;
+  border-radius: 9999px;
 }
 
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-island-mode-switch::before {
-  background: #5c3a24;
-  transition: transform var(--sg-spring-control);
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+  transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 body.sis-workspace-ui.hud-liquid-glass-pure
@@ -121,31 +135,35 @@ body.sis-workspace-ui.hud-liquid-glass-pure #sgWorkspacePaneToggle:checked ~ .sg
   background: #07080b;
 }
 
-/* Agent dock. A tool row, not a glass pill of orbs. */
+/* Agent dock. Borderless frosted glass pill dock. */
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-floating-agent-dock {
-  background: #0c0e12 !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: 10px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  background: rgba(22, 22, 24, 0.82) !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
 }
 
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-dock-orb-item {
-  width: 32px !important;
-  height: 32px !important;
-  border-radius: 8px !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 9999px !important;
   background: transparent !important;
   border: 1px solid transparent !important;
   box-shadow: none !important;
   transition:
-    background var(--sg-spring-control),
-    transform var(--sg-spring-control) !important;
+    background 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1) !important;
 }
 
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-dock-orb-item:hover {
   transform: none !important;
-  background: #12151a !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure .sg-dock-orb-item:active {
+  transform: scale(0.97) !important;
 }
 
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-dock-orb-item.active {
@@ -161,11 +179,11 @@ body.sis-workspace-ui.hud-liquid-glass-pure .sg-neural-ribbon {
   filter: none !important;
 }
 
-/* Conversation and workspace panes. Solid surfaces, 14px, no frost. */
+/* Conversation and workspace panes. Borderless pitch-black / elevated cards. */
 body.sis-workspace-ui.hud-liquid-glass-pure :is(.sg-conversation-container, .sg-dual-workspace-wrapper .sg-conversation-container, .sg-space-pane, .sg-dual-workspace-wrapper .sg-space-pane) {
-  background: #07080b !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: 14px !important;
+  background: var(--sg-void) !important;
+  border: none !important;
+  border-radius: 16px !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   box-shadow: none !important;
@@ -175,17 +193,16 @@ body.sis-workspace-ui.hud-liquid-glass-pure :is(.sg-conversation-container, .sg-
 }
 
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-card-composer-capsule {
-  min-height: 48px !important;
-  border-radius: 12px !important;
+  min-height: 50px !important;
+  border-radius: 24px !important;
   background: #0c0e12 !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  border-top-color: rgba(255, 255, 255, 0.14) !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
   transition:
-    border-color var(--sg-spring-control),
-    background var(--sg-spring-control) !important;
+    background 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1) !important;
 }
 
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-card-composer-capsule:focus-within {
@@ -207,9 +224,9 @@ body.sis-workspace-ui.hud-liquid-glass-pure .sg-capsule-input::placeholder {
 
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-composer-model-pill {
   height: 32px !important;
-  border-radius: 8px !important;
+  border-radius: 9999px !important;
   background: #12151a !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border: none !important;
   color: #f4f4f5 !important;
 }
 
@@ -270,9 +287,9 @@ body.sis-workspace-ui.hud-liquid-glass-pure .sg-floating-composer-card,
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-starter-chip,
 body.sis-workspace-ui.hud-liquid-glass-pure .sg-composer-hint {
   background: #0c0e12 !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: 10px !important;
-  box-shadow: none !important;
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   color: #f4f4f5 !important;
@@ -286,23 +303,24 @@ body.sis-workspace-ui.hud-liquid-glass-pure .sg-cinematic-title {
   text-shadow: none !important;
 }
 
-/* History drawer and side stage. */
+/* History drawer and side stage. Borderless frosted glass. */
 body.sis-workspace-ui.hud-liquid-glass-pure .workspace-conversations-sidebar {
-  background: #07080b !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  transition: transform var(--sg-spring-panel) !important;
+  background: rgba(22, 22, 24, 0.82) !important;
+  border-right: none !important;
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1) !important;
 }
 
 body.sis-workspace-ui.hud-liquid-glass-pure .workspace-side-browser-pane:not(.collapsed),
 body.sis-workspace-ui.hud-liquid-glass-pure .workspace-side-browser-pane.active {
-  background: #07080b !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: 14px !important;
-  box-shadow: 0 12px 32px rgba(28, 22, 18, 0.12) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  background: rgba(22, 22, 24, 0.82) !important;
+  border: none !important;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.58) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
 }
 
 body.sis-workspace-ui.hud-liquid-glass-pure .workspace-drawer-backdrop {

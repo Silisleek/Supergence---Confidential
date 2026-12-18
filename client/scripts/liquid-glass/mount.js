@@ -57,6 +57,7 @@ const TARGET_SELECTOR = [
 ].join(', ');
 
 const BROWN = [92 / 255, 58 / 255, 36 / 255];
+const SELECTED = [106 / 255, 75 / 255, 60 / 255];
 const CARD_INK = [40 / 255, 40 / 255, 40 / 255];
 
 function kindOf(host) {
@@ -69,6 +70,8 @@ function kindOf(host) {
 }
 
 const mountedHosts = new Map();
+const reducedMotion = () =>
+  document.body.dataset.sgMotion === 'off' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function injectTempoCss() {
   if (document.getElementById('sgLiquidGlassTempoCss')) return;
@@ -78,7 +81,6 @@ function injectTempoCss() {
     ${TEMPO_CSS}
     ${SWEEP_CSS}
     [data-glass-host] {
-      position: relative;
       isolation: isolate;
       -webkit-tap-highlight-color: transparent;
       border: none !important;
@@ -89,14 +91,13 @@ function injectTempoCss() {
       box-shadow: none !important;
       -webkit-backdrop-filter: none !important;
       backdrop-filter: none !important;
-      overflow: visible !important;
     }
     .sg-liquid-glass-canvas {
       position: absolute;
       pointer-events: none;
-      z-index: 0;
+      z-index: -1;
     }
-    [data-glass-host] > :not(.sg-liquid-glass-canvas) {
+    [data-glass-host]:not([data-glass-kind="field"]) > :not(.sg-liquid-glass-canvas) {
       position: relative;
       z-index: 1;
     }
@@ -118,6 +119,7 @@ function mountGlassHost(host, engine) {
   if (!host || mountedHosts.has(host)) return;
   if (host.closest('#sisOnboardingModal, .sg-setup-page')) return;
   const kind = kindOf(host);
+  const animatedComposer = kind === 'field' && !!host.closest('#sgActiveConversationCard');
   const nested = host.parentElement?.closest('[data-glass-host]');
   if (nested && kind !== 'tinted' && kind !== 'popup') return;
 
@@ -161,9 +163,6 @@ function mountGlassHost(host, engine) {
   let menuDriving = false;
   let closeStamp = 0;
   let lensObserver = null;
-
-  const reducedMotion = () =>
-    window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
 
   const view = {
     canvas,
@@ -267,7 +266,7 @@ function mountGlassHost(host, engine) {
       }
 
       const card = kind === 'field' || kind === 'popup';
-      const rgb = kind === 'tinted'
+      const rgb = kind === 'lens' ? SELECTED : kind === 'tinted'
         ? BROWN
         : card
           ? CARD_INK
@@ -295,7 +294,7 @@ function mountGlassHost(host, engine) {
         shadowSoftness: 1,
         shadowOffset: 1,
         shadowFlush: false,
-        strength: kind === 'tinted' ? 0.9 : card ? 0.4 : 1.05,
+        strength: kind === 'lens' ? 0.94 : kind === 'tinted' ? 0.9 : card ? 0.4 : 1.05,
         color: rgb,
         surface: surfaceRgb,
         edgeClear: kind === 'tinted' ? 0.18 : 0.2,
@@ -308,13 +307,13 @@ function mountGlassHost(host, engine) {
           bendCurve: card ? 12 : 1.6,
           bendDepth: card ? 0.7 : 1,
           saturation: card ? 1.5 : 1.4,
-          rim: card ? 0.45 : 1,
+          rim: animatedComposer ? 0 : card ? 0.7 : 0.85,
           frostEdge: 1,
         },
         refraction: kind === 'tinted'
           ? undefined
           : {
-              refract: card ? 0 : kind === 'lens' ? 30 : 37,
+              refract: card ? 8 : kind === 'lens' ? 20 : 30,
               magnify: 0,
               dispersion: card ? 0 : kind === 'lens' ? 0.1 : 0.14,
               blurCenter: card ? 0 : 0.35,
@@ -341,6 +340,7 @@ function mountGlassHost(host, engine) {
                     },
                     skip: (el) =>
                       el === host ||
+                      (kind === 'lens' && el.parentElement === host.parentElement) ||
                       el === canvas ||
                       el.hasAttribute('data-glass-skip') ||
                       host.contains(el),
@@ -360,7 +360,7 @@ function mountGlassHost(host, engine) {
       if (ready) return;
       ready = true;
       host.dataset.glassReady = '';
-      host.dataset.glassTone = kind === 'tinted' ? 'brand' : 'dark';
+      host.dataset.glassTone = kind === 'tinted' || kind === 'lens' ? 'brand' : 'dark';
     },
     lost() {
       ready = false;
@@ -591,7 +591,7 @@ function popupIsOpen(popup) {
 }
 
 function animateSelectPopupOpen(popup) {
-  if (!popup || window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
+  if (!popup || reducedMotion()) return;
   const trigger =
     popup.id === 'sgTeamRecipientPopup'
       ? document.getElementById('sgTeamRecipientPill')
@@ -636,7 +636,14 @@ function syncSelectPopups(engine) {
   });
 }
 
+const opaque = window.matchMedia('(prefers-reduced-transparency: reduce), (forced-colors: active)');
+
 function refresh() {
+  if (opaque.matches) {
+    for (const entry of mountedHosts.values()) entry.destroy();
+    mountedHosts.clear();
+    return;
+  }
   const engine = getGlassEngine();
   if (!engine) return;
   injectTempoCss();
@@ -660,7 +667,7 @@ function refresh() {
   });
   for (const host of [...mountedHosts.keys()]) {
     const readingSurface = host.matches('dialog.shell-dialog') && !host.matches('.sg-composer-context-dialog');
-    if (readingSurface) {
+    if (!host.isConnected || readingSurface) {
       mountedHosts.get(host)?.destroy();
       mountedHosts.delete(host);
     }
@@ -670,6 +677,7 @@ function refresh() {
 }
 
 function init() {
+  opaque.addEventListener('change', refresh);
   const engine = getGlassEngine();
   if (!engine) return;
 
@@ -689,8 +697,24 @@ function init() {
     engine.wake();
   }, true);
 
-  const observer = new MutationObserver(() => {
-    refresh();
+  // Batch DOM updates from streaming replies and skip unrelated class changes.
+  let pending = false;
+  const observer = new MutationObserver((records) => {
+    if (pending || opaque.matches) return;
+    const changed = records.some(({ type, target, addedNodes, removedNodes }) => {
+      if (type === 'attributes') return target.matches(TARGET_SELECTOR) || target.matches('details');
+      if (target.closest?.(MENU_SELECTOR)) return true;
+      return [...addedNodes, ...removedNodes].some(node =>
+        node.nodeType === Node.ELEMENT_NODE &&
+        (node.matches(TARGET_SELECTOR) || node.querySelector(TARGET_SELECTOR))
+      );
+    });
+    if (!changed) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      refresh();
+    });
   });
   if (document.body) {
     observer.observe(document.body, {
@@ -715,7 +739,7 @@ if (document.readyState === 'loading') {
 }
 
 function triggerSweep(originEl) {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (reducedMotion()) return;
   const el =
     originEl && originEl.isConnected
       ? originEl

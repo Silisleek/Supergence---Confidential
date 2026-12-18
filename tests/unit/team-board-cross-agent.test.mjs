@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { runtimeAccess } from '../../server/services/runtimeAccess.js';
 
 const tempDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sis-team-board-test-'));
 process.env.SIS_DATA_DIR = tempDataDir;
@@ -41,8 +42,10 @@ test('agentMessageTools.broadcast_team_message allows broadcasting and unifies m
 test('AgentConversations.consultTeamParallel and delegate_team_tasks run multi-agent delegation concurrently without lock collisions', async () => {
   let active = 0;
   let maxConcurrent = 0;
+  const projectIds = [];
   configureAgentConversationRuntime({
-    reply: async ({ agent, messages }) => {
+    reply: async ({ agent, messages, projectId }) => {
+      projectIds.push(projectId);
       active++;
       maxConcurrent = Math.max(maxConcurrent, active);
       await new Promise((r) => setTimeout(r, 40));
@@ -63,16 +66,22 @@ test('AgentConversations.consultTeamParallel and delegate_team_tasks run multi-a
   assert.ok(maxConcurrent >= 2, `Expected parallel execution, got maxConcurrent=${maxConcurrent}`);
   assert.ok(parallel.results.every((r) => r.success && r.content));
 
-  const delegated = await agentMessageTools.delegate_team_tasks.execute({
+  const delegated = await runtimeAccess.run({ conversationId: 'shared-project' }, () => agentMessageTools.delegate_team_tasks.execute({
     sharedBrief: 'Keep modules small and dependency-free.',
     tasks: [
       { targetAgentId: 'agent-cs', objective: 'Audit REST routes' },
       { targetAgentId: 'agent-biology', objective: 'Verify assay schema' },
     ],
-  });
+  }));
   assert.equal(delegated.success, true);
   assert.equal(delegated.delegatedCount, 2);
   assert.ok(delegated.results.every((r) => r.success && r.reply.includes('Keep modules small')));
+  assert.deepEqual(projectIds.slice(-2), ['shared-project', 'shared-project']);
+  const board = conversations.getAllTeamMessages({ limit: 200 })
+    .filter((message) => message.projectId === 'shared-project');
+  assert.equal(board.filter((message) => message.provenance === 'model-reply').length, 2);
+  assert.ok(board.some((message) => message.senderId === 'agent-cs'));
+  assert.ok(board.some((message) => message.senderId === 'agent-biology'));
 });
 
 test('AgentConversations.getAllTeamMessages unifies all messages from across the team', async () => {

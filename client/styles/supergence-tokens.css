@@ -31,30 +31,43 @@
   color-scheme: dark;
 
   /* Canvas */
-  --sg-void: #050608;
-  --sg-page: #0a0c10;
+  --sg-void: #000000;
+  --sg-page: #000000;
 
   /* Surfaces — elevation ladder */
-  --sg-surface-1: #0f1117;
-  --sg-surface-2: #14171e;
-  --sg-surface-3: #1a1e27;
+  --sg-surface-1: #07080b;
+  --sg-surface-2: #0c0e12;
+  --sg-surface-3: #12151a;
 
-  /* Borders & Dividers */
-  --sg-border: rgba(255, 255, 255, 0.08);
-  --sg-border-strong: rgba(255, 255, 255, 0.14);
-  --sg-divider: rgba(255, 255, 255, 0.06);
+  /* Frosted Glass & Hover Pills */
+  --sg-glass-popover: rgba(22, 22, 24, 0.82);
+  --sg-glass-nav: rgba(12, 14, 18, 0.72);
+  --sg-glass-blur: blur(24px) saturate(180%);
+  --sg-hover: rgba(255, 255, 255, 0.08);
+  --sg-hover-pill: rgba(255, 255, 255, 0.08);
+  --sg-selected: rgba(255, 255, 255, 0.12);
+
+  /* Borders & Hairlines (Borderless Tonal System) */
+  --sg-border: transparent;
+  --sg-border-strong: transparent;
+  --sg-line: transparent;
+  --sg-line-strong: transparent;
+  --sg-divider: transparent;
 
   /* Text */
   --sg-text: #f4f4f5;
   --sg-text-dim: #94a3b8;
-  --sg-text-muted: #64748b;
-  --sg-text-inverse: #050608;
+  --sg-text-muted: #71767b;
+  --sg-text-inverse: #0f1419;
 
-  /* Accent — ONE purposeful color: Cyan/Teal */
-  --sg-accent: #06b6d4;
-  --sg-accent-hover: #0891b2;
-  --sg-accent-soft: rgba(6, 182, 212, 0.12);
-  --sg-accent-glow: rgba(6, 182, 212, 0.18);
+  /* Accents — High-contrast X Pill (#eff3f4) + Clay (#d97757) */
+  --sg-pill-primary-bg: #eff3f4;
+  --sg-pill-primary-ink: #0f1419;
+  --sg-pill-primary-hover: #d7dbdc;
+  --sg-accent: #d97757;
+  --sg-accent-hover: #c6613f;
+  --sg-accent-soft: rgba(217, 119, 87, 0.14);
+  --sg-accent-glow: rgba(217, 119, 87, 0.22);
 
   /* Semantic — derived, not new hues */
   --sg-success: #10b981;
@@ -92,11 +105,14 @@
   --sg-wt-bold: 700;
 
   /* Motion */
-  --sg-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --sg-ease-out: cubic-bezier(0.33, 1, 0.68, 1);
-  --sg-duration-fast: 120ms;
-  --sg-duration-normal: 180ms;
-  --sg-duration-slow: 240ms;
+  --sg-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --sg-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --sg-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --sg-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --sg-press-scale: 0.97;
+  --sg-duration-fast: 140ms;
+  --sg-duration-normal: 200ms;
+  --sg-duration-slow: 280ms;
 
   /* Layout */
   --sg-rail-width: 64px;
@@ -113,11 +129,11 @@
   --sg-radius-lg: 14px;
   --sg-radius-full: 999px;
 
-  /* Shadows — elevation only */
-  --sg-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --sg-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
-  --sg-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
-  --sg-shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.55);
+  /* Shadows — soft floating elevation */
+  --sg-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --sg-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --sg-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --sg-shadow-xl: 0 24px 56px rgba(0, 0, 0, 0.62);
 
   /* Focus */
   --sg-focus-ring: 0 0 0 2px var(--sg-accent);
@@ -217,6 +233,7 @@
     --sg-duration-fast: 0ms;
     --sg-duration-normal: 0ms;
     --sg-duration-slow: 0ms;
+    --sg-press-scale: 1;
   }
   *,
   *::before,

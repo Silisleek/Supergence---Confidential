@@ -1,0 +1,402 @@
+/* Keep the Settings reading surface solid. Short overlays retain context. */
+.sis-workspace-ui :is(#sgNotifications, #sgAppearanceEditor):not([data-sg-item-finish]) {
+  background: var(--sg-glass-popover, rgba(22, 22, 24, 0.82)) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border: none !important;
+  border-radius: var(--sg-radius-pane, 18px);
+  box-shadow: 0 20px 56px rgb(0 0 0 / 60%) !important;
+}
+
+.sis-workspace-ui :is(#supergenceStylesWindow, #sgNotifications, #sgAppearanceEditor):not([data-sg-item-finish])::backdrop {
+  background: rgb(0 0 0 / 55%);
+  backdrop-filter: blur(12px);
+}
+
+.sis-workspace-ui #supergenceStylesWindow:not([data-sg-item-finish]):has(#swPaneStyles:not([hidden]))::backdrop {
+  background: rgb(0 0 0 / 22%);
+  backdrop-filter: none;
+}
+
+#supergenceStylesWindow .sw-header,
+#supergenceStylesWindow .sw-footer {
+  min-height: 58px;
+}
+
+#supergenceStylesWindow .sw-header {
+  padding-inline: 24px;
+}
+
+#supergenceStylesWindow .sw-navigation {
+  scrollbar-width: thin;
+}
+
+#supergenceStylesWindow .sw-search {
+  margin-inline: 12px;
+}
+
+#supergenceStylesWindow .sw-nav {
+  padding-inline: 12px;
+  gap: 2px;
+}
+
+#supergenceStylesWindow .sw-nav-tab {
+  min-height: 40px;
+  border-radius: 8px;
+  transition:
+    background 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+#supergenceStylesWindow .sw-nav-tab:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+#supergenceStylesWindow .sw-nav-tab:active {
+  transform: scale(0.97);
+}
+
+#supergenceStylesWindow .sw-nav-tab[aria-selected='true'] {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+#supergenceStylesWindow .sw-nav-tab[aria-selected='true']::after {
+  background: var(--sg-workbench-indicator, var(--sw-text));
+  width: 5px;
+  height: 5px;
+}
+
+#supergenceStylesWindow .sw-section-title {
+  padding-bottom: 4px;
+  border-bottom: none;
+  margin-bottom: 8px;
+  text-wrap: balance;
+}
+
+#supergenceStylesWindow #swPaneGeneral .shell-preference {
+  border-bottom: none;
+}
+
+#supergenceStylesWindow #swWorkspaceAppearance:not([data-sg-item-finish]) {
+  display: grid;
+  grid-template-areas: 'heading heading' 'preview controls' 'actions actions';
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+#swWorkspaceAppearance .sw-card-title { grid-area: heading; }
+#swWorkspaceAppearance .sw-appearance-grid { grid-area: controls; }
+#swWorkspaceAppearance .sw-appearance-actions { grid-area: actions; }
+
+#swWorkspaceAppearance .sw-workspace-preview {
+  grid-area: preview;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 14px;
+  background: var(--sw-raised);
+}
+
+#swWorkspaceAppearance .sw-surface-preview {
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  border: 0;
+  border-radius: 0;
+  padding: 12px;
+}
+
+#swWorkspaceAppearance figcaption {
+  border-top: none;
+  padding: 10px 12px;
+  color: var(--sw-text);
+  font-size: 13px;
+}
+
+#swWorkspaceAppearance .sw-appearance-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+#swWorkspaceAppearance .sw-field-group {
+  min-width: 0;
+}
+
+#supergenceStylesWindow #swPaneStyles .sw-palette-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+#supergenceStylesWindow #swPaneStyles :is(.sw-font-btn, .sw-theme-btn)[aria-checked='true']:not([data-sg-item-finish]) {
+  border-color: var(--sg-workbench-indicator, var(--sw-text)) !important;
+}
+
+#swPaneStyles .sw-theme-swatches {
+  width: 100%;
+  gap: 2px;
+}
+
+#swPaneStyles .sw-swatch {
+  flex: 1;
+  min-width: 0;
+}
+
+#sisOnboardingModal {
+  --ob-paper: var(--sg-setup-paper, #fff);
+  --ob-ink: var(--sg-setup-ink, #1c1612);
+  --ob-soft: var(--sg-setup-soft, #f3f1ef);
+  --ob-edge: color-mix(in srgb, var(--ob-ink) 14%, var(--ob-paper));
+}
+
+.sis-workspace-ui #sisOnboardingModal.is-open {
+  background: rgb(0 0 0 / 36%) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+#sisOnboardingModal .sis-onboarding-card {
+  grid-template-columns: minmax(0, 170px) minmax(0, 1fr);
+  column-gap: 24px;
+  width: min(780px, calc(100vw - 32px));
+  max-width: none;
+  align-items: stretch;
+  overscroll-behavior: contain;
+}
+
+#sisOnboardingModal .sis-ob-header {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-color: var(--ob-edge);
+}
+
+#sisOnboardingModal .sis-ob-stepper {
+  align-self: start;
+  padding: 8px;
+  margin: 0;
+  gap: 3px;
+  border-radius: 12px !important;
+  background: var(--ob-soft) !important;
+}
+
+#sisOnboardingModal .sis-ob-step:is([data-ob-step], :last-child) {
+  min-height: 44px !important;
+  border-radius: 8px !important;
+  padding: 6px 8px !important;
+  outline-offset: 0;
+}
+
+#sisOnboardingModal .sis-ob-step::before { display: none; }
+
+#sisOnboardingModal .sis-ob-step:is(:hover, [aria-current='step']) {
+  background: var(--ob-paper) !important;
+}
+
+#sisOnboardingModal .sis-ob-panel {
+  align-self: start;
+}
+
+#sisOnboardingModal .sis-ob-section-title {
+  margin-bottom: 18px;
+}
+
+#sisOnboardingModal .sis-ob-actions {
+  padding-top: 12px;
+  border-top: 1px solid var(--ob-edge);
+}
+
+#sisOnboardingModal .sis-ob-btn {
+  min-height: 40px;
+}
+
+#sgNotifications[open] {
+  position: fixed;
+  inset: 0 0 auto auto;
+  width: min(410px, calc(100vw - 24px));
+  max-height: calc(100dvh - 84px);
+  margin: 64px 16px 0 0;
+  padding: 0 16px 16px;
+  overscroll-behavior: contain;
+}
+
+#sgNotifications > header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  min-height: 54px;
+  margin-inline: -16px;
+  padding: 0 16px;
+  border-bottom: none;
+  background: var(--sg-overlay-surface);
+}
+
+#sgNotifications .sg-notification-reply {
+  min-height: 44px;
+  margin: 0;
+  padding-inline: 10px;
+  border-radius: 10px;
+}
+
+#sgNotifications .sg-notification-reply + .sg-notification-reply {
+  border-top: none;
+  margin-top: 4px;
+}
+
+#sgNotifications .sg-notification-reply > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#sgNotifications .sg-notification-empty {
+  margin-block: 12px 0;
+  min-height: 44px;
+}
+
+#sgAppearanceEditor[open] {
+  width: min(480px, calc(100vw - 24px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#sgAppearanceEditor form {
+  padding: 20px;
+  gap: 16px;
+}
+
+#sgAppearanceEditor header {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--sg-glass-edge);
+}
+
+#sgAppearanceEditor .sw-select {
+  min-height: 44px;
+}
+
+.sis-workspace-ui #sgAppearanceContextMenu:not([data-sg-item-finish]) {
+  background: color-mix(in srgb, var(--sg-overlay-surface) 90%, transparent) !important;
+  border: 1px solid var(--sg-line-strong, rgb(255 255 255 / 14%)) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+@media (max-width: 719px) {
+  #supergenceStylesWindow .sw-header {
+    min-height: 52px;
+    padding-inline: 16px;
+  }
+
+  #supergenceStylesWindow .sw-search {
+    margin-inline: 16px;
+  }
+
+  #supergenceStylesWindow #swWorkspaceAppearance:not([data-sg-item-finish]) {
+    grid-template-areas: 'heading' 'preview' 'controls' 'actions';
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  #swWorkspaceAppearance .sw-surface-preview {
+    aspect-ratio: 16 / 7;
+  }
+
+  #supergenceStylesWindow #swPaneStyles .sw-palette-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  #sisOnboardingModal .sis-onboarding-card {
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100vw - 24px);
+  }
+
+  #sisOnboardingModal .sis-ob-stepper {
+    margin-bottom: 16px;
+    padding: 5px;
+  }
+
+  #sisOnboardingModal .sis-ob-step:is([data-ob-step], :last-child) {
+    min-width: 0;
+    min-height: 48px !important;
+    padding-inline: 1px !important;
+    text-align: center;
+  }
+
+  #sisOnboardingModal button.sis-ob-btn {
+    min-height: 44px;
+  }
+
+  #sgNotifications[open] {
+    margin: 62px 12px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not([data-sg-motion='off']) #sgNotifications[open],
+  body:not([data-sg-motion='off']) #sgAppearanceContextMenu:popover-open {
+    animation: sg-workbench-open 180ms ease-out both;
+  }
+}
+
+.sis-workspace-ui #supergenceStylesWindow[open]:not([data-sg-item-finish]) {
+  background: var(--sg-settings-base) !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--sg-line-strong) !important;
+  border-radius: 14px !important;
+  overscroll-behavior: contain;
+}
+
+#supergenceStylesWindow .sw-section-title {
+  font: 600 26px/1.2 var(--sg-settings-font);
+}
+
+#supergenceStylesWindow .sw-navigation {
+  background: var(--sg-material-pane);
+  overscroll-behavior: contain;
+}
+
+#supergenceStylesWindow .sw-nav-tab[aria-selected='true']:not([data-sg-item-finish]) {
+  background: var(--sg-surface-3) !important;
+}
+
+#supergenceStylesWindow .sw-card + .sw-card {
+  border-top: 1px solid var(--sg-line);
+  padding-top: 16px;
+}
+
+#supergenceStylesWindow .shell-preference small {
+  color: var(--sg-text-dim);
+  font: 400 13px/1.5 var(--sg-settings-font);
+}
+
+#supergenceStylesWindow .shell-preference input[role="switch"]:checked {
+  background: var(--sg-brown-pill) !important;
+}
+
+#supergenceStylesWindow button.sw-btn {
+  font: 500 13px var(--sg-settings-font);
+  border-radius: 6px !important;
+  min-height: 36px;
+}
+
+#supergenceStylesWindow button.sw-btn-primary:enabled {
+  color: var(--sg-text) !important;
+  background: var(--sg-brown) !important;
+  box-shadow: inset 0 1px var(--sg-line-strong) !important;
+}
+
+#supergenceStylesWindow button.sw-btn-primary:enabled:hover { filter: brightness(1.1); }
+#supergenceStylesWindow button.sw-btn-primary:enabled:active { filter: brightness(.95); }
+
+@media (max-width: 719px) {
+  #supergenceStylesWindow .sw-close-btn,
+  #supergenceStylesWindow button.sw-btn { min-height: 44px; }
+  #supergenceStylesWindow .sw-close-btn { min-width: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #supergenceStylesWindow .sw-nav-tab { transition: none; }
+  #supergenceStylesWindow .sw-nav-tab:active { transform: none; }
+}
+
+@media (min-width: 800px) {
+  #supergenceStylesWindow[open] { grid-template-columns: 240px minmax(0, 1fr); }
+}

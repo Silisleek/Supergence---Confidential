@@ -56,15 +56,16 @@ try {
   ]) {
     assert.equal(responses.get(`/scripts/${asset}`), 200, asset);
   }
+  assert.equal(responses.get('/styles/workspace.css'), 200);
   if (checkingBuild) {
-    assert.ok(
-      [...responses].some(
-        ([asset, status]) =>
-          asset.startsWith('/assets/') && asset.endsWith('.css') && status === 200,
-      ),
+    const controller = await context.request.get(
+      new URL('/scripts/workspace-controller.js', baseURL).href,
     );
-  } else {
-    assert.equal(responses.get('/styles/workspace.css'), 200);
+    const compiled = await fs.readFile(path.join(root, 'dist/scripts/workspace-controller.js'));
+    assert.ok(
+      controller.ok() && (await controller.body()).equals(compiled),
+      'Serve the built controller',
+    );
   }
 
   // Closing an optional panel must preserve the shared live-state connection.
@@ -151,6 +152,14 @@ try {
     composer.x >= 0 && composer.x + composer.width <= 390,
     'Composer must fit within the mobile viewport',
   );
+  const capsule = await page
+    .locator('#sgActiveConversationCard .sg-card-composer-capsule')
+    .boundingBox();
+  assert.ok(capsule.x >= 16 && capsule.x + capsule.width <= 374, 'Keep 16px phone gutters');
+  const voice = await page.locator('#sgModeVoiceBtn').boundingBox();
+  const workspace = await page.locator('.sg-workspace-switch').boundingBox();
+  assert.ok(voice.x + voice.width <= workspace.x, 'Voice and Workspace must be separate targets');
+  assert.equal(await page.locator('#sgQuickNewChat:visible').count(), 0);
   const header = await page.locator('#sgTopDynamicIsland').boundingBox();
   assert.ok(
     composer.y >= header.y + header.height - 1,

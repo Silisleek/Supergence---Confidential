@@ -1,15 +1,8 @@
-.sg-dual-workspace-wrapper .sg-space-pane:has(#sgPanelFiles.active) {
-  background: #09090b !important;
-  border-radius: 14px !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-
 #sgSpaceContent:has(> #sgPanelFiles.active) {
   display: flex;
   min-height: 0;
   overflow: hidden !important;
-  padding: 0 16px 12px !important;
+  padding: 6px clamp(8px, 1.2vw, 16px) 12px !important;
 }
 
 #sgPanelFiles.active,
@@ -32,17 +25,17 @@
   min-height: 0;
 }
 .chat-workspace {
-  --shell-text: #f1eff2;
-  --shell-muted: #b9b7bd;
-  --shell-surface: #1c1c20;
-  --shell-tint: #27272b;
-  --shell-accent: var(--sg-glass-accent, #e8b38b);
-  --cw-stage: #101012;
-  --cw-sidebar: #151517;
-  --cw-toolbar: #18181b;
-  --cw-control: #242428;
-  --cw-control-hover: #333338;
-  --cw-control-active: #664531;
+  --shell-text: var(--sg-text);
+  --shell-muted: var(--sg-text-dim);
+  --shell-surface: var(--sg-material-pane);
+  --shell-tint: var(--sg-surface-2);
+  --shell-accent: var(--sg-workbench-indicator);
+  --cw-stage: var(--sg-void);
+  --cw-sidebar: var(--sg-surface-2);
+  --cw-toolbar: var(--sg-surface-2);
+  --cw-control: var(--sg-surface-3);
+  --cw-control-hover: var(--sg-line-strong);
+  --cw-control-active: var(--sg-brown-pill);
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -258,12 +251,13 @@
 }
 .cw-files {
   display: grid;
-  grid-template-columns: clamp(168px, 29%, 248px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) clamp(168px, 29%, 248px);
   grid-template-rows: minmax(0, 1fr);
   overflow: hidden;
   gap: 0;
   background: var(--cw-stage);
-  border-radius: 0 0 12px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--sg-line);
 }
 .cw-explorer {
   display: flex;
@@ -607,4 +601,46 @@
   .cw-explorer .cw-file {
     min-height: 36px;
   }
+}
+
+.cw-files:has(.cw-empty-folder:not([hidden])) {
+  display: flex;
+  background: transparent;
+  border: 0;
+}
+
+.chat-workspace .cw-files:has(.cw-empty-folder:not([hidden])) > :not(.cw-empty-folder) {
+  display: none;
+}
+
+.cw-empty-folder > svg {
+  width: 40px;
+  height: 40px;
+  stroke-width: 1.25;
+  color: var(--sg-workbench-indicator);
+  margin-bottom: 8px;
+}
+
+.cw-empty-folder .cw-note {
+  max-width: 34ch;
+  color: var(--sg-text-dim);
+  font: 400 14px/1.5 var(--sg-font-ui);
+  text-wrap: balance;
+}
+
+.chat-workspace .cw-empty-folder .cw-button {
+  background: var(--sg-surface-3);
+  border: 1px solid var(--sg-line);
+  padding: 8px 12px;
+  font: 500 13px var(--sg-font-ui);
+}
+
+.chat-workspace .cw-empty-folder .cw-button:last-child:not(:hover) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--sg-text-dim);
+}
+
+@media (max-width: 600px) {
+  .chat-workspace .cw-empty-folder .cw-button { min-height: 44px; }
 }

@@ -7,7 +7,7 @@ import fs from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { threeCreationContract } from '../3d/creation-contract.js';
 import { transform } from 'esbuild';
-import { load } from 'cheerio';
+import { load } from '../utils/htmlQuery.js';
 
 export function bindCreationControls(html) {
   const $ = load(html),
