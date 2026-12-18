@@ -3786,6 +3786,13 @@ function initAgentBrowserWebSocketIndex() {
               });
             }
           }
+        } else if (data.type === 'screen-overlay-message') {
+          window.__sgScreenHud?.showToast(data.title || 'Supergence', data.text || '', data.durationMs || 5000);
+        } else if (data.type === 'screen-hud-step') {
+          window.__sgScreenHud?.showReply(`Step ${data.step}: ${data.message || data.action}`);
+        } else if (data.type === 'screen-hud-reply') {
+          if (data.reply) window.__sgScreenHud?.showReply(data.reply);
+          void window.__sgScreenHud?.refreshStatus();
         } else if (data.type === 'startup-cycle-progress') {
           const footerStatus = document.getElementById('heroStageFooterStatus');
           if (footerStatus) {

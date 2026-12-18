@@ -115,6 +115,7 @@
           statusEl.textContent = finished.status === 'failed' ? 'Failed' : 'Done';
           const last = finished.steps?.[finished.steps.length - 1];
           if (finished.error) showReply(finished.error);
+          else if (finished.reply) showReply(finished.reply);
           else if (last?.result?.message) showReply(last.result.message);
           if (pollTimer) {
             clearInterval(pollTimer);

@@ -171,6 +171,10 @@ export function selectWorkspaceTools(definitions, query = '', reusableTools = []
   if (/outside.*workspace|absolute.*path|local.*file|host.*directory|disk/i.test(query))
     add(['read_local_file', 'write_local_file', 'list_local_directory']);
   add([
+    'screen_see',
+    'screen_act',
+    'screen_write',
+    'screen_inspect_region',
     'list_team_agents',
     'send_agent_message',
     'delegate_team_tasks',

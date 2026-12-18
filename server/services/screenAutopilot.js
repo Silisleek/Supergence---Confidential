@@ -21,7 +21,7 @@ function emitBroadcast(event, payload) {
     .catch(() => {});
 }
 
-async function callConfiguredDefaultModel({ systemPrompt, userText, imageJpeg = null, maxTokens = 700 }) {
+async function callConfiguredDefaultModel({ systemPrompt, userText, imageJpeg = null, maxTokens = 2048 }) {
   const { client, model, baseURL } = resolveClientAndModel();
   if (!client || !model) {
     throw new Error('No default model is configured in Supergence settings.');
@@ -42,6 +42,15 @@ async function callConfiguredDefaultModel({ systemPrompt, userText, imageJpeg = 
     },
   ];
 
+  const extractReply = (resp) => {
+    const msg = resp?.choices?.[0]?.message;
+    const raw = typeof msg?.content === 'string' ? msg.content : '';
+    const cleaned = raw.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+    if (cleaned) return cleaned;
+    const reasoning = typeof msg?.reasoning_content === 'string' ? msg.reasoning_content : '';
+    return reasoning.trim();
+  };
+
   try {
     const resp = await client.chat.completions.create({
       model,
@@ -51,7 +60,7 @@ async function callConfiguredDefaultModel({ systemPrompt, userText, imageJpeg = 
     });
     return {
       model,
-      text: resp?.choices?.[0]?.message?.content?.trim() || '',
+      text: extractReply(resp),
       usedVision: useImage,
     };
   } catch (err) {
@@ -65,7 +74,7 @@ async function callConfiguredDefaultModel({ systemPrompt, userText, imageJpeg = 
       });
       return {
         model,
-        text: resp?.choices?.[0]?.message?.content?.trim() || '',
+        text: extractReply(resp),
         usedVision: false,
       };
     }
@@ -210,6 +219,7 @@ export function startScreenAutopilot({
     instruction: instruction.trim(),
     status: 'running',
     steps: [],
+    reply: null,
     startedAt: Date.now(),
     controller,
   };
@@ -246,19 +256,22 @@ export function startScreenAutopilot({
           screen.modelView,
         ].join('\n');
 
-        const ai = await callConfiguredDefaultModel({ systemPrompt, userText, maxTokens: 500 });
+        const ai = await callConfiguredDefaultModel({ systemPrompt, userText, maxTokens: 2048 });
         const plan = parseJsonObject(ai.text);
 
         if (!plan) {
-          state.status = 'completed';
-          if (writeToScreen && ai.text) {
-            await writeScreenNote({ title: 'Supergence', text: ai.text, durationMs: 6000 });
+          const fallbackMsg = ai.text || 'Model returned an empty response. Try again.';
+          state.status = ai.text ? 'completed' : 'failed';
+          state.reply = fallbackMsg;
+          if (!ai.text) state.error = fallbackMsg;
+          if (writeToScreen) {
+            await writeScreenNote({ title: 'Supergence', text: fallbackMsg, durationMs: 6000 });
           }
           emitBroadcast('screen-hud-reply', {
             runId,
             kind: 'autopilot',
             model: ai.model,
-            reply: ai.text,
+            reply: fallbackMsg,
             done: true,
             timestamp: Date.now(),
           });
@@ -268,6 +281,7 @@ export function startScreenAutopilot({
         if (plan.done || !plan.action) {
           const reply = plan.reply || plan.screenNote || 'Done.';
           state.status = 'completed';
+          state.reply = reply;
           if (writeToScreen && reply) {
             await writeScreenNote({ title: 'Supergence', text: reply, durationMs: 6000 });
           }

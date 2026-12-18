@@ -90,6 +90,7 @@ export function operationPolicy(name, args = {}) {
     localEdit ||
     [
       'open_workspace_browser',
+      'screen_act',
       'send_agent_message',
       'delegate_team_tasks',
       'broadcast_team_message',
