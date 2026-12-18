@@ -125,26 +125,28 @@
     } catch {}
   }
 
-  launcher.addEventListener('click', () => {
-    panel.hidden = !panel.hidden;
-    if (!panel.hidden) {
+  function setOpen(nextOpen) {
+    panel.hidden = !nextOpen;
+    const topBtn = document.getElementById('workspaceBtnLiveWorker');
+    if (topBtn) topBtn.setAttribute('data-active', String(nextOpen));
+    if (nextOpen) {
       void refreshStatus();
       input.focus();
     }
+  }
+
+  launcher.addEventListener('click', () => {
+    setOpen(panel.hidden);
   });
 
   closeBtn.addEventListener('click', () => {
-    panel.hidden = true;
+    setOpen(false);
   });
 
   window.addEventListener('keydown', (e) => {
     if (e.altKey && e.shiftKey && e.key.toLowerCase() === 's') {
       e.preventDefault();
-      panel.hidden = !panel.hidden;
-      if (!panel.hidden) {
-        void refreshStatus();
-        input.focus();
-      }
+      setOpen(panel.hidden);
     }
   });
 
@@ -315,8 +317,11 @@
     });
   });
 
-  // Expose public hook for WebSocket overlay messages from workspace-controller.js
+  // Expose public hook for WebSocket overlay messages and top workspace Live button
   window.__sgScreenHud = {
+    toggle: () => setOpen(panel.hidden),
+    open: () => setOpen(true),
+    close: () => setOpen(false),
     showToast,
     showReply,
     refreshStatus,

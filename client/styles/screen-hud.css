@@ -1,3 +1,82 @@
+/* Top Workspace Animated Live Worker Button */
+.sg-live-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: var(--sg-radius-pill, 22px);
+  border: 1px solid rgba(217, 119, 87, 0.42);
+  background: rgba(217, 119, 87, 0.12);
+  color: var(--sg-text, #f4f4f5);
+  font: 600 12.5px/1 var(--sg-font-ui, "Instrument Sans", "Segoe UI", sans-serif);
+  cursor: pointer;
+  transition: transform 140ms var(--sg-spring-control, ease-out), background 140ms ease, border-color 140ms ease;
+}
+
+.sg-live-top-btn:hover {
+  background: rgba(217, 119, 87, 0.22);
+  border-color: var(--sg-clay, #d97757);
+}
+
+.sg-live-top-btn:active {
+  transform: scale(0.96);
+}
+
+.sg-live-top-btn[data-active="true"] {
+  background: var(--sg-clay, #d97757);
+  border-color: var(--sg-clay, #d97757);
+  color: #050608;
+}
+
+.sg-live-top-beacon {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--sg-clay, #d97757);
+  flex-shrink: 0;
+}
+
+.sg-live-top-btn[data-active="true"] .sg-live-top-beacon {
+  background: #050608;
+}
+
+.sg-live-top-beacon::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  border: 1.5px solid var(--sg-clay, #d97757);
+  opacity: 0.7;
+  animation: sgLiveBeaconPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.sg-live-top-btn[data-active="true"] .sg-live-top-beacon::after {
+  border-color: #050608;
+}
+
+@keyframes sgLiveBeaconPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-live-top-beacon::after {
+    animation: none;
+    opacity: 0.45;
+  }
+}
+
 /* Supergence Screen Live HUD — Brand-aligned, modern, zero animations, zero ellipsis loaders */
 
 .sg-screen-hud-launcher {
