@@ -134,13 +134,11 @@ body[data-sg-page-hidden='true'] .guide-hero::before {
 @keyframes sgPopoverEnter {
   0% {
     opacity: 0;
-    transform: scale(0.96);
-    filter: blur(4px);
+    transform: scale(0.96) translateZ(0);
   }
   100% {
     opacity: 1;
-    transform: scale(1);
-    filter: blur(0);
+    transform: scale(1) translateZ(0);
   }
 }
 
@@ -155,11 +153,11 @@ body[data-sg-page-hidden='true'] .guide-hero::before {
 @keyframes sgTextAppear {
   0% {
     opacity: 0;
-    filter: blur(2px);
+    transform: translate3d(0, 2px, 0);
   }
   100% {
     opacity: 1;
-    filter: blur(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -259,16 +257,12 @@ body[data-sg-page-hidden='true'] .guide-hero::before {
 @keyframes sgTaskPulse {
   0%,
   100% {
-    transform: scale(0.9);
-    opacity: 0.7;
-    box-shadow: 0 0 4px #38bdf8;
+    transform: scale(0.92) translateZ(0);
+    opacity: 0.65;
   }
   50% {
-    transform: scale(1.2);
+    transform: scale(1.18) translateZ(0);
     opacity: 1;
-    box-shadow:
-      0 0 12px #38bdf8,
-      0 0 20px rgba(56, 189, 248, 0.5);
   }
 }
 
@@ -293,7 +287,7 @@ body[data-sg-page-hidden='true'] .guide-hero::before {
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 140ms ease;
+  transition: transform 140ms ease, opacity 140ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .tasks-running-stop-btn:hover {
@@ -363,7 +357,7 @@ body[data-sg-page-hidden='true'] .guide-hero::before {
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 140ms ease;
+  transition: transform 140ms ease, opacity 140ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .sg-btn-approve:hover {
@@ -380,7 +374,7 @@ body[data-sg-page-hidden='true'] .guide-hero::before {
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 140ms ease;
+  transition: transform 140ms ease, opacity 140ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .sg-btn-modify:hover {
@@ -458,26 +452,10 @@ body[data-sg-page-hidden='true'] .guide-hero::before {
 
 @keyframes loader-rotate {
   0% {
-    transform: rotate(90deg);
-    box-shadow:
-      0 1px 1px 0 #fff inset,
-      0 3px 5px 0 #ff5f9f inset,
-      0 4px 4px 0 #0693ff inset;
-  }
-  50% {
-    transform: rotate(270deg);
-    background: #7c0911;
-    box-shadow:
-      0 1px 1px 0 #fff inset,
-      0 3px 5px 0 #d60a47 inset,
-      0 4px 4px 0 #fbef19 inset;
+    transform: rotate(90deg) translateZ(0);
   }
   100% {
-    transform: rotate(450deg);
-    box-shadow:
-      0 1px 1px 0 #fff inset,
-      0 3px 5px 0 #ff5f9f inset,
-      0 4px 4px 0 #28a9ff inset;
+    transform: rotate(450deg) translateZ(0);
   }
 }
 
@@ -614,4 +592,25 @@ body[data-sg-page-hidden='true'] .guide-hero::before {
     animation: none;
     opacity: 0.9;
   }
+}
+
+
+/* 60 FPS Compositor & Containment Guard */
+.chat-turn-item,
+.chat-turn,
+.response-synthesis-card {
+  contain: layout style;
+}
+#sgCardMessages,
+.sg-activity-calendar-scroll {
+  contain: strict;
+  overscroll-behavior: contain;
+}
+.sg-window-enter,
+.sg-popover-enter,
+.sg-fluid-arm,
+.sg-fluid-arm1,
+.sg-fluid-arm2,
+.sg-fluid-arm3 {
+  will-change: transform;
 }

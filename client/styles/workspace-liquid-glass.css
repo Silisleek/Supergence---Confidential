@@ -8,7 +8,7 @@
    - Right Floating Dock: 3 Splatter Mascot Orbs + Add Button
    ══════════════════════════════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap');
 
 /* ── 1. Cosmic Hyperspace Background & Viewport Confinement ── */
 body.sis-workspace-ui,
@@ -22,12 +22,7 @@ body.hud-liquid-glass-pure .supergence-workspace {
   height: 100dvh !important;
   width: 100vw !important;
   font-family:
-    'Plus Jakarta Sans',
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    sans-serif !important;
+    var(--sg-font-ui, 'Instrument Sans', 'DM Sans', 'Segoe UI', sans-serif) !important;
 }
 
 body:is(.sis-workspace-ui, .hud-liquid-glass-pure) {
@@ -93,8 +88,8 @@ body.hud-liquid-glass-pure .workspace-side-browser-pane.active {
   width: min(640px, calc(100vw - 36px)) !important;
   z-index: 1000 !important;
   background: rgba(8, 11, 20, 0.94) !important;
-  backdrop-filter: blur(24px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-radius: 16px !important;
   box-shadow:
@@ -114,8 +109,8 @@ body.hud-liquid-glass-pure .workspace-conversations-sidebar {
   max-width: 85vw !important;
   z-index: 200 !important;
   background: rgba(14, 16, 22, 0.94) !important;
-  backdrop-filter: blur(32px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
   transform: translateX(-105%) !important;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
@@ -466,7 +461,7 @@ body.hud-liquid-glass-pure .workspace-right-actions {
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
-  transition: all 0.2s ease !important;
+  transition: transform 0.2s ease!important, opacity 0.2s ease!important, background-color 0.2s ease!important, border-color 0.2s ease!important, color 0.2s ease!important;
   padding: 0 !important;
   outline: none !important;
 }
@@ -583,19 +578,21 @@ body.hud-liquid-glass-pure > #workspaceApprovals:not([hidden]) {
 }
 
 .sg-island-btn.mode-voice-btn.active {
-  background: rgba(168, 85, 247, 0.2) !important;
-  color: #d946ef !important;
+  background: var(--sg-brown-pill, #6a4b3c) !important;
+  color: #f7f4f1 !important;
 }
 
 .sg-island-btn.mode-superbox-btn.active {
-  background: rgba(56, 189, 248, 0.25) !important;
-  color: #38bdf8 !important;
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.3) !important;
+  background: var(--sg-brown-pill, #6a4b3c) !important;
+  color: #f7f4f1 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
 
 .sg-neural-ribbon {
-  filter: drop-shadow(0 0 3px rgba(217, 70, 239, 0.6)) !important;
-  transition: all 0.2s ease !important;
+  filter: none !important;
+  transition:
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 /* ── 6. Top-Right Floating Agent Specialist Dock (Pure Liquid Glass) ── */
@@ -610,8 +607,8 @@ body.hud-liquid-glass-pure > #workspaceApprovals:not([hidden]) {
   box-shadow:
     0 4px 18px rgba(0, 0, 0, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
-  backdrop-filter: blur(24px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
   padding: 4px 8px !important;
   display: flex !important;
   flex-direction: row !important;
@@ -715,14 +712,17 @@ body:has(#superboxUnifiedPane:not(.collapsed)) .sg-floating-agent-dock {
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
-  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  transition:
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
   padding: 0 !important;
 }
 
 .sg-dock-add-btn:hover {
   background: rgba(255, 255, 255, 0.18) !important;
   color: #ffffff !important;
-  transform: scale(1.1) !important;
+  transform: scale(1.04) !important;
 }
 
 /* ── Specialist Channel Toast Notification ── */
@@ -734,8 +734,8 @@ body:has(#superboxUnifiedPane:not(.collapsed)) .sg-floating-agent-dock {
   background: rgba(18, 20, 26, 0.72) !important;
   border: none !important;
   border-radius: 999px !important;
-  backdrop-filter: blur(32px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
   box-shadow:
     0 12px 32px -6px rgba(0, 0, 0, 0.5),
     inset 0 0 12px rgba(255, 255, 255, 0.06) !important;
@@ -746,7 +746,7 @@ body:has(#superboxUnifiedPane:not(.collapsed)) .sg-floating-agent-dock {
   z-index: 250 !important;
   opacity: 0 !important;
   pointer-events: none !important;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)!important, opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1)!important, background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1)!important, border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1)!important, color 0.3s cubic-bezier(0.16, 1, 0.3, 1)!important;
 }
 
 .sg-specialist-toast.active {
@@ -805,8 +805,8 @@ body:has(#superboxUnifiedPane:not(.collapsed)) .sg-floating-agent-dock {
   background: rgba(20, 22, 28, 0.84) !important;
   border: none !important;
   border-radius: 28px !important;
-  backdrop-filter: blur(44px) saturate(200%) !important;
-  -webkit-backdrop-filter: blur(44px) saturate(200%) !important;
+  backdrop-filter: blur(18px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(200%) !important;
   box-shadow:
     0 32px 80px -16px rgba(0, 0, 0, 0.8),
     inset 0 0 24px rgba(255, 255, 255, 0.07) !important;
@@ -853,7 +853,7 @@ body:has(#superboxUnifiedPane:not(.collapsed)) .sg-floating-agent-dock {
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
-  transition: all 0.2s ease !important;
+  transition: transform 0.2s ease!important, opacity 0.2s ease!important, background-color 0.2s ease!important, border-color 0.2s ease!important, color 0.2s ease!important;
 }
 
 .sg-modal-close-btn:hover {
@@ -862,10 +862,9 @@ body:has(#superboxUnifiedPane:not(.collapsed)) .sg-floating-agent-dock {
 }
 
 .sg-modal-section-title {
-  font-size: 11.5px !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.08em !important;
-  font-weight: 700 !important;
+  font-size: 12px !important;
+  letter-spacing: 0.01em !important;
+  font-weight: 500 !important;
   color: #94a3b8 !important;
   margin-bottom: 10px !important;
 }
@@ -885,7 +884,7 @@ body:has(#superboxUnifiedPane:not(.collapsed)) .sg-floating-agent-dock {
   align-items: center !important;
   justify-content: space-between !important;
   cursor: pointer !important;
-  transition: all 0.2s ease !important;
+  transition: transform 0.2s ease!important, opacity 0.2s ease!important, background-color 0.2s ease!important, border-color 0.2s ease!important, color 0.2s ease!important;
   text-align: left !important;
 }
 
@@ -934,7 +933,7 @@ body:has(#superboxUnifiedPane:not(.collapsed)) .sg-floating-agent-dock {
   padding: 4px 10px !important;
   border-radius: 8px !important;
   cursor: pointer !important;
-  transition: all 0.18s ease !important;
+  transition: transform 0.18s ease!important, opacity 0.18s ease!important, background-color 0.18s ease!important, border-color 0.18s ease!important, color 0.18s ease!important;
   flex-shrink: 0 !important;
 }
 
@@ -1026,7 +1025,7 @@ body:has(#superboxUnifiedPane:not(.collapsed)) .sg-floating-agent-dock {
   font-weight: 600 !important;
   padding: 10px 16px !important;
   cursor: pointer !important;
-  transition: all 0.2s ease !important;
+  transition: transform 0.2s ease!important, opacity 0.2s ease!important, background-color 0.2s ease!important, border-color 0.2s ease!important, color 0.2s ease!important;
   margin-top: 4px !important;
 }
 
@@ -1078,8 +1077,8 @@ body:has(#superboxUnifiedPane:not(.collapsed)) .sg-floating-agent-dock {
   background: rgba(11, 13, 20, 0.78) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   border-radius: 24px !important;
-  backdrop-filter: blur(32px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(165%) !important;
+  backdrop-filter: blur(18px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
   box-shadow:
     0 24px 64px rgba(0, 0, 0, 0.55),
     inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
@@ -1191,7 +1190,7 @@ body:has(#superboxUnifiedPane:not(.collapsed)) .sg-floating-agent-dock {
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
-  transition: all 0.2s ease !important;
+  transition: transform 0.2s ease!important, opacity 0.2s ease!important, background-color 0.2s ease!important, border-color 0.2s ease!important, color 0.2s ease!important;
   padding: 0 !important;
 }
 
@@ -1221,7 +1220,7 @@ body:has(#superboxUnifiedPane:not(.collapsed)) .sg-floating-agent-dock {
   border: 0;
   min-width: 0;
   user-select: none !important;
-  transition: all 0.2s ease !important;
+  transition: transform 0.2s ease!important, opacity 0.2s ease!important, background-color 0.2s ease!important, border-color 0.2s ease!important, color 0.2s ease!important;
 }
 
 .sg-model-badge:hover {
@@ -1238,14 +1237,13 @@ body:has(#superboxUnifiedPane:not(.collapsed)) .sg-floating-agent-dock {
 }
 
 .sg-model-tier {
-  font-size: 9px !important;
+  font-size: 10px !important;
   font-weight: 400 !important;
-  font-style: italic;
   background: none !important;
   color: #fde68a !important;
   border-radius: 4px !important;
   padding: 1px 4px !important;
-  letter-spacing: 0.04em !important;
+  letter-spacing: 0.01em !important;
 }
 
 .sg-submit-enter-btn {
@@ -1259,7 +1257,7 @@ body:has(#superboxUnifiedPane:not(.collapsed)) .sg-floating-agent-dock {
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
-  transition: all 0.2s ease !important;
+  transition: transform 0.2s ease!important, opacity 0.2s ease!important, background-color 0.2s ease!important, border-color 0.2s ease!important, color 0.2s ease!important;
   padding: 0 !important;
 }
 
@@ -1274,8 +1272,8 @@ body:has(#superboxUnifiedPane:not(.collapsed)) .sg-floating-agent-dock {
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
     inset 0 -20px 40px rgba(0, 0, 0, 0.4);
   background: transparent;
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-color: rgba(255, 255, 255, 0) !important;
 }
 
@@ -1288,8 +1286,8 @@ body:has(#superboxUnifiedPane:not(.collapsed)) .sg-floating-agent-dock {
   background: rgba(11, 13, 20, 0.8) !important;
   border: 1px solid rgba(255, 255, 255, 0.13) !important;
   border-radius: 26px !important;
-  backdrop-filter: blur(36px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(36px) saturate(165%) !important;
+  backdrop-filter: blur(18px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
   box-shadow:
     0 24px 80px rgba(0, 0, 0, 0.6),
     inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
@@ -1325,8 +1323,8 @@ body.has-workspace-browser .workspace-side-browser-pane:not(.collapsed) {
   overflow: hidden !important;
   background: rgba(9, 11, 17, 0.9) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  backdrop-filter: blur(36px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(36px) saturate(160%) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
   box-shadow:
     0 24px 80px rgba(0, 0, 0, 0.6),
     inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
@@ -1599,16 +1597,11 @@ body.has-workspace-browser .workspace-side-browser-pane:not(.collapsed) {
   max-width: min(100%, 62ch) !important;
   color: #f4f4f5 !important;
   font-family:
-    'Plus Jakarta Sans',
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    sans-serif !important;
+    var(--sg-font-ui, 'Instrument Sans', 'DM Sans', 'Segoe UI', sans-serif) !important;
   font-size: 16px !important;
   font-weight: 400 !important;
   line-height: 1.34 !important;
-  letter-spacing: -0.01em !important;
+  letter-spacing: 0 !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   word-break: break-word !important;
@@ -1748,7 +1741,6 @@ body.has-workspace-browser .workspace-side-browser-pane:not(.collapsed) {
   padding: 8px 12px !important;
   margin: 12px 0 !important;
   color: rgba(255, 240, 220, 0.85) !important;
-  font-style: italic !important;
 }
 
 .sg-card-messages .work-tree-section {
@@ -1811,6 +1803,24 @@ body.has-workspace-browser .workspace-side-browser-pane:not(.collapsed) {
   overflow-wrap: anywhere;
 }
 
+.tasks-possap {
+  flex: 1 0 100%;
+  margin: 0;
+  color: var(--sg-text-dim);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.tasks-possap-name {
+  color: var(--sg-text);
+  font-weight: 600;
+  margin-inline-end: 6px;
+}
+
+.tasks-possap-move {
+  overflow-wrap: anywhere;
+}
+
 .tasks-running-timer {
   font-variant-numeric: tabular-nums;
   color: rgba(148, 163, 184, 0.85);
@@ -1827,7 +1837,7 @@ body.has-workspace-browser .workspace-side-browser-pane:not(.collapsed) {
   display: inline-flex !important;
   align-items: center !important;
   gap: 8px !important;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-family: var(--sg-font-ui, 'Instrument Sans', 'DM Sans', 'Segoe UI', sans-serif) !important;
   font-size: 13.5px !important;
   font-weight: 500 !important;
   color: #fed7aa !important;
@@ -1836,19 +1846,18 @@ body.has-workspace-browser .workspace-side-browser-pane:not(.collapsed) {
   border-radius: 999px !important;
   padding: 4px 14px !important;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2) !important;
-  animation: sgPulseWarm 2s infinite ease-in-out !important;
+  animation: none !important;
 }
 
 @keyframes sgPulseWarm {
   0%,
   100% {
-    opacity: 0.85;
-    border-color: rgba(255, 185, 115, 0.25);
+    opacity: 0.82;
+    transform: translateZ(0);
   }
   50% {
     opacity: 1;
-    border-color: rgba(255, 185, 115, 0.55);
-    box-shadow: 0 0 16px rgba(255, 160, 60, 0.2);
+    transform: translateZ(0);
   }
 }
 
@@ -1881,14 +1890,15 @@ body.has-workspace-browser .workspace-side-browser-pane:not(.collapsed) {
   box-sizing: border-box;
   align-self: flex-start;
   width: fit-content;
-  max-width: min(100%, 62ch);
+  max-width: min(100%, 66ch);
   margin: 0 auto 0 0;
-  padding: 12px 16px;
+  padding: 2px 0 2px 12px;
   border: 0;
-  border-radius: 24px;
-  background: #252528;
-  color: #f4f4f5;
-  font-size: 16px;
+  border-left: 2px solid var(--sg-line-strong, rgba(255, 255, 255, 0.14));
+  border-radius: 0;
+  background: transparent;
+  color: var(--sg-text-dim, #94a3b8);
+  font-size: 13.5px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -1896,11 +1906,16 @@ body.has-workspace-browser .workspace-side-browser-pane:not(.collapsed) {
 .sg-agent-progress-content > :first-child { margin-top: 0; }
 .sg-agent-progress-content > :last-child { margin-bottom: 0; }
 
-.sg-card-messages :is(.user-query-pill, .response-synthesis-card, .sg-agent-progress-message),
+.sg-card-messages :is(.user-query-pill, .response-synthesis-card),
 #sgTeamChat :is(.user-query-pill, .response-synthesis-card) {
   border: 0 !important;
   box-shadow: none !important;
   border-radius: 24px !important;
+}
+
+.sg-card-messages .sg-agent-progress-message {
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 .sg-agent-progress-message { position: relative; }
@@ -1929,11 +1944,14 @@ body.has-workspace-browser .workspace-side-browser-pane:not(.collapsed) {
   border-radius: 999px !important;
   padding: 3px 10px !important;
   color: #94a3b8 !important;
-  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-family: var(--sg-font-ui, 'Instrument Sans', 'DM Sans', 'Segoe UI', sans-serif) !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   cursor: pointer !important;
-  transition: all 0.15s ease !important;
+  transition:
+    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 150ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .sg-card-messages .sg-turn-action-btn:hover {
@@ -2098,8 +2116,8 @@ body.hud-liquid-glass-pure #workspaceBrowserPanel:not([hidden], [data-docked]) {
   background: rgba(16, 19, 28, 0.86) !important;
   border: 1px solid rgba(255, 255, 255, 0.13) !important;
   border-radius: 20px !important;
-  backdrop-filter: blur(24px) !important;
-  -webkit-backdrop-filter: blur(24px) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
   padding: 12px 16px 10px 16px !important;
   display: flex !important;
   flex-direction: column !important;
@@ -2126,8 +2144,8 @@ body.hud-liquid-glass-pure #workspaceBrowserPanel:not([hidden], [data-docked]) {
   background: rgba(11, 13, 20, 0.8) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-radius: 28px !important;
-  backdrop-filter: blur(32px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
   padding: 28px 24px !important;
   position: relative !important;
@@ -2285,7 +2303,7 @@ body.hud-liquid-glass-pure #workspaceBrowserPanel:not([hidden], [data-docked]) {
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
-  transition: all 0.2s ease !important;
+  transition: transform 0.2s ease!important, opacity 0.2s ease!important, background-color 0.2s ease!important, border-color 0.2s ease!important, color 0.2s ease!important;
   outline: none !important;
 }
 
@@ -2437,7 +2455,7 @@ body.hud-liquid-glass-pure #workspaceBrowserPanel:not([hidden], [data-docked]) {
   padding: 4px 10px !important;
   border-radius: 999px !important;
   cursor: pointer !important;
-  transition: all 0.18s ease !important;
+  transition: transform 0.18s ease!important, opacity 0.18s ease!important, background-color 0.18s ease!important, border-color 0.18s ease!important, color 0.18s ease!important;
 }
 
 .sg-action-pill-btn:hover {
@@ -2511,8 +2529,8 @@ body.hud-liquid-glass-pure #workspaceBrowserPanel:not([hidden], [data-docked]) {
   background: rgba(14, 16, 24, 0.28) !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-radius: 32px !important;
-  backdrop-filter: blur(28px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
   box-shadow:
     0 20px 60px rgba(0, 0, 0, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
@@ -2606,9 +2624,7 @@ body.hud-liquid-glass-pure #workspaceBrowserPanel:not([hidden], [data-docked]) {
   min-width: 0;
   color: var(--sg-picker-ink);
   font:
-    500 12px/1.35 'Plus Jakarta Sans',
-    system-ui,
-    sans-serif;
+    500 12px/1.35 var(--sg-font-ui, 'Instrument Sans', 'DM Sans', 'Segoe UI', sans-serif);
 }
 
 .sg-agent-picker-toolbar,
@@ -2883,9 +2899,7 @@ body.hud-liquid-glass-pure
   border-radius: 8px;
   color: #f6edf5;
   font:
-    500 12px/1.45 'Plus Jakarta Sans',
-    system-ui,
-    sans-serif;
+    500 12px/1.45 var(--sg-font-ui, 'Instrument Sans', 'DM Sans', 'Segoe UI', sans-serif);
   overflow-wrap: anywhere;
   pointer-events: none;
 }
@@ -2949,7 +2963,7 @@ body.hud-liquid-glass-pure
   font-size: 13px !important;
   font-weight: 400 !important;
   cursor: pointer !important;
-  transition: all 0.18s ease !important;
+  transition: transform 0.18s ease!important, opacity 0.18s ease!important, background-color 0.18s ease!important, border-color 0.18s ease!important, color 0.18s ease!important;
   white-space: nowrap !important;
 }
 
@@ -2970,27 +2984,20 @@ body.hud-liquid-glass-pure
   width: var(--sg-composer-control-size) !important;
   height: var(--sg-composer-control-size) !important;
   padding: 0 !important;
-  border-radius: 15px !important;
-  background:
-    radial-gradient(circle at 35% 20%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 38%),
-    radial-gradient(circle at 80% 82%, rgba(53, 211, 255, 0.5) 0%, rgba(53, 211, 255, 0) 48%),
-    linear-gradient(135deg, #b126ff 0%, #d91bbf 30%, #ff177c 65%, #35d3ff 100%) !important;
-  background-size: 140% 140% !important;
-  background-position: 0% 0% !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  border-top-color: rgba(255, 255, 255, 0.55) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(to top, #5c3a24, rgb(139 90 58 / 85%)) !important;
+  border: 1px solid rgb(0 0 0 / 35%) !important;
   box-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.5),
-    inset 0 -2px 7px rgba(177, 38, 255, 0.65),
-    inset 2px 0 6px rgba(255, 23, 124, 0.45),
-    0 4px 18px rgba(177, 38, 255, 0.45),
-    0 0 10px rgba(53, 211, 255, 0.28) !important;
+    inset 0 1px 0 rgb(255 255 255 / 25%),
+    0 2px 8px rgba(0, 0, 0, 0.35) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  color: #ffffff !important;
+  color: #f7f4f1 !important;
   cursor: pointer !important;
-  transition: all 0.2s ease !important;
+  transition:
+    filter 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .sg-composer-circle-send svg {
@@ -3309,7 +3316,10 @@ body.hud-liquid-glass-pure
   justify-content: center !important;
   color: #cbd5e1 !important;
   cursor: pointer !important;
-  transition: all 0.15s ease !important;
+  transition:
+    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 150ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .sg-browser-nav-btn:hover {
@@ -3348,7 +3358,10 @@ body.hud-liquid-glass-pure
   color: rgba(255, 255, 255, 0.75) !important;
   font-size: 11px !important;
   cursor: pointer !important;
-  transition: all 0.15s ease !important;
+  transition:
+    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 150ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .sg-browser-chip:hover {
@@ -3564,10 +3577,10 @@ body.hud-liquid-glass-pure
 }
 
 .sg-mem-tag {
-  font-size: 10px !important;
-  text-transform: uppercase !important;
-  background: rgba(217, 70, 239, 0.15) !important;
-  color: #f0abfc !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  background: rgba(106, 75, 60, 0.22) !important;
+  color: #f0dfd1 !important;
   padding: 2px 6px !important;
   border-radius: 4px !important;
 }
@@ -3655,8 +3668,8 @@ body.hud-liquid-glass-pure
   background: rgba(18, 18, 22, 0.76) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   border-radius: 20px !important;
-  backdrop-filter: blur(28px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
   box-shadow:
     0 10px 32px rgba(0, 0, 0, 0.48),
     inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
@@ -3710,16 +3723,15 @@ body.hud-liquid-glass-pure
   font-size: 12px !important;
   font-weight: 600 !important;
   color: #f4f4f5 !important;
-  letter-spacing: -0.01em !important;
+  letter-spacing: 0 !important;
   white-space: nowrap !important;
 }
 
 .sg-showcase-chip {
-  font-size: 9px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.05em !important;
-  text-transform: uppercase !important;
-  padding: 2px 5px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  padding: 2px 6px !important;
   border-radius: 4px !important;
   background: rgba(255, 255, 255, 0.08) !important;
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
@@ -3736,9 +3748,9 @@ body.hud-liquid-glass-pure
   width: 6px !important;
   height: 6px !important;
   border-radius: 50% !important;
-  background: #38bdf8 !important;
-  box-shadow: 0 0 8px #38bdf8 !important;
-  animation: sg-pulse-live 1.8s ease-in-out infinite !important;
+  background: var(--sg-brown-pill, #6a4b3c) !important;
+  box-shadow: none !important;
+  animation: none !important;
 }
 
 .sg-showcase-state-label {

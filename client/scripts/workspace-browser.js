@@ -33,6 +33,8 @@
   let openPromise = null;
   let scrollDelta = 0;
   let scrollTimer = null;
+  let typeBuffer = '';
+  let typeTimer = null;
   let resizeTimer = null;
   let resizeObserver = null;
   let lastViewport = '';
@@ -51,6 +53,14 @@
     status.title = message;
     panel.dataset.state = error ? 'error' : phase;
     panel.setAttribute('aria-busy', String(!error && phase === 'loading'));
+    const stopBtn = $('.wb-stop');
+    if (stopBtn) stopBtn.hidden = error || phase !== 'loading';
+    const settingsLink = $('.wb-access-cta');
+    if (settingsLink) {
+      settingsLink.hidden = !(
+        error && /disabled|access|permission|blocked|403/i.test(String(message || ''))
+      );
+    }
   }
 
   async function readResponse(response, endpoint) {
@@ -92,7 +102,7 @@
     if (!input) return HOME;
     if (/^(javascript|data|file):/i.test(input)) {
       throw new Error(
-        'Open a web address or a served local URL, such as http://localhost:3009/workspace/example.html.',
+        `Open a web address or a served local URL, such as ${location.origin}/workspace/example.html.`,
       );
     }
     if (input.startsWith('/')) return new URL(input, location.origin).href;
@@ -227,6 +237,10 @@
         return;
       }
       if (!visible()) return;
+      if (data.type === 'error' && (!data.agentId || data.agentId === agentId)) {
+        setStatus(data.error || data.message || 'Browser error', true);
+        return;
+      }
       if (data.agentId !== agentId) return;
       if (data.type === 'agent-browser-frame') {
         updateFrame(data.frame);
@@ -234,6 +248,9 @@
         updateTitle(data.title, data.url);
       } else if (data.type === 'agent-browser-tabs') updateTabs(data.tabs, data.activeTabId);
       else if (data.type === 'agent-browser-state') applyState(data);
+      else if (data.type === 'agent-browser-task-failed') {
+        setStatus(data.error || 'Browser task stopped.', !data.stopped);
+      }
     };
     socket.addEventListener('message', socketListener);
   }
@@ -411,13 +428,20 @@
         <div class="wb-tabs" aria-label="Browser tabs"></div>
         <form class="wb-toolbar" aria-label="Navigate browser"><button type="button" class="wb-icon" data-nav="back" aria-label="Browser back">${svg('back')}</button><button type="button" class="wb-icon" data-nav="forward" aria-label="Browser forward">${svg('forward')}</button><button type="button" class="wb-icon" data-nav="reload" aria-label="Reload browser">${svg('reload')}</button><div class="wb-address-wrap">${svg('link')}<input class="wb-address" type="text" aria-label="Browser address or search" spellcheck="false" autocomplete="off" value="${HOME}"></div><button type="submit" class="wb-icon wb-go" aria-label="Go to address">${svg('forward')}</button><a class="wb-icon wb-external" href="${HOME}" target="_blank" rel="noopener noreferrer" aria-label="Open current page in a new tab">${svg('external')}</a></form>
         <div class="wb-stage" tabindex="0" role="group" aria-label="Interactive browser. Click the page, then type. Paste is supported."><img class="wb-frame" hidden alt="Live view of the shared Chrome browser" draggable="false"><div class="wb-empty">${svg('browser')}<p>Enter an address or search the web.</p><button type="button" class="wb-section-action wb-connect">Open Google</button></div></div>
-        <footer class="wb-footer"><span class="wb-status" role="status">Browser is closed.</span><button type="button" class="wb-icon" data-nav="home" aria-label="Open Google home">${svg('home')}</button></footer>
+        <footer class="wb-footer"><span class="wb-status" role="status">Browser is closed.</span><button type="button" class="wb-icon wb-stop" hidden aria-label="Stop browser action" title="Stop">${svg('close')}</button><button type="button" class="wb-section-action wb-access-cta" hidden aria-label="Open access settings">Settings</button><button type="button" class="wb-icon" data-nav="home" aria-label="Open Google home">${svg('home')}</button></footer>
         <p class="wb-input-hint">Click the page to control it. Type, scroll, or paste into the focused field.</p>
       </div><div class="wb-section-content" hidden></div>`;
     viewport.append(panel);
     resizeObserver = new ResizeObserver(scheduleViewport);
     resizeObserver.observe($('.wb-stage'));
     $('.wb-close').addEventListener('click', hide);
+    $('.wb-stop')?.addEventListener('click', () => {
+      request('stop', {}).catch((error) => setStatus(error.message, true));
+    });
+    $('.wb-access-cta')?.addEventListener('click', () => {
+      if (typeof window.openSettingsModal === 'function') window.openSettingsModal();
+      else window.toggleAgentBrowsersModal?.(agentId);
+    });
     $('.wb-connect').addEventListener('click', () => navigate(HOME));
     $('.wb-toolbar').addEventListener('submit', (event) => {
       event.preventDefault();
@@ -465,11 +489,28 @@
       }
       if (['Shift', 'Control', 'Alt', 'Meta', 'CapsLock'].includes(event.key)) return;
       event.preventDefault();
-      if (event.key.length === 1) sendInput('type', { text: event.key });
-      else
+      if (event.key.length === 1) {
+        typeBuffer += event.key;
+        if (!typeTimer) {
+          typeTimer = setTimeout(() => {
+            const batch = typeBuffer;
+            typeBuffer = '';
+            typeTimer = null;
+            if (batch) sendInput('type', { text: batch });
+          }, 60);
+        }
+      } else {
+        if (typeBuffer) {
+          clearTimeout(typeTimer);
+          typeTimer = null;
+          const batch = typeBuffer;
+          typeBuffer = '';
+          sendInput('type', { text: batch });
+        }
         sendInput('key-press', {
           key: `${event.shiftKey ? 'Shift+' : ''}${event.key === ' ' ? 'Space' : event.key}`,
         });
+      }
     });
     stage.addEventListener('paste', (event) => {
       const text = event.clipboardData?.getData('text/plain');

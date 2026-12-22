@@ -111,8 +111,8 @@ body:is(.sis-workspace-ui, .sg-setup-page):is([data-theme], :not([data-theme])) 
   color-scheme: dark;
   color: var(--sg-glass-ink);
   background: var(--sg-glass-surface) !important;
-  backdrop-filter: blur(24px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
   border: none !important;
   box-shadow: var(--sg-glass-depth) !important;
   border-radius: 18px;
@@ -1023,8 +1023,8 @@ body[data-sg-panel-finish='glass']
     var(--sg-panel-tint, var(--sg-material-pane)) var(--sg-panel-opacity, 60%),
     transparent
   ) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(125%) !important;
-  backdrop-filter: blur(24px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
+  backdrop-filter: blur(18px) saturate(125%) !important;
 }
 
 body[data-sg-dark-panel-text]
@@ -1127,10 +1127,10 @@ body[data-sg-dark-panel-text]
   font-size: 14.5px !important;
   font-weight: 500 !important;
   line-height: 1.5 !important;
-  letter-spacing: -0.01em !important;
-  background: #f2f2f5 !important;
+  letter-spacing: 0 !important;
+  background: #e2e2e5 !important;
   border: none !important;
-  color: #141413 !important;
+  color: #18181b !important;
   width: fit-content !important;
   max-width: min(88%, 62ch) !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
@@ -1306,13 +1306,11 @@ body.hud-liquid-glass-pure
 @keyframes sg-glass-open {
   from {
     opacity: 0.55;
-    transform: translateY(18px) scale(0.98);
-    filter: brightness(1.16);
+    transform: translate3d(0, 14px, 0) scale(0.985);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: brightness(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -1720,8 +1718,8 @@ body.sis-workspace-ui #sgNotifications:not([data-sg-item-finish]) {
   isolation: isolate;
   -webkit-tap-highlight-color: transparent;
   background: var(--sg-glass-popover, rgba(22, 22, 24, 0.82));
-  backdrop-filter: var(--sg-glass-blur, blur(24px) saturate(180%));
-  -webkit-backdrop-filter: var(--sg-glass-blur, blur(24px) saturate(180%));
+  backdrop-filter: var(--sg-glass-blur, blur(18px) saturate(180%));
+  -webkit-backdrop-filter: var(--sg-glass-blur, blur(18px) saturate(180%));
   border: none;
 }
 
@@ -1745,13 +1743,11 @@ body.sis-workspace-ui #sgNotifications:not([data-sg-item-finish]) {
 @keyframes glass-in {
   from {
     opacity: 0;
-    filter: blur(3px);
-    transform: translateY(4px);
+    transform: translate3d(0, 4px, 0);
   }
   to {
     opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 

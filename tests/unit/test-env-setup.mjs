@@ -1,3 +1,4 @@
+import os from 'node:os';
 import path from 'node:path';
 
 // Cross-platform test environment setup
@@ -7,7 +8,7 @@ if (process.platform === 'win32') {
   if (current.startsWith('E:') || current.startsWith('\\\\')) {
     const localTemp = process.env.LOCALAPPDATA
       ? path.join(process.env.LOCALAPPDATA, 'Temp')
-      : 'C:\\Users\\Akshan sharma\\AppData\\Local\\Temp';
+      : path.join(os.homedir(), 'AppData', 'Local', 'Temp');
     process.env.TEMP = localTemp;
     process.env.TMP = localTemp;
   }

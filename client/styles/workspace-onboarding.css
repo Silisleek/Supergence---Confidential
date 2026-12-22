@@ -103,7 +103,7 @@
   font-weight: 600;
   color: var(--shell-muted);
   cursor: pointer;
-  transition: all 180ms ease;
+  transition: transform 180ms ease, opacity 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 .sis-ob-step.is-active {
@@ -168,7 +168,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: all 180ms ease;
+  transition: transform 180ms ease, opacity 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 .sis-ob-card:hover {
@@ -356,7 +356,7 @@
   font-weight: 700;
   cursor: pointer;
   text-decoration: none;
-  transition: all 180ms ease;
+  transition: transform 180ms ease, opacity 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 .sis-ob-btn-primary {

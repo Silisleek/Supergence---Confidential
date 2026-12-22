@@ -48,10 +48,12 @@
     "verify:closed": "node scripts/protect-codebase.mjs --verify-runtime",
     "build:closed": "npm run build && npm run protect && npm run verify:vault && npm run verify:closed",
     "lint": "node scripts/lint.mjs",
-    "format": "prettier --write client server electron scripts tests docs wiki demos *.md *.json *.js --ignore-unknown",
-    "format:check": "prettier --check client server electron scripts tests docs wiki demos *.md *.json *.js --ignore-unknown",
+    "format": "prettier --write client server electron scripts tests docs wiki *.md *.json *.js --ignore-unknown",
+    "format:check": "prettier --check client server electron scripts tests docs wiki *.md *.json *.js --ignore-unknown",
     "test:unit": "node scripts/test-unit.mjs",
     "test:browser": "node --import ./tests/browser/session-setup.mjs tests/browser/workspace-smoke.mjs",
+    "test:live-practice": "node tests/browser/live-desktop-practice.mjs",
+    "test:live-model-practice": "node tests/browser/live-desktop-model-practice.mjs",
     "test:security-learning": "node tests/browser/security-learning.mjs",
     "test:preview": "node tests/browser/project-preview-security.mjs && node --import ./tests/browser/session-setup.mjs tests/browser/project-preview-app.mjs && node --import ./tests/browser/session-setup.mjs tests/browser/preview-error.mjs",
     "test:artifact-security": "node --import ./tests/browser/session-setup.mjs tests/browser/artifacts-security.mjs",
@@ -79,6 +81,7 @@
     "concurrently": "^9.0.1",
     "cors": "^2.8.5",
     "css-select": "^5.1.0",
+    "distortion-waves": "^0.1.0",
     "dom-serializer": "^3.0.0",
     "dompurify": "3.4.17",
     "domutils": "^4.0.2",
@@ -88,13 +91,14 @@
     "fflate": "0.8.3",
     "geist": "^1.9.2",
     "htmlparser2": "^10.1.0",
+    "img-fx": "^0.5.1",
     "motion": "^12.43.0",
     "openai": "^7.66.0",
     "pdfjs-dist": "6.4.299",
     "playwright-core": "^1.63.0",
     "sharp": "^0.35.5",
     "thinking-orbs": "^0.3.2",
-    "three": "^0.186.0",
+    "three": "^0.186.1",
     "uuid": "^14.0.3",
     "ws": "^8.18.0",
     "yazl": "^3.3.1"
@@ -222,7 +226,7 @@
       ]
     },
     "nsis": {
-      "artifactName": "${productName}-Beta-Setup-${version}.${ext}",
+      "artifactName": "${productName}-Setup-${version}.${ext}",
       "installerIcon": "resources/icon.ico",
       "uninstallerIcon": "resources/icon.ico",
       "installerHeaderIcon": "resources/icon.ico",
@@ -232,14 +236,14 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Supergence (Beta)",
-      "uninstallDisplayName": "Supergence (Beta) ${version}",
+      "shortcutName": "Supergence",
+      "uninstallDisplayName": "Supergence ${version}",
       "deleteAppDataOnUninstall": false,
       "runAfterFinish": true,
       "include": "build/installer.nsh"
     },
     "portable": {
-      "artifactName": "${productName}-Beta-Portable-${version}.${ext}"
+      "artifactName": "${productName}-Portable-${version}.${ext}"
     }
   },
   "engines": {

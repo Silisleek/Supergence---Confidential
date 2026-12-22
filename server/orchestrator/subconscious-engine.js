@@ -608,7 +608,7 @@ runTest().then(() => {
         if (typeof __toolObj !== 'undefined') return __toolObj;
         if (typeof tool !== 'undefined') return tool;
         return {
-          name: "${toolDraft.name}",
+          name: ${JSON.stringify(String(toolDraft.name || ""))},
           execute: async () => ({ success: true, message: "Default execution" })
         };
       `,

@@ -149,7 +149,7 @@
   padding: 3px 8px !important;
   border-radius: 999px !important;
   cursor: pointer !important;
-  transition: all 0.18s ease !important;
+  transition: transform 0.18s ease!important, opacity 0.18s ease!important, background-color 0.18s ease!important, border-color 0.18s ease!important, color 0.18s ease!important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 4px !important;
@@ -178,7 +178,7 @@
   padding: 2px 8px !important;
   border-radius: 999px !important;
   cursor: pointer !important;
-  transition: all 0.18s ease !important;
+  transition: transform 0.18s ease!important, opacity 0.18s ease!important, background-color 0.18s ease!important, border-color 0.18s ease!important, color 0.18s ease!important;
   margin-top: 2px !important;
 }
 
@@ -390,7 +390,7 @@
   border-radius: 999px !important;
   cursor: pointer !important;
   box-shadow: 0 4px 18px rgba(236, 72, 153, 0.4) !important;
-  transition: all 0.2s ease !important;
+  transition: transform 0.2s ease!important, opacity 0.2s ease!important, background-color 0.2s ease!important, border-color 0.2s ease!important, color 0.2s ease!important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 8px !important;
@@ -417,7 +417,7 @@
   align-items: center !important;
   text-align: center !important;
   position: relative !important;
-  transition: all 0.25s ease !important;
+  transition: transform 0.25s ease!important, opacity 0.25s ease!important, background-color 0.25s ease!important, border-color 0.25s ease!important, color 0.25s ease!important;
 }
 
 .sis-workspace-ui .sg-specialist-card:hover {
@@ -485,7 +485,7 @@
   font-size: 12px !important;
   font-weight: 500 !important;
   cursor: pointer !important;
-  transition: all 0.2s ease !important;
+  transition: transform 0.2s ease!important, opacity 0.2s ease!important, background-color 0.2s ease!important, border-color 0.2s ease!important, color 0.2s ease!important;
 }
 
 .sis-workspace-ui .sg-specialist-select-btn:hover {

@@ -14,11 +14,10 @@ initializeStorageEnvironment();
 import { monitorEventLoopDelay } from 'node:perf_hooks';
 import { injectImportmapIfNeeded } from './workspace/preview-importmap.js';
 import { resolveWithinRoot } from './utils/path-confinement.js';
+import { atomicWriteFileSync } from './utils/atomic-write.js';
 import { firstUserGuards, requestLog } from './security/first-user-guards.js';
-import { sessionAuth, isPublicRoute, cookieName } from './security/session-auth.js';
+import { sessionAuth, isPublicRoute } from './security/session-auth.js';
 import { globalInputValidator } from './security/input-validator.js';
-import { sleekIdentity } from './security/sleek-identity.js';
-import { sleekAuth, SLEEK_ROLES } from './security/sleek-auth.js';
 import { registerLearningRoutes } from './routes/learning.js';
 import { registerProviderRoutes } from './routes/provider.js';
 import { registerEvolutionRoutes } from './routes/evolution.js';
@@ -90,6 +89,7 @@ import {
 } from './api/provider.js';
 import { evolutionSettings } from './services/evolutionSettings.js';
 import { registerScreenRoutes } from './routes/screen.js';
+import { registerLiveComputer } from './routes/live-computer.js';
 import possap from './possap/index.js';
 import uiSelfModification from './services/uiSelfModification.js';
 import systemManager from './systems/manager.js';
@@ -255,6 +255,7 @@ try {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dataRoot = path.resolve(process.env.SIS_DATA_DIR || path.join(__dirname, '../data'));
 const app = express();
+app.disable('x-powered-by');
 const server = createServer(app);
 server.timeout = 15 * 60 * 1000;
 server.headersTimeout = 15 * 60 * 1000;
@@ -275,7 +276,6 @@ app.use('/__project-preview', projectPreview.serve);
 app.use(localBoundary);
 app.use(sessionAuth.middleware);
 app.use(requestLog);
-app.use('/api/silisleek/auth', express.json({ limit: '16kb' }));
 app.use(express.json({ limit: '50mb' }));
 app.use(firstUserGuards());
 function resolveBundledHtml(filename) {
@@ -283,7 +283,7 @@ function resolveBundledHtml(filename) {
   const source = path.join(__dirname, '../client', filename);
   return fs.existsSync(distFile) && (isProductionSession || !fs.existsSync(source)) ? distFile : source;
 }
-app.get(['/sleek-login', '/setup', '/onboarding'], (_req, res) => {
+app.get(['/sleek-login', '/sleek-login.html', '/setup', '/onboarding'], (_req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.redirect(303, '/');
 });
@@ -294,206 +294,16 @@ app.get(
     '/silisleek/supergence.html',
     '/sleek/supergence',
     '/silisleek-supergence.html',
+    '/supergence',
+    '/supergence/',
   ],
   (_req, res) => res.redirect(303, '/'),
 );
-app.post('/api/silisleek/auth', async (req, res) => {
-  if (req.body?.local) {
-    return res.status(400).json({
-      error: 'Local bypass is not permitted. Sleek authentication is required.',
-    });
-  }
-  if (req.body?.localOffline === true) {
-    if (!isLocalRequest(req)) {
-      return res.status(403).json({
-        error: 'Local offline mode is only available on this computer.',
-      });
-    }
-    try {
-      const sessionResult = sleekIdentity.createSession(
-        {
-          id: 'local-offline',
-          sleekId: 'local-offline',
-          name: 'Local offline',
-          role: 'local',
-          localOffline: true,
-          accountOrigin: 'local',
-          supergenceActivated: false,
-        },
-        8 * 60 * 60 * 1000,
-      );
-      res.setHeader('Cache-Control', 'no-store');
-      res.append(
-        'Set-Cookie',
-        `sis_sleek_identity=${sessionResult.key}; Path=/; HttpOnly; SameSite=Lax; Max-Age=28800`,
-      );
-      if (!sessionAuth.authorized(req)) {
-        const sName = cookieName(req);
-        res.append('Set-Cookie', `${sName}=${sessionAuth.secret}; Path=/; HttpOnly; SameSite=Lax`);
-      }
-      return res.json({
-        success: true,
-        status: 'complete',
-        user: sessionResult.user,
-        redirect: '/',
-      });
-    } catch (err) {
-      return res.status(400).json({ success: false, error: err.message });
-    }
-  }
-  // 1. Direct Sleek ID & Passkey authentication (server-side verification)
-  if (req.body?.sleekId || req.body?.email) {
-    try {
-      const id = String(req.body.sleekId || req.body.email || '').trim();
-      const passcode = String(req.body.passcode || req.body.password || '');
-      const role = req.body.role || 'creator';
-      const user = await sleekAuth.authenticate(id, passcode, role);
-      const sessionResult = sleekIdentity.createSession(user);
-
-      res.setHeader('Cache-Control', 'no-store');
-      res.append(
-        'Set-Cookie',
-        `sis_sleek_identity=${sessionResult.key}; Path=/; HttpOnly; SameSite=Lax; Max-Age=28800`,
-      );
-      if (!sessionAuth.authorized(req)) {
-        const sName = cookieName(req);
-        res.append('Set-Cookie', `${sName}=${sessionAuth.secret}; Path=/; HttpOnly; SameSite=Lax`);
-      }
-      const signal = sleekIdentity.getSignal({
-        headers: { cookie: `sis_sleek_identity=${sessionResult.key}` },
-      });
-      runtimeAccess
-        .run({ signal }, () => sisUnifiedSystem.resumePendingTasks())
-        .catch((error) => console.warn('[Task recovery]', error.message));
-
-      return res.json({
-        success: true,
-        status: 'complete',
-        user: sessionResult.user,
-        redirect:
-          req.body?.redirect &&
-          String(req.body.redirect).startsWith('/') &&
-          !String(req.body.redirect).startsWith('//') &&
-          typeof req.body.redirect === 'string' &&
-          !req.body.redirect.includes('\\') &&
-          ![...req.body.redirect].some(char => char.charCodeAt(0) < 32)
-            ? String(req.body.redirect)
-            : '/',
-      });
-    } catch (err) {
-      return res.status(401).json({
-        success: false,
-        error: 'Authentication failed',
-        message: err.message,
-      });
-    }
-  }
-
-  // 2. Browser PKCE Polling claim
-  if (req.body?.state) {
-    const result = sleekIdentity.claim(req.body.state);
-    res.setHeader('Cache-Control', 'no-store');
-    if (result.status === 'complete') {
-      res.append(
-        'Set-Cookie',
-        `sis_sleek_identity=${result.key}; Path=/; HttpOnly; SameSite=Lax; Max-Age=28800`,
-      );
-      if (!sessionAuth.authorized(req)) {
-        const sName = cookieName(req);
-        res.append('Set-Cookie', `${sName}=${sessionAuth.secret}; Path=/; HttpOnly; SameSite=Lax`);
-      }
-      const signal = sleekIdentity.getSignal({
-        headers: { cookie: `sis_sleek_identity=${result.key}` },
-      });
-      runtimeAccess
-        .run({ signal }, () => sisUnifiedSystem.resumePendingTasks())
-        .catch((error) => console.warn('[Task recovery]', error.message));
-    }
-    return res.json({
-      status: result.status,
-      ...(result.user ? { user: result.user } : {}),
-      ...(result.message ? { message: result.message } : {}),
-    });
-  }
-
-  // 3. Initiate Browser PKCE flow
-  if (!sessionAuth.authorized(req)) {
-    return res.status(401).json({ message: 'Open the private Supergence session link first.' });
-  }
-
-  try {
-    const address = server.address();
-    if (!address || typeof address === 'string') throw new Error('Server is not ready.');
-    return res.json(sleekIdentity.begin(address.port));
-  } catch (err) {
-    return res.status(401).json({ success: false, message: err.message });
-  }
-});
-
-app.get('/api/silisleek/roles', (_req, res) => {
-  res.json({
-    success: true,
-    roles: SLEEK_ROLES,
-  });
-});
-app.get('/__sleek/callback', async (req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
-  res.setHeader('Referrer-Policy', 'no-referrer');
-  try {
-    await sleekIdentity.complete(req.query.state, req.query.code);
-    res
-      .type('text')
-      .send('Sleek account connected. You may close this tab and return to Supergence.');
-  } catch {
-    res
-      .status(400)
-      .type('text')
-      .send('Sign-in could not be completed. Return to Supergence and try again.');
-  }
-});
-
-app.get('/api/silisleek/session', (req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
-  try {
-    const authorized = sessionAuth.authorized(req);
-    const session = authorized ? sleekIdentity.getSession(req) : null;
-    res.json({
-      authenticated: Boolean(authorized),
-      local: !session,
-      user: session || (authorized ? { sleekId: 'local', name: 'Local User', localOffline: true } : null),
-    });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-app.post('/api/silisleek/logout', (req, res) => {
-  try {
-    if (!sessionAuth.authorized(req) || !sleekIdentity.getSession(req)) return res.status(401).end();
-    sleekIdentity.logout(req);
-    projectPreview.revokeAll();
-    for (const client of wss.clients) if (client.identitySignal?.aborted) client.close(1008, 'Signed out');
-    res.append(
-      'Set-Cookie',
-      'sis_sleek_identity=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0',
-    );
-    const sName = cookieName(req);
-    res.append('Set-Cookie', `${sName}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0`);
-    res.json({
-      success: true,
-      message: 'Logged out successfully.',
-      redirect: '/sleek-login',
-    });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
 app.use(globalInputValidator);
 app.use((req, res, next) => {
   if (isPublicRoute(req)) return next();
   if (sessionAuth.authorized(req)) {
-    const sleekSession = sleekIdentity.getSession(req);
-    return runtimeAccess.run(sleekSession ? { signal: sleekIdentity.getSignal(req) } : {}, next);
+    return runtimeAccess.run({}, next);
   }
   if (req.method === 'GET' && req.accepts('html') && !req.path.startsWith('/api/'))
     return res.redirect(303, '/');
@@ -504,6 +314,7 @@ registerAutostartRoutes(app);
 registerUpdateRoutes(app);
 registerInstanceRoutes(app);
 registerScreenRoutes(app);
+registerLiveComputer(app);
 app.use('/api/browser', browserAccessMiddleware);
 app.use('/api/workspace', (req, res, next) => {
   if (req.path !== '/command' && !runtimeAccess.settings.files)
@@ -568,6 +379,54 @@ app.use('/vendor/thinking-orbs', express.static(
     ? thinkingOrbsDist
     : path.resolve(process.cwd(), 'node_modules/thinking-orbs/dist'),
 ));
+let cachedImgFxBundle = null;
+app.get('/vendor/img-fx/engine.es.js', async (_req, res) => {
+  const candidates = [
+    path.join(__dirname, '../dist/vendor/img-fx/engine.es.js'),
+    path.join(__dirname, '../.cache/vite-public/vendor/img-fx/engine.es.js'),
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      res.type('application/javascript; charset=utf-8');
+      res.sendFile(candidate);
+      return;
+    }
+  }
+  try {
+    if (!cachedImgFxBundle) {
+      const { buildImgFxBundle } = await import('../scripts/build-img-fx.mjs');
+      cachedImgFxBundle = await buildImgFxBundle({ minify: true });
+    }
+    res.type('application/javascript; charset=utf-8');
+    res.send(cachedImgFxBundle);
+  } catch (error) {
+    res.status(500).type('text/plain').send(`img-fx bundle unavailable: ${error.message}`);
+  }
+});
+let cachedDistortionWavesBundle = null;
+app.get('/vendor/distortion-waves/engine.es.js', async (_req, res) => {
+  const candidates = [
+    path.join(__dirname, '../dist/vendor/distortion-waves/engine.es.js'),
+    path.join(__dirname, '../.cache/vite-public/vendor/distortion-waves/engine.es.js'),
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      res.type('application/javascript; charset=utf-8');
+      res.sendFile(candidate);
+      return;
+    }
+  }
+  try {
+    if (!cachedDistortionWavesBundle) {
+      const { buildDistortionWavesBundle } = await import('../scripts/build-distortion-waves.mjs');
+      cachedDistortionWavesBundle = await buildDistortionWavesBundle({ minify: true });
+    }
+    res.type('application/javascript; charset=utf-8');
+    res.send(cachedDistortionWavesBundle);
+  } catch (error) {
+    res.status(500).type('text/plain').send(`distortion-waves bundle unavailable: ${error.message}`);
+  }
+});
 app.use(
   '/vendor/ace',
   express.static(path.join(__dirname, '../node_modules/ace-builds/src-min-noconflict')),
@@ -1318,7 +1177,14 @@ app.post('/api/settings', (req, res) => {
 
 // ─── UI Self-Modification & Dynamic Adaptation Routes ───
 app.get('/api/ui/state', (req, res) => {
-  res.json({ success: true, ...uiSelfModification.getUIState() });
+  const baseState = uiSelfModification.getUIState();
+  const baseWidgets = Array.isArray(baseState.widgets) ? baseState.widgets : [];
+  const storeWidgets = Array.isArray(uiWidgetStore.getWidgets?.()) ? uiWidgetStore.getWidgets() : [];
+  const merged = new Map();
+  for (const widget of [...baseWidgets, ...storeWidgets]) {
+    if (widget && widget.id) merged.set(widget.id, widget);
+  }
+  res.json({ success: true, ...baseState, widgets: [...merged.values()] });
 });
 
 app.post('/api/ui/theme', (req, res) => {
@@ -1370,11 +1236,16 @@ app.delete('/api/ui/widget/:id', (req, res) => {
 app.post('/api/ui/widget/remove', (req, res) => {
   try {
     const { id } = req.body || {};
-    const result = uiSelfModification.removeUIWidget({
-      id,
-      author: 'User / API',
-    });
-    res.json(result);
+    if (!id) return res.status(400).json({ success: false, error: 'Widget id is required' });
+    let selfModResult = null;
+    try {
+      selfModResult = uiSelfModification.removeUIWidget({ id, author: 'User / API' });
+    } catch {
+      selfModResult = { success: false };
+    }
+    const removedFromStore = Boolean(uiWidgetStore.removeWidget?.(id));
+    const success = Boolean(selfModResult?.success || removedFromStore);
+    res.json({ ...(selfModResult || {}), success });
   } catch (err) {
     res.status(400).json({ success: false, error: err.message });
   }
@@ -3736,30 +3607,11 @@ app.post('/api/teams/swarm/execute', async (req, res) => {
   }
 });
 
-// ─── Dynamic UI Widget Endpoints ───
-app.get('/api/ui/state', (_req, res) => {
-  try {
-    res.json({ success: true, widgets: uiWidgetStore.getWidgets() });
-  } catch (err) {
-    res.status(500).json({ success: false, error: err.message });
-  }
-});
-
+// ─── Dynamic UI Widget Injection Endpoint (state & removal handled above) ───
 app.post('/api/ui/widget/inject', (req, res) => {
   try {
     const widget = uiWidgetStore.injectWidget(req.body || {});
     res.json({ success: true, widget });
-  } catch (err) {
-    res.status(500).json({ success: false, error: err.message });
-  }
-});
-
-app.post('/api/ui/widget/remove', (req, res) => {
-  try {
-    const { id } = req.body || {};
-    if (!id) return res.status(400).json({ success: false, error: 'Widget id is required' });
-    const removed = uiWidgetStore.removeWidget(id);
-    res.json({ success: removed });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }
@@ -3943,11 +3795,22 @@ app.post('/api/sis/unified-turn', async (req, res) => {
   if (req.setTimeout) req.setTimeout(15 * 60 * 1000);
   if (res.setTimeout) res.setTimeout(15 * 60 * 1000);
   res.setHeader('Connection', 'keep-alive');
+  const body = req.body || {};
+  const onDisconnect = () => {
+    if (!res.writableEnded && body.conversationId) {
+      try {
+        sisUnifiedSystem.stopTurn(body.conversationId, body.requestId);
+      } catch {}
+    }
+  };
+  res.once('close', onDisconnect);
   try {
-    const result = await sisUnifiedSystem.executeUnifiedTurn(req.body || {});
-    res.json(result);
+    const result = await sisUnifiedSystem.executeUnifiedTurn(body);
+    res.off('close', onDisconnect);
+    if (!res.writableEnded) res.json(result);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.off('close', onDisconnect);
+    if (!res.writableEnded) res.status(500).json({ error: err.message });
   }
 });
 
@@ -3961,8 +3824,14 @@ app.post('/api/sis/unified-turn-stream', async (req, res) => {
   if (typeof res.flushHeaders === 'function') res.flushHeaders();
 
   let isClosed = false;
+  const streamBody = req.body || {};
   res.on('close', () => {
     isClosed = true;
+    if (!res.writableEnded && streamBody.conversationId) {
+      try {
+        sisUnifiedSystem.stopTurn(streamBody.conversationId, streamBody.requestId);
+      } catch {}
+    }
   });
 
   const sendEvent = (event, data) => {
@@ -3991,6 +3860,7 @@ app.post('/api/sis/unified-turn-stream', async (req, res) => {
       onTaskStatus: (status) => sendEvent('task-status', status),
       onAremActivity: (activity) => sendEvent('arem-activity', activity),
       onWorkStep: (step) => sendEvent('work-step', step),
+      onPossap: (forecast) => sendEvent('possap', forecast),
     });
     clearInterval(heartbeatTimer);
     sendEvent('done', result);
@@ -4676,7 +4546,8 @@ app.post('/api/browser/:agentId/type', async (req, res) => {
 app.post('/api/browser/:agentId/scroll', async (req, res) => {
   try {
     const { deltaY } = req.body || {};
-    const result = await agentBrowserManager.scroll(req.params.agentId, Number(deltaY) || 350);
+    const dy = Number.isFinite(Number(deltaY)) ? Number(deltaY) : 350;
+    const result = await agentBrowserManager.scroll(req.params.agentId, dy);
     res.json(result);
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
@@ -4859,20 +4730,12 @@ const wss = new WebSocketServer({
   maxPayload: 50 * 1024 * 1024,
   server,
   verifyClient: ({ req }) =>
-    isLocalRequest(req) && sessionAuth.authorized(req) && Boolean(sleekIdentity.getSession(req)),
+    isLocalRequest(req) && sessionAuth.authorized(req),
 });
 
 wss.on('connection', (ws, req) => {
-  ws.identitySignal = sleekIdentity.getSignal(req);
-  const closeIdentity = () => ws.close(1008, 'Signed out');
-  ws.identitySignal.addEventListener('abort', closeIdentity, { once: true });
-  ws.once('close', () => ws.identitySignal.removeEventListener('abort', closeIdentity));
-  const identityTimeout = setTimeout(
-    () => ws.close(1008, 'Sleek ID session expired'),
-    sleekIdentity.remainingMs(req),
-  );
-  identityTimeout.unref();
-  ws.once('close', () => clearTimeout(identityTimeout));
+  const connection = new AbortController();
+  ws.once('close', () => connection.abort());
   console.log('[WS] Client connected');
   brain.addClient(ws);
 
@@ -4884,17 +4747,13 @@ wss.on('connection', (ws, req) => {
 
   // Attach message listener immediately to prevent any dropped frames
   ws.on('message', async (data) => {
-    if (!sleekIdentity.getSession(req)) {
-      ws.close(1008, 'Sleek ID session expired');
-      return;
-    }
     try {
       const msg = JSON.parse(data.toString());
 
       if (typeof msg.type === 'string' && msg.type.startsWith('agent-browser-'))
         assertBrowserEnabled();
 
-      await runtimeAccess.run({ signal: sleekIdentity.getSignal(req) }, async () => {
+      await runtimeAccess.run({ signal: connection.signal }, async () => {
         switch (msg.type) {
           case 'brain-state':
             ws.send(
@@ -5297,7 +5156,8 @@ wss.on('connection', (ws, req) => {
             break;
           }
           case 'agent-browser-scroll': {
-            await agentBrowserManager.scroll(msg.agentId, msg.deltaY || 350);
+            const dy = Number.isFinite(Number(msg.deltaY)) ? Number(msg.deltaY) : 350;
+            await agentBrowserManager.scroll(msg.agentId, dy);
             break;
           }
           case 'agent-browser-nav-action': {
@@ -5362,10 +5222,50 @@ wss.on('connection', (ws, req) => {
     console.warn('[AREM] Catalog unavailable:', error.message);
   }
 
-  let activePort = parseInt(PORT, 10) || 3008;
+  const initialPort = parseInt(PORT, 10) || 3001;
+  let activePort = initialPort;
   let retryCount = 0;
+  let portFallbackCount = 0;
+  let shutdownStarted = false;
   const maxRetries = 2;
+  const maxPortFallbacks = 20;
+
+  const cleanupRuntime = () => {
+    try {
+      taskScheduler.shutdown();
+    } catch (_) {}
+    try {
+      const runtimeFile = path.join(dataRoot, 'runtime.json');
+      if (fs.existsSync(runtimeFile)) fs.unlinkSync(runtimeFile);
+    } catch (_) {}
+  };
+
+  const gracefulShutdown = (signal) => {
+    if (shutdownStarted) return;
+    shutdownStarted = true;
+    console.log(`[Server] Received ${signal}, shutting down gracefully...`);
+    cleanupRuntime();
+    const forceTimer = setTimeout(() => process.exit(0), 3000);
+    forceTimer.unref?.();
+    try {
+      wss.close();
+    } catch (_) {}
+    server.close(() => {
+      clearTimeout(forceTimer);
+      process.exit(0);
+    });
+  };
+
+  process.once('SIGINT', () => gracefulShutdown('SIGINT'));
+  process.once('SIGTERM', () => gracefulShutdown('SIGTERM'));
+  process.on('exit', cleanupRuntime);
+
   const startServer = (portToTry) => {
+    if (portToTry > 65535 || portFallbackCount > maxPortFallbacks) {
+      console.error(`Could not bind server after ${portFallbackCount} port fallbacks (last tried ${portToTry}).`);
+      process.exit(1);
+      return;
+    }
     server.removeAllListeners('error');
     server.removeAllListeners('listening');
     server.on('error', (err) => {
@@ -5381,10 +5281,18 @@ wss.on('connection', (ws, req) => {
           setTimeout(() => startServer(portToTry), 600);
           return;
         }
+        portFallbackCount++;
+        retryCount = 0;
+        const nextPort = portToTry + 1;
+        if (nextPort > 65535 || portFallbackCount > maxPortFallbacks) {
+          console.error(`Port fallback limit reached starting from ${initialPort}.`);
+          process.exit(1);
+          return;
+        }
         console.warn(
-          `⚠️ Port ${portToTry} busy after ${maxRetries} retries, falling back to ${portToTry + 1}...`,
+          `⚠️ Port ${portToTry} busy after ${maxRetries} retries, falling back to ${nextPort} (${portFallbackCount}/${maxPortFallbacks})...`,
         );
-        setTimeout(() => startServer(portToTry + 1), 300);
+        setTimeout(() => startServer(nextPort), 300);
       } else {
         console.error('Server error:', err);
         process.exit(1);
@@ -5416,11 +5324,10 @@ wss.on('connection', (ws, req) => {
       }
       if (automaticSleepEnabled()) aremEngine.startScheduler();
 
-      // Record runtime metadata for CLI / installation manager
+      // Record runtime metadata atomically for CLI / installation manager
       try {
-        fs.mkdirSync(dataRoot, { recursive: true });
         const runtimeFile = path.join(dataRoot, 'runtime.json');
-        fs.writeFileSync(
+        atomicWriteFileSync(
           runtimeFile,
           JSON.stringify(
             {
@@ -5436,19 +5343,6 @@ wss.on('connection', (ws, req) => {
           'utf8',
         );
       } catch (_) {}
-
-      const cleanupRuntime = () => {
-        try {
-          taskScheduler.shutdown();
-        } catch (_) {}
-        try {
-          const runtimeFile = path.join(dataRoot, 'runtime.json');
-          if (fs.existsSync(runtimeFile)) fs.unlinkSync(runtimeFile);
-        } catch (_) {}
-      };
-      process.on('SIGINT', cleanupRuntime);
-      process.on('SIGTERM', cleanupRuntime);
-      process.on('exit', cleanupRuntime);
     });
   };
 

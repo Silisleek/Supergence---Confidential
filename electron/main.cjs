@@ -17,6 +17,8 @@ const { pathToFileURL } = require('url');
 const { spawn, fork } = require('child_process');
 const net = require('net');
 const { randomBytes } = require('crypto');
+const initialGeminiLiveKey = process.env.SIS_GEMINI_LIVE_KEY;
+delete process.env.SIS_GEMINI_LIVE_KEY;
 const { isTrustedApplicationUrl } = require('./navigation-policy.cjs');
 const { installCrashHandler } = require('./crash-handler.cjs');
 const {
@@ -175,7 +177,7 @@ function findFreePort(startPort = 3008) {
 
 function updateInstanceTitleAndTray() {
   const portLabel = activeBackendPort ? `localhost:${activeBackendPort}` : 'starting';
-  const titleText = `${currentInstance.name} — ${portLabel} (Beta)`;
+  const titleText = `${currentInstance.name} — ${portLabel}`;
   if (mainWindow && !mainWindow.isDestroyed()) {
     mainWindow.setTitle(titleText);
   }
@@ -568,7 +570,7 @@ function createMainWindow() {
     backgroundMaterial: 'mica', // Windows 11 Mica glass effect
     show: false, // Show once ready-to-show
     icon: appIcon,
-    title: `${currentInstance.name} (Beta)`,
+    title: `${currentInstance.name}`,
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
@@ -676,18 +678,7 @@ function createMainWindow() {
     return { action: 'deny' };
   });
   const restrictNavigation = (event, url, _isInPlace, isMainFrame = true) => {
-    let loginUrl = false;
-    try {
-      const parsed = new URL(url);
-      loginUrl =
-        parsed.protocol === 'http:' &&
-        ['localhost', '127.0.0.1'].includes(parsed.hostname) &&
-        parsed.port === String(activeBackendPort) &&
-        parsed.pathname === '/sleek-login' &&
-        !parsed.username &&
-        !parsed.password;
-    } catch (_) {}
-    if (isMainFrame && !trustedUrl(url) && !loginUrl) event.preventDefault();
+    if (isMainFrame && !trustedUrl(url)) event.preventDefault();
   };
   mainWindow.webContents.on('will-navigate', restrictNavigation);
   mainWindow.webContents.on('will-redirect', restrictNavigation);
@@ -1098,6 +1089,7 @@ if (!gotTheLock) {
     if (process.env.SIS_LIVE_CONTROL === '1' ||
         (process.platform === 'win32' && process.env.SIS_LIVE_CONTROL !== '0')) {
       require('./live/window.cjs').installLive({
+        initialGeminiLiveKey,
         main: () => mainWindow, trusted: trustedSender, port: () => activeBackendPort, secret: sessionSecret,
       });
     }

@@ -13,7 +13,7 @@ const baseTemp =
     os.tmpdir().startsWith('\\\\'))
     ? process.env.LOCALAPPDATA
       ? path.join(process.env.LOCALAPPDATA, 'Temp')
-      : 'C:\\Users\\Akshan sharma\\AppData\\Local\\Temp'
+      : path.join(os.homedir(), 'AppData', 'Local', 'Temp')
     : os.tmpdir();
 const TEST_DIR = fs.mkdtempSync(path.join(baseTemp, 'sis-integration-'));
 process.env.SIS_DATA_DIR = path.join(TEST_DIR, 'data');
@@ -112,24 +112,36 @@ await runTest(
     assert.strictEqual(rLint.reward, 0.0);
     assert.strictEqual(rLint.status, 'LINT_ERRORS');
 
-    // Passing tests with no measured performance regression
+    // Passing tests with unrun mutation testing receive no synthetic mutation credit (0.7 + 0.15 + 0 + 0.05 = 0.9).
     const rBonus = RewardVerifier.evaluate({
       exitCode: 0,
       testSummary: { total: 5, passed: 5, failed: 0 },
       durationMs: 450,
       baselineMs: 450,
     });
-    assert.strictEqual(rBonus.reward, 1.0);
+    assert.strictEqual(rBonus.reward, 0.9);
     assert.strictEqual(rBonus.status, 'VERIFIED_SUCCESS');
+    assert.strictEqual(rBonus.scoreBreakdown.mutationStatus, 'UNRUN');
 
-    // A measured 50% latency regression reduces the performance component.
+    // Passing tests with measured 100% mutation score achieve full 1.0 reward.
+    const rFull = RewardVerifier.evaluate({
+      exitCode: 0,
+      testSummary: { total: 5, passed: 5, failed: 0 },
+      mutationScore: 1.0,
+      durationMs: 450,
+      baselineMs: 450,
+    });
+    assert.strictEqual(rFull.reward, 1.0);
+    assert.strictEqual(rFull.status, 'VERIFIED_SUCCESS');
+
+    // A measured 50% latency regression reduces the performance component (0.7 + 0.15 + 0 + 0.025 = 0.875).
     const rNormal = RewardVerifier.evaluate({
       exitCode: 0,
       testSummary: { total: 5, passed: 5, failed: 0 },
       durationMs: 1500,
       baselineMs: 1000,
     });
-    assert.strictEqual(rNormal.reward, 0.975);
+    assert.strictEqual(rNormal.reward, 0.875);
     assert.strictEqual(rNormal.status, 'VERIFIED_SUCCESS');
 
     // Failed unit tests
