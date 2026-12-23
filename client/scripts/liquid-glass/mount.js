@@ -28,6 +28,7 @@ const MAX_GROW_PX = 6;
 const FIELD_SELECTOR = '.sg-card-composer-capsule';
 const LENS_SELECTOR = '.sg-segmented-indicator';
 const GROUP_SELECTOR = '#sgFloatingQuickActions';
+const MESSAGE_SELECTOR = '#sgCardMessages .user-query-pill, #sgCardMessages .response-synthesis-card';
 const TINTED_SELECTOR = '#sgCardSubmitBtn, #workspaceSendBtn, .sg-composer-circle-send';
 const MENU_SELECTOR = [
   '#sgTeamRecipientPopup',
@@ -51,6 +52,7 @@ const TARGET_SELECTOR = [
   FIELD_SELECTOR,
   LENS_SELECTOR,
   GROUP_SELECTOR,
+  MESSAGE_SELECTOR,
   TINTED_SELECTOR,
   POPUP_SELECTOR,
   BUTTON_SELECTOR,
@@ -62,6 +64,7 @@ const CARD_INK = [40 / 255, 40 / 255, 40 / 255];
 
 function kindOf(host) {
   if (host.matches(TINTED_SELECTOR)) return 'tinted';
+  if (host.matches(MESSAGE_SELECTOR)) return 'message';
   if (host.matches(FIELD_SELECTOR)) return 'field';
   if (host.matches(LENS_SELECTOR)) return 'lens';
   if (host.matches(GROUP_SELECTOR)) return 'group';
@@ -265,7 +268,8 @@ function mountGlassHost(host, engine) {
           : lerp(Math.max(baseCorner, roundFloor), baseCorner, roundMix);
       }
 
-      const card = kind === 'field' || kind === 'popup';
+      const card = kind === 'field' || kind === 'popup' || kind === 'message';
+      const isMsg = kind === 'message';
       const rgb = kind === 'lens' ? SELECTED : kind === 'tinted'
         ? BROWN
         : card
@@ -294,20 +298,20 @@ function mountGlassHost(host, engine) {
         shadowSoftness: 1,
         shadowOffset: 1,
         shadowFlush: false,
-        strength: kind === 'lens' ? 0.94 : kind === 'tinted' ? 0.9 : card ? 0.4 : 1.05,
+        strength: kind === 'lens' ? 0.94 : kind === 'tinted' ? 0.9 : isMsg ? 0.62 : card ? 0.4 : 1.05,
         color: rgb,
         surface: surfaceRgb,
         edgeClear: kind === 'tinted' ? 0.18 : 0.2,
-        border: undefined,
-        borderAlpha: 0,
-        borderWidth: 0,
+        border: isMsg ? [1, 1, 1] : undefined,
+        borderAlpha: isMsg ? 0.18 : 0,
+        borderWidth: isMsg ? 0.9 : 0,
         outline: undefined,
-        pointerLight: true,
+        pointerLight: !isMsg,
         tune: {
           bendCurve: card ? 12 : 1.6,
           bendDepth: card ? 0.7 : 1,
           saturation: card ? 1.5 : 1.4,
-          rim: animatedComposer ? 0 : card ? 0.7 : 0.85,
+          rim: animatedComposer ? 0 : isMsg ? 0.45 : card ? 0.7 : 0.85,
           frostEdge: 1,
         },
         refraction: kind === 'tinted'
@@ -318,9 +322,9 @@ function mountGlassHost(host, engine) {
               dispersion: card ? 0 : kind === 'lens' ? 0.1 : 0.14,
               blurCenter: card ? 0 : 0.35,
               blurEdge: card ? 0 : 2.2,
-              frost: kind === 'field' ? 0.22 : kind === 'popup' ? 0.74 : kind === 'group' ? 0.28 : kind === 'lens' ? 0.2 : 0.08,
+              frost: isMsg ? 0.62 : kind === 'field' ? 0.22 : kind === 'popup' ? 0.74 : kind === 'group' ? 0.28 : kind === 'lens' ? 0.2 : 0.08,
               blurMix: 1,
-              blur: kind === 'field' ? 10 : kind === 'popup' ? 6 : kind === 'group' ? 2 : kind === 'lens' ? 1.5 : 0.8,
+              blur: isMsg ? 3 : kind === 'field' ? 10 : kind === 'popup' ? 6 : kind === 'group' ? 2 : kind === 'lens' ? 1.5 : 0.8,
               radial: card ? 0.065 : undefined,
               paint(back) {
                 const now = performance.now();

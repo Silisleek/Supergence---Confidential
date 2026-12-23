@@ -14,7 +14,7 @@
   align-items: start;
   width: min(720px, calc(100vw - 32px));
   max-width: 720px;
-  max-height: calc(100dvh - 48px);
+  max-height: calc(100svh - 48px);
   padding: 22px 28px 18px !important;
   background: #ffffff !important;
   color: #1c1612 !important;
@@ -465,7 +465,7 @@ body.hud-liquid-glass-pure .sg-segmented-indicator[data-glass-ready] {
 body.sis-workspace-ui #sisOnboardingModal .sis-onboarding-card {
   display: block !important;
   width: min(540px, calc(100vw - 32px)) !important;
-  max-height: calc(100dvh - 32px) !important;
+  max-height: calc(100svh - 32px) !important;
   overflow: auto !important;
 }
 body.sis-workspace-ui #sisOnboardingModal .sis-ob-header {border:0; margin-bottom:14px}
@@ -494,3 +494,129 @@ body.sis-workspace-ui #sisOnboardingModal .sis-ob-panel .sis-ob-btn-primary {
 #sisOnboardingModal #obPanel2 .type-preview {color:#32251d !important;font: 16px/1.3 var(--sg-font-display) !important;text-align:right}
 #sisOnboardingModal #obPanel2 [data-font='mono'] .type-preview {font-size:13px !important}
 body.sis-workspace-ui #sisOnboardingModal .sis-ob-panel button.sis-ob-btn {height:auto !important;min-height:44px !important}
+
+/* ── Liquid-Glass Chat Messages (Date Divider, Frosted Bubbles, Read/Time Meta) ── */
+body.sis-workspace-ui #sgCardMessages .sg-chat-date-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 18px 0 12px;
+  color: #a1a1aa;
+  font-family: var(--sg-font-ui, 'Instrument Sans', -apple-system, sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  user-select: none;
+}
+
+body.sis-workspace-ui #sgCardMessages .sg-chat-date-divider::before,
+body.sis-workspace-ui #sgCardMessages .sg-chat-date-divider::after {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body.sis-workspace-ui #sgCardMessages .user-query-pill-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  gap: 4px !important;
+  margin: 0 !important;
+}
+
+body.sis-workspace-ui #sgCardMessages .user-query-pill:not(.sg-team-user-bubble),
+body.sis-workspace-ui #sgCardMessages .response-synthesis-card:not([hidden]):not(.sg-team-bubble) {
+  position: relative !important;
+  width: fit-content !important;
+  max-width: min(82%, 62ch) !important;
+  padding: 12px 18px !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: rgba(40, 40, 40, 0.62) !important;
+  backdrop-filter: blur(12px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22) !important;
+  color: #f4f4f5 !important;
+  font-family: var(--sg-font-ui, 'Instrument Sans', -apple-system, sans-serif) !important;
+  font-size: 14.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.48 !important;
+  margin: 0 !important;
+}
+
+body.sis-workspace-ui #sgCardMessages .user-query-pill:not(.sg-team-user-bubble) {
+  align-self: flex-end !important;
+}
+
+body.sis-workspace-ui #sgCardMessages .response-synthesis-card:not([hidden]):not(.sg-team-bubble) {
+  align-self: flex-start !important;
+  margin-top: 2px !important;
+}
+
+body.sis-workspace-ui.hud-liquid-glass-pure #sgCardMessages .user-query-pill[data-glass-ready],
+body.sis-workspace-ui.hud-liquid-glass-pure #sgCardMessages .response-synthesis-card[data-glass-ready] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.sis-workspace-ui #sgCardMessages .user-query-pill:not(.sg-team-user-bubble) :is(p, span:not(.sg-reaction-count):not(.sg-reaction-emojis), div:not(.sg-reaction-capsule):not(.sg-bubble-reactions):not(.sg-reaction-picker), strong, em, a) {
+  color: #f4f4f5 !important;
+}
+
+body.sis-workspace-ui #sgCardMessages .user-query-pill:not(.sg-team-user-bubble) strong {
+  color: #ffffff !important;
+}
+
+body.sis-workspace-ui #sgCardMessages .user-query-pill:not(.sg-team-user-bubble) a {
+  color: #f4f4f5 !important;
+  text-decoration-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+body.sis-workspace-ui #sgCardMessages .user-query-pill:not(.sg-team-user-bubble) code {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #f4f4f5 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+body.sis-workspace-ui #sgCardMessages .sg-message-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #a1a1aa;
+  font-family: var(--sg-font-ui, 'Instrument Sans', -apple-system, sans-serif);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  padding: 0 8px;
+  user-select: none;
+}
+
+body.sis-workspace-ui #sgCardMessages .sg-message-meta:empty {
+  display: none;
+}
+
+body.sis-workspace-ui #sgCardMessages .sg-user-msg-meta {
+  align-self: flex-end;
+}
+
+body.sis-workspace-ui #sgCardMessages .sg-assistant-msg-meta {
+  align-self: flex-start;
+  margin-top: -2px;
+}
+
+body.sis-workspace-ui #sgCardMessages .sg-msg-check {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  opacity: 0.85;
+}
+

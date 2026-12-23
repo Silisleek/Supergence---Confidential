@@ -657,16 +657,66 @@ window.setTurnReaction = function(turnId, role, emoji, count = 1, userReacted = 
   }
 };
 
-function createTurnElement(q, turnId) {
+const MSG_CHECK_SVG = '<svg class="sg-msg-check" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8.5 4.8 11.8 10.8 4.8"/><path d="M6.2 11.2 7.2 12.2 14.2 4.2"/></svg>';
+
+function formatMsgTime(ts) {
+  const d = ts ? new Date(ts) : new Date();
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+}
+
+function formatMsgDateLabel(ts) {
+  const d = ts ? new Date(ts) : new Date();
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString([], { month: 'long', day: 'numeric', year: 'numeric' });
+}
+
+function msgDateKey(ts) {
+  const d = ts ? new Date(ts) : new Date();
+  if (Number.isNaN(d.getTime())) return '';
+  return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+}
+
+function ensureDateDivider(stream, ts) {
+  if (!stream || stream.id !== 'sgCardMessages') return;
+  const key = msgDateKey(ts);
+  if (!key) return;
+  const last = stream.querySelector('.sg-chat-date-divider:last-of-type');
+  if (last?.dataset.dateKey === key) return;
+  const divider = document.createElement('div');
+  divider.className = 'sg-chat-date-divider';
+  divider.dataset.dateKey = key;
+  divider.innerHTML = `<span>${escapeHtml(formatMsgDateLabel(ts))}</span>`;
+  stream.appendChild(divider);
+}
+
+function setUserMeta(turnEl, ts, status = 'Delivered') {
+  const meta = turnEl?.querySelector('.sg-user-msg-meta');
+  if (!meta) return;
+  const time = formatMsgTime(ts);
+  meta.innerHTML = `${MSG_CHECK_SVG}<span class="sg-msg-status">${escapeHtml(status)}</span>${time ? `<span class="sg-msg-dot" aria-hidden="true">·</span><span class="sg-msg-time">${escapeHtml(time)}</span>` : ''}`;
+}
+
+function setAssistantMeta(turnEl, ts) {
+  const meta = turnEl?.querySelector('.sg-assistant-msg-meta');
+  if (!meta) return;
+  const time = formatMsgTime(ts);
+  meta.textContent = time;
+}
+
+function createTurnElement(q, turnId, meta = {}) {
   const turnEl = document.createElement('div');
   turnEl.className = 'chat-turn-item';
   turnEl.id = turnId || 'turn-' + Date.now();
+  const userTs = meta.userTimestamp || Date.now();
+  const userStatus = meta.userStatus || 'Delivered';
   turnEl.innerHTML = `
         <div class="user-query-pill-wrap">
           <div class="user-query-pill">
             <div class="user-query-content">${formatMarkdown(q)}</div>
             <div class="sg-bubble-reactions" data-turn-role="user" data-turn-id="${turnEl.id}"></div>
           </div>
+          <div class="sg-message-meta sg-user-msg-meta"></div>
         </div>
         <div class="work-tree-section collapsed" style="display:none;">
           <button class="work-tree-header" type="button" aria-expanded="false">
@@ -694,11 +744,14 @@ function createTurnElement(q, turnId) {
             <span class="resp-agent-indicator"></span>
             <span class="resp-agent-name">Supergence</span>
           </div>
-          <div class="response-body-markdown">${typeof window.renderModernLoader === 'function' ? window.renderModernLoader('Thinking...') : '<div class="sg-agent-thinking-pill"><span class="sg-agent-thinking-dots"><span class="sg-agent-dot sg-dot-1"></span><span class="sg-agent-dot sg-dot-2"></span><span class="sg-agent-dot sg-dot-3"></span></span><span class="sg-agent-thinking-label">Thinking…</span></div>'}</div>
+          <div class="response-body-markdown">${typeof window.renderModernLoader === 'function' ? window.renderModernLoader('Thinking…') : '<div class="sg-agent-thinking-pill is-orb-fallback" role="status" aria-label="Thinking…"><canvas class="sg-agent-thinking-orb" width="20" height="20" aria-hidden="true"></canvas><span class="sg-agent-thinking-label">Thinking…</span></div>'}</div>
           <div class="workspace-deck-slot"></div>
           <div class="sg-bubble-reactions" data-turn-role="assistant" data-turn-id="${turnEl.id}"></div>
         </div>
+        <div class="sg-message-meta sg-assistant-msg-meta"></div>
       `;
+  setUserMeta(turnEl, userTs, userStatus);
+  if (meta.assistantTimestamp) setAssistantMeta(turnEl, meta.assistantTimestamp);
   const traceButton = turnEl.querySelector('.work-tree-header');
   traceButton.addEventListener('click', () => {
     const collapsed = traceButton.parentElement.classList.toggle('collapsed');
@@ -784,9 +837,30 @@ function removeLegacyToolProgress(text, calls = []) {
     .trim();
 }
 
+function sameVisibleText(left, right) {
+  const normalize = (value) => String(value || '').replace(/\s+/g, ' ').trim();
+  const a = normalize(left);
+  return Boolean(a) && a === normalize(right);
+}
+
+function dropMatchingProgress(turn, text) {
+  if (!turn || !sameVisibleText(text, text)) return;
+  for (const node of turn.querySelectorAll('.sg-agent-progress-message')) {
+    if (sameVisibleText(node.textContent, text)) node.remove();
+  }
+}
+
 function renderWorkCommentary(turn, text, { asMessage = false, animate = false } = {}) {
   if (typeof text !== 'string' || !text.trim()) return;
   if (asMessage) {
+    const replyBody = turn.querySelector('.response-body-markdown');
+    if (sameVisibleText(replyBody?.textContent, text)) return;
+    if (
+      [...turn.querySelectorAll('.sg-agent-progress-message')].some((node) =>
+        sameVisibleText(node.textContent, text),
+      )
+    )
+      return;
     const reply = turn.querySelector('.response-synthesis-card');
     const message = document.createElement('article');
     message.className = 'sg-agent-progress-message';
@@ -934,10 +1008,6 @@ function readableRequestError(status, body, statusText) {
   return message || statusText || `Request failed (${status})`;
 }
 
-async function ensureSleekSession() {
-  return true;
-}
-window.ensureSleekSession = ensureSleekSession;
 
 function renderTurnError(activeTurnEl, activeResponseBody, errMessage, onRetry, partialText = '') {
   if (!activeResponseBody) return;
@@ -961,7 +1031,6 @@ function renderTurnError(activeTurnEl, activeResponseBody, errMessage, onRetry, 
       'Check that your model service is running or choose another model provider in Settings.';
   }
 
-  const isAuthError = false;
   const isProviderError =
     cleanMsg.includes('model provider') ||
     cleanMsg.includes('AI model') ||
@@ -974,41 +1043,18 @@ function renderTurnError(activeTurnEl, activeResponseBody, errMessage, onRetry, 
   banner.innerHTML = `
     <div class="sis-turn-error-icon">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
-        ${isAuthError
-          ? '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
-          : '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'
-        }
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
       </svg>
     </div>
     <div class="sis-turn-error-content">
-      <div class="sis-turn-error-title">${isAuthError ? 'Sign in with Sleek ID' : isProviderError ? 'Can’t reach the model provider' : 'Reply interrupted'}</div>
-      <div class="sis-turn-error-desc">${isAuthError ? 'Sign in with your Sleek ID to use Supergence and execute tasks.' : escapeHtml(cleanMsg)}</div>
+      <div class="sis-turn-error-title">${isProviderError ? 'Can’t reach the model provider' : 'Reply interrupted'}</div>
+      <div class="sis-turn-error-desc">${escapeHtml(cleanMsg)}</div>
     </div>
     <div class="sis-turn-error-actions">
-      ${isAuthError ? '<button type="button" class="sis-btn-error-signin">Connect</button>' : ''}
-      ${isAuthError ? '<a href="/sleek-login" class="sis-btn-error-login">Sign in</a>' : ''}
       ${isProviderError ? '<button type="button" class="sis-btn-error-settings">Open Settings</button>' : ''}
       ${onRetry ? '<button type="button" class="sis-btn-error-retry">Retry</button>' : ''}
     </div>
   `;
-
-  if (isAuthError) {
-    banner.querySelector('.sis-btn-error-signin')?.addEventListener('click', async () => {
-      const btn = banner.querySelector('.sis-btn-error-signin');
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = 'Connecting...';
-      }
-      const ok = await ensureSleekSession();
-      if (ok) {
-        if (btn) btn.textContent = 'Connected!';
-        banner.remove();
-        if (onRetry) onRetry();
-      } else {
-        window.location.assign('/sleek-login');
-      }
-    });
-  }
 
   if (onRetry) {
     banner.querySelector('.sis-btn-error-retry')?.addEventListener('click', onRetry);
@@ -1101,12 +1147,21 @@ async function executeTurnInWorkspace(
 
   const isVisibleConversation = window.__activeWorkspaceConvId === activeWorkspaceConvId;
   const stream = isVisibleConversation ? getWorkspaceTurnContainer() : null;
+  const wasEmptyChat = Boolean(stream?.querySelector('.shell-empty, .shell-empty-stage'));
   stream?.querySelectorAll('.shell-empty, .shell-empty-stage').forEach((el) => el.remove());
-  const currentTitle = document.getElementById('activeWorkspaceTitleDisplay');
-  if (isVisibleConversation && currentTitle && !turnHistory.length) {
-    currentTitle.textContent = q;
-    currentTitle.title = q;
+  if (wasEmptyChat && window.SupergenceWaves) {
+    const card = document.getElementById('sgActiveConversationCard') || stream;
+    const sendTrigger = document.getElementById('sgCardSendBtn') || workspaceSendBtn || sendBtn;
+    if (card) {
+      void window.SupergenceWaves.pulse(card, {
+        type: 'vertical',
+        source: sendTrigger,
+        palette: 'brand',
+        subtle: true,
+      });
+    }
   }
+  const firstTurn = !turnHistory.length;
   let activeTurnEl;
 
   if (queuedTurn) {
@@ -1116,8 +1171,13 @@ async function executeTurnInWorkspace(
     delete activeTurnEl.dataset.queued;
   } else {
     const turnId = 'turn-' + crypto.randomUUID();
-    activeTurnEl = createTurnElement(q, turnId);
+    const turnNow = Date.now();
+    ensureDateDivider(stream, turnNow);
+    activeTurnEl = createTurnElement(q, turnId, { userTimestamp: turnNow, userStatus: 'Delivered' });
     activeTurnEl.querySelector('.user-query-pill')?.classList.add('sg-message-arriving');
+    if (stream?.id === 'sgCardMessages' && window.SupergenceTasks) {
+      activeTurnEl.querySelector('.response-synthesis-card').hidden = true;
+    }
     if (stream) stream.appendChild(activeTurnEl);
   }
 
@@ -1147,8 +1207,8 @@ async function executeTurnInWorkspace(
     } else {
       activeResponseBody.innerHTML =
         typeof window.renderModernLoader === 'function'
-          ? window.renderModernLoader('Thinking...')
-          : '<div class="sg-agent-thinking-pill"><span class="sg-agent-thinking-dots"><span class="sg-agent-dot sg-dot-1"></span><span class="sg-agent-dot sg-dot-2"></span><span class="sg-agent-dot sg-dot-3"></span></span><span class="sg-agent-thinking-label">Thinking…</span></div>';
+          ? window.renderModernLoader('Thinking…')
+          : '<div class="sg-agent-thinking-pill is-orb-fallback" role="status" aria-label="Thinking…"><canvas class="sg-agent-thinking-orb" width="20" height="20" aria-hidden="true"></canvas><span class="sg-agent-thinking-label">Thinking…</span></div>';
     }
   }
   if (activeWorkTreeBody) activeWorkTreeBody.innerHTML = '';
@@ -1299,6 +1359,8 @@ async function executeTurnInWorkspace(
     activeResponseBody?.closest('.response-synthesis-card')?.removeAttribute('hidden');
     activeResponseBody?.classList.remove('is-streaming');
     activeTurnEl.dataset.agentState = 'idle';
+    setUserMeta(activeTurnEl, userMessage.timestamp, 'Read');
+    setAssistantMeta(activeTurnEl, Date.now());
     if (data.primaryAgent?.id) activeTurnEl.dataset.agentId = data.primaryAgent.id;
     window.SupergenceProfiles?.decorateTurn(activeTurnEl);
     if (data.primaryAgent?.name)
@@ -1327,11 +1389,13 @@ async function executeTurnInWorkspace(
       const cleanResp = sanitizeTurnResponse(
         removeLegacyToolProgress(data.response, data.toolCalls),
       );
-      if (activeResponseBody)
+      if (activeResponseBody) {
         paintAgentResponse(
           activeResponseBody,
           formatMarkdown(cleanResp || 'No response text was returned.'),
         );
+        dropMatchingProgress(activeTurnEl, activeResponseBody.textContent);
+      }
     } else activeResponseBody?.replaceChildren();
     if (activeResponseBody && data.saved === false) {
       const unsaved = document.createElement('p');
@@ -1381,6 +1445,12 @@ async function executeTurnInWorkspace(
       const artifacts =
         window.ChatArtifacts?.collect(data.artifacts, data.interactiveUI?.artifacts) || [];
       window.ChatArtifacts?.render(activeDeckSlot, artifacts);
+      window.SupergenceSmartCards?.render(activeDeckSlot, {
+        ...data,
+        artifacts,
+        responseEl: activeResponseBody,
+        isNew: true,
+      });
       window.SupergenceResultSummary?.render(activeDeckSlot, { ...data, artifacts });
     }
     const trace = activeWorkTreeSection;
@@ -1470,29 +1540,9 @@ async function executeTurnInWorkspace(
         }),
       });
 
-      if (streamRes.status === 401) {
-        console.warn('[Workspace] Stream received 401. Re-authenticating Sleek session...');
-        const reauthed = await ensureSleekSession();
-        if (reauthed) {
-          streamRes = await fetch('/api/sis/unified-turn-stream', {
-            method: 'POST',
-            credentials: 'include',
-            headers: streamHeaders,
-            body: JSON.stringify({
-              query: q,
-              mode,
-              conversationId: activeWorkspaceConvId,
-              requestId,
-              agentId: selectedAgentId || undefined,
-              history: historyForRequest,
-              ...(Number.isInteger(effortLevel) ? { effort: effortLevel } : {}),
-            }),
-          });
-        }
-      }
-
       if (streamRes.ok && streamRes.body) {
         streamOpened = true;
+        if (firstTurn) void loadConversationsList();
         const reader = streamRes.body.getReader();
         const decoder = new TextDecoder('utf-8');
         let buffer = '';
@@ -1542,6 +1592,10 @@ async function executeTurnInWorkspace(
                   : streamedTokens + ((parsedData && parsedData.token) || '');
               streamedTokens = fullText;
               streamer.push(fullText);
+              dropMatchingProgress(
+                activeTurnEl,
+                activeResponseBody?.textContent || streamedTokens,
+              );
             } else if (eventType === 'tool-call') {
               activeTurnEl.dataset.agentState = 'thinking';
               taskControl?.update({ tool: parsedData?.tool });
@@ -1562,6 +1616,26 @@ async function executeTurnInWorkspace(
               }
               renderWorkTool(activeTurnEl, parsedData);
             } else if (eventType === 'tool-result') {
+              const resultPayload = parsedData?.result ?? parsedData?.output ?? null;
+              const resultUrl =
+                typeof resultPayload?.url === 'string' &&
+                /\.(png|jpe?g|webp|gif|svg)(\?|#|$)/i.test(resultPayload.url)
+                  ? resultPayload.url
+                  : typeof resultPayload?.screenshot === 'string' &&
+                      /\.(png|jpe?g|webp|gif)(\?|#|$)/i.test(resultPayload.screenshot)
+                    ? resultPayload.screenshot
+                    : null;
+              if (resultUrl && taskControl?.getActiveGenTool?.()) {
+                void taskControl.revealMedia(
+                  resultUrl,
+                  parsedData?.tool ? `${parsedData.tool} output` : 'Generated preview',
+                );
+              } else if (
+                parsedData?.tool &&
+                parsedData.tool === taskControl?.getActiveGenTool?.()
+              ) {
+                taskControl?.clearStage?.();
+              }
               taskControl?.update({ message: 'Reviewing tool results…' });
               if (parsedData?.tool && parsedData.tool.startsWith('superbox_')) {
                 window.Superbox?.refreshFiles();
@@ -1574,6 +1648,8 @@ async function executeTurnInWorkspace(
               renderWorkTool(activeTurnEl, parsedData);
             } else if (eventType === 'task-status') {
               taskControl?.update(parsedData);
+            } else if (eventType === 'possap') {
+              taskControl?.update({ possap: parsedData });
             } else if (eventType === 'interactive-ui') {
               if (parsedData?.type === 'tool-proposal') window.SupergenceNotifications?.refresh();
               const raw = parsedData?.artifacts || [];
@@ -1666,13 +1742,6 @@ async function executeTurnInWorkspace(
           if (!res.ok) {
             const errTxt = await res.text();
             const errMsg = readableRequestError(res.status, errTxt, res.statusText);
-            if (res.status === 401 && attempt === 1) {
-              console.warn('[Workspace] 401 received. Re-authenticating Sleek session...');
-              const reauthed = await ensureSleekSession();
-              if (reauthed) {
-                continue;
-              }
-            }
             throw new Error(errMsg);
           }
 
@@ -1725,6 +1794,7 @@ async function executeTurnInWorkspace(
     }, sanitizeTurnResponse(streamedTokens));
   } finally {
     taskRunning = false;
+    void loadConversationsList();
     if (activeTurnEl) activeTurnEl.dataset.agentState = 'idle';
     document.body.dataset.agentWorking = 'false';
     window.dispatchEvent(
@@ -1819,26 +1889,33 @@ function savedChatTitle(conversation) {
   return first ? String(first.content).replace(/\s+/g, ' ').trim().slice(0, 90) : '';
 }
 
+let historyRequest = 0;
 async function loadConversationsList() {
+  const request = ++historyRequest;
   const listContainer = document.getElementById('workspaceHistoryList');
   const sideList = document.getElementById('sidebarConvList');
   const countBadge = document.getElementById('drawerSessionCountBadge');
 
-  if (window.savedConversationsList && window.savedConversationsList.length > 0) {
-    renderWorkspaceHistoryList(window.savedConversationsList);
-  } else {
-    if (listContainer)
-      listContainer.innerHTML =
-        '<div style="padding:16px; color:rgba(255,255,255,0.4); font-size:12px; text-align:center;">Loading conversations...</div>';
+  if (!window.savedConversationsList?.length && listContainer) {
+    listContainer.innerHTML =
+      '<div style="padding:16px; color:rgba(255,255,255,0.4); font-size:12px; text-align:center;">Loading conversations…</div>';
   }
 
   try {
-    const res = await fetch('/api/conversations');
+    const res = await fetch('/api/conversations', { signal: AbortSignal.timeout(15000) });
     if (!res.ok) throw new Error('Could not load conversations.');
     const data = await res.json();
     const convs = Array.isArray(data) ? data : data.conversations || [];
+    if (request !== historyRequest) return convs;
     window.savedConversationsList = convs;
     savedConversationsList = convs;
+    const active = convs.find(({ id }) => id === window.__activeWorkspaceConvId);
+    const heading = document.getElementById('activeWorkspaceTitleDisplay');
+    if (active && heading) {
+      heading.textContent = savedChatTitle(active);
+      heading.title = heading.textContent;
+    }
+    window.dispatchEvent(new CustomEvent('workspace-history-updated', { detail: convs }));
     if (countBadge) countBadge.textContent = `${convs.length} Sessions`;
     renderWorkspaceHistoryList(convs);
     return convs;
@@ -2002,7 +2079,13 @@ window.loadWorkspaceConversation = async function (convId) {
 
       messages.forEach((msg, idx) => {
         if (msg.role === 'user') {
-          curTurnEl = createTurnElement(msg.content, 'turn-' + idx);
+          const nextIsAssistant = messages[idx + 1]?.role === 'assistant';
+          const userTs = msg.timestamp || msg.createdAt;
+          ensureDateDivider(stream, userTs);
+          curTurnEl = createTurnElement(msg.content, 'turn-' + idx, {
+            userTimestamp: userTs,
+            userStatus: nextIsAssistant ? 'Read' : 'Delivered',
+          });
           if (msg.recoveredFrom) {
             const provenance = document.createElement('small');
             provenance.className = 'chat-stream-notice';
@@ -2012,11 +2095,14 @@ window.loadWorkspaceConversation = async function (convId) {
           curTurnEl.querySelector('.response-body-markdown').innerHTML = '';
           stream.appendChild(curTurnEl);
         } else if (msg.role === 'assistant') {
+          const asstTs = msg.timestamp || msg.createdAt;
           if (!curTurnEl || messages[idx - 1]?.role === 'assistant') {
+            ensureDateDivider(stream, asstTs);
             curTurnEl = createTurnElement('', 'turn-' + idx);
             curTurnEl.querySelector('.user-query-pill-wrap')?.remove();
             stream.appendChild(curTurnEl);
           }
+          if (asstTs) setAssistantMeta(curTurnEl, asstTs);
           if (msg.agent?.name)
             curTurnEl.querySelector('.resp-agent-name').textContent = msg.agent.name;
           if (msg.agent?.id) window.SupergenceProfiles?.decorateTurn(curTurnEl, msg.agent.id);
@@ -2066,6 +2152,10 @@ window.loadWorkspaceConversation = async function (convId) {
             window.ChatArtifacts?.render(
               curTurnEl.querySelector('.workspace-deck-slot'),
               artifacts,
+            );
+            window.SupergenceSmartCards?.render(
+              curTurnEl.querySelector('.workspace-deck-slot'),
+              { ...msg, artifacts, responseEl: respBody, isNew: false },
             );
             window.SupergenceResultSummary?.render(
               curTurnEl.querySelector('.workspace-deck-slot'),
@@ -2312,6 +2402,42 @@ async function renderMasteryLedger() {
       )
       .join('');
 
+    let brainHtml = '';
+    try {
+      const bRes = await fetch('/api/learning/brain/state');
+      if (bRes.ok) {
+        const bData = await bRes.json();
+        const b = bData.brain || {};
+        const m = b.modulators || {};
+        const cal = b.calibration || {};
+        const eceText = typeof cal.calECE === 'number' ? cal.calECE.toFixed(3) : '—';
+        const brierText = typeof cal.calBrier === 'number' ? cal.calBrier.toFixed(3) : '—';
+        brainHtml = `
+          <div class="mastery-record" style="margin-top:4px;">
+            <div class="mastery-record-head">
+              <div class="mastery-record-title">Cognitive Brain State (Gen ${b.generation ?? 0})</div>
+              <button class="mastery-verify-btn" onclick="triggerBrainSleepCycle(this)">Run Sleep Cycle</button>
+            </div>
+            <div class="mastery-meta">
+              wake episodes: ${b.wakeEpisodes ?? 0} ·
+              hippocampus buffer: ${b.hippocampusSize ?? 0} ·
+              holdout val pool: ${bData.activeValPoolSize ?? 0} ·
+              STC traces: ${bData.stcTraceCount ?? 0}<br>
+              NREM cycles: ${b.nremCycles ?? 0} ·
+              REM cycles: ${b.remCycles ?? 0} ·
+              rules pruned (SHY): ${b.synapsesPruned ?? 0} ·
+              free energy: ${typeof b.ewmaFreeEnergy === 'number' ? b.ewmaFreeEnergy.toFixed(3) : '—'}<br>
+              DA: ${typeof m.dopamine === 'number' ? m.dopamine.toFixed(2) : '—'} ·
+              NE: ${typeof m.norepinephrine === 'number' ? m.norepinephrine.toFixed(2) : '—'} ·
+              ACh: ${typeof m.acetylcholine === 'number' ? m.acetylcholine.toFixed(2) : '—'} ·
+              5-HT: ${typeof m.serotonin === 'number' ? m.serotonin.toFixed(2) : '—'} ·
+              adaptive temp: ${typeof bData.inferenceGains?.temperature === 'number' ? bData.inferenceGains.temperature.toFixed(2) : '—'}<br>
+              calibrated ECE: ${eceText} · calibrated Brier: ${brierText}
+            </div>
+          </div>`;
+      }
+    } catch {}
+
     pane.innerHTML = `
           <div class="memory-kpi-grid">
             <div class="memory-kpi-card">
@@ -2331,6 +2457,7 @@ async function renderMasteryLedger() {
               <span class="memory-kpi-lbl">Oracle-Verified Skills</span>
             </div>
           </div>
+          ${brainHtml}
 
           <div class="mastery-record" style="margin-top:4px;">
             <div class="mastery-record-title">Skill corpus</div>
@@ -2486,6 +2613,29 @@ window.verifyMasteryCandidate = async function (skillId, btn) {
     if (btn) {
       btn.disabled = false;
       btn.textContent = `Failed: ${err.message}`;
+    }
+  }
+};
+
+window.triggerBrainSleepCycle = async function (btn) {
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Running...';
+  }
+  try {
+    const res = await fetch('/api/learning/brain/sleep', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ epochs: 25, replayBatchSize: 48 }),
+    }).then((r) => r.json());
+    if (!res.success) throw new Error(res.error || 'Sleep cycle failed');
+    _masteryCache = null;
+    if (typeof switchMasteryTab === 'function') switchMasteryTab('ledger');
+  } catch (err) {
+    alert(`Sleep cycle unavailable: ${err.message}`);
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Run Sleep Cycle';
     }
   }
 };
@@ -3361,18 +3511,18 @@ function renderAgentList(agents) {
     sisAgentsList.innerHTML = agents
       .map(
         (agent) => `
-        <div class="sis-agent-row" onclick="openAgentColumn('${agent.id}')" title="Click to open ${agent.name} side-by-side">
+        <div class="sis-agent-row" onclick="openAgentColumn('${escapeHtml(agent.id)}')" title="Click to open ${escapeHtml(agent.name)} side-by-side">
           <div class="sis-agent-row-left">
             <div class="sis-agent-row-face">
               ${createAgentMiniFaceSvg(agent.id, agent.color)}
             </div>
             <div class="sis-agent-row-meta">
-              <span class="sis-agent-row-name" style="color: ${agent.color || '#fff'}">${agent.name}</span>
-              <span class="sis-agent-row-domain">${agent.domain.substring(0, 32)}...</span>
+              <span class="sis-agent-row-name" style="color: ${escapeHtml(agent.color || '#fff')}">${escapeHtml(agent.name)}</span>
+              <span class="sis-agent-row-domain">${escapeHtml(String(agent.domain || '').substring(0, 32))}...</span>
             </div>
           </div>
           <div style="display:flex; align-items:center; gap:6px;">
-            <button class="agent-browser-quick-btn" onclick="event.stopPropagation(); openAgentBrowserModal('${agent.id}')" title="Open ${agent.name}'s Personal Browser">🌐</button>
+            <button class="agent-browser-quick-btn" onclick="event.stopPropagation(); openAgentBrowserModal('${escapeHtml(agent.id)}')" title="Open ${escapeHtml(agent.name)}'s Personal Browser">🌐</button>
             <span class="open-column-indicator">Open →</span>
           </div>
         </div>
@@ -3403,20 +3553,20 @@ window.openAgentColumn = function (agentId) {
               ${createAgentMiniFaceSvg(agent.id, agent.color)}
             </div>
             <div class="side-agent-titles">
-              <span class="side-agent-name" style="color: ${agent.color || '#fff'}">${agent.name}</span>
-              <span class="side-agent-role">${agent.role}</span>
+              <span class="side-agent-name" style="color: ${escapeHtml(agent.color || '#fff')}">${escapeHtml(agent.name)}</span>
+              <span class="side-agent-role">${escapeHtml(agent.role)}</span>
             </div>
           </div>
           <div class="side-agent-header-controls">
-            <button class="talk-to-agent-btn" onclick="openAgentBrowserModal('${agent.id}')" style="background:rgba(16,185,129,0.15); border-color:rgba(16,185,129,0.4); color:#10B981;" title="Open ${agent.name}'s Personal Browser">🌐 Browser</button>
-            <button class="talk-to-agent-btn" onclick="collaborateWithAnotherAgent('${agent.id}')">Talk to...</button>
-            <button class="close-column-btn" onclick="closeAgentColumn('${agent.id}')">✕</button>
+            <button class="talk-to-agent-btn" onclick="openAgentBrowserModal('${escapeHtml(agent.id)}')" style="background:rgba(16,185,129,0.15); border-color:rgba(16,185,129,0.4); color:#10B981;" title="Open ${escapeHtml(agent.name)}'s Personal Browser">🌐 Browser</button>
+            <button class="talk-to-agent-btn" onclick="collaborateWithAnotherAgent('${escapeHtml(agent.id)}')">Talk to...</button>
+            <button class="close-column-btn" onclick="closeAgentColumn('${escapeHtml(agent.id)}')">✕</button>
           </div>
         </div>
 
-        <div class="side-agent-chat-messages" id="msgs-${agent.id}">
+        <div class="side-agent-chat-messages" id="msgs-${escapeHtml(agent.id)}">
           <div class="side-agent-msg agent">
-            <strong>${agent.name} online.</strong> Specialized in ${agent.domain}. Direct instructions and cross-agent collaboration ready.
+            <strong>${escapeHtml(agent.name)} online.</strong> Specialized in ${escapeHtml(agent.domain)}. Direct instructions and cross-agent collaboration ready.
           </div>
         </div>
 
@@ -3475,8 +3625,8 @@ window.sendToAgentColumn = async function (agentId) {
   aBubble.className = 'side-agent-msg agent';
   aBubble.innerHTML =
     typeof window.renderModernLoader === 'function'
-      ? window.renderModernLoader('Thinking...', { size: 'sm' })
-      : '<em>Thinking...</em>';
+      ? window.renderModernLoader('Thinking…', { size: 'sm' })
+      : '<em>Thinking…</em>';
   msgsEl.appendChild(aBubble);
 
   try {
@@ -3636,7 +3786,7 @@ try {
 // AGENT PERSONAL BROWSERS CONTROLLER & REAL-TIME WEBSOCKET STREAMING
 // ══════════════════════════════════════════════════════════════════════════
 let agentBrowserRoster = [];
-let currentAgentBrowserId = 'agent-biology';
+let currentAgentBrowserId = 'agent-supergence';
 let agentBrowserWs = null;
 let agentBrowserReconnectTimer = null;
 let workspaceClosing = false;
@@ -3673,8 +3823,11 @@ function initAgentBrowserWebSocketIndex() {
           window.dispatchEvent(new CustomEvent('sis-proactive-suggestion', { detail: data }));
           return;
         }
-        if (data.type === 'agent-browser-roster' && Array.isArray(data.roster)) {
-          agentBrowserRoster = data.roster;
+        if (
+          data.type === 'agent-browser-roster' &&
+          Array.isArray(data.agents || data.roster)
+        ) {
+          agentBrowserRoster = data.agents || data.roster;
           renderAgentBrowserRibbonIndex(agentBrowserRoster);
           renderSideAgentBrowserRibbon(agentBrowserRoster);
         } else if (
@@ -3724,7 +3877,8 @@ function initAgentBrowserWebSocketIndex() {
             renderAgentTabsIndex(data.agentId, data.tabs, data.activeTabId);
             renderSideAgentTabs(data.agentId, data.tabs, data.activeTabId);
           }
-          const curTitle = data.state?.currentTitle || data.title;
+          const curTitle =
+            data.state?.pageTitle || data.state?.currentTitle || data.pageTitle || data.title;
           if (curTitle)
             titleEls.forEach((el) => {
               if (el) el.innerText = curTitle;
@@ -3747,7 +3901,8 @@ function initAgentBrowserWebSocketIndex() {
             feed.innerHTML += `<div>› ${escapeHtml(data.thought || data.action || '')}</div>`;
           }
         } else if (
-          data.type === 'agent-browser-task-complete' &&
+          (data.type === 'agent-browser-task-completed' ||
+            data.type === 'agent-browser-task-complete') &&
           data.agentId === currentAgentBrowserId
         ) {
           const badge = document.getElementById('agentAutonomousBadgeIndex');
@@ -3758,6 +3913,20 @@ function initAgentBrowserWebSocketIndex() {
           const feed = document.getElementById('agentMissionStatusFeedIndex');
           if (feed && data.summary) {
             feed.innerHTML += `<div style="color:#FFF; font-weight:700; margin-top:4px;">★ Synthesis: ${escapeHtml(data.summary)}</div>`;
+          }
+        } else if (
+          data.type === 'agent-browser-task-failed' &&
+          data.agentId === currentAgentBrowserId
+        ) {
+          const badge = document.getElementById('agentAutonomousBadgeIndex');
+          if (badge) {
+            badge.innerText = data.stopped ? 'Stopped' : 'Task Failed';
+            badge.style.color = data.stopped ? '#F59E0B' : '#EF4444';
+          }
+          const feed = document.getElementById('agentMissionStatusFeedIndex');
+          if (feed) {
+            feed.style.display = 'block';
+            feed.innerHTML += `<div style="color:#EF4444; margin-top:4px;">${escapeHtml(data.error || 'Browser task failed')}</div>`;
           }
         } else if (
           (data.type === 'workspace-file-saved' || data.type === 'artifact') &&
@@ -4222,13 +4391,13 @@ function renderAgentBrowserRibbonIndex(roster) {
     .map(
       (ag) => `
         <button class="agent-ribbon-chip ${ag.id === currentAgentBrowserId ? 'active' : ''}" 
-                id="ribbonChipIndex-${ag.id}"
-                style="--active-agent-color: ${ag.color}; --active-agent-glow: ${ag.color}55;"
-                onclick="selectActiveAgentBrowserIndex('${ag.id}')"
-                title="${ag.name} (${ag.domain})">
-          <span class="pulse-dot" style="background: ${ag.color}; box-shadow: 0 0 6px ${ag.color};"></span>
-          <span>${ag.avatar || '🤖'}</span>
-          <span>${ag.name}</span>
+                id="ribbonChipIndex-${escapeHtml(ag.id)}"
+                style="--active-agent-color: ${escapeHtml(ag.color)}; --active-agent-glow: ${escapeHtml(ag.color)}55;"
+                onclick="selectActiveAgentBrowserIndex('${escapeHtml(ag.id)}')"
+                title="${escapeHtml(ag.name)} (${escapeHtml(ag.domain)})">
+          <span class="pulse-dot" style="background: ${escapeHtml(ag.color)}; box-shadow: 0 0 6px ${escapeHtml(ag.color)};"></span>
+          <span>${escapeHtml(ag.avatar || '🤖')}</span>
+          <span>${escapeHtml(ag.name)}</span>
         </button>
       `,
     )
@@ -4973,7 +5142,8 @@ window.launchAgentAutonomousTaskIndex = async function () {
       body: JSON.stringify({ task }),
     });
   } catch (err) {
-    if (feed) feed.innerHTML += `<div style="color:#EF4444;">Task failed: ${err.message}</div>`;
+    if (feed)
+      feed.innerHTML += `<div style="color:#EF4444;">Task failed: ${escapeHtml(err?.message || 'Unknown error')}</div>`;
   }
 };
 
@@ -5607,6 +5777,31 @@ function renderSideAgentTabs(agentId, tabs, activeTabId) {
   container.innerHTML = html;
 }
 
+window.agentBrowserNavigateIndex = function (rawUrl) {
+  const url = String(rawUrl || '').trim();
+  if (!url || !currentAgentBrowserId) return;
+  const placeholder = document.getElementById('agentBrowserPlaceholderIndex');
+  const placeholderName = document.getElementById('agentBrowserPlaceholderNameIndex');
+  if (placeholder) placeholder.style.display = 'block';
+  if (placeholderName) placeholderName.innerText = `Navigating to ${url}...`;
+
+  fetch(`/api/browser/${currentAgentBrowserId}/navigate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url }),
+  }).catch(() => {});
+
+  if (agentBrowserWs && agentBrowserWs.readyState === WebSocket.OPEN) {
+    agentBrowserWs.send(
+      JSON.stringify({
+        type: 'agent-browser-navigate',
+        agentId: currentAgentBrowserId,
+        url,
+      }),
+    );
+  }
+};
+
 window.handleSideBrowserUrlKey = function (e) {
   if (e.key === 'Enter') submitSideBrowserUrl();
 };
@@ -5621,8 +5816,11 @@ window.handleSideBrowserClick = function (e) {
   const img = document.getElementById('sideBrowserImg');
   if (!img) return;
   const rect = img.getBoundingClientRect();
-  const clickX = Math.round((e.clientX - rect.left) * (1280 / rect.width));
-  const clickY = Math.round((e.clientY - rect.top) * (800 / rect.height));
+  if (!rect.width || !rect.height) return;
+  const natW = img.naturalWidth || 1280;
+  const natH = img.naturalHeight || 800;
+  const clickX = Math.round((e.clientX - rect.left) * (natW / rect.width));
+  const clickY = Math.round((e.clientY - rect.top) * (natH / rect.height));
   if (agentBrowserWs && agentBrowserWs.readyState === WebSocket.OPEN) {
     agentBrowserWs.send(
       JSON.stringify({
@@ -5641,8 +5839,11 @@ window.handleSideBrowserContextMenu = function (e) {
   const img = document.getElementById('sideBrowserImg');
   if (!img) return;
   const rect = img.getBoundingClientRect();
-  const clickX = Math.round((e.clientX - rect.left) * (1280 / rect.width));
-  const clickY = Math.round((e.clientY - rect.top) * (800 / rect.height));
+  if (!rect.width || !rect.height) return;
+  const natW = img.naturalWidth || 1280;
+  const natH = img.naturalHeight || 800;
+  const clickX = Math.round((e.clientX - rect.left) * (natW / rect.width));
+  const clickY = Math.round((e.clientY - rect.top) * (natH / rect.height));
   if (agentBrowserWs && agentBrowserWs.readyState === WebSocket.OPEN) {
     agentBrowserWs.send(
       JSON.stringify({
@@ -5660,8 +5861,11 @@ window.handleSideBrowserMouseMove = function (e) {
   const img = document.getElementById('sideBrowserImg');
   if (!img) return;
   const rect = img.getBoundingClientRect();
-  const curX = Math.round((e.clientX - rect.left) * (1280 / rect.width));
-  const curY = Math.round((e.clientY - rect.top) * (800 / rect.height));
+  if (!rect.width || !rect.height) return;
+  const natW = img.naturalWidth || 1280;
+  const natH = img.naturalHeight || 800;
+  const curX = Math.round((e.clientX - rect.left) * (natW / rect.width));
+  const curY = Math.round((e.clientY - rect.top) * (natH / rect.height));
   const coordsHUD = document.getElementById('sideCursorCoordsHUD');
   if (coordsHUD) coordsHUD.textContent = `X: ${curX} | Y: ${curY}`;
 };
@@ -5888,11 +6092,18 @@ window.appVerifyStateDAGIntegrity = async function () {
     const res = await fetch('/api/memory/state-dag/verify');
     const data = await res.json();
     if (data.success && data.verification) {
-      box.textContent += `✓ Cryptographic Audit COMPLETE:
-- Valid: ${data.verification.valid}
-- Total Nodes Verified: ${data.verification.verifiedCount} / ${data.verification.totalCount}
-- Invariant Hash Mismatches: ${data.verification.errors.length}
-- Status: 100% MATHEMATICALLY VERIFIED
+      const v = data.verification;
+      const statusLabel = v.valid ? 'VERIFIED' : 'INTEGRITY FAILED';
+      const icon = v.valid ? '✓' : '✗';
+      const errorLines =
+        Array.isArray(v.errors) && v.errors.length > 0
+          ? `\nErrors:\n${v.errors.map((e) => `  - ${e}`).join('\n')}`
+          : '';
+      box.textContent += `${icon} Cryptographic Audit COMPLETE:
+- Valid: ${v.valid}
+- Total Nodes Verified: ${v.verifiedCount} / ${v.totalCount}
+- Integrity Errors: ${Array.isArray(v.errors) ? v.errors.length : 0}
+- Status: ${statusLabel}${errorLines}
 `;
     }
   } catch (err) {
@@ -6425,7 +6636,6 @@ async function bootEnterpriseWorkspace() {
     startNewWorkspaceThread();
   }
   window.__sisWorkspaceReady = true;
-  void ensureSleekSession();
 }
 
 if (document.readyState === 'loading') {
